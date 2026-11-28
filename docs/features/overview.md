@@ -91,6 +91,7 @@ Related pages: [Email](/docs/features/email), [Composing](/docs/features/email/c
 - **Raw Sieve editor**: with syntax checks
 - **Vacation responder**: can be scheduled to a date range
 - **Templates**: with placeholders; `{{date}}`, `{{day_of_week}}` and `{{sender_name}}` fill in by themselves, `{{recipient_name}}` and `{{company}}` are asked for on insert
+- **Save as template**: any message becomes a template from its menu, without the Re:/Fwd: prefix or the quoted original, its inline images kept ([composing](/docs/features/email/composing#save-a-message-as-a-template))
 
 ## Files
 

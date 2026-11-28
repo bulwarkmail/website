@@ -57,7 +57,7 @@ Templates a user already had are not lost. With settings sync, the templates syn
 
 A deleted template is recorded as deleted for 90 days, so a browser that was offline doesn't bring it back. Bulwark sends changes that are still waiting before a user signs out.
 
-To leave users only the organisation and team templates, hide **Personal templates** under **Personal and team templates**. Users then can't save templates of their own. Templates they have are kept, not deleted, and come back if you remove the restriction.
+To leave users only the organisation and team templates, hide **Personal templates** under **Personal and team templates**. Users then can't save templates of their own, and messages have no **Save as template…** entry. Templates they have are kept, not deleted, and come back if you remove the restriction.
 
 ## In policy.json
 

@@ -114,6 +114,19 @@ Insert reusable email templates from the compose toolbar:
 - Press `t` to open the template picker, as long as focus isn't in a text field
 - Manage templates under Settings > Composing > Email templates
 
+### Save a message as a template
+
+From the release after 1.22.1, any message can become one of your templates: pick **Save as template…** in its **⋮** menu in the reader (**More actions** on a phone), or under **More actions** in its right-click menu in the list. Give it a name and click **Save**, or click **Edit details…** to set the category, recipients and favourite first. The composer's own **Templates > Save as template…** works the same way for the message you're writing.
+
+The template keeps the message's text and formatting, without what doesn't belong in a template:
+
+- "Re:", "Fwd:" and their equivalents in other languages are removed from the subject
+- The quoted original of a reply or forward is left out, with the line that introduces it, such as "On … wrote:"
+- Inline images are kept in the template. One that can't be loaded is left out, and Bulwark says how many were
+- Recipients are kept only for your own mail, in Sent or Drafts or from one of your addresses, never for mail you received
+
+The signature the message was sent with stays in the text, and the composer adds your signature when you use the template, so delete it from the template if you don't want it twice. A template larger than 8 KB, which happens with images, stays in the browser it was saved in; the dialog says so before you save. The template goes to the account the message is in, and the entry is hidden when your organisation turned off personal templates.
+
 ## S/MIME compose controls
 
 These controls come from the S/MIME plugin in the extension directory, which an administrator installs. They aren't available in Bulwark Lite. Sign and Encrypt show up as items in the composer's Options menu.
