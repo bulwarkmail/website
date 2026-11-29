@@ -144,6 +144,8 @@ type Sponsor = {
   height: number;
 };
 
+// neodesk.svg is NeoDesk's one-colour logo: the overlap of square and circle is cut out,
+// because a mask would otherwise fill the mark as one shape.
 const SPONSORS: Sponsor[] = [
   { name: "Monarobase", href: "https://monarobase.net", logo: "/logos/monarobase.svg", ratio: 483 / 79, height: 26 },
   { name: "Superspace", href: "https://superspace.nl", logo: "/logos/superspace.svg", ratio: 255 / 42.5, height: 26 },
