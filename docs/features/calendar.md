@@ -190,6 +190,8 @@ Calendars shared with you are grouped separately in the sidebar, below your own.
 
 To choose which of them show, turn on **Hide shared calendars you haven't subscribed to** in Settings > Calendar > Calendar management. While it's on, a calendar someone shares with you shows in Calendar only after you subscribe to it with the eye button next to it in that list (in the ⋮ menu on a phone). Unsubscribe there or from the calendar's menu in the sidebar. The subscription is stored on the server, so other apps see it too. On Stalwart 0.16 you can't subscribe to a read-only share; that works from Stalwart 1.0.
 
+From the release after 1.22.1, if someone shared a calendar with you and gave you the right to share it, you can share it with others too: right-click it in the sidebar and choose **Share**, or open it in Settings > Calendar > Calendar management. You change the sharing of the owner's calendar.
+
 <img class="theme-light-only" src="/screenshots/light-calendar-shared.webp" alt="The week view with a colleague's shared calendar listed below your own calendars in the sidebar" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-calendar-shared.webp" alt="The week view with a colleague's shared calendar listed below your own calendars in the sidebar" width="5120" height="2880" />
 
