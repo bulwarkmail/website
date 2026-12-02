@@ -115,6 +115,10 @@ If your JMAP server delegates authentication to an external IdP (e.g., Keycloak,
 OAUTH_ISSUER_URL=https://keycloak.example.com/realms/mail
 ```
 
+### Installed apps on Apple devices
+
+From the release after 1.22.1, on an iPhone or iPad Home Screen app, or a Safari web app on the Mac, the SSO sign-in may finish in Safari instead of the app. Safari then shows a six-digit code. Type it into the app within a few minutes. Never give the code to anyone.
+
 ### Signing out
 
 When a user who signed in through the identity provider signs out, Bulwark revokes the refresh token, clears its cookies, and then sends the browser to the provider's `end_session_endpoint` (OpenID Connect RP-initiated logout). That ends the provider's own login session, so the next "Sign in with SSO" asks for credentials instead of signing the same person straight back in. The request carries `client_id` and, when the provider issued one at sign-in, `id_token_hint`. With the hint, Keycloak and most other providers sign the user out without asking to confirm.
