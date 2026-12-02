@@ -80,7 +80,7 @@ A plugin can show up in about 50 places. There are three kinds:
 | | `email-detail-sidebar`, `email-details-section` | `ui:email-details` |
 | | `attachment-actions`, `attachment-menu` | `email:read` |
 | | `reader-selection-menu` (right-click on selected text) | `ui:context-menu` or `ui:toolbar` |
-| Composer | `composer-toolbar`, `composer-toolbar-actions`, `composer-options-menu`, `composer-send-menu`, `composer-attach-menu`, `composer-selection-menu` | `ui:composer-toolbar` |
+| Composer | `composer-toolbar`, `composer-toolbar-actions`, `composer-format-actions`, `composer-options-menu`, `composer-send-menu`, `composer-attach-menu`, `composer-selection-menu` | `ui:composer-toolbar` |
 | | `composer-above-body`, `composer-below-body`, `composer-attachment-source` | `ui:composer-toolbar` or `ui:composer-sidebar` |
 | | `composer-sidebar`, `composer-sidebar-right` | `ui:composer-sidebar` |
 | Calendar | `calendar-event-actions`, `calendar-event-detail`, `calendar-event-form`, `calendar-day-header`, `mini-calendar-marks` | `ui:calendar-action` |
@@ -100,6 +100,8 @@ From the release after 1.21.2 a plugin can show a notice, for something the user
 From 1.20 the side panel that sits next to the open message (`email-detail-sidebar`) has a sibling in the other views: `app-side-panel` shows next to Calendar, Contacts, Files and Settings, under a button at the end of each view's toolbar row. The plugin learns which view it is in and what the view shows (the open event, the open contact, the selected files and folder, or the settings page), each part only with the matching read permission. Phones and Settings below 1024 px have no room for it: there the panel button asks the plugin to open a dialog instead. Plugins ask for `ui:side-panel` as an optional permission, so older webmails still install them.
 
 The composer's buttons, Options menu and Send menu are actions, so plugin entries look like the app's own. Options entries can be check items, and a composer button can have a keyboard shortcut that works while the composer has focus. When the composer is too narrow for its buttons, plugin buttons move into the Options menu.
+
+From the release after 1.22.1, `composer-format-actions` adds icon buttons to the composer's formatting toolbar, after its own buttons and drawn like them. While the toolbar is folded away (a reply docked under a message, a phone, Mountain View's compose window) they sit next to the Formatting button instead. A press keeps the selection in the text, and the click's `composerId` lets `api.composer.replaceSelection` insert at the caret. Not shown in plain-text mode, and action shortcuts aren't bound here.
 
 The plugin reference lists the props and click context each surface passes, with screenshots of every one.
 
