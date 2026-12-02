@@ -118,7 +118,7 @@ Colour and contrast:
 - **Reduce transparency**: solid backgrounds instead of see-through and blurred panels.
 - **Underline links**, in the app and in messages.
 - **Show names next to colours**: tag names on messages and calendar names on events, not colour dots alone.
-- **Colour-blind-safe colours**: tag, folder and calendar colours that stay distinct with red-green or blue-yellow colour blindness.
+- **Colour-blind-safe colours**: tag, folder, calendar and account colours that stay distinct with red-green or blue-yellow colour blindness.
 
 Motion:
 
