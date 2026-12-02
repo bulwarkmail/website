@@ -28,7 +28,7 @@ Pages that apply to one edition only say so at the top. Elsewhere on this site, 
 | Plugins | Yes | No |
 | Sidebar apps | Yes | Only the operator's `defaultSidebarApps` from `policy.json` (from the release after 1.22.1) |
 | Admin console and setup wizard | Yes | No |
-| Settings sync across devices | Yes | No (export / import by hand) |
+| Settings sync across devices | Yes | Only the settings the mobile app shares, on Stalwart 1.0 and later (from the release after 1.22.1); the rest by export / import |
 | Account security tab (password change, TOTP enrolment, app passwords) | Yes | No |
 | iCal / webcal URL subscriptions, CalDAV discovery | Yes | No (`.ics` import still works) |
 | Office document editing (WOPI) | Yes | No |
