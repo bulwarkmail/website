@@ -1,11 +1,14 @@
 "use client";
 
 import { useState, useSyncExternalStore } from "react";
-import { ArrowRight, Menu, X, Sun, Moon } from "@/components/icons";
+import { ArrowRight, GitHub, Menu, Star, X, Sun, Moon } from "@/components/icons";
 import Link from "next/link";
 import { useTheme } from "@/components/theme-provider";
 import { BulwarkMark } from "@/components/bulwark-mark";
 import { ICON } from "@/lib/icon";
+import { GITHUB_REPO } from "@/lib/site";
+import { formatStars } from "@/lib/github-stars";
+import { useStars } from "@/components/stars-provider";
 
 // One link per kind of reader, then the docs and the extension directory.
 // Install is the Get started button; Sponsor is in the sponsor bar and footer.
@@ -22,6 +25,7 @@ const navLinks = [
  * sticky and has no scroll state. Every control in it is 36px high.
  */
 export function Navbar() {
+  const stars = useStars();
   const [mobileOpen, setMobileOpen] = useState(false);
   const { setTheme, resolvedTheme } = useTheme();
   const mounted = useSyncExternalStore(
@@ -56,6 +60,24 @@ export function Navbar() {
           </nav>
 
           <div className="bw-nav-r">
+            <div className="bw-gh-wrap">
+              <a
+                href={GITHUB_REPO}
+                className="bw-btn bw-btn-ghost bw-btn-sm bw-gh"
+                aria-label={stars === null ? "Star Bulwark on GitHub" : `Star Bulwark on GitHub, ${stars} stars`}
+              >
+                <GitHub size={16} {...ICON} />
+                {stars === null ? null : (
+                  <span className="bw-gh-count">
+                    <Star size={14} {...ICON} />
+                    {formatStars(stars)}
+                  </span>
+                )}
+              </a>
+              <span className="bw-gh-note" aria-hidden="true" hidden={mobileOpen}>
+                Star the repo
+              </span>
+            </div>
             <button
               type="button"
               onClick={() => setTheme(dark ? "light" : "dark")}

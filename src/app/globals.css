@@ -478,6 +478,60 @@ h3 {
   color: inherit;
   cursor: pointer;
 }
+/* The GitHub button: the mark and the star count, split by a rule like
+   GitHub's own, with a small note hanging below it. */
+.bw-gh-wrap {
+  position: relative;
+}
+.bw-gh {
+  gap: 10px;
+}
+.bw-gh-note {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 4px 10px;
+  border-radius: var(--bw-radius-control);
+  background: var(--bw-on-field);
+  color: var(--bw-ink);
+  font-size: 12px;
+  line-height: 1.4;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.bw-gh-note::before {
+  content: "";
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 5px solid transparent;
+  border-bottom-color: var(--bw-on-field);
+}
+.bw-gh-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  align-self: stretch;
+  padding-left: 10px;
+  border-left: 1px solid currentColor;
+  font-variant-numeric: tabular-nums;
+}
+.bw-gh-note[hidden] {
+  display: none;
+}
+/* Phones hide the nav's other buttons (Get started moves into the menu), not this one. */
+.bw-nav-r .bw-gh-wrap .bw-gh {
+  display: inline-flex;
+}
+/* Here the nav links would wrap. On phones they move into the menu, so the
+   button fits again. */
+@media (min-width: 901px) and (max-width: 1100px) {
+  .bw-nav-r .bw-gh-wrap {
+    display: none;
+  }
+}
 .bw-nav-menu {
   display: grid;
   gap: 4px;

@@ -3,6 +3,8 @@ import { JetBrains_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
+import { StarsProvider } from "@/components/stars-provider";
+import { fetchStars } from "@/lib/github-stars";
 import { OG_IMAGES } from "@/lib/og";
 
 // One family for everything and a mono for code. Hanken Grotesk (OFL) is a
@@ -152,11 +154,14 @@ export const viewport: Viewport = {
   ],
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+  // For the GitHub button in the nav. Fetched here, above the page, so the
+  // page's own HTML doesn't stream around an async component.
+  const stars = await fetchStars();
   return (
     <html lang="en" className={`${hanken.variable} ${hankenHeading.variable} ${hankenExt.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <head>
@@ -180,7 +185,7 @@ export default function RootLayout({
           resolve them on :root. */}
       <body className="antialiased">
         <ThemeProvider>
-          {children}
+          <StarsProvider stars={stars}>{children}</StarsProvider>
         </ThemeProvider>
       </body>
     </html>
