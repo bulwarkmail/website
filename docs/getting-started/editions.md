@@ -25,7 +25,8 @@ Pages that apply to one edition only say so at the top. Elsewhere on this site, 
 | Login | Password + TOTP, OAuth / OIDC, SSO, embedded SSO | Password + TOTP; served by Stalwart, also OpenID Connect for accounts an external provider signs in |
 | "Remember me" | Encrypted server-side cookie | Stalwart refresh token in the browser |
 | Themes | Yes, including uploaded ZIP bundles | Yes |
-| Plugins and sidebar apps | Yes | No |
+| Plugins | Yes | No |
+| Sidebar apps | Yes | Only the operator's `defaultSidebarApps` from `policy.json` (from the release after 1.22.1) |
 | Admin console and setup wizard | Yes | No |
 | Settings sync across devices | Yes | No (export / import by hand) |
 | Account security tab (password change, TOTP enrolment, app passwords) | Yes | No |

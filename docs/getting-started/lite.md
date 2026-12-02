@@ -44,7 +44,7 @@ Everything that runs in the browser, which is most of the client:
 These need the Node.js server, so the static build hides or disables them:
 
 - The setup wizard and the admin console. Configuration is a `config.json` file instead.
-- Plugins and sidebar apps, and with them S/MIME, which is a plugin. Themes still work.
+- Plugins and users' own sidebar apps, and with them S/MIME, which is a plugin. Themes still work. The operator's `defaultSidebarApps` in `policy.json` are shown (from the release after 1.22.1); an inline one opens in a tab unless it is on the webmail's own origin, where it shares the webmail's storage and sign-in.
 - Settings sync across devices. Settings stay in the browser, and can be exported and imported by hand.
 - OAuth / OIDC configuration and embedded SSO. (Lite served by Stalwart can still send accounts that an external OpenID provider signs in to that provider.)
 - The account security tab: changing the password, enrolling TOTP, app passwords, API keys.

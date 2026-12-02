@@ -136,9 +136,13 @@ window.parent.postMessage(
 
 - `count` is unread items and `mentions` is what needs the user, both whole numbers from 0 to 99,999.
 - With `mentions`, the icon shows the number of mentions, or a dot when there are only unread items. Without `mentions`, it shows `count`.
-- Any other `state`, such as `signed-out`, clears it.
+- From the release after 1.22.1, `state` can also be `signed-out` (the icon shows "!" and the opened app a line with a link to sign in in a new tab), `offline` (the last count, greyed, with "?") or `unknown` ("?"); `count` may be left out for these. Other states clear the icon.
 - Bulwark only accepts the message from the app's own frame and from the origin of the app's address.
 - Counts appear once the app has been opened in that tab.
+
+Set `badge: true` on an inline app in `policy.json` when it reports: if its frame says nothing within 15 seconds of loading, the icon shows "?". A signed-out or silent app's frame loads anew when the user comes back to the window, a silent one also every 3 minutes.
+
+A plain click on a link to an inline app of the policy, in a message or from a plugin, opens it in the app's pane at that address. Ctrl, Cmd or Shift and middle clicks still open a tab.
 
 In the desktop app, sign-in pop-ups of an inline app (for example single sign-on with Entra ID) open in a window of the app, so the app is signed in afterwards. Other links from the app still open in the browser.
 
