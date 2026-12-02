@@ -169,6 +169,8 @@ Drafts save themselves two seconds after you stop typing. They sync across devic
 
 Click a draft in the Drafts folder to resume it: content, recipients, attachments, and the identity you had selected all come back.
 
+From the release after 1.22.1, a reply you saved as a draft shows on the message it answers, marked **Draft**, with **Edit draft** and **Discard**. **Reply** and **Reply all** open that draft instead of starting a second one. In Mountain View it sits above the Reply buttons. A draft moved to Trash no longer counts.
+
 ## Keyboard shortcuts
 
 | Shortcut               | Action               |
