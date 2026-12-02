@@ -99,7 +99,7 @@ The user-facing presets (Screen reader, Low vision and so on) are not keys of th
 | Letter spacing | `letterSpacing` | `normal`, `wide`, `wider` | `normal` |
 | Word spacing | `wordSpacing` | `normal`, `wide` | `normal` |
 | Paragraph spacing | `paragraphSpacing` | `normal`, `wide` | `normal` |
-| Reading width | `readingWidth` | `full`, `comfortable` | `full` |
+| Reading width | `readingWidth` | `full`, `centered`, `comfortable` | `full` |
 | Reading mask | `readingMask` | `true`, `false` | `false` |
 | Plain language | `plainLanguage` | `true`, `false` | `false` |
 | Contrast | `contrast` | `system`, `more`, `normal` | `system` |
