@@ -47,6 +47,12 @@ Search covers all folders except Spam and Trash by default. "Search in" in the f
 
 Filters combine with AND: every condition has to match. Pairing a text query with structured filters narrows results fastest.
 
+## Saved searches
+
+From the release after 1.22.1, **Save search** in the advanced search panel keeps the search text, the filters and the folder it searches. Saved searches appear in the sidebar under **Saved searches**; click one to run it again. While a saved search is open, **Update saved search** stores the current filters in it. The **…** menu next to a saved search renames or deletes it.
+
+Saved searches belong to the mail account they were made in and sync to your other browsers when settings sync is on. Dates are kept as the fixed dates you picked. A search that uses a plugin's filter can't be saved.
+
 ## Results from plugins
 
 Installed [plugins](/docs/guides/plugins) can add their own results to a search, for example from an archive or a ticket system. They show as a block above the messages, one group per plugin, and the message list doesn't wait for them. A result that names a message opens it in the reader.
