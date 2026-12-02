@@ -19,6 +19,8 @@ The mail client talks JMAP. Threading, search and flag changes are all resolved 
 
 Pick one of three layouts, per user, in settings: **split** (three panes), **focused list**, or **reading pane at bottom**. Any open message can also go fullscreen, and dragging a message from the list onto a new browser tab opens it there on its own. The mailbox tree shows unread counts, filters down to unread only, and accepts messages dragged into it. A unified view merges the inboxes of the active account, its shared mailboxes and the folders shared with it into one list, and an admin can allow it to span every connected account.
 
+From the release after 1.22.1, holding dragged messages over a closed folder for a moment opens it, so you can drop into a subfolder. Right-click a folder and choose **Add to Favourites** to list it under **Favourites** at the top of the folder list. The folder stays where it is, and the favourite shows its unread count and takes dropped messages. **Move up**, **Move down** and **Remove from Favourites** are in a favourite's menu. Favourites work for subfolders and for folders of shared mailboxes, and they sync with your other settings.
+
 Long mailboxes are virtualised and paginate as you scroll, and the first page of message data is prefetched at login so the inbox isn't empty while you wait. Rows show their attachments, and an attachment opens straight from the row without opening the message first.
 
 A conversation where you started a reply and saved it as a draft shows a red Draft before the subject. Open the message to continue the draft. Messages marked as high priority show a red ! in the list and a High importance badge when you open them. Low priority shows a grey down arrow and a Low importance badge.
