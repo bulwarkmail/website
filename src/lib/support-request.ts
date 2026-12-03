@@ -25,7 +25,11 @@ export const SUPPORT_SIZES = [
   { value: "1-50", label: "Up to 50" },
   { value: "51-250", label: "51 to 250" },
   { value: "251-1000", label: "251 to 1,000" },
-  { value: "1000+", label: "More than 1,000" },
+  { value: "1001-5000", label: "1,001 to 5,000" },
+  { value: "5001-25000", label: "5,001 to 25,000" },
+  { value: "25001-100000", label: "25,001 to 100,000" },
+  { value: "100001-1000000", label: "100,001 to 1,000,000" },
+  { value: "1000000+", label: "More than 1,000,000" },
 ] as const;
 
 export type SupportField = "name" | "email" | "organisation" | "interest" | "mailboxes" | "message";
