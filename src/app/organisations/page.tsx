@@ -6,6 +6,7 @@ import { BULWARK_VERSION } from "@/lib/version";
 import { pageMetadata } from "@/lib/og";
 import { EDITIONS_NOTE, FullEdition } from "@/components/edition-link";
 import { FeatureRow, PageHero, TableSection, TextSection, TileSection } from "@/components/sections";
+import { SupportForm } from "@/components/support-form";
 
 // =============================================================================
 // For IT departments, schools, the public sector and hosters. Every row is
@@ -145,18 +146,20 @@ export default function OrganisationsPage() {
           ]}
         />
 
-        <TextSection
-          heading="Talk to us about support."
-          text={
-            <>
-              There is no paid support for Bulwark today. If your organisation would want it, tell us what you need:{" "}
-              <a href="mailto:dev@bulwarkmail.org" className="bw-link">
-                dev@bulwarkmail.org
-              </a>
-              .
-            </>
-          }
-        />
+        <section id="support" className="bw-sec">
+          <div className="bw-w">
+            <div className="bw-split bw-split-4-8">
+              <div className="bw-head">
+                <h2 className="bw-h2">Talk to us about support.</h2>
+                <p>
+                  We are planning to offer support contracts and enterprise support contracts for Bulwark. Tell us
+                  what your organisation needs and we will get back to you.
+                </p>
+              </div>
+              <SupportForm />
+            </div>
+          </div>
+        </section>
       </main>
       <Footer />
     </div>

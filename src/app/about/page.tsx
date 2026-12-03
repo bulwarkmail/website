@@ -96,8 +96,9 @@ export default function AboutPage() {
               Bulwark is free, with no paid edition and no features held back. Sponsors on{" "}
               <a href="https://github.com/sponsors/bulwarkmail" className="bw-link">GitHub Sponsors</a> pay for the
               work, and the release notes in the{" "}
-              <Link href="/changelog" className="bw-link">changelog</Link> thank them by name. There is no paid support today; if your
-              organisation would want it, write to {mail}.
+              <Link href="/changelog" className="bw-link">changelog</Link> thank them by name. We are planning to offer support and
+              enterprise support contracts; if your organisation would want one,{" "}
+              <Link href="/organisations#support" className="bw-link">tell us what you need</Link>.
             </>
           }
         />

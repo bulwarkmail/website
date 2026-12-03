@@ -35,6 +35,8 @@ Hosted by us on our own server. Static content plus a thin Next.js layer for doc
   - A hashed session ID. Umami changes the salt behind it every day, so visits on the same day can be linked to each other, but not across days
   - No cookies, no fingerprinting, no `localStorage` tracking
 
+- The **support request form** on the page for organisations: your name, email address, organisation and what you write. It reaches us as a mail and we use it only to answer you. The site keeps no copy; we delete the mail when you ask us to.
+
 **What is _not_ collected:**
 
 - No advertising or marketing trackers
