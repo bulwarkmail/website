@@ -26,6 +26,9 @@ Without a lock, the organisation signature is the default: an address that has n
 | Placeholder | Filled in with |
 | --- | --- |
 | `{name}` | The name of the address the message is sent from |
+| `{full_name}` | That name with the user's titles around it: `Dr. Anna Berg, PhD` |
+| `{name_prefix}` | Title before the name, filled in by the user |
+| `{name_suffix}` | Title after the name, filled in by the user |
 | `{email}` | That address |
 | `{identity}` | Name and address, as in From: `Anna Berg <anna@example.com>` |
 | `{company}` | The company name from Branding. With branding per domain, the one for the web address Bulwark is opened on, not the sender's domain |
@@ -36,6 +39,10 @@ Without a lock, the organisation signature is the default: an address that has n
 | `{mobile}` | Mobile number, filled in by the user |
 
 Values are inserted as text, so a user can't put HTML into the signature through their details. A line whose placeholders are all empty is left out: with `Mobile: {mobile}` on its own line, a user without a mobile number gets no "Mobile:" line. In HTML, a line is what sits between two `<br>`s (also inside a `<span>` or `<font>`, as signatures pasted from Outlook or Gmail have them) or in its own paragraph, and a table row counts as one line. An image on such a line, a logo for example, stays.
+
+### Academic titles
+
+Use `{full_name}` where the signature should show titles such as "Dr." or "PhD". Users then get **Title before name** and **Title after name** under **Your details**, and `{full_name}` puts them around the name: the title before it with a space, the title after it with a comma. A user who fills in neither gets the plain name. The name of the address itself stays as it is, so From and the initials in the avatar don't change. `{name_prefix}` and `{name_suffix}` give the two titles on their own, for a signature that places them differently.
 
 ### What users fill in
 
@@ -98,7 +105,7 @@ Both are stored in `organisation` in `policy.json`, at the top level for Everyon
 ```
 
 - `signature.html` and `signature.text`: the templates. Both empty means no organisation signature.
-- `signature.fields`: the details users are asked for, out of `title`, `department`, `phone` and `mobile`. The Signatures page of the admin console keeps it in step with the templates. A field a template uses is asked for even when it's missing here.
+- `signature.fields`: the details users are asked for, out of `name_prefix`, `name_suffix`, `title`, `department`, `phone` and `mobile`. The Signatures page of the admin console keeps it in step with the templates. A field a template uses is asked for even when it's missing here.
 - `disclaimer.html` and `disclaimer.text`: both empty means no disclaimer.
 - `restrictions.signature`: `{ "locked": true }` or `{ "hidden": true }`.
 
