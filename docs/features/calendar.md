@@ -232,6 +232,10 @@ Tasks are off by default. Turn on **Enable tasks** in Settings > Calendar to get
 
 From the release after 1.21.3, a task can have subtasks. Right-click a task and choose **Add subtask…**, or open a task and click **Add subtask…** under its description. The subtask goes into the same list and shows indented under its parent. Subtasks made in other apps (tasks.org, Nextcloud Tasks, jtx Board, Thunderbird) show the same way. When a filter hides the parent, its subtasks show on their own.
 
+### Links
+
+From the release after 1.22.2, the task editor lists a task's links, up to 10. A task a plugin made from a message, as the [AI assistant](/docs/features/ai-assistant#tasks) does, links back to that message: the link shows the message's subject and opens the message in Bulwark. Links to other sites and mail addresses, such as ones a task got in another app, open in a new tab. Links to attached files aren't shown.
+
 ## Plugin integration
 
 Plugins can add buttons to the event editor. For example, the Jitsi Meet plugin from the extension directory adds **Add Jitsi meeting**, which fills in the meeting link (it needs its small sidecar service).
