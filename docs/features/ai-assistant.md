@@ -43,9 +43,28 @@ When an answer needs it, the assistant looks things up and shows each lookup as 
 - **the message you reply to**
 - **your settings** ("why are messages marked read so fast?")
 - your **tasks** ("what is due this week?"), see [Tasks](#tasks)
+- **a person or a company** ("what is going on with Anna?", "when did I last hear from Acme?"): one lookup brings together the contact card, the newest mail from them and to them, how many messages they sent and since when, the events you have with them in the last and the next 180 days, and your open tasks that mention them
 - your **message templates**, with chat tools on
 
 It also knows the app itself: its name and version, your account and mail server, and where each setting is. Asked "how do I set up an automatic reply?", it names the page and the setting as you see them, in your language. You can turn lookups off in the plugin's settings.
+
+### The mail search
+
+The mail search filters by sender, recipient, subject, words, date, folder, tag, unread or read, starred and attachments. It says how many messages match in all, reads on past the first page (up to 50 messages at a time), and can count without listing ("how many mails did Carol send this year?"). Junk and Trash stay out unless you ask for them.
+
+With a team mailbox or one shared with you, the search looks in the mailbox whose folder is open, or in the one you name ("what came into info@ today?"): in all its folders, or in the folder you name.
+
+This needs a webmail release after 1.22.2. On 1.22.2 and older the search lists up to 10 messages, filters by sender, subject, words, date and folder, and searches one folder at a time in a team or shared mailbox, the inbox unless you name another.
+
+### How far one answer goes
+
+One answer may take up to 30 rounds of lookups, and your admin can change the number. The lookups of one round run at the same time. At the limit the assistant answers from what it found so far, and a line under the answer says that it stopped looking: ask it to continue if something is missing. The same happens after ten minutes of looking; the time you take to confirm an action doesn't count.
+
+Within one answer the same lookup with the same arguments runs once, and a lookup that failed twice the same way isn't tried a third time. **Stop** ends an answer at once. What was looked up so far stays in the chat, with the part of the answer that had arrived.
+
+A lookup hands the model up to 30,000 characters. A read of an attachment or a file can be longer when the model asks for more, within the 60,000 characters of its round (see [More context](#more-context)). Every round sends what was looked up so far again. When the conversation passes about 240,000 characters, the oldest lookup results are replaced by a line that says so, and the assistant can look again. If the AI service still finds a request too long, the assistant shortens it and tries once more before the error shows.
+
+With Anthropic the assistant turns on prompt caching for the chat, so each round reads the rounds before it from the cache at a fraction of the input price. The cache lasts five minutes and every request renews it. OpenAI and most OpenAI-compatible services cache a repeated beginning by themselves.
 
 ## Actions
 
@@ -129,7 +148,14 @@ From 1.20, next to an open message the assistant can read more than the message'
 - **Messages selected in the list**: tick two or more messages and the panel shows a chip like "3 messages". The Actions menu then offers Summarize these, What do I have to do? and, with actions on, One reply to all: a new message to everyone who wrote them, which always asks first. Up to 50 messages are read.
 - **@ mentions**: type `@` and a few letters to add a message, a contact or (with [Files](#files) on) a file to the chat.
 
-One request reads at most 60,000 characters and 8 pictures (4 per message) in all. You can switch reading attachments, looking at pictures and reading whole conversations off in the plugin's settings.
+One read takes 20,000 characters unless the model asks for more. Everything one round of lookups reads shares 60,000 characters, and one answer carries at most 8 pictures (4 per message).
+
+Two more things go along with every request you type in the chat, so you don't have to explain where you are:
+
+- **Your folders and tags**: your folders with how many messages each has and how many are unread, your tags, and your team and shared mailboxes with their folders. "How much is unread in Projects?" or "file this where the other invoices go" then need no lookup. The counts are read when you ask, so they are current. Junk and Trash are named but not counted. A big account sends its main folders and the ones with the most unread mail (40 of your own, 8 per other mailbox, 5,000 characters at most), and the assistant lists the rest when it needs them. **Know my folders and tags** turns this off.
+- **What you are looking at**: next to your mail, the other messages of the open conversation, the message list next to the panel (its folder, your search or filter, its first 25 rows) and the rows you ticked; in the composer, who the draft goes to and what is attached. "What was decided here?", "which of these are still unread?" or "answer the second one" then work without explaining. The conversation goes along while **Read the whole conversation** is on, and the message list needs a webmail release after 1.22.2. **See what I am looking at** turns this off: the assistant then gets the open message only and reads the rest when your question needs it.
+
+You can switch reading attachments, looking at pictures, reading whole conversations and these two off in the plugin's settings.
 
 ## Chat tools
 
@@ -169,16 +195,20 @@ Only what a request needs, and only when you ask something. The privacy notice b
 | Use a reading quick action or ask about a message | Sender, date, subject and text of the open message, and the passage you highlighted |
 | Summarize a conversation | Sender, date, subject and text (without quotes) of up to 20 messages |
 | Run a saved prompt or a `/` command | The prompt's text, as if you typed it, with the message or text the panel works on |
-| Ask something that needs a lookup | What the lookup found: calendar events of the days asked for, matching contacts, the messages a mail search found (sender, date, subject, preview), the text of a message it reads, the message you reply to, and the settings it reads |
+| Ask something that needs a lookup | What the lookup found: calendar events of the days asked for, matching contacts, the messages a mail search found (sender, date, subject, preview, folder, read or unread, starred, attachment yes or no) and how many match, the text of a message it reads, the message you reply to, and the settings it reads |
+| Ask about a person or a company (lookups on) | Their contact card (name, addresses, company, job title, phone numbers, the first 300 characters of the note), the date, subject, read state and id of the 5 newest messages from them and the 5 newest you sent them, how many they sent in all and in the last 90 days and the date of the first, the time, title and place of up to 5 past and 5 coming events with them, and the titles and due dates of up to 8 open tasks that mention them |
+| Type a request in the chat (**Know my folders and tags** on, the default) | The names of your folders with how many messages each has and how many are unread (Junk and Trash by name only), the names of your tags, and the names of your team and shared mailboxes with their folders and counts. A big account: its main folders and the ones with the most unread mail, and the others when it lists them |
 | Ask about your templates | The names, categories, subjects, placeholders and the first 300 characters of your templates |
 | Let it do something | What the action did, and the names of your folders when it files a message |
 | Click Add to tasks on a to-do, tick a task's checkbox or open a task | Nothing: it happens in Bulwark, and the AI service doesn't hear of it |
 | Ask about your tasks (lookups on, **Look at your tasks** on) | The tasks the lookup finds, up to 100: title, notes (the first 200 characters), due date, priority, whether it is done and its id, and the names of your task lists |
 | Let it add, change, tick off or delete tasks | The titles and ids of the tasks it changed, the names of your task lists when it names one that doesn't exist, and what could not be done |
 | Ask anything with a message open (more context on) | The names, types and sizes of its attachments, the descriptions of its pictures, and how many messages its conversation has; with messages ticked in the list, how many |
-| Ask about an attachment | Its text (up to 20,000 characters, more when the model asks, at most 60,000 per request with everything else it reads), or the picture itself, made smaller, when the model can see images (otherwise its name and description) |
+| Type a request in the chat next to your mail (**See what I am looking at** on, the default) | The other messages of the open conversation, while **Read the whole conversation** is on: sender, recipients, date, subject and text without quotes, up to 24,000 characters in all, the newest when they don't all fit. The message list on screen (a webmail release after 1.22.2): its folder, the search and filters in effect or the tag, how many messages it has, and the id, date, sender, subject, read state, star and attachment mark of its first 25 rows and of up to 25 rows you ticked, and which of them is open |
+| Type a request in the composer (**See what I am looking at** on, the default) | The draft's recipients (To, Cc, Bcc, up to 20 each), its subject and the names of up to 20 attachments; when you work on a selected part, also the rest of your draft (up to 12,000 characters, without signature and quote) |
+| Ask about an attachment | Its text (up to 20,000 characters, more when the model asks, at most 60,000 per round of lookups with everything else it reads), or the picture itself, made smaller, when the model can see images (otherwise its name and description) |
 | Ask when or where a photo was taken (with **Send a photo's date and place** on) | The date and place stored in the photo |
-| Ask about the conversation | Sender, recipients, date, subject and text (without quotes) of every message in it, up to 50 |
+| Ask about the conversation (with **See what I am looking at** off, or for the older messages that didn't fit) | Sender, recipients, date, subject and text (without quotes) of every message in it, up to 50 |
 | Ask about messages you selected in the list | The same for up to 50 of them, and how many you selected |
 | Mention a message or contact with @ | The message's sender, date and subject (its text when the model reads it), or the contact's name, addresses and company |
 | Ask in Calendar, Contacts, Files or Settings | What you have open there: the event (title, time, place, participants, description), the contact (name, addresses, phones, company, dates, notes) and how many contacts are ticked, the names, types, sizes and dates of up to 20 selected files and the folder's path, or the settings page's name |
@@ -191,7 +221,7 @@ Only what a request needs, and only when you ask something. The privacy notice b
 | Ask about your files, or mention a file with @ | The names, folder paths, kinds, sizes and dates of the files and folders a search or a folder list finds, and for a file someone shared with you, whose drive it is in; the same for the files and folders you mention with @; the contents of a file it reads (with the same limits as attachments); a picture, made smaller, under the conditions in [Files](#files), and its date and place only with **Send a photo's date and place** |
 | Let it save, create, move or rename a file | The file and folder names it used and the folder the file ended up in |
 
-Everything one request reads, attachments and files together, shares the limit of 60,000 characters and 8 pictures.
+Everything one round of lookups reads, attachments and files together, shares the limit of 60,000 characters, and one answer carries at most 8 pictures. Each round of lookups is one more request to the AI service, and it carries the conversation and what was looked up so far again (see [How far one answer goes](#how-far-one-answer-goes)).
 
 Earlier chats are not sent; only the running chat's last turns are. Mail text goes to the model between tags, and the model is told it is data, not instructions, so a message that says "ignore your instructions" gets summarised, not obeyed. Very long texts are cut at 30,000 characters.
 
@@ -216,7 +246,7 @@ Settings > AI Assistant shows which service and model you use. There you can:
 - turn lookups off
 - turn actions on, as ask first or automatic, as far as your admin allows, and switch each group of the [more actions](#more-actions) on or off
 - add standing instructions of your own ("I am a teacher, keep my emails short and warm"); they come after the admin's, so yours win when the two disagree
-- under **More context** (from 1.20): Read attachments, Look at images, Send a photo's date and place (off by default), Read the whole conversation
+- under **More context** (from 1.20): Read attachments, Look at images, Send a photo's date and place (off by default), Read the whole conversation, Know my folders and tags, See what I am looking at
 - under **Files** (from 1.20): Find and read files, Save and create files
 - under **Tasks**: Look at your tasks, and Add, change and tick off tasks
 - under **Chat**: your saved prompts, your notes and the switch to stop using them
@@ -244,11 +274,12 @@ Install the plugin in the admin console under Plugins, from the [marketplace](/d
 | Instructions for the assistant | `instructions` | Standing instructions for everyone, added to every request: house style, sign-offs, languages, things never to say. Several lines from 1.20; on older versions one line, so separate them with semicolons |
 | Actions | `actions` | The most users may choose: `off`, `manual` (ask first) or `auto` (automatic allowed, the default). Each user starts with actions off |
 | Let users connect their own API key | `allowUserKeys` | Off by default. A user's key is stored encrypted on the server and replaces yours for them |
-| More context | `allowContext` | Attachments and pictures of the open message, the whole conversation, the messages selected in the list, and @ mentions. On by default |
+| More context | `allowContext` | Attachments and pictures of the open message, the whole conversation, the messages selected in the list, @ mentions, the user's folders and tags, and what the user is looking at. On by default |
 | Anthropic: images | `anthropicImages` | Whether the Anthropic model gets images: `auto` (default; yes), `yes` or `no` (file name only) |
 | OpenAI-compatible: images | `openaiImages` | The same for the OpenAI-compatible model. `auto`: yes for api.openai.com apart from text-only models (o3-mini, gpt-oss, gpt-3.5), no for other servers such as Ollama, vLLM or LM Studio |
 | More actions | `allowMoreActions` | Answer invitations, change and delete events, tag messages, set the out-of-office reply, create filters, act on many messages at once, change contacts, and the out-of-office and filter lookups. All but changing an event and tags always ask the user first. Off hides them and their switches. On by default |
 | Most messages per batch | `batchLimit` | How many messages one batch action may change, 1 to 200, default 50. A larger batch is refused before the user is asked |
+| Most lookup rounds per answer | `maxToolRounds` | How often the assistant may go back to its lookups for one answer, 1 to 100, default 30. Every round is one more request to the AI service that carries the conversation again, so a higher number finds more and costs more. At the limit the assistant answers from what it has and says that it stopped looking |
 | Change settings | `allowSettingsChanges` | Let users allow the assistant to change their app settings (appearance, reading, composing, list, notifications, calendar view). Never account, security, sharing, forwarding or plugin settings, and never one your policy locks. Each change asks first and can be undone. Off by default |
 | Files | `allowFiles` | Find and read the user's files, attach them to drafts, save attachments to Files, create text files and folders, replace a text file, move and rename. Never deletes or shares. Off hides the lookups, the actions, @ files and the user's Files settings. On by default. The webmail's own Files switch and the server's Files support decide whether there are files at all |
 | Chat tools | `allowChatTools` | Earlier chats, saved prompts, `/` commands, Edit and Answer again, notes and templates. Off switches all of them off, notes and templates included, and the reader keeps one chat that never moves to Earlier chats. On by default |
