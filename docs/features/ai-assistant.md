@@ -181,6 +181,14 @@ Your last visit is when the webmail was last open before now (the assistant note
 
 Unread mail that already has an open task, a task that [links to the message](#tasks), counts as handled. It isn't sorted under what needs an answer again and shows under **Already on your tasks**. Once the task is done or deleted, the message is sorted like any other.
 
+### Spam
+
+Catch me up and every other overview of several messages (your unread mail, what came in today, a summary of the messages you ticked) leave spam out: spam, scams and phishing are not listed and not mentioned. Newsletters and advertising you signed up for are not spam and stay.
+
+Under the answer, one line says how many messages look like spam. Click it to see their senders and subjects, and untick one that isn't spam. **Move to Junk** moves the ticked ones to the Junk folder of their mailbox, and **Undo** puts them back. The button is your own click, so it works with actions off or on ask first, and it asks no AI service. It is missing when your admin set Actions to off, when the mailbox has no Junk folder, or when you may only read the mailbox.
+
+Unread mail the server already marked as junk or phishing goes straight into that line and is never sent to the AI service. A message you marked as not spam never gets into it. When you ask about one message or have it open, the assistant still says plainly that it looks like phishing or a scam.
+
 ## What is sent to the AI service
 
 Only what a request needs, and only when you ask something. The privacy notice before the first request lists the same, and names lookups, actions and the newer parts only when they are switched on.
@@ -212,7 +220,8 @@ Only what a request needs, and only when you ask something. The privacy notice b
 | Ask about messages you selected in the list | The same for up to 50 of them, and how many you selected |
 | Mention a message or contact with @ | The message's sender, date and subject (its text when the model reads it), or the contact's name, addresses and company |
 | Ask in Calendar, Contacts, Files or Settings | What you have open there: the event (title, time, place, participants, description), the contact (name, addresses, phones, company, dates, notes) and how many contacts are ticked, the names, types, sizes and dates of up to 20 selected files and the folder's path, or the settings page's name |
-| Use Catch me up | Your unread inbox mail since your last visit, without the messages that already have an open task (sender, recipients, date, subject, preview, message id), today's events (time, title, place), your open tasks due today or earlier (title, due date), and the sent mail of the last week that is waiting for a reply (the same fields as the unread mail). They go with that one request; the chat keeps only the answer and its cards |
+| Use Catch me up | Your unread inbox mail since your last visit, without the messages that already have an open task (sender, recipients, date, subject, preview, message id), today's events (time, title, place), your open tasks due today or earlier (title, due date), and the sent mail of the last week that is waiting for a reply (the same fields as the unread mail). They go with that one request; the chat keeps only the answer and its cards. Unread mail the server marked as junk or phishing is not sent |
+| Click Move to Junk under an answer | Nothing: the move happens in Bulwark |
 | Ask about or change your out-of-office reply | Whether it is on, its dates, subject and text, and whether it forwards mail |
 | Ask about or create a filter | Your filter rules: names, conditions and what they do (folder and tag names, and the address of a forwarding rule) |
 | Tag messages, or file or tag many at once | The names of your tags and folders, and how many messages changed |
