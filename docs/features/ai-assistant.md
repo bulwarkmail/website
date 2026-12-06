@@ -42,6 +42,7 @@ When an answer needs it, the assistant looks things up and shows each lookup as 
 - your **mail** ("what did Carol write about the invoice?"): it searches, lists the messages it found and reads the one that matters
 - **the message you reply to**
 - **your settings** ("why are messages marked read so fast?")
+- your **tasks** ("what is due this week?"), see [Tasks](#tasks)
 - your **message templates**, with chat tools on
 
 It also knows the app itself: its name and version, your account and mail server, and where each setting is. Asked "how do I set up an automatic reply?", it names the page and the setting as you see them, in your language. You can turn lookups off in the plugin's settings.
@@ -76,6 +77,29 @@ It also looks up your out-of-office reply and your filters when it needs them, w
 Answering an invitation, deleting an event, the out-of-office reply, filters, many messages at once, settings and contacts **always ask you first**, even in automatic mode. Changing an event and tags follow your mode; changing the description of an event with other participants asks first too.
 
 Settings > AI Assistant has a switch for each group: answer invitations, change and delete events, tag messages, out-of-office reply, create filters, act on many messages at once, change my settings, change contacts. All are on except changing settings, which stays off until you turn it on, and is greyed out unless your admin allows it. Switches for what your webmail doesn't offer are hidden.
+
+## Tasks
+
+Every to-do the assistant suggests has an **Add to tasks** button: the items of a checklist card in an answer, and the To-dos of a message. One click puts the item on your task list in Bulwark, with the due date the assistant gave it. **Add all** adds the ones that are still open. An added item shows as added and offers Undo, which removes the task again.
+
+The click is your own, so the button works whatever you chose under [Actions](#actions), also while actions are off. With actions off the assistant doesn't add tasks by itself: ask it to "put the backup on my to-do list" and it answers with the card for you to click.
+
+With lookups on, the assistant reads your task list. Ask "what's on my list?" or "what is due this week?" and it answers from your tasks: open or done, due before or after a day, one task list by its name, or tasks with certain words in them.
+
+With actions on it also works on the list for you:
+
+- **Add** tasks with a title, a due date with or without a time, notes, the task list by its name, a priority and a reminder before the due time. Several tasks of one request ("make to-dos from this mail") come as one card that lists them all, with one Do it and one Undo. A card takes up to 20 tasks, and the assistant makes a second one for more.
+- **Change** a task's title, due date, notes, list or priority. The card shows the old and the new values.
+- **Tick off** tasks and **reopen** them, several at once.
+- **Delete** a task. This always asks first, also in automatic mode. After 1.22.2, Undo brings the task back as it was, except a repeating task and a task in someone else's list. Where there is no Undo, the card says so before you agree.
+
+Adding, changing and ticking off follow your mode, with one exception. In an answer where the assistant read something other people wrote (a mail search, another message, an attachment, the calendar, Catch me up's unread mail), they ask first whatever the mode, so a to-do that a mail asks for is shown to you before it becomes a task. With only the open message in front of it, automatic mode adds without asking and offers Undo.
+
+Tasks in an answer are live: the ones a lookup found, the ones an action added or changed, a to-do you added with the button, and Catch me up's open tasks. The checkbox ticks the task off or opens it again, and the title opens the task. A card shows each task as it is now, also in an older chat: one you completed elsewhere is ticked, one you renamed has its new title, and one you deleted is marked "No longer in your tasks". The AI service isn't asked for any of this. After 1.22.2 the title opens the task in the task editor from any view; on 1.22.2 and older, next to your mail it opens the task view instead.
+
+A task made from a message keeps a link back to it: a task the assistant adds from the open message or from a message it read, a to-do of a card it wrote about a message, and the To-dos of a message. The task's card shows **From:** with the message's subject, which opens the message. After 1.22.2 Bulwark's task editor shows the same link (see [Tasks](/docs/features/calendar#links)). A to-do that isn't from a message gets no link, whatever message is open. A to-do from a message other than the open one is always shown to you before it becomes a task.
+
+Settings > AI Assistant > Tasks has two switches: **Look at your tasks** and **Add, change and tick off tasks**. The Add to tasks button works without the second one. All of this is there when Bulwark keeps tasks for you (**Enable tasks** is on in Settings > Calendar and the server has a calendar to put them in) and your admin left **Tasks** on.
 
 ## Files
 
@@ -129,6 +153,8 @@ When the browser storage is full, New chat and the 8-hour split first drop the o
 
 Your last visit is when the webmail was last open before now (the assistant notes the time every few minutes while it is open), or your last Catch me up. The first time it covers the last day. In the settings you can turn Catch me up off, or leave out the check for mail waiting for a reply.
 
+Unread mail that already has an open task, a task that [links to the message](#tasks), counts as handled. It isn't sorted under what needs an answer again and shows under **Already on your tasks**. Once the task is done or deleted, the message is sorted like any other.
+
 ## What is sent to the AI service
 
 Only what a request needs, and only when you ask something. The privacy notice before the first request lists the same, and names lookups, actions and the newer parts only when they are switched on.
@@ -146,6 +172,9 @@ Only what a request needs, and only when you ask something. The privacy notice b
 | Ask something that needs a lookup | What the lookup found: calendar events of the days asked for, matching contacts, the messages a mail search found (sender, date, subject, preview), the text of a message it reads, the message you reply to, and the settings it reads |
 | Ask about your templates | The names, categories, subjects, placeholders and the first 300 characters of your templates |
 | Let it do something | What the action did, and the names of your folders when it files a message |
+| Click Add to tasks on a to-do, tick a task's checkbox or open a task | Nothing: it happens in Bulwark, and the AI service doesn't hear of it |
+| Ask about your tasks (lookups on, **Look at your tasks** on) | The tasks the lookup finds, up to 100: title, notes (the first 200 characters), due date, priority, whether it is done and its id, and the names of your task lists |
+| Let it add, change, tick off or delete tasks | The titles and ids of the tasks it changed, the names of your task lists when it names one that doesn't exist, and what could not be done |
 | Ask anything with a message open (more context on) | The names, types and sizes of its attachments, the descriptions of its pictures, and how many messages its conversation has; with messages ticked in the list, how many |
 | Ask about an attachment | Its text (up to 20,000 characters, more when the model asks, at most 60,000 per request with everything else it reads), or the picture itself, made smaller, when the model can see images (otherwise its name and description) |
 | Ask when or where a photo was taken (with **Send a photo's date and place** on) | The date and place stored in the photo |
@@ -153,7 +182,7 @@ Only what a request needs, and only when you ask something. The privacy notice b
 | Ask about messages you selected in the list | The same for up to 50 of them, and how many you selected |
 | Mention a message or contact with @ | The message's sender, date and subject (its text when the model reads it), or the contact's name, addresses and company |
 | Ask in Calendar, Contacts, Files or Settings | What you have open there: the event (title, time, place, participants, description), the contact (name, addresses, phones, company, dates, notes) and how many contacts are ticked, the names, types, sizes and dates of up to 20 selected files and the folder's path, or the settings page's name |
-| Use Catch me up | Your unread inbox mail since your last visit (sender, recipients, date, subject, preview, message id), today's events (time, title, place), your open tasks due today or earlier (title, due date), and the sent mail of the last week that is waiting for a reply (the same fields as the unread mail). They go with that one request; the chat keeps only the answer and its cards |
+| Use Catch me up | Your unread inbox mail since your last visit, without the messages that already have an open task (sender, recipients, date, subject, preview, message id), today's events (time, title, place), your open tasks due today or earlier (title, due date), and the sent mail of the last week that is waiting for a reply (the same fields as the unread mail). They go with that one request; the chat keeps only the answer and its cards |
 | Ask about or change your out-of-office reply | Whether it is on, its dates, subject and text, and whether it forwards mail |
 | Ask about or create a filter | Your filter rules: names, conditions and what they do (folder and tag names, and the address of a forwarding rule) |
 | Tag messages, or file or tag many at once | The names of your tags and folders, and how many messages changed |
@@ -189,6 +218,7 @@ Settings > AI Assistant shows which service and model you use. There you can:
 - add standing instructions of your own ("I am a teacher, keep my emails short and warm"); they come after the admin's, so yours win when the two disagree
 - under **More context** (from 1.20): Read attachments, Look at images, Send a photo's date and place (off by default), Read the whole conversation
 - under **Files** (from 1.20): Find and read files, Save and create files
+- under **Tasks**: Look at your tasks, and Add, change and tick off tasks
 - under **Chat**: your saved prompts, your notes and the switch to stop using them
 - under **Other views and Catch me up** (from 1.20): Show in Calendar, Contacts, Files and Settings, Offer Catch me up, Look for mail waiting for a reply
 - connect your own API key, when your admin allows it. You type the key into the webmail's own dialog, so the plugin never sees it; it is stored encrypted on the server. With your own key you also set **My model can see images**.
@@ -225,6 +255,7 @@ Install the plugin in the admin console under Plugins, from the [marketplace](/d
 | Prompts for everyone | `prompts` | Saved prompts every user gets, one per line: `Name: what to ask`. Lines without a name, empty lines and lines starting with `#` are left out; at most 30 |
 | Remember notes | `allowMemory` | Let users have the assistant keep short notes about them, which go with every request. Off: no remember action, no notes sent, the settings hide them. On by default |
 | Every view | `allowEverywhere` | The assistant in Calendar, Contacts, Files and Settings, and Catch me up. Off hides both and their user settings. On by default |
+| Tasks | `allowTasks` | The Add to tasks button on the to-dos the assistant suggests (the user's own click, so it also works while actions are off), looking at the user's tasks, and adding, changing, ticking off and deleting them as actions. Deleting always asks first. Off: the assistant does nothing with tasks. On by default |
 
 When the images setting is automatic and a model refuses an image anyway, the assistant asks once more with the file names only and says so. OpenAI-compatible servers other than api.openai.com get pictures at 1,024 px on the long edge instead of 1,568.
 
