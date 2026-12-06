@@ -10,9 +10,9 @@ editionNote: "The assistant is a plugin, and plugins don't run in Bulwark Lite."
 
 The AI Assistant is a plugin that puts a chat next to your mail. Ask it about the open message, let it write or rewrite yours, have it look things up in your mail, calendar and contacts, or let it do small tasks for you, such as filing a message or adding an event. It works with an OpenAI-compatible service (OpenAI, Ollama, LM Studio, vLLM and others) or the Anthropic Messages API. Your admin installs it and picks the service.
 
-Nothing goes to the AI service until you ask the assistant something. Before the first request to a service you see which service it is, which server your text goes to and which model answers, and you have to confirm. That notice lists what the assistant sends, and it comes once more when an update makes it send more.
+Nothing goes to the AI service until you ask the assistant something. Before the first request to a service you see which service it is, which server your text goes to and which model answers, and you have to confirm. The notice says in one sentence what goes along, and **Read more** unfolds the full list, one point per thing that can be sent. It comes once more when an update makes the assistant send more.
 
-<div class="bw-note bw-note-brand"><b>Next release.</b> This page describes version 2.2 of the plugin. The parts marked "from 1.20" need the next webmail release after 1.19.1. On 1.19.1 the plugin installs and works, and leaves those parts out.</div>
+<div class="bw-note bw-note-brand"><b>Next release.</b> This page describes version 2.4 of the plugin. The parts marked "after 1.22.2" need a webmail release after 1.22.2. On 1.22.2 and older the plugin installs and works, and leaves those parts out.</div>
 
 ## Where you find it
 
@@ -191,7 +191,7 @@ Unread mail the server already marked as junk or phishing goes straight into tha
 
 ## What is sent to the AI service
 
-Only what a request needs, and only when you ask something. The privacy notice before the first request lists the same, and names lookups, actions and the newer parts only when they are switched on.
+Only what a request needs, and only when you ask something. The privacy notice before the first request says where the request goes and, in one sentence, what goes along. **Read more** in it lists the same as this table, and names lookups, actions and the newer parts only when they are switched on.
 
 | When you | What is sent to the AI service |
 | --- | --- |
@@ -207,6 +207,7 @@ Only what a request needs, and only when you ask something. The privacy notice b
 | Ask about a person or a company (lookups on) | Their contact card (name, addresses, company, job title, phone numbers, the first 300 characters of the note), the date, subject, read state and id of the 5 newest messages from them and the 5 newest you sent them, how many they sent in all and in the last 90 days and the date of the first, the time, title and place of up to 5 past and 5 coming events with them, and the titles and due dates of up to 8 open tasks that mention them |
 | Type a request in the chat (**Know my folders and tags** on, the default) | The names of your folders with how many messages each has and how many are unread (Junk and Trash by name only), the names of your tags, and the names of your team and shared mailboxes with their folders and counts. A big account: its main folders and the ones with the most unread mail, and the others when it lists them |
 | Ask about your templates | The names, categories, subjects, placeholders and the first 300 characters of your templates |
+| Have it save a template | Nothing more: the text it saves is your draft's own text or what it wrote |
 | Let it do something | What the action did, and the names of your folders when it files a message |
 | Click Add to tasks on a to-do, tick a task's checkbox or open a task | Nothing: it happens in Bulwark, and the AI service doesn't hear of it |
 | Ask about your tasks (lookups on, **Look at your tasks** on) | The tasks the lookup finds, up to 100: title, notes (the first 200 characters), due date, priority, whether it is done and its id, and the names of your task lists |
@@ -214,7 +215,7 @@ Only what a request needs, and only when you ask something. The privacy notice b
 | Ask anything with a message open (more context on) | The names, types and sizes of its attachments, the descriptions of its pictures, and how many messages its conversation has; with messages ticked in the list, how many |
 | Type a request in the chat next to your mail (**See what I am looking at** on, the default) | The other messages of the open conversation, while **Read the whole conversation** is on: sender, recipients, date, subject and text without quotes, up to 24,000 characters in all, the newest when they don't all fit. The message list on screen (a webmail release after 1.22.2): its folder, the search and filters in effect or the tag, how many messages it has, and the id, date, sender, subject, read state, star and attachment mark of its first 25 rows and of up to 25 rows you ticked, and which of them is open |
 | Type a request in the composer (**See what I am looking at** on, the default) | The draft's recipients (To, Cc, Bcc, up to 20 each), its subject and the names of up to 20 attachments; when you work on a selected part, also the rest of your draft (up to 12,000 characters, without signature and quote) |
-| Ask about an attachment | Its text (up to 20,000 characters, more when the model asks, at most 60,000 per round of lookups with everything else it reads), or the picture itself, made smaller, when the model can see images (otherwise its name and description) |
+| Ask about an attachment (more context on) | Its text (up to 20,000 characters, more when the model asks, at most 60,000 per round of lookups with everything else it reads), or the picture itself, made smaller, when the model can see images (otherwise its name and description) |
 | Ask when or where a photo was taken (with **Send a photo's date and place** on) | The date and place stored in the photo |
 | Ask about the conversation (with **See what I am looking at** off, or for the older messages that didn't fit) | Sender, recipients, date, subject and text (without quotes) of every message in it, up to 50 |
 | Ask about messages you selected in the list | The same for up to 50 of them, and how many you selected |
@@ -234,7 +235,7 @@ Everything one round of lookups reads, attachments and files together, shares th
 
 Earlier chats are not sent; only the running chat's last turns are. Mail text goes to the model between tags, and the model is told it is data, not instructions, so a message that says "ignore your instructions" gets summarised, not obeyed. Very long texts are cut at 30,000 characters.
 
-The API keys stay on the webmail server. The plugin asks the server to send each request with the admin's key (or the key you connected yourself), and the server only sends it to the address set up for it. In the browser the plugin keeps your choices, the services you confirmed, the chats, your saved prompts and notes, and when the webmail was last open.
+The API keys stay on the webmail server. The plugin asks the server to send each request with the admin's key (or the key you connected yourself), and the server only sends it to the address set up for it. In the browser the plugin keeps your choices, the services you confirmed, the chats, your saved prompts and notes, when the webmail was last open and your last Catch me up, and, while a composer is open, the draft's subject and what it is a reply to.
 
 ## What it never does
 
@@ -263,6 +264,18 @@ Settings > AI Assistant shows which service and model you use. There you can:
 - connect your own API key, when your admin allows it. You type the key into the webmail's own dialog, so the plugin never sees it; it is stored encrypted on the server. With your own key you also set **My model can see images**.
 
 Where Bulwark syncs plugin settings (from the release after 1.21.3), these settings follow your account to your other browsers, including your own key's service, address and model. The key itself stays on the server.
+
+## Changing the key from an error
+
+When another key is the fix, the error in the chat says whose key it was, yours or the one your admin set up, and has a **Change key** button next to Try again. That is the case when the AI service refused the key, the key may not use the model, its account has no credit left, or no key is set up. The button opens a dialog with up to two choices:
+
+<img class="theme-light-only" src="/screenshots/light-assistant-change-key.webp" alt="The Change the API key dialog with the two choices For everyone and Only for me" width="640" height="780" />
+<img class="theme-dark-only" src="/screenshots/dark-assistant-change-key.webp" alt="The Change the API key dialog with the two choices For everyone and Only for me" width="640" height="780" />
+
+- **Only for me**, when your admin allows own keys: the service, the address and the model, filled in with what is in use. **Enter key** opens the webmail's own dialog for the key, as connecting your key in the settings does, so the assistant never sees the key and a stored one is never shown back. Once it is saved, the question is asked again by itself. With your own key in use you can also go back to the admin's key here.
+- **For everyone**, when this browser has an open session in the admin console: **Open admin settings** opens the plugin's page there in a new tab. When you come back to the mail tab, the question is asked again by itself. If the failed answer had already done something, Try again is left to you, so nothing happens twice. This choice needs a webmail release after 1.22.2.
+
+Without an admin session the dialog says to ask your administrator. Where you can change nothing yourself (no own keys, no admin session), the error says so and has no button. Try again always reads the admin's settings fresh, so a model or address changed in the admin console is used without reloading the page.
 
 ## For administrators
 
@@ -315,6 +328,15 @@ The plugin needs Bulwark 1.17.0 or newer. It checks what the webmail offers and 
 - answering invitations, deleting events, the out-of-office reply, filters, many messages at once and changing settings
 - everything in [Files](#files): finding, reading, attaching and saving files
 - several lines in the instructions field
+
+These need a webmail release after 1.22.2:
+
+- the mail search with totals, paging, counting and the filters by recipient, tag, read state, star and attachment, the search across all folders of a team or shared mailbox, and the message counts in the lookup of a person
+- the message list on screen as part of what you are looking at
+- Undo after deleting a task, opening a task in the task editor from the mail view, and the link to the message in Bulwark's task editor
+- **For everyone** in the [Change key](#changing-the-key-from-an-error) dialog
+
+Version 2.4 asks for no new permissions. The check for an admin session and the link to the plugin's admin page use `admin:config`, which the plugin already has to read your settings: the webmail answers yes or no, never who is signed in.
 
 The panel in the other views needs the `ui:side-panel` permission, answering invitations `calendar:respond`, and changing settings `settings:change`. The plugin asks for these three as optional permissions, so older webmails, which don't know them, still install it. The consent dialog marks `calendar:respond` and `settings:change` as high risk. The templates tools need `templates:read` and `templates:write`, the out-of-office and filters `vacation:read`, `vacation:write`, `filters:read` and `filters:write`, and Files `files:read` and `files:write`.
 
