@@ -132,10 +132,14 @@ Beyond hooks, a plugin calls into the host through `api`, which `activate` recei
 - **Attachment text and images:** from 1.20, `api.email.getAttachmentText` (`email:blob-read`) returns the text of a message's attachment, read in the webmail: PDF (up to 50 pages), Word, Excel, PowerPoint, OpenDocument, text, CSV, HTML, calendar and contact files, at most 100,000 characters, with a status for files that are too big, encrypted, scanned or of a kind it can't read. `api.email.getAttachmentImage` (`email:blob-read`) returns an image attachment or inline image made smaller (1,568 px on the long edge by default, at most 1.5 MB) as base64, skips tracking pixels and tiny images, never fetches remote images, and adds a photo's date and place only when the plugin asks. Inline images in a message view now carry their `cid` and alt text. Both 30 calls a minute
 - **Conversations:** from 1.20, `api.email.getThread` (`email:read`) returns every message of a message's conversation, oldest first, at most the newest 50, and `api.email.getThreadCount` (`email:read`) says how many messages it has without reading them. `api.email.search` takes a `position` to page through results
 - **List selection:** from 1.20 the panel next to the open message (`email-detail-sidebar`) gets a `listSelection` prop with `email:read`: the messages ticked in the list when two or more are, at most 50 by id and account, and how many in all
+- **Mail queries:** from the release after 1.22.2, `api.email.query(options)` (`email:read`) searches the mail and says how many messages match (see [Mail queries and the list on screen](#mail-queries-and-the-list-on-screen))
+- **The list on screen:** from the release after 1.22.2, `api.email.getListView()` (`email:read`) returns the message list the user has in front of them: its folder, the search in effect, its first rows and the ticked rows
 - **Composing:** `api.compose.open` opens a new message filled in, and `api.compose.reply` opens a reply to the open message with text to start from
 - **The message being written:** from the release after 1.14.2, `api.composer` reads the text or selection of the message the user is writing and replaces it. It only works in the composer that handed the plugin its id (a click on one of the plugin's composer actions or a composer slot), leaves the signature and the quoted message alone, and each change is one undo step. `api.composer.attach` adds a file through the composer's usual checks.
 - **Proofreading:** from 1.20, `api.composer.registerChecker` makes the plugin a text checker: Bulwark sends it what users write while they type and draws its answers as underlines with a popup (see [text checkers](#text-checkers))
 - **Calendar, tasks, contacts:** `api.calendar`, `api.tasks`, `api.contacts` and `api.addressBooks`. `api.tasks.list({ calendarIds })` reads only the named calendars, 1 to 100 ids as `api.calendar.listCalendars` names them. Without it every calendar the user can read is listed, which can be slow with many shared calendars
+- **Deleting a task with undo:** from the release after 1.22.2, `api.tasks.delete(id)` (`tasks:write`) resolves to `{ undoToken }`, and `api.tasks.undoDelete(undoToken)` (`tasks:write`) creates the task again as the server held it, with the same uid, and resolves to its new `{ id }`. The token works once, for 30 minutes, for that plugin and account only; an undo that fails keeps it for another try. `undoToken` is `null` when the task can't be put back as it was: a repeating task or one occurrence of it, a task in a calendar someone shared with the user, or a task of another connected login. It is also `null` when another plugin stopped the delete, and then the task is still there. On older webmails `tasks.delete` resolves to nothing
+- **Opening a task:** `api.ui.openTask(taskId)` (`ui:tasks` or `tasks:read`, 20 a minute) opens one of the user's tasks in Bulwark's task editor and resolves to `true` when the editor opened. Up to 1.22.2 it works only while the calendar is on screen and has loaded the task, and resolves to `false` otherwise. From the release after 1.22.2 it works from any page: the tab moves to the task view, and the task opens there once the view has loaded it. It resolves to `false` when the task view can't be opened (the user has tasks turned off) or doesn't have the task after 20 seconds
 - **Search:** `api.search.run` (`email:read`) runs a mail search the way the user's own search runs, shown as a chip with the plugin's label. `api.search.clear()` (`email:read`) ends a search the plugin started: its chip goes, and filters the user added stay. It resolves `false` and changes nothing when the running search isn't the plugin's. From the release after 1.21.3, `api.search.showMessages(emails, { label })` (`email:read`) shows messages the plugin found itself as the message list, under its chip: up to 200, each an id or `{ id, accountId }` for a shared or team account, in the order given. Messages the server doesn't have are left out. The user's own search, a filter or another folder replaces the list, and `api.search.clear()` ends it
 - **Account data:** `api.templates`, `api.identities`, `api.vacation`, `api.user` and `api.sieve`
 - **Keywords and labels:** read and set message keywords, and add or reorder the user's label definitions (see [below](#keywords-and-labels))
@@ -143,11 +147,12 @@ Beyond hooks, a plugin calls into the host through `api`, which `activate` recei
 - **Side panel in other views:** from 1.20 the `app-side-panel` slot (`ui:side-panel`) shows next to Calendar, Contacts, Files and Settings. `api.ui.openPanel`, `closePanel` and `togglePanel` open and close it, as they do the composer's and the reader's panels. Its props name the view and what it shows, each part only with its read permission (`calendar:read`, `contacts:read`, `files:read`)
 - **Notifications:** `api.toast` shows toasts; `api.notifications.show` shows a system notification (or a toast, when the user hasn't allowed them) that names the plugin and is listed in the notifications panel. A notification can carry a link, but only to a server the plugin already talks to. From the release after 1.21.2 `api.ui.showNotice` (`ui:notices`) shows one of the plugin's frames in the toasts' stack until `api.ui.closeNotice` or the user closes it (see [Surfaces](#surfaces))
 - **Storage and settings:** `api.storage` keeps up to 1 MB per account, `api.plugin.settings` holds the user's settings and `api.config.get` the admin's non-secret configuration. `api.admin.getConfig` returns no secret fields either, also when the user is signed in to the admin console: secrets are for the [credential proxy](#network-access) only. From the release after 1.21.3, `api.storage.set(key, value, { sync: true })` keeps a key in the account's synced settings, so it reaches every browser of the account; later sets and removes of that key follow. Up to 16 KB per plugin; past that the call throws "Synced plugin storage is full". With settings sync on, the user's plugin settings and whether an admin's plugin is on follow the account too
+- **The admin console:** from the release after 1.22.2, a plugin with `admin:config` can lead the administrator to its settings, for example when a key only they can change was refused. Bulwark's admin is a separate sign-in, not a role of the mail user, so `api.admin.hasSession()` says whether this browser has an admin session open: `true` or `false`, never who signed in or since when, and `false` when the server can't say. At most 30 calls a minute. `api.admin.openConfigPage()` opens the plugin's own page in the admin console in a new tab, at its settings. It takes no arguments: the webmail builds the address from the plugin's id, so a plugin can't open another plugin's page, another admin page or another site. Without an admin session the admin console asks for its sign-in. Call it from a click; at most 6 calls a minute. A link to a plugin's page in the admin console can name a section, as `/admin/plugins/<id>#settings` does, and the page scrolls there once the plugin has loaded
 - **Host:** `api.host.features` says which of Bulwark's own features are on: the External label and recipient warning, and from 1.20 `noThirdPartyTraffic`, so a plugin can turn an outside service off when the admin turned [third-party traffic](/docs/guides/organisation/third-party-traffic) off
 - **Invitations, filters, batches and settings:** from 1.20 `api.calendar.respond` (`calendar:respond`) answers an invitation in the user's own mail the way the reader's banner does, so the server sends the reply to the organiser; it refuses invitations whose sender doesn't check out, events the user organises and mail of shared mailboxes. `api.calendar.deleteEvent` returns an undo token for a single event of the user's own calendars, for `api.calendar.undoDelete`. `api.filters.list` and `api.filters.create` (`filters:read`, `filters:write`) read and add rules of Settings > Filters; a plugin's rule can move, copy, mark read, star, tag or stop, never forward, redirect, reject or discard. `api.email.batch` (`email:write`) archives, moves, marks or tags up to 200 messages in one change with one undo. `api.app.describeSettings` (`settings:read`) and `api.app.setSettings` (`settings:change`) describe and change settings from an allow-list of about 150, never ones the admin locked; `senderFavicons` and `showAvatarsInJunk` may only be switched off. Each change returns an undo token that works once, for 30 minutes, for that plugin only
 - **Files:** from 1.20 `api.files` reaches the user's [Files](/docs/features/files). With `files:read`, `find` searches the user's own drive and the drives shared with them by name, kind and date, `list` shows a folder, `getText` and `getImage` read a file the way the attachment calls do (30 a minute, stopping past 20 MB), and `attach` puts files into the open draft (`compose:write`) or a new one (`compose:open`) by blob, through the attachment checks and other plugins' `onBeforeAttachmentUpload`. With `files:write`, `saveAttachments`, `create` (text and Markdown files, up to 512 KB; replacing one keeps the old version in the Files trash), `createFolder`, `move` and `rename` change the user's own drive only, never a folder shared with others or a drive shared with the user, at most 20 changes a minute. The Files app's hooks run on every write. There is no call that deletes or shares a file, makes a public link or moves a file to another account
 - **Rules for every plugin:** from 1.20 `api.vacation.set` refuses to switch the out-of-office reply on while it forwards mail, or while the webmail can't read whether it does; `api.vacation.get` says which (`forwardActive`). Batch moves and archives, a filter's move or copy, and file writes never go into a folder shared with other people; when the webmail can't read a folder's sharing, it refuses
-- **Host feature flags for the newer calls:** from 1.20 `api.host.features` also says which of the calls above the webmail offers: `attachmentText`, `attachmentImages`, `threads` (`getThread` and `getThreadCount`), `listSelection`, `sidePanel`, `answerInvitation`, `filterRules` (the server has filters), `batchMail`, `changeSettings` and `files` (the server has Files and the admin left it on). `sidePanel`, `answerInvitation` and `changeSettings` are per plugin: `true` only once the plugin holds `ui:side-panel`, `calendar:respond` or `settings:change`, so a plugin turned on before an update added the permission sees `false` until the user turns it off and on. Older webmails don't send these flags, so a plugin reads them as `=== true` and hides what isn't there. The [AI assistant](/docs/features/ai-assistant) works this way
+- **Host feature flags for the newer calls:** from 1.20 `api.host.features` also says which of the calls above the webmail offers: `attachmentText`, `attachmentImages`, `threads` (`getThread` and `getThreadCount`), `listSelection`, `sidePanel`, `answerInvitation`, `filterRules` (the server has filters), `batchMail`, `changeSettings` and `files` (the server has Files and the admin left it on). `sidePanel`, `answerInvitation` and `changeSettings` are per plugin: `true` only once the plugin holds `ui:side-panel`, `calendar:respond` or `settings:change`, so a plugin turned on before an update added the permission sees `false` until the user turns it off and on. The release after 1.22.2 adds `mailQuery` (`api.email.query`), `listView` (`api.email.getListView`), `taskUndo` (`api.tasks.delete` returns an undo token and `api.tasks.undoDelete` is there), `openTaskAnywhere` (`api.ui.openTask` works from any page) and `adminSession` (`api.admin.hasSession` and `api.admin.openConfigPage`). Older webmails don't send these flags, so a plugin reads them as `=== true` and hides what isn't there. The [AI assistant](/docs/features/ai-assistant) works this way
 - **Network:** `api.http`, `api.proxy` and `api.oauth` (see [Network access](#network-access))
 - **Encryption:** `api.crypto` and the raw blob and send methods, for privileged plugins only (see [Privileged tier](#privileged-tier))
 
@@ -210,6 +215,75 @@ When the host sends nothing:
 - No plugin can hold up the user turning proofreading off (`onBeforeSettingChange` isn't asked).
 
 A checker that checks only when asked (an assistant's "Check spelling" button) needs only `compose:read`, not `compose:check`. It registers with `mode: 'on-demand'` and no `check`, gets the text with `api.composer.getCheckText(composerId, checkerId)` from a user action that handed it the composer id, and draws its results with `api.composer.setAnnotations(composerId, checkerId, request.revision, annotations)`.
+
+### Mail queries and the list on screen
+
+From the release after 1.22.2, `api.email.query` is the mail search with what `api.email.search` lacks: the total, read state, stars, tags, a recipient in any field, a whole shared account, folders to leave out and a count mode. It needs `email:read`, and `api.host.features.mailQuery` says whether the webmail has it.
+
+```js
+const page = await api.email.query({
+  from: 'carol@example.com',
+  unread: true,
+  after: '2026-01-01',
+  excludeMailboxIds: [junkId, trashId],   // ids from api.mailboxes.list
+  limit: 20,
+});
+// { emails: [...], total: 57, position: 0, hasMore: true }
+
+const next = await api.email.query({ from: 'carol@example.com', unread: true, after: '2026-01-01', excludeMailboxIds: [junkId, trashId], limit: 20, position: 20 });
+const { total } = await api.email.query({ keyword: '$label:invoices', countOnly: true });
+```
+
+Every condition given has to match. Without any, the newest mail is listed.
+
+| Option | What it does |
+| --- | --- |
+| `text` | Words in the sender, the recipients, the subject or the body |
+| `from` | Name or address of the sender |
+| `to` | Name or address in To |
+| `recipient` | Name or address in To, Cc or Bcc |
+| `subject`, `body` | Words of the subject, words of the body |
+| `after`, `before` | Received at or after, or before, this time: a date such as `2026-05-01` or an ISO 8601 date-time |
+| `hasAttachment` | `true` for mail with attachments, `false` for mail without |
+| `unread` | `true` for unread mail only, `false` for read mail only |
+| `flagged` | `true` for starred mail only, `false` for mail without a star |
+| `keyword` | Only messages with this JMAP keyword, such as a tag's `$label:<id>` (the ids of `api.keywords.list`) |
+| `mailboxId` | Only this folder, an id of `api.mailboxes.list` |
+| `accountId` | Every folder of this shared or team account instead of the user's own. The id is the `accountId` of a message from there |
+| `excludeMailboxIds` | Folders to leave out, such as Junk and Trash: at most 20 ids, and only without `mailboxId` |
+| `limit` | Messages per page, 1 to 50. 20 when left out |
+| `position` | Skip this many matches, to read the pages after the first |
+| `oldestFirst` | `true` lists the oldest match first. The newest comes first otherwise |
+| `countOnly` | `true` answers the total alone: `emails` is empty and no message reaches the plugin |
+
+The text options take up to 500 characters and follow the search field's rules, so `"a phrase"` and `prefix*` work. An option the call doesn't know, a folder or account the user doesn't have, or `mailboxId` together with `excludeMailboxIds` is refused with an error.
+
+The answer has four fields:
+
+- `emails`: the page, each message with its id, conversation, folders, sender, recipients in To, subject, date, preview, keywords (`$seen` on read mail), attachment mark, size and the `accountId` it is in. No bodies: `api.email.get` reads one.
+- `total`: how many messages match in all.
+- `position`: where the first message of `emails` stands among the matches.
+- `hasMore`: whether more matches follow this page.
+
+A plugin can make 120 queries a minute.
+
+`api.email.getListView()` returns the message list on screen (`email:read`, flag `listView`). It reads what the app has loaded and sends no request to the server.
+
+| Field | What it holds |
+| --- | --- |
+| `view` | `folder`, `search`, `tag` (a tag's messages) or `unified` (the unified inbox of several accounts) |
+| `folder` | The open folder as `{ id, name, role, accountId }`, with `accountId` only for a shared or team folder. `null` in a tag view and the unified inbox |
+| `tag` | The tag whose messages are listed, as `{ id, label }` |
+| `search` | The search or filter in effect, or `null`. Only the parts that are set: `text` (the words in the search field), `from`, `to`, `subject`, `body`, `after` and `before` (as `YYYY-MM-DD`), `unread`, `starred`, `hasAttachment`, `untagged`, `plugin` (the label of a plugin's own search), and always `allFolders` |
+| `total` | How many messages the list has in all, as far as the app knows |
+| `hasMore` | Whether more rows can be loaded below the ones the app has |
+| `rows` | The first rows in the user's order, at most 40, in the same shape as `emails` above |
+| `selection` | The ticked rows, at most 50 |
+| `selectedTotal` | How many rows are ticked, also past the 50 in `selection` |
+| `openEmailId` | The message open in the reader, or `null` |
+| `ownAccountId` | The user's own account. A row with another `accountId` is shared or team mail |
+
+Rows of another connected login are left out of `rows` and `selection`, because this login can't read them, but they count in `total`. A plugin can read the list 60 times a minute.
 
 ### Keywords and labels
 
@@ -336,7 +410,7 @@ Plugins declare the permissions they need in the manifest. An admin sees that li
 
 **UI:** `ui:toolbar`, `ui:app-top-banner`, `ui:email-banner`, `ui:email-footer`, `ui:email-details`, `ui:message-list`, `ui:message-list-tabs`, `ui:composer-toolbar`, `ui:composer-sidebar`, `ui:sidebar-widget`, `ui:settings-section`, `ui:context-menu`, `ui:navigation-rail`, `ui:calendar-action`, `ui:contacts`, `ui:contact-cryptokeys`, `ui:tasks`, `ui:files`, `ui:commands`, `ui:app-page`, `ui:admin-page`, `ui:keyboard`, `ui:download-file`, `ui:notifications`, from 1.20 `ui:side-panel` (a panel next to Calendar, Contacts, Files and Settings), and from the release after 1.21.2 `ui:notices` (notices in the toasts' stack).
 
-**Network and admin:** `http:fetch`, `http:post`, `http:proxy`, `admin:config`.
+**Network and admin:** `http:fetch`, `http:post`, `http:proxy`, `admin:config`. `admin:config` reads the plugin's admin configuration without its secrets and, from the release after 1.22.2, also covers `api.admin.hasSession` and `api.admin.openConfigPage`.
 
 `ui:observe` and `app:lifecycle` are granted implicitly and don't belong in a manifest.
 
