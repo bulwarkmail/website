@@ -99,7 +99,7 @@ Roundcube has no export for identities. Copy each one by hand.
 3. Edit the identity Stalwart made for your account, or click **New identity**. The fields are Display name, Email address, Reply-To, Auto BCC, **Text signature** and **HTML signature**.
 
 - The HTML signature field takes HTML code, not formatted text. Roundcube stores an HTML signature as HTML in its `identities` table, so an admin can copy the code from there.
-- Each signature field holds up to 2047 bytes. A counter under the field shows how many are used.
+- How long a signature can be depends on the server: Stalwart up to 1.2.1 takes 2047 bytes, from 1.2.2 the admin sets it (100 KB by default). If the server refuses a signature, the field says so.
 - Stalwart refuses an identity for an address that isn't on your account. If you sent from other addresses in Roundcube, your admin adds them to your account in Stalwart first.
 - The organization of a Roundcube identity has no field in Bulwark. Put it in the signature.
 

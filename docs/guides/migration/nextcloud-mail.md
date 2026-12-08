@@ -134,7 +134,7 @@ Nextcloud Mail keeps the account signature and each alias with its name and sign
 2. Edit the identity Stalwart made for your account, or click **New identity** for an alias. The fields are Display name, Email address, Reply-To, Auto BCC, **Text signature** and **HTML signature**.
 
 - The HTML signature field takes HTML code, not formatted text.
-- Each signature field holds up to 2047 bytes. A counter under the field shows how many are used.
+- How long a signature can be depends on the server: Stalwart up to 1.2.1 takes 2047 bytes, from 1.2.2 the admin sets it (100 KB by default). If the server refuses a signature, the field says so.
 - Stalwart refuses an identity for an address that isn't on your account. If you sent from aliases in Nextcloud Mail, your admin adds those addresses to your account in Stalwart first.
 
 ## Text blocks

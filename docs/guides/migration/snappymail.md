@@ -94,7 +94,7 @@ SnappyMail keeps identities in a file per user, `storage/<domain>/<user>/identit
 3. Edit the identity Stalwart made for your account, or click **New identity**. The fields are Display name, Email address, Reply-To, Auto BCC, **Text signature** and **HTML signature**.
 
 - The HTML signature field takes HTML code, not formatted text.
-- Each signature field holds up to 2047 bytes. A counter under the field shows how many are used.
+- How long a signature can be depends on the server: Stalwart up to 1.2.1 takes 2047 bytes, from 1.2.2 the admin sets it (100 KB by default). If the server refuses a signature, the field says so.
 - Stalwart refuses an identity for an address that isn't on your account. If you sent from other addresses in SnappyMail, your admin adds them to your account in Stalwart first.
 - SnappyMail's option to put the signature above the quoted text, and its PGP and S/MIME options per identity, have no field in Bulwark's identity form.
 
