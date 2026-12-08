@@ -35,6 +35,8 @@ From the release after 1.21.3, turn on **Hide unsubscribed folders** in Settings
 
 **Copy to**, in a message's right-click menu or the reader's **More actions** menu, puts a copy in another folder of your account or of a shared mailbox, and the original stays where it is. Within one account the message then shows in both folders; **Remove from this folder** takes it out of one. With several accounts signed in, their folders are listed below yours.
 
+Undo notices for archive, delete and move stack into one deck. Hover it, tap it on a phone, or press **Alt+Shift+N** and then **Shift+Tab** to fan it out and undo any of the last 10 actions, not just the newest. **Ctrl+Z** still undoes the newest first.
+
 The rest is the ordinary furniture:
 
 - Archive into a single folder, into year folders, or into year/month folders
