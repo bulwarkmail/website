@@ -143,7 +143,7 @@ Mail comes from other people, and many messages are built with small text, fixed
 - **Plain text mail font**: the font for messages sent without formatting.
 - **Fit wide messages to the window**: shrinks messages that are wider than the reading pane instead of scrolling sideways.
 - **Pause animated images**: shows the first frame of animated GIFs with a button to play them.
-- **Reading width**: About 80 characters keeps lines in messages to about 80 characters; a newsletter laid out wider than that keeps its layout. Centered shows the open message in a centred column that follows the reading pane, up to 882px wide, and leaves the line length as it is. Phones always show messages at full width.
+- **Reading width**: About 80 characters keeps lines in messages to about 80 characters; a newsletter laid out wider than that keeps its layout. Centered shows the open message in a centred column that follows the reading pane, up to 882px wide, and leaves the line length as it is. Phones always show messages at full width. The mobile app has the same setting under Settings > Accessibility, on tablets only: Full width, Centered, or About 80 characters. Phones don't show it.
 - **Reading mask**: dims everything in a message except a few lines around the pointer, to help you keep your place.
 - **Read aloud** reads a message with your browser's speech and highlights the sentence it is reading, and the word too where the browser supports it. **Read aloud speed** sets how fast. The voices are the ones your browser and operating system provide.
 - **Reader view** opens a message full screen in your font, spacing, width and colours, with Read aloud built in.
@@ -196,7 +196,7 @@ Everything on this page works in Bulwark Lite: the settings, presets, quick pane
 
 - Bulwark can make incoming mail easier to read, but it can't fix a message the sender built badly: images without descriptions, text inside pictures, or meaning shown only by colour.
 - Custom themes and plugins come from their authors and may not meet the same contrast and keyboard standards.
-- The mobile app has its own settings. The options on this page are for the webmail only for now.
+- The mobile app has its own settings. Apart from Reading width, the options on this page are for the webmail only for now.
 
 To report a barrier, use the link your provider gives on the sign-in page or in the app, or open an issue on [GitHub](https://github.com/bulwarkmail/webmail/issues).
 
