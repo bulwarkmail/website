@@ -106,6 +106,8 @@ TNEF (`winmail.dat`) bodies and attachments from Outlook are unpacked, and an em
 
 When your organisation set up [phishing reports](/docs/guides/organisation/phishing-reports), **Report phishing…** in the message menus sends a suspicious message to your security team and moves it to Junk. It asks first and names the address. A reported message shows a banner and its links are turned off. Mail with a classification label of your organisation shows the label next to the sender. If your organisation checks links before they open or messages before they go out, [Link and send checks](/docs/features/email/organisation-checks) explains the dialogs.
 
+In the desktop app, right-clicking a link shows its address as the first line of the menu, so you see where it goes before you open it.
+
 Booking, shipping and order mail that carries schema.org markup gets a card above the message: route and times for flights and trains, check-in and check-out for hotels, tracking for parcels, status for orders, with an Add to calendar button where it fits. See [Booking and parcel cards](/docs/features/email/booking-cards).
 
 Attachments can be downloaded, previewed inline, or dragged straight out to the desktop. Images preview as thumbnails, PDFs open in the browser's PDF viewer on desktop and are drawn page by page on phones, and `.eml` attachments open like mail. Images, text, Markdown, HTML files and attached messages can be printed from the preview's Print button.
