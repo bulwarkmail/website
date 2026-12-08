@@ -155,7 +155,7 @@ Related pages: [Accessibility](/docs/features/accessibility), [Presets and locks
 
 Related pages: [Environment reference](/docs/getting-started/configuration/environment-reference).
 
-29 languages: Català · Česky · Dansk · Deutsch · Eesti · English · Español · Français · Italiano · Latviešu · Magyar · Nederlands · Norsk bokmål · Polski · Português · Română · Slovenčina · Türkçe · Монгол · Русский · Українська · עברית · العربية · فارسی · ไทย · 한국어 · 日本語 · 简体中文 · 繁體中文
+34 languages: Català · Česky · Dansk · Deutsch · Eesti · English · Español · Français · Italiano · Latviešu · Magyar · Nederlands · Norsk bokmål · Norsk nynorsk · Polski · Português · Română · Slovenčina · Slovenščina · Svenska · Tiếng Việt · Türkçe · Ελληνικά · Монгол · Русский · Українська · עברית · العربية · فارسی · ไทย · 한국어 · 日本語 · 简体中文 · 繁體中文
 
 - **Right-to-left**: Arabic, Hebrew and Persian flip the layout
 - **Language choice**: the browser's `Accept-Language` picks the first one, and each user's choice is kept
