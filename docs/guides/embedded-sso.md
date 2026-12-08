@@ -106,12 +106,14 @@ Set `NEXT_PUBLIC_PARENT_ORIGIN` to the portal's origin as an environment variabl
 
 ### Outgoing messages, webmail to parent
 
-| Type                  | Payload        | When                            |
-| --------------------- | -------------- | ------------------------------- |
-| `sso:auth-success`    | `{ username }` | User successfully authenticated |
-| `sso:auth-failure`    | `{ error }`    | Authentication failed           |
-| `sso:logout`          | -              | User logged out                 |
-| `sso:session-expired` | -              | Token refresh failed            |
+| Type                  | Payload              | When                                                                                         |
+| --------------------- | -------------------- | -------------------------------------------------------------------------------------------- |
+| `sso:auth-success`    | `{ username }`       | User successfully authenticated                                                              |
+| `sso:auth-failure`    | `{ error }`          | Authentication failed                                                                        |
+| `sso:logout`          | -                    | User logged out                                                                              |
+| `sso:session-expired` | -                    | Token refresh failed                                                                         |
+| `navigation`          | `{ path }`           | The page the app shows changed (also once on load)                                           |
+| `unread`              | `{ mailbox, count }` | The signed-in account's own inbox unread count changed (also once on load, debounced 500 ms) |
 
 ### Incoming messages, parent to webmail
 
