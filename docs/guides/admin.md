@@ -103,6 +103,10 @@ Override runtime config without redeploying. These pages write to `ADMIN_CONFIG_
 
 Order of precedence: **admin config > env var > legacy build-time fallback > built-in default**. A value saved here wins over the same key in `.env.local`; the admin console shows where each value currently comes from (admin, environment, or default). Changes from the admin console take effect on the next user session without a restart.
 
+#### Fonts
+
+List font files on this site that themes can use under **Branding > Fonts** (from the release after 1.22.2), or with [`THEME_FONTS`](/docs/getting-started/configuration/environment-reference#branding-fonts) as a JSON list of `{ family, src, weight?, style?, unicodeRange? }`. Each src is a path on this site ending in .woff2, .woff, .ttf or .otf. A theme names the family, for example in `--font-sans`. A variable font takes a weight range like `100 900`. Fonts apply to every domain.
+
 ### User policy
 
 Which features users get, the push relays they may pick (from your list, rather than typed as a free URL), the default sidebar apps every user gets in addition to the ones they pin themselves, and the settings to lock, hide or preset. These are stored in `policy.json`, not `config.json`. The Organisation pages add per-domain and per-group settings; see [Organisation settings](/docs/guides/organisation).

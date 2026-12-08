@@ -730,6 +730,17 @@ These ship with the next release, after 1.19.1. All of them are off until set; t
 - **Required:** no.
 - **Default:** empty (falls back to `APP_LOGO_LIGHT_URL` if set, otherwise no logo).
 
+## Branding: fonts
+
+### `THEME_FONTS` _(next release)_
+
+- **Purpose:** font files on this site that themes can use. A theme names the family, for example in `--font-sans`. Same as Admin > Branding > Fonts.
+- **Required:** no.
+- **Default:** empty (no extra fonts).
+- **Format:** a JSON list of `{ family, src, weight?, style?, unicodeRange? }`. Each `src` is a path on this site ending in `.woff2`, `.woff`, `.ttf` or `.otf`. A variable font takes a weight range like `100 900`.
+- **Domains:** fonts apply to every domain.
+- **Example:** `[{"family":"Source Sans 3","src":"/brand/fonts/source-sans-3.woff2","weight":"200 900"}]`
+
 ## Login page customization
 
 ### `LOGIN_LOGO_LIGHT_URL`
