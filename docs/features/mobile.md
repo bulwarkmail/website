@@ -22,6 +22,8 @@ The source is at [github.com/bulwarkmail/native](https://github.com/bulwarkmail/
 
 The app signs in to any JMAP server, such as Stalwart, and handles several accounts with a unified inbox. It does mail with threads and composing, calendar, contacts and files, and server-side filters, out of office, templates and identities. On Android it also syncs contacts and calendars both ways with the phone's own apps (Settings → Contacts or Calendar → Sync to this device) and has home-screen widgets.
 
+All inboxes and the other unified views have the compose button at the bottom right, like a folder. A new message is sent from the active account.
+
 What it doesn't do yet:
 
 - S/MIME, plugins and themes are only stubs in the interface, and there is no PGP.
