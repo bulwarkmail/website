@@ -233,6 +233,7 @@ Settings has its pages in three groups: Account, Security, Sharing, Notification
 - **Forgotten attachment warning:** detect attachment-related keywords in the body and warn before send
 - **Quick reply:** show or hide the quick reply box below messages
 - **Quoted text in replies:** Collapsed hides the earlier messages quoted in a reply behind •••, Expanded shows them in full when you open a reply
+- **Always collapse quoted text** (Reading) - hides the quoted text of a message behind ••• even when a reply or signature follows it. When off, only a quote at the end of a message starts collapsed. In a plain text message it folds every quoted block that has text before it. Admins can set a default or lock it (from the release after 1.22.2)
 - **Replies under the message:** open a reply or forward under its message, or in the whole reading pane like a new message
 - **Default mail program:** register Bulwark as the system mail handler
 
