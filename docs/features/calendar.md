@@ -154,6 +154,12 @@ While you are creating or moving an event, the calendar grid and the event modal
 
 Hovering an event opens a popover with its time, location, participants, and description, so you don't have to open the modal to read it. A long description is cut after a few lines; click **Show more** to read all of it. **Event hover preview** in Settings > Calendar sets the delay (instant to 2 seconds) or turns it off.
 
+## Addresses on a map
+
+Click the address of an event to open it on a map. From the release after 1.22.2, **Map service for addresses** in Settings > Calendar picks the service: Google Maps (the default), OpenStreetMap or cartes.app. The service you pick receives the address. Your admin can pick it for everyone, or lock it.
+
+With [third-party traffic](/docs/guides/organisation/third-party-traffic) off, the address is plain text with a copy button, and the setting is hidden.
+
 ## CalDAV address
 
 Settings > Calendar > Calendar management has **Copy CalDAV URL** for each calendar, including ones shared with you, so you can add it to a desktop or phone calendar app. Bulwark finds the address on the server for you. The calendars themselves load over JMAP.
