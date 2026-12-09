@@ -568,28 +568,23 @@ h3 {
   }
 }
 
-/* The Bulwark account control: "Sign in", or the initials and first name
-   with the account menu. The button has a fixed width so the nav doesn't
-   move when it replaces "Sign in" after hydration; the pre-paint script in
+/* The Bulwark account control: "Sign in", or the picture and first name
+   with the account menu. The button is as wide as its content, like on the
+   licence portal, directory and status page. The pre-paint script in
    layout.tsx sets html[data-bw-account] when the cookie holds an account,
-   which reserves that width from the first paint. */
+   which hides "Sign in" from the first paint. */
 .bw-acct {
-  --bw-acct-w: 136px;
   position: relative;
   display: flex;
   justify-content: flex-end;
   flex: none;
 }
-html[data-bw-account] .bw-acct {
-  min-width: var(--bw-acct-w);
-}
 html[data-bw-account] .bw-acct-out {
   visibility: hidden;
 }
 .bw-acct-btn {
-  width: var(--bw-acct-w);
   gap: 8px;
-  padding: 0 12px 0 5px;
+  padding: 0 12px 0 6px;
 }
 .bw-acct-av {
   flex: none;
@@ -614,16 +609,15 @@ html[data-bw-account] .bw-acct-out {
   color: var(--bw-on-ink);
 }
 .bw-acct-first {
-  min-width: 0;
+  max-width: 160px;
   overflow: hidden;
   text-overflow: ellipsis;
+  white-space: nowrap;
 }
-/* Below 1280px the nav links need the room: the button shows the initials only. */
+/* Below 1280px the nav links need the room: the button shows the picture only. */
 @media (max-width: 1279px) {
-  .bw-acct {
-    --bw-acct-w: var(--bw-control-height);
-  }
   .bw-acct-btn {
+    width: var(--bw-control-height);
     padding: 0;
     justify-content: center;
   }
