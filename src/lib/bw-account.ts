@@ -13,6 +13,8 @@ export const THEME_COOKIE = "bw_theme";
 
 /** The longest name shown. The sites that write the cookie cut it to 60 already. */
 const MAX_NAME = 60;
+/** GitHub's rules for a login: letters, digits and single hyphens, at most 39 characters. */
+const GITHUB_LOGIN = /^[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}$/;
 /** A cookie this long is not one of ours. */
 const MAX_VALUE = 2048;
 
@@ -68,7 +70,7 @@ export function decodeAccount(value: string | null | undefined): BulwarkAccount 
   const name = Array.from(n.replace(/\s+/g, " ").trim()).slice(0, MAX_NAME).join("").trim();
   if (!name) return null;
   const account: BulwarkAccount = { name };
-  if (typeof g === "string" && g) account.github = g;
+  if (typeof g === "string" && GITHUB_LOGIN.test(g)) account.github = g;
   return account;
 }
 
@@ -84,6 +86,11 @@ export function initials(name: string): string {
   const first = Array.from(words[0])[0];
   const last = words.length > 1 ? Array.from(words[words.length - 1])[0] : "";
   return (first + last).toUpperCase();
+}
+
+/** The GitHub profile picture of a linked account, sized for the 24px square (twice for sharp screens). */
+export function avatarUrl(account: BulwarkAccount): string | null {
+  return account.github ? `https://avatars.githubusercontent.com/${account.github}?s=48` : null;
 }
 
 /** The first word of the name, for the account button. */

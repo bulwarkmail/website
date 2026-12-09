@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import {
   accountFromCookies,
   accountMenu,
+  avatarUrl,
   firstName,
   initials,
   signInUrl,
@@ -26,6 +27,23 @@ export function useBulwarkAccount(): BulwarkAccount | null {
     () => ""
   );
   return useMemo(() => accountFromCookies(cookies), [cookies]);
+}
+
+/** The GitHub picture when the account has GitHub linked, the initials otherwise or when it fails to load. */
+function AccountAvatar({ account }: { account: BulwarkAccount }) {
+  const src = avatarUrl(account);
+  const [failed, setFailed] = useState<string | null>(null);
+  return (
+    <span className="bw-acct-av" aria-hidden="true">
+      {src && failed !== src ? (
+        // A 24px picture from GitHub; next/image would route it through the site's optimiser.
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={src} alt="" width={24} height={24} referrerPolicy="no-referrer" onError={() => setFailed(src)} />
+      ) : (
+        initials(account.name)
+      )}
+    </span>
+  );
 }
 
 /** The absolute URL of this page, for the portal to come back to. */
@@ -133,9 +151,7 @@ export function AccountControl({ className }: { className?: string }) {
         onClick={() => setOpen(!open)}
         onKeyDown={openFromKey}
       >
-        <span className="bw-acct-av" aria-hidden="true">
-          {initials(account.name)}
-        </span>
+        <AccountAvatar account={account} />
         <span className="bw-acct-first" aria-hidden="true">
           {firstName(account.name)}
         </span>
