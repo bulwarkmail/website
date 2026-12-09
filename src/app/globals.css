@@ -604,6 +604,12 @@ html[data-bw-account] .bw-acct-out {
   font-weight: 500;
   line-height: 1;
 }
+.bw-acct-av img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
 .dark .bw-acct-av {
   color: var(--bw-on-ink);
 }

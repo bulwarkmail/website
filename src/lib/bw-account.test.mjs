@@ -12,6 +12,7 @@ import {
   readCookie,
   signInUrl,
   accountMenu,
+  avatarUrl,
   themeCookie,
   themeFromCookies,
 } from "./bw-account.ts";
@@ -125,4 +126,15 @@ test("the theme cookie is shared on bulwarkmail.org and host-only elsewhere", ()
   assert.match(themeCookie(null, "localhost"), /^bw_theme=; Path=\/; Max-Age=0/);
   assert.equal(themeFromCookies("bw_theme=dark"), "dark");
   assert.equal(themeFromCookies("bw_theme=purple"), null);
+});
+
+test("only a valid GitHub login gives a profile picture", () => {
+  const ok = decodeAccount(encode({ v: 1, n: "Linus Rath", g: "rath-linus" }));
+  assert.equal(avatarUrl(ok), "https://avatars.githubusercontent.com/rath-linus?s=48");
+  assert.equal(avatarUrl({ name: "Ada" }), null);
+  for (const g of ["../evil", "a/b", "-lead", "trail-", "dou--ble", "x".repeat(40), "a b", "evil.com", ""]) {
+    const account = decodeAccount(encode({ v: 1, n: "Ada", g }));
+    assert.equal(account?.github, undefined, g);
+    assert.equal(avatarUrl(account), null, g);
+  }
 });
