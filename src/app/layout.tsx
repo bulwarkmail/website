@@ -73,6 +73,8 @@ const jetbrainsMono = JetBrains_Mono({
 
 const SITE_URL = "https://bulwarkmail.org";
 
+const PRE_PAINT = `(function(){var h=document.documentElement,k=document.cookie;try{var c=k.match(/(?:^|;\\s*)bw_theme=(light|dark)(?:;|$)/),t=c?c[1]:null;if(!t){try{t=localStorage.getItem('theme')}catch(e){}}if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches))h.classList.add('dark')}catch(e){}try{var m=k.match(/(?:^|;\\s*)bw_account=([A-Za-z0-9_-]+={0,2})(?:;|$)/);if(m&&m[1].length<=2048){var b=m[1].replace(/=+$/,'').replace(/-/g,'+').replace(/_/g,'/');b+='==='.slice((b.length+3)%4);var s=atob(b),a=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(s,function(x){return x.charCodeAt(0)})));if(a&&a.v===1&&typeof a.n==='string'&&a.n.trim())h.setAttribute('data-bw-account','')}}catch(e){}try{localStorage.removeItem('edition')}catch(e){}})()`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
@@ -165,13 +167,13 @@ export default async function RootLayout({
   return (
     <html lang="en" className={`${hanken.variable} ${hankenHeading.variable} ${hankenExt.variable} ${jetbrainsMono.variable}`} suppressHydrationWarning>
       <head>
-        {/* The theme is applied before first paint: the .dark class. The script
-            also drops the "edition" key an older version of the site stored. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var t=localStorage.getItem('theme');var d=t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches);if(d)document.documentElement.classList.add('dark')}catch(e){}try{localStorage.removeItem('edition')}catch(e){}})()`
-          }}
-        />
+        {/* Before first paint: the theme as the .dark class, from the bw_theme
+            cookie all Bulwark sites share, then localStorage, then the system
+            setting. data-bw-account marks a valid bw_account hint (the checks
+            of lib/bw-account.ts), so the nav reserves the account button's
+            width before hydration. The script also drops the "edition" key an
+            older version of the site stored. */}
+        <script dangerouslySetInnerHTML={{ __html: PRE_PAINT }} />
         {process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID ? (
           <script
             defer

@@ -568,6 +568,152 @@ h3 {
   }
 }
 
+/* The Bulwark account control: "Sign in", or the initials and first name
+   with the account menu. The button has a fixed width so the nav doesn't
+   move when it replaces "Sign in" after hydration; the pre-paint script in
+   layout.tsx sets html[data-bw-account] when the cookie holds an account,
+   which reserves that width from the first paint. */
+.bw-acct {
+  --bw-acct-w: 136px;
+  position: relative;
+  display: flex;
+  justify-content: flex-end;
+  flex: none;
+}
+html[data-bw-account] .bw-acct {
+  min-width: var(--bw-acct-w);
+}
+html[data-bw-account] .bw-acct-out {
+  visibility: hidden;
+}
+.bw-acct-btn {
+  width: var(--bw-acct-w);
+  gap: 8px;
+  padding: 0 12px 0 5px;
+}
+.bw-acct-av {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 0;
+  background: var(--bw-page);
+  color: var(--bw-ink);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1;
+}
+.dark .bw-acct-av {
+  color: var(--bw-on-ink);
+}
+.bw-acct-first {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+/* Below 1280px the nav links need the room: the button shows the initials only. */
+@media (max-width: 1279px) {
+  .bw-acct {
+    --bw-acct-w: var(--bw-control-height);
+  }
+  .bw-acct-btn {
+    padding: 0;
+    justify-content: center;
+  }
+  .bw-acct-first {
+    display: none;
+  }
+}
+/* With the account control the links would wrap here, so the nav closes up. */
+@media (min-width: 901px) and (max-width: 1279px) {
+  .bw-nav-in {
+    gap: 20px;
+  }
+  .bw-nav-links {
+    gap: 18px;
+  }
+}
+/* The docs nav has no phone menu, so its account control stays in the bar. */
+.bw-docs-nav .bw-nav-r .bw-acct .bw-btn {
+  display: inline-flex;
+}
+
+/* The menu opens over the field, so it puts the page's tokens back. Keep
+   these in step with :root and .dark. */
+.bw-acct-menu {
+  --bw-text: #18181b;
+  --bw-text-muted: #56565d;
+  --bw-rule: #dddde1;
+  --bw-control: #7f7f87;
+  --bw-link: #c01f46;
+  --bw-focus: #c01f46;
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 60;
+  min-width: 240px;
+  max-width: min(320px, calc(100vw - 2 * var(--bw-gutter)));
+  display: grid;
+  padding-block: 4px;
+  background: var(--bw-surface);
+  color: var(--bw-text);
+  border: 1px solid var(--bw-rule);
+  border-radius: 0;
+  box-shadow: none;
+  font-size: var(--bw-small);
+}
+.dark .bw-acct-menu {
+  --bw-text: #f2f2f3;
+  --bw-text-muted: #ababb2;
+  --bw-rule: #36363b;
+  --bw-control: #85858d;
+  --bw-link: #ff91a8;
+  --bw-focus: #ff91a8;
+}
+.bw-acct-who {
+  padding: 10px 16px 12px;
+  margin-bottom: 4px;
+  border-bottom: 1px solid var(--bw-rule);
+  color: var(--bw-text-muted);
+  font-size: var(--bw-caption);
+  overflow-wrap: anywhere;
+}
+.bw-acct-who span,
+.bw-acct-rowwho span {
+  color: var(--bw-text);
+  font-weight: 500;
+}
+.bw-acct-menu a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  color: var(--bw-text);
+  transition: background-color var(--bw-motion);
+}
+.bw-acct-menu a:hover {
+  background: var(--bw-page);
+}
+.bw-acct-menu a:focus-visible {
+  outline-offset: -2px;
+}
+.bw-acct-menu a:last-child {
+  margin-top: 4px;
+  border-top: 1px solid var(--bw-rule);
+}
+/* The open menu would cut through the note under the GitHub button. */
+.bw-nav-r:has(.bw-acct-menu) .bw-gh-note {
+  display: none;
+}
+/* In the phone menu the account sits above Get started as plain rows. */
+.bw-acct-rowwho {
+  padding: 12px 0 10px;
+  border-top: 1px solid var(--bw-rule);
+  font-size: var(--bw-caption);
+  overflow-wrap: anywhere;
+}
+
 .bw-switch {
   display: inline-flex;
   align-items: stretch;

@@ -6,6 +6,7 @@ import { Sun, Moon } from "@/components/icons";
 import { useTheme } from "@/components/theme-provider";
 import { BulwarkMark } from "@/components/bulwark-mark";
 import { ICON } from "@/lib/icon";
+import { AccountControl } from "@/components/account-control";
 
 const links = [
   { label: "Docs", href: "/docs" },
@@ -65,6 +66,7 @@ export function DocsNavbar() {
             >
               {dark ? <Sun size={16} {...ICON} /> : <Moon size={16} {...ICON} />}
             </button>
+            <AccountControl />
           </div>
         </div>
       </div>

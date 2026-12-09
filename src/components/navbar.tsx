@@ -9,6 +9,7 @@ import { ICON } from "@/lib/icon";
 import { GITHUB_REPO } from "@/lib/site";
 import { formatStars } from "@/lib/github-stars";
 import { useStars } from "@/components/stars-provider";
+import { AccountControl, AccountRows } from "@/components/account-control";
 
 // One link per kind of reader, then the docs and the extension directory.
 // Install is the Get started button; Sponsor is in the sponsor bar and footer.
@@ -86,6 +87,7 @@ export function Navbar() {
             >
               {dark ? <Sun size={16} {...ICON} /> : <Moon size={16} {...ICON} />}
             </button>
+            <AccountControl className="bw-nav-desk" />
             <Link href="/#install" className="bw-btn bw-btn-sm">
               Get started
               <ArrowRight size={16} {...ICON} />
@@ -109,6 +111,7 @@ export function Navbar() {
                 {link.label}
               </Link>
             ))}
+            <AccountRows onChoose={() => setMobileOpen(false)} />
             <Link href="/#install" className="bw-btn" onClick={() => setMobileOpen(false)}>
               Get started
               <ArrowRight size={16} {...ICON} />
