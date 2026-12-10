@@ -111,7 +111,7 @@ Bulwark opens the active script. Settings > Filters lists the filter part and th
 
 1. In Nextcloud Mail, open the account menu, **Account settings**, **Sieve script editor**. Copy the whole script from the text box.
 2. In Bulwark, open Settings > Filters, turn on **Show advanced settings** at the foot of the settings menu, and click **Edit rules as code (Sieve)**.
-3. Paste the script into the text box and click **Validate**.
+3. Paste the script into the text box and click **Check**.
 4. Click **Save**. If the script replaces rules you made in Bulwark's visual builder, Bulwark asks **Replace your visual rules?** first.
 
 <img class="theme-light-only" src="/screenshots/light-filters-sieve.webp" alt="Bulwark's Sieve script editor with a script from another webmail pasted in" width="5120" height="2880" />
@@ -124,7 +124,7 @@ Check these before you save:
 - Autoresponder: Nextcloud's autoresponder is a `vacation` rule inside the script. Bulwark's own Out of office (Settings > Out of office) is a separate script. If you keep both on, both can answer the same message (Not tested). Delete the autoresponder part from the script, or leave Bulwark's Out of office off.
 - The script becomes active: saving makes the script you edit the active one. A script that wasn't active on the old server runs from now on.
 - Folder names: each `fileinto "..."` has to name a folder that exists on Stalwart. If a folder had another name on the old server, change it in the script.
-- Dovecot-only commands: Stalwart rejects commands that only Dovecot knows, such as `pipe` from `vnd.dovecot.pipe`. **Validate** shows the line and column. Remove those rules.
+- Dovecot-only commands: Stalwart rejects commands that only Dovecot knows, such as `pipe` from `vnd.dovecot.pipe`. **Check** shows the line and column. Remove those rules.
 
 ## Signatures and aliases
 

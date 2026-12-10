@@ -62,7 +62,7 @@ Bulwark opens the active script, or the first script if none is active. Settings
 
 1. In SnappyMail, open Settings > Filters and the script. Click the code button (**Use Custom User Script**) to see the script as text, and copy all of it. SnappyMail has no download button for scripts.
 2. In Bulwark, open Settings > Filters, turn on **Show advanced settings** at the foot of the settings menu, and click **Edit rules as code (Sieve)**.
-3. Paste the script into the text box and click **Validate**.
+3. Paste the script into the text box and click **Check**.
 4. Click **Save**. If the script replaces rules you made in Bulwark's visual builder, Bulwark asks **Replace your visual rules?** first.
 
 <img class="theme-light-only" src="/screenshots/light-filters-sieve.webp" alt="Bulwark's Sieve script editor with a script from another webmail pasted in" width="5120" height="2880" />
@@ -83,7 +83,7 @@ Check these before you save:
 - The script becomes active: SnappyMail doesn't activate `rainloop.user` when it saves it. In the test, the script stayed inactive and SnappyMail's Filters page showed "Inactive". Bulwark activates the script it saves, and when no script is active it opens the first one. So a SnappyMail script that never ran starts running after your first save in Bulwark. Read it before you save.
 - Folder names: each `fileinto "..."` has to name a folder that exists on Stalwart. "Junk Mail" from the example exists on Stalwart; if a folder had another name on the old server, change it in the script.
 - Out of office: if a script from another app holds a `vacation` rule, it runs next to Bulwark's own Out of office (Settings > Out of office), and both can answer the same message (Not tested). Delete the rule from the script, or leave Bulwark's Out of office off.
-- Dovecot-only commands: Stalwart rejects commands that only Dovecot knows, such as `pipe` from `vnd.dovecot.pipe`. **Validate** shows the line and column. Remove those rules.
+- Dovecot-only commands: Stalwart rejects commands that only Dovecot knows, such as `pipe` from `vnd.dovecot.pipe`. **Check** shows the line and column. Remove those rules.
 
 ## Identities and signatures
 
