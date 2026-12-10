@@ -117,7 +117,7 @@ The service worker lives at the site root by design. If you serve Bulwark from a
 
 When a new Bulwark version is deployed, users get it on their next page load. Tabs that stay open ask `/api/version` which build the server runs, when they get focus and every 15 minutes, and right away when one of their files fails to load. When it is another build, they show **A new version of Bulwark is ready** with a **Reload** button. Until then such a tab keeps working with its own build's files; with offline mode on they come from the worker's cache, so a deploy never mixes the files of two builds. Lite shows the same prompt, comparing with `lite-build.json`.
 
-Separately, the server checks version.telemetry.bulwarkmail.org about 30 seconds after start and then every hour (turn it off with `BULWARK_UPDATE_CHECK=off`). When a newer release exists, it logs it, admins see a dot on the admin button in the navigation rail, the About card in settings tags the version, and the sign-in page's version line says "New version available" or, in red, "Security update available". Deploying the new version is up to the admin. Lite has no update check.
+Separately, the server checks version.telemetry.bulwarkmail.org about 30 seconds after start and then every hour (turn it off with `BULWARK_UPDATE_CHECK=off`). When a newer release exists, it logs it, admins see a dot on the admin button in the navigation rail, amber for a routine update and red for a security update, and the About card in settings tags the version. The sign-in page shows neither the version nor the notice. Deploying the new version is up to the admin. Lite has no update check.
 
 ## Troubleshooting
 

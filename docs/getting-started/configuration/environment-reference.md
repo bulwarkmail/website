@@ -780,7 +780,7 @@ These ship with the next release, after 1.19.1. All of them are off until set; t
 
 ### `LOGIN_COMPANY_NAME`
 
-- **Purpose:** company or organization name shown above the version on the login page.
+- **Purpose:** company or organization name shown under the sign-in card on the login page.
 
 ### `LOGIN_IMPRINT_URL`
 
@@ -852,11 +852,11 @@ These ship with the next release, after 1.19.1. All of them are off until set; t
 - **Default:** `0`.
 - **Accepted values:** dim 0 to 80 (percent), blur 0 to 24 (px). Larger values are capped.
 
-### `LOGIN_SHOW_HEADING` / `LOGIN_SHOW_SUBTITLE` / `LOGIN_SHOW_TOTP` / `LOGIN_SHOW_VERSION`
+### `LOGIN_SHOW_HEADING` / `LOGIN_SHOW_SUBTITLE` / `LOGIN_SHOW_TOTP`
 
-- **Purpose:** hide parts of the login page: the heading (the app name), the subtitle, the optional "I have a 2FA code" toggle, and the version number.
+- **Purpose:** hide parts of the login page: the heading (the app name), the subtitle, and the optional "I have a 2FA code" toggle.
 - **Default:** all `true`.
-- **When to set it:** turn the heading and subtitle off when the logo already reads as the brand. Turn the TOTP toggle off when authentication lives in an external directory with no server-side TOTP; a server that requires TOTP still asks for it. Turn the version off so it isn't disclosed to unauthenticated visitors.
+- **When to set it:** turn the heading and subtitle off when the logo already reads as the brand. Turn the TOTP toggle off when authentication lives in an external directory with no server-side TOTP; a server that requires TOTP still asks for it.
 
 ### `LOGIN_SHOW_TOKEN_LOGIN`
 
