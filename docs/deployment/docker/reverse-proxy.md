@@ -81,6 +81,10 @@ Push notifications ride on a JMAP EventSource that the browser opens to Stalwart
 
 Bulwark reads a 4xx answer to a whole JMAP request as a request Stalwart never ran. A web application firewall such as ModSecurity that blocks a response answers 403 after Stalwart has already run the request, so a message that went out can show as not sent, and sending it again delivers it twice. Turn response inspection off for Stalwart's `/jmap` paths.
 
+### Post-quantum key exchange
+
+Nginx and HAProxy with OpenSSL 3.5, Caddy 2.10 and Traefik 3.4 give browsers a post-quantum key exchange by default, unless a curve list in the TLS settings leaves it out. [Post-quantum TLS](/docs/deployment/post-quantum-tls) has the versions, the settings to watch and a one-line check.
+
 ### Session URL rewriting
 
 Bulwark moves the JMAP session URLs the server returns onto the origin of the configured server URL. Without this, a Stalwart that advertises an internal hostname such as `http://stalwart:8080` would hand the browser an address it cannot reach. URLs the server deliberately serves from another HTTPS host are left alone.
