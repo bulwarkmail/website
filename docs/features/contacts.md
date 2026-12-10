@@ -32,6 +32,9 @@ Contacts are stored as JMAP ContactCards (RFC 9553 and 9610), which means they l
 
 ## New contact
 
+<img class="theme-light-only" src="/screenshots/light-contacts-new.webp" alt="The new contact form with name, email, phone, organization and job title, and links for the other fields" width="5120" height="2880" />
+<img class="theme-dark-only" src="/screenshots/dark-contacts-new.webp" alt="The new contact form with name, email, phone, organization and job title, and links for the other fields" width="5120" height="2880" />
+
 **New contact** opens on a short form: a photo with **Upload photo**, first and last name, email and phone with their type beside them, organization and job title. **Address**, **Birthday**, **Notes** and **Nickname** under them each add that field and put the cursor in it. **More fields** shows everything else, such as the name prefix, middle name and suffix, department, categories, more emails and phone numbers, and whether the card is a person or an organization. Editing a contact shows every field it already uses.
 
 ## Detail view
