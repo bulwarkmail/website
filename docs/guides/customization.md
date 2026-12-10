@@ -217,6 +217,7 @@ Settings has its pages in three groups: Account, Security, Sharing, Notification
 ### Mail behavior
 
 - **Conversation threading:** enable or disable
+- **Show the whole conversation** (Reading) - a message opens with the other messages of its conversation around it. When off, the reader shows only the message you open, in the default layout and in Mountain View, and a click on a conversation in the list unfolds it into its messages. On a phone the conversation opens as a list with its newest message open. Admins can set a default or lock it (from the release after 1.22.2)
 - **Mark as read delay:** instant, delayed (configurable), or never
 - **Delete action:** move to trash or permanent delete
 - **Archive mode:** direct, by year, or by year/month

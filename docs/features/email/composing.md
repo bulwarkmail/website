@@ -99,6 +99,8 @@ Set up multiple signatures via identity management:
 - Bulwark appends the signature of the selected identity
 - Switch identities (and signatures) using the dropdown in the composer
 
+**Signature** in the composer's bottom bar puts the signature into a message that has none: one written with the automatic signature turned off in Settings > Composing, or one where you deleted it (from the release after 1.22.2). It goes to the end of a new message, and above or below the quoted text of a reply as **Signature position** says. The button shows only while the message has no signature and gets none when it is sent.
+
 With several addresses, pick **Same as** another address in Settings > Composing > Signatures to give an address that address's signature (from the release after 1.21.3). Edit it on that address; every change reaches the addresses that use it.
 
 ## Templates
