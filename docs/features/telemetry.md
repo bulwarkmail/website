@@ -155,7 +155,7 @@ In the admin console under **System → Usage stats** you can:
 
 Either turn on **Send anonymous heartbeats** under System → Usage stats in the admin console and press Save, or set `BULWARK_TELEMETRY=on` in the environment. Setting the environment variable either way locks the choice and greys out the admin toggle.
 
-You're also asked once during setup: the setup wizard's Security step has a **Send anonymous usage stats to help improve Bulwark** switch (off by default), and the `setup.sh` installer asks the same question. Answering yes in `setup.sh` writes `BULWARK_TELEMETRY=on` to `.env.local`, which locks the admin switch until you remove the line.
+You're also asked once during setup: the setup wizard has a **Send anonymous usage stats to help improve Bulwark** box under **More settings** on its last step (off by default), and the `setup.sh` installer asks the same question. Answering yes in `setup.sh` writes `BULWARK_TELEMETRY=on` to `.env.local`, which locks the admin switch until you remove the line.
 
 ## How to turn it off again
 
