@@ -90,7 +90,7 @@ The relay accepts a JMAP push from your mail server and passes it on as a Fireba
 
 **Third party:** we hand pushes for the mobile app to **Google Firebase Cloud Messaging** (Android) or Apple's APNs (iOS), browser pushes to your browser vendor's push service, and UnifiedPush messages to the distributor you chose. Their privacy policies apply to that hop. We hand them the change type, the account label, the account id and the ids of changed messages, but nothing from the messages themselves. FCM messages are not end-to-end encrypted, so Google can read the account label. Web Push messages, and UnifiedPush messages when the app supplies keys, are encrypted for the receiving browser or app, so the push service in between can't read them.
 
-Source code for the relay is at [github.com/bulwarkmail/relay](https://github.com/bulwarkmail/relay). You can run your own relay for the webmail's browser notifications and for UnifiedPush: admins list it under Admin > User policy > Push relays, and the mobile app lets you enter its URL. Push to the published mobile app through Google or Apple only works through ours, because it needs the project's Firebase and Apple keys.
+Source code for the relay is at [github.com/bulwarkmail/relay](https://github.com/bulwarkmail/relay). You can run your own relay for the webmail's browser notifications and for UnifiedPush: admins list it under Admin > Features and settings > Push relays, and the mobile app lets you enter its URL. Push to the published mobile app through Google or Apple only works through ours, because it needs the project's Firebase and Apple keys.
 
 ## Self-hosted Bulwark instances (update check and telemetry)
 

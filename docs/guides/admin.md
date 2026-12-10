@@ -1,6 +1,6 @@
 ---
 title: Admin console
-description: Manage runtime configuration, sign-in, branding, the user policy, plugins and themes in the admin console.
+description: Manage runtime configuration, sign-in, branding, features and settings for users, plugins and themes in the admin console.
 order: 1
 edition: full
 editionNote: "The admin console is part of Bulwark (not Lite). Lite reads its settings from config.json and policy.json."
@@ -8,7 +8,7 @@ editionNote: "The admin console is part of Bulwark (not Lite). Lite reads its se
 
 # Admin console
 
-The admin console runs inside the same process as the user-facing app. It holds the server and sign-in settings, branding, the user policy, the Organisation pages, plugins, themes, the marketplace, updates, usage stats and the audit log. Each page has its own address under `/admin`.
+The admin console runs inside the same process as the user-facing app. It holds the server and sign-in settings, branding, the features and settings users get, the Organisation pages, plugins, themes, the marketplace, updates, usage stats and the audit log. Each page has its own address under `/admin`.
 
 API keys and app passwords are not here. Each user manages their own under **Settings > Security**; see [Account security](/docs/guides/account-security).
 
@@ -145,14 +145,14 @@ Order of precedence: **admin config > env var > legacy build-time fallback > bui
 
 List font files on this site that themes can use under **Branding > Fonts** (from the release after 1.22.2), or with [`THEME_FONTS`](/docs/getting-started/configuration/environment-reference#branding-fonts) as a JSON list of `{ family, src, weight?, style?, unicodeRange? }`. Each src is a path on this site ending in .woff2, .woff, .ttf or .otf. A theme names the family, for example in `--font-sans`. A variable font takes a weight range like `100 900`. Fonts apply to every domain.
 
-### User policy
+### Features and settings
 
 Which features users get, the push relays they may pick (from your list, rather than typed as a free URL), the default sidebar apps every user gets in addition to the ones they pin themselves, and the settings to lock, hide or preset. These are stored in `policy.json`, not `config.json`. The Organisation pages add per-domain and per-group settings; see [Organisation settings](/docs/guides/organisation).
 
-<img class="theme-light-only" src="/screenshots/light-admin-policy.webp" alt="The User policy page in the admin console, with some features switched off and settings locked to a value" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-admin-policy.webp" alt="The User policy page in the admin console, with some features switched off and settings locked to a value" width="5120" height="2880" />
+<img class="theme-light-only" src="/screenshots/light-admin-policy.webp" alt="The Features and settings page in the admin console, with some features switched off and settings locked to a value" width="5120" height="2880" />
+<img class="theme-dark-only" src="/screenshots/dark-admin-policy.webp" alt="The Features and settings page in the admin console, with some features switched off and settings locked to a value" width="5120" height="2880" />
 
-**Recipient directory**, on the same page (**Features and settings** in the sidebar), narrows the server accounts people see in the contacts directory, recipient suggestions, sharing, delegation, free/busy and plugins' directory lookups:
+**Recipient directory**, on the same page, narrows the server accounts people see in the contacts directory, recipient suggestions, sharing, delegation, free/busy and plugins' directory lookups:
 
 - **Own domains only:** shows only accounts in the domains of the signed-in account's addresses, aliases included. Accounts whose name isn't an address are left out.
 - **Hidden accounts:** account names (the part before the @), separated by commas, hidden in every domain, such as `noreply`.

@@ -34,7 +34,7 @@ export default function OrganisationsPage() {
           lead="Bulwark gives an IT department, a school, a public body or a hoster one browser client for everyone, signed in through their identity provider and set up the way the organisation decides."
           primary={{ label: "Plan a rollout", href: "/docs/guides/organisation/rollout" }}
           secondary={{ label: "Try the demo", href: "https://demo.bulwarkmail.org" }}
-          shot={{ name: "admin-policy", alt: "The User policy page of the admin console with several settings locked" }}
+          shot={{ name: "admin-policy", alt: "The Features and settings page of the admin console with several settings locked" }}
         />
 
         <TextSection

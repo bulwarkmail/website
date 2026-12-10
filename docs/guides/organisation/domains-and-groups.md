@@ -14,10 +14,10 @@ By default every user gets the same settings. To give some of them different one
 
 Then pick the entry in the **Applies to** bar at the top of any other Organisation page and change the settings there. A value the entry doesn't set comes from **Everyone**; the page shows it as "From Everyone: …". When the entry sets its own value, the page shows Everyone's value next to it, with **Use Everyone's value** to go back to it.
 
-The User policy page has the same **Applies to** choice for its locked settings and defaults, once an entry exists.
+The Features and settings page has the same **Applies to** choice for its locked settings and defaults, once an entry exists.
 
-<img class="theme-light-only" src="/screenshots/light-admin-policy.webp" alt="The User policy page in the admin console, with some features switched off and settings locked to a value" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-admin-policy.webp" alt="The User policy page in the admin console, with some features switched off and settings locked to a value" width="5120" height="2880" />
+<img class="theme-light-only" src="/screenshots/light-admin-policy.webp" alt="The Features and settings page in the admin console, with some features switched off and settings locked to a value" width="5120" height="2880" />
+<img class="theme-dark-only" src="/screenshots/dark-admin-policy.webp" alt="The Features and settings page in the admin console, with some features switched off and settings locked to a value" width="5120" height="2880" />
 
 ## When several apply
 
@@ -54,7 +54,7 @@ Locks from domain entries also hold when settings are saved to the server (setti
 
 ## The policy file
 
-Everything on the Organisation pages and the User policy page is stored in `policy.json` in `ADMIN_CONFIG_DIR`, except the No third-party traffic switch, which is in `config.json`. Export and import don't carry it.
+Everything on the Organisation pages and the Features and settings page is stored in `policy.json` in `ADMIN_CONFIG_DIR`, except the No third-party traffic switch, which is in `config.json`. Export and import don't carry it.
 
 - **Export policy.json** downloads the file as the server uses it.
 - **Import a file** shows what the file would change (entries, organisation settings, locked settings, features, defaults) and replaces the policy only when you confirm. The file goes through the same checks as a `policy.json` read from disk: anything invalid is dropped.

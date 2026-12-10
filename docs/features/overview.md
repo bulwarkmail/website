@@ -179,7 +179,7 @@ Related pages: [Multiple accounts](/docs/guides/multi-account), [Stalwart setup]
 
 Related pages: [Organisation settings](/docs/guides/organisation), [Roll Bulwark out to an organisation](/docs/guides/organisation/rollout). Admins set or limit these in the admin console; Bulwark Lite reads the same settings from a `policy.json` written by hand.
 
-- **Locks and defaults**: switch features off, lock settings at a value or preset them; users see "Set by your organisation" next to a locked setting ([user policy](/docs/guides/admin#user-policy))
+- **Locks and defaults**: switch features off, lock settings at a value or preset them; users see "Set by your organisation" next to a locked setting ([features and settings](/docs/guides/admin#features-and-settings))
 - **Per domain or group**: different settings for some mail domains or Stalwart groups, with a view of the policy one address gets ([domains and groups](/docs/guides/organisation/domains-and-groups))
 - **Organisation signature**: filled in with each user's details, per domain or group, optionally locked ([signatures](/docs/guides/organisation/signatures))
 - **Disclaimer**: a legal footer added to every message when it is sent ([signatures](/docs/guides/organisation/signatures))
@@ -203,7 +203,7 @@ Related pages: [Organisation settings](/docs/guides/organisation), [Roll Bulwark
 Related pages: [Admin console](/docs/guides/admin), [Configuration](/docs/getting-started/configuration). None of this is in Lite.
 
 - **Setup wizard**: on a fresh install without `JMAP_SERVER_URL`, asks for the setup token from the server log, then for the mail server, the sign-in method and the admin password; the session secret, settings sync, usage stats, logging and branding wait under More settings on the last step. It writes to the admin config directory, not `.env.local`
-- **Admin console**: at `/admin`, one page per area: server, authentication, branding, user policy, organisation, plugins, themes, marketplace, updates, usage stats and the audit log. Each entry in the sidebar shows its state, and `/admin` opens the page that needs attention
+- **Admin console**: at `/admin`, one page per area: server, authentication, branding, features and settings, organisation, plugins, themes, marketplace, updates, usage stats and the audit log. Each entry in the sidebar shows its state, and `/admin` opens the page that needs attention
 - **Admin sign-in**: Stalwart administrators sign in without a separate admin password
 - **Unified mailbox switches**: All mail, Unread and Starred each on or off for everyone, and the cross-account mode on its own switch (off by default, turned on at upgrade for installs that already used it); a view that is allowed still follows the user's own toggle
 - **Config and state apart**: `ADMIN_CONFIG_DIR` holds what the operator writes and can be mounted read-only after setup; `ADMIN_STATE_DIR` holds the audit log and login times

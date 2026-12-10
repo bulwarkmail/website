@@ -46,7 +46,7 @@ Every outside host Bulwark knows about, and what happens to it:
 | --- | --- | --- | --- |
 | `telemetry.bulwarkmail.org` | Anonymous daily heartbeat, sent only after an admin turned telemetry on, and error counts within a minute if an admin chose that too (server) | Off by default; `BULWARK_TELEMETRY=off` or **Admin > System > Usage stats** | Never sent, whatever the telemetry setting says. The error counts that can ride on it (next release) are off too |
 | `version.telemetry.bulwarkmail.org` | Hourly check for a newer release, shown to admins (server) | `BULWARK_UPDATE_CHECK=off` | Not checked; checks resume when you turn the switch off again |
-| `notifications.relay.bulwarkmail.org` | Built-in Web Push relay that wakes the browser for new mail (browser) | Your own relays under **User policy > Push relays**, choice locked | Not offered; push needs a relay you run |
+| `notifications.relay.bulwarkmail.org` | Built-in Web Push relay that wakes the browser for new mail (browser) | Your own relays under **Features and settings > Push relays**, choice locked | Not offered; push needs a relay you run |
 | `extensions.bulwarkmail.org` | Marketplace, installs and update checks in the admin console (server) | `EXTENSION_DIRECTORY_URL` pointing at your own directory | Off, unless `EXTENSION_DIRECTORY_URL` points at another host |
 | `connector.bulwarkmail.org` | Links in the docs and the directory that open your instance; the connector asks your server what it can open | `CONNECTOR_ENABLED=false` | The capabilities endpoint answers 404 |
 | `icons.duckduckgo.com` | Sender logos next to messages, fetched by your server | Users can turn sender icons off in **Settings > Message list** | Avatars show initials; `/api/favicon` answers 403 |
@@ -71,7 +71,7 @@ Everything you configured yourself stays reachable. **Admin > Organisation > Sec
 
 - JMAP servers (`JMAP_SERVER_URL`, `JMAP_SERVERS`)
 - the OAuth issuer and its logout URL (`OAUTH_ISSUER_URL`, per-server `oauth.issuerUrl`)
-- push relays you added under **User policy > Push relays**, and the relay the image was built with (`NEXT_PUBLIC_PUSH_RELAY_URL` at build time; a different value set only at runtime is flagged, because browsers keep using the built-in one)
+- push relays you added under **Features and settings > Push relays**, and the relay the image was built with (`NEXT_PUBLIC_PUSH_RELAY_URL` at build time; a different value set only at runtime is flagged, because browsers keep using the built-in one)
 - a self-hosted extension directory (`EXTENSION_DIRECTORY_URL`)
 - default sidebar apps
 - the WOPI document editor (`WOPI_CLIENT_URL`)
@@ -91,7 +91,7 @@ The same page lists the built-in hosts above, so you can compare.
 
 Links users click, in mail or anywhere else, open in a new tab as usual.
 
-**Remote images in mail don't load at all with the switch on.** They are the usual way senders track who opened a message. Instead of the button to load them, the message says that your organisation blocks content from other servers, and there is no option to always load them from a sender. **External content** in **Settings > Reading** shows as blocked and "Set by your organisation". The page's security policy refuses those images as well. Images attached to the message still show. **Remote pictures through this server** in the user policy fetches nothing while the switch is on.
+**Remote images in mail don't load at all with the switch on.** They are the usual way senders track who opened a message. Instead of the button to load them, the message says that your organisation blocks content from other servers, and there is no option to always load them from a sender. **External content** in **Settings > Reading** shows as blocked and "Set by your organisation". The page's security policy refuses those images as well. Images attached to the message still show. **Remote pictures through this server** on the Features and settings page fetches nothing while the switch is on.
 
 Fonts are part of the Bulwark image: they are downloaded when the image is built, never when it runs.
 
