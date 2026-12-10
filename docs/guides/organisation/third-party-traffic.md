@@ -17,7 +17,7 @@ Set the environment variable and restart Bulwark:
 NO_THIRD_PARTY_TRAFFIC=true
 ```
 
-Or turn on **No third-party traffic** on **Admin > Organisation > Security**. The server stops at once; browsers follow the next time Bulwark loads in them.
+Or turn on **No third-party traffic** on **Admin > Users > Security**. The server stops at once; browsers follow the next time Bulwark loads in them.
 
 <img class="theme-light-only" src="/screenshots/light-admin-third-party.webp" alt="Organisation, Security in the admin console: No third-party traffic turned on, with the list of hosts that stay reachable" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-admin-third-party.webp" alt="Organisation, Security in the admin console: No third-party traffic turned on, with the list of hosts that stay reachable" width="5120" height="2880" />
@@ -67,7 +67,7 @@ Avatar plugins such as Gravatar or Libravatar don't declare network access: they
 
 ## What still works
 
-Everything you configured yourself stays reachable. **Admin > Organisation > Security** lists it under **Still reachable**, and the page's security policy allows exactly these hosts:
+Everything you configured yourself stays reachable. **Admin > Users > Security** lists it under **Still reachable**, and the page's security policy allows exactly these hosts:
 
 - JMAP servers (`JMAP_SERVER_URL`, `JMAP_SERVERS`)
 - the OAuth issuer and its logout URL (`OAUTH_ISSUER_URL`, per-server `oauth.issuerUrl`)

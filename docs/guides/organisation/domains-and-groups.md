@@ -7,7 +7,7 @@ edition: both
 
 # Domains and groups
 
-By default every user gets the same settings. To give some of them different ones, for a customer on a shared instance, a department, or a team, add an entry on **Admin > Organisation > Domains and groups**:
+By default every user gets the same settings. To give some of them different ones, for a customer on a shared instance, a department, or a team, add an entry on **Admin > Users > Domains and groups**:
 
 - **Domains** match users by the domain of the address they sign in with. `example.com` matches `anna@example.com`; `*.example.com` matches `anna@eu.example.com` but not `anna@example.com`.
 - **Groups** match the members of a Stalwart group, by the group's address (`sales@example.com`). A user counts as a member when the group's mailbox is in their session, which is the case for every group Stalwart lets them use. Groups without a mailbox are invisible to Bulwark.

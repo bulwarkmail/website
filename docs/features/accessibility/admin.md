@@ -42,7 +42,7 @@ A `policy.json` that locks one of them anyway is not rejected: the lock works as
 
 A lock set before Bulwark 1.19.0, or one in `policy.json` without a value, shows "No value: each user keeps the value they had" and a button to lock it to the value shown.
 
-To give some users different values, add an entry for their domain or group on **Admin > Organisation > Domains and groups** and pick it in **Applies to** at the top of either section. See [Domains and groups](/docs/guides/organisation/domains-and-groups).
+To give some users different values, add an entry for their domain or group on **Admin > Users > Domains and groups** and pick it in **Applies to** at the top of either section. See [Domains and groups](/docs/guides/organisation/domains-and-groups).
 
 ## In policy.json
 

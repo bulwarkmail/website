@@ -7,7 +7,7 @@ edition: both
 
 # External mail
 
-On **Admin > Organisation > Security**, the **External mail** section has two switches. Both are off until you turn them on.
+On **Admin > Users > Security**, the **External mail** section has two switches. Both are off until you turn them on.
 
 - **Label external senders** puts an **External** chip next to the sender of mail from outside the organisation, in the reader and in conversations. Hovering it, or tapping it on a phone, shows the sender's domain.
 - **Confirm external recipients** asks before a message goes to someone outside the organisation. The dialog lists those recipients and offers **Send anyway** or **Back**. It works for the composer, for quick replies and for meeting invitations.

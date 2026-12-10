@@ -65,7 +65,7 @@ The plugin can use `api.languagetool.org` instead, if you turn on **Use the publ
 
 ## Decide who gets it
 
-**Admin > Organisation > Proofreading** sets proofreading for everyone, or for one domain or group (pick it in the scope bar):
+**Admin > Users > Proofreading** sets proofreading for everyone, or for one domain or group (pick it in the scope bar):
 
 | Choice | What users get |
 | --- | --- |

@@ -13,7 +13,7 @@ Classification labels mark how a message should be handled, such as Public, Inte
 
 ## Set it up
 
-1. Open **Admin > Organisation > Classification**.
+1. Open **Admin > Users > Classification**.
 2. Pick who it is for in the **Applies to** bar. Everyone is the usual start.
 3. Under **Start from a preset**, pick one:
    - **Generic**: Public, Internal, Confidential and Strictly confidential, with Internal as the default. Confidential and Strictly confidential set Sensitivity and a subject prefix.

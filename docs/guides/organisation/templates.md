@@ -9,7 +9,7 @@ edition: both
 
 Users pick templates in the composer under **Templates > Insert template**, or with the `t` key. They see up to three kinds:
 
-- **Organisation**: the library you set on **Admin > Organisation > Templates**. Users can use and copy these templates, not change them.
+- **Organisation**: the library you set on **Admin > Users > Templates**. Users can use and copy these templates, not change them.
 - **Team templates**: the templates of each shared mailbox the user is a member of, under the group's address. Any member can add, change and delete them.
 - **My templates**: the user's own.
 
@@ -20,7 +20,7 @@ Team templates and keeping users' own templates in their account need Stalwart 1
 
 ## Set up the library
 
-1. Open **Admin > Organisation > Templates**.
+1. Open **Admin > Users > Templates**.
 2. Under **Organisation library**, click **Add template** and give it a name, a subject and the text. Tick **The text is HTML** for an HTML template. The preview shows what users get.
 3. Click **Save**. Users get the library the next time Bulwark loads.
 

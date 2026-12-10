@@ -13,7 +13,7 @@ A team mailbox is a Stalwart group with its own mailbox. Members see it in Bulwa
 
 ## Turn it on
 
-1. In **Admin > Organisation > Team mailboxes**, turn on **Notes and assignment in team mailboxes**.
+1. In **Admin > Users > Team mailboxes**, turn on **Notes and assignment in team mailboxes**.
 2. Click **Save**. Users get it within 15 minutes.
 
 That is all. There is nothing to set up in Stalwart, no folder to create and nothing for users to set up.

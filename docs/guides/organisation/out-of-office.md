@@ -11,7 +11,7 @@ edition: both
 
 Give users reply texts to start from, so out-of-office replies say the same things across the company: who to write to instead, when the person is back, the company name.
 
-1. Open **Admin > Organisation > Templates**.
+1. Open **Admin > Users > Templates**.
 2. Pick **Everyone**, or a domain or group, in the **Applies to** bar.
 3. Under **Out-of-office replies**, click **Add reply**, give it a name and, if you like, a category or language ("Holiday", "Parental leave", "Deutsch").
 4. Write the subject and the text with placeholders. **Also an HTML version** adds a formatted one.
@@ -78,7 +78,7 @@ When a user sets an out-of-office reply with a start and an end in **Settings > 
 
 By default users choose. To decide for them:
 
-1. Open **Admin > Organisation > Calendars**.
+1. Open **Admin > Users > Calendars**.
 2. Pick **Everyone**, or a domain or group, in the **Applies to** bar.
 3. Under **Out-of-office**, set **Out-of-office blocks the calendar** to **Always block the calendar** or **Never block the calendar**.
 4. Click **Save**.

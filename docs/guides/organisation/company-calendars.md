@@ -11,7 +11,7 @@ A company calendar is an ICS feed you list once. Every user it applies to sees i
 
 ## Set it up
 
-1. Open **Admin > Organisation > Calendars**.
+1. Open **Admin > Users > Calendars**.
 2. In the **Applies to** bar, pick **Everyone**, or a domain or group to give only those users the calendar.
 3. Under **Company calendars**, click **Add calendar** and enter a name, the ICS address and a colour. `webcal://` addresses are saved as `https://`.
 4. Set **Refresh every** if the feed changes rarely. The shortest interval is 60 minutes.

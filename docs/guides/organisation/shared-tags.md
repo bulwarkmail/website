@@ -32,7 +32,7 @@ If the server doesn't take a change, Bulwark says so, keeps the change and sends
 
 Members change shared tags when Stalwart lets them change the metadata of the group's Inbox. That is the case for every member of a Stalwart group unless you restricted the group's rights. A member without that right sees the tags and can use them, but can't change them.
 
-To keep the list fixed, lock **Shared tags** on **Admin > Organisation > Sharing**. Users can still tag messages with the shared tags, but can't add, rename or delete them, and see **Set by your organisation** in Settings. For example, lock it for Everyone and leave it unlocked for a "Team leads" group entry, so only the leads look after the list. See [domains and groups](/docs/guides/organisation/domains-and-groups) for entries.
+To keep the list fixed, lock **Shared tags** on **Admin > Users > Sharing**. Users can still tag messages with the shared tags, but can't add, rename or delete them, and see **Set by your organisation** in Settings. For example, lock it for Everyone and leave it unlocked for a "Team leads" group entry, so only the leads look after the list. See [domains and groups](/docs/guides/organisation/domains-and-groups) for entries.
 
 <img class="theme-light-only" src="/screenshots/light-admin-shared-tags.webp" alt="The Sharing page in the admin console, with the Shared tags list locked" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-admin-shared-tags.webp" alt="The Sharing page in the admin console, with the Shared tags list locked" width="5120" height="2880" />

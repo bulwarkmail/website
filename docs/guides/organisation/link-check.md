@@ -86,7 +86,7 @@ Like every list, Safe Browsing misses some dangerous sites and can be wrong abou
 With [No third-party traffic](/docs/guides/organisation/third-party-traffic) on, the plugin keeps running:
 
 - The trusted-domain warning works as before.
-- The company service still answers, because you typed its address yourself. **Admin > Organisation > Security** lists it under **Still reachable** as "Plugin External Link Warning". An address a plugin brings as its own default doesn't count: only one you typed on the plugin's admin page, and the plugin can't change it itself.
+- The company service still answers, because you typed its address yourself. **Admin > Users > Security** lists it under **Still reachable** as "Plugin External Link Warning". An address a plugin brings as its own default doesn't count: only one you typed on the plugin's admin page, and the plugin can't change it itself.
 - Google Safe Browsing is off. That doesn't count as a failed check, so fail closed doesn't block every link because of it. The Security page says that `safebrowsing.googleapis.com` stays off.
 
 ## The policy file

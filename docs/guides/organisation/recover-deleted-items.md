@@ -35,7 +35,7 @@ Users don't need any extra rights. Stalwart's default roles let users and groups
 
 ## Limit how far back users see
 
-By default the page lists everything Stalwart still keeps. To show less, open **Admin > Organisation > Sharing**, pick **Everyone** or a domain or group in the **Applies to** bar, and set **Show deleted mail of the last** to a number of days. Leave it empty for everything.
+By default the page lists everything Stalwart still keeps. To show less, open **Admin > Users > Sharing**, pick **Everyone** or a domain or group in the **Applies to** bar, and set **Show deleted mail of the last** to a number of days. Leave it empty for everything.
 
 This only filters the list. How long mail is kept is Stalwart's `archiveDeletedItemsFor`; Bulwark can't make it longer.
 

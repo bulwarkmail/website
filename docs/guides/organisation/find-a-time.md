@@ -25,7 +25,7 @@ Attendees outside the organisation can't be checked at all and are listed as "ou
 
 ### Share every user's free/busy with a group
 
-1. Open **Admin > Organisation > Calendars**.
+1. Open **Admin > Users > Calendars**.
 2. Under **Free/busy sharing**, enter a group everyone is in, for example `staff@example.com`, in **Share free/busy with**.
 3. Click **Save**.
 

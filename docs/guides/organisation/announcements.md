@@ -7,7 +7,7 @@ edition: both
 
 # Announcements and retention notice
 
-Both live on **Admin > Organisation > Notices**.
+Both live on **Admin > Users > Notices**.
 
 ## Announcement
 
@@ -15,7 +15,7 @@ An announcement is one message across the top of mail, calendar, contacts, files
 
 To write one:
 
-1. Open **Admin > Organisation > Notices**.
+1. Open **Admin > Users > Notices**.
 2. Pick **Everyone**, or a domain or group, in the **Applies to** bar.
 3. Click **Write an announcement** and type the text. Web addresses in it become links.
 4. Pick a **Severity**: Information (grey), Warning (amber) or Critical (red).
@@ -48,7 +48,7 @@ Mail servers delete mail from Trash and Junk after a while. Bulwark can show one
 
 To turn it on:
 
-1. Open **Admin > Organisation > Notices**.
+1. Open **Admin > Users > Notices**.
 2. Under **Trash and Junk**, set **Trash keeps mail for** and **Junk keeps mail for** to the number of days.
 3. Click **Save**.
 
