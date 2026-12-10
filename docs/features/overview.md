@@ -126,7 +126,7 @@ Related pages: [Customization](/docs/guides/customization), [Keyboard shortcuts]
 
 - **Layouts**: split three-pane, focused list, or reading pane at the bottom, with resizable columns; for desktop, tablet and phone
 - **Dark mode**: email colours are remapped by luminance, so dark-on-white mail stays readable
-- **Themes**: Flat fields, Qui, Nord, Catppuccin, Solarized, Roundcube Elastic and Aurora Glass, each previewed as a small mailbox in its own colours
+- **Themes**: Flat fields, Qui, Nord, Catppuccin, Solarized, Roundcube Elastic, Aurora Glass and Onyx, each previewed as a small mailbox in its own colours
 - **Keyboard**: full keyboard navigation
 - **Drag and drop**: to file mail and assign tags
 - **Guided tour**: for first-time users

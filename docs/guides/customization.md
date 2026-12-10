@@ -74,7 +74,7 @@ Three modes: light, dark, and system, which follows the OS preference. The choic
 <img class="theme-light-only" src="/screenshots/light-themes.webp" alt="Theme picker, each card a mini mailbox drawn in that theme's colors" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-themes.webp" alt="Theme picker, each card a mini mailbox drawn in that theme's colors" width="5120" height="2880" />
 
-Seven color themes ship with Bulwark alongside the default, among them Aurora Glass and Roundcube Elastic. In Appearance settings each one renders as a card: a miniature mailbox drawn in that theme's own colors, with light and dark variant chips, so you see both modes before you commit. Clicking the theme that's already active does nothing. Admins can add more themes as ZIP bundles in the admin console or from the marketplace, set the default and force one theme on for everybody.
+Eight color themes ship with Bulwark alongside the default, among them Aurora Glass, Roundcube Elastic and Onyx, a neutral black and graphite theme without a brand color. In Appearance settings each one renders as a card: a miniature mailbox drawn in that theme's own colors, with light and dark variant chips, so you see both modes before you commit. Clicking the theme that's already active does nothing. Admins can add more themes as ZIP bundles in the admin console or from the marketplace, set the default and force one theme on for everybody.
 
 ## App name
 
