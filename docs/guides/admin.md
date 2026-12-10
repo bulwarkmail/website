@@ -65,6 +65,40 @@ What a Stalwart administrator account is worth here is configurable, under **Aut
 
 **Additional admin accounts**, under **Authentication > Admin access**, lists mail accounts that get the same access as Stalwart admin accounts without an admin role in Stalwart, and follow the setting above. Each entry is tied to one configured mail server. The account has to match the name the mail server reports for the signed-in user; upper and lower case of ASCII letters count as the same. The list can only be set in the admin console, not in the environment. Removing an entry doesn't end an admin session that is already open.
 
+### Signing in with SSO
+
+When OAuth sign-in is on and the setting above is `auto`, the admin sign-in page at `/admin/login` has a **Sign in with SSO** button. It signs you in to the webmail through your identity provider and brings you back to the admin page you asked for. The console then opens for that account if it is a Stalwart admin, one of the additional admin accounts or a member of an admin group. An account that is none of these lands back on the sign-in page, which says so.
+
+The admin session is tied to that webmail sign-in: signing the account out of the webmail ends it.
+
+### Admin groups
+
+**Admin groups**, under **Authentication > Admin access**, lists groups at your identity provider whose members get the same access as Stalwart admin accounts. Admins are then kept where you keep your users: someone you take out of the group loses the console at their next sign-in to it, an hour later at most with the default session lifetime.
+
+- Membership is read from the provider's userinfo endpoint, asked with the token of the user's own webmail sign-in. It applies to accounts that sign in with SSO; a password sign-in has no provider token to ask with.
+- The provider has to put the groups into its userinfo answer. Most need a scope for that, often `groups`: add it under **Extra scopes** (`OAUTH_EXTRA_SCOPES`), then sign in again.
+- Enter each group as the provider reports it. Names are compared as written, so `Admins` and `admins` are two groups, and Keycloak's full group paths start with a slash (`/mail-admins`).
+- The claim is `groups` unless you set **Group claim** (`ADMIN_GROUPS_CLAIM`). A dot reaches into a nested claim, such as `realm_access.roles` for Keycloak's realm roles.
+- Groups count for the configured mail server (`JMAP_SERVER_URL`) and for listed servers marked with admin access, the same servers whose Stalwart admins count.
+- Under the list, the console shows which groups your provider reports for the account you are signed in to the webmail with. Check there that the claim arrives before you rely on it.
+
+Stalwart's own sign-in reports no groups, so admin groups need an outside identity provider such as authentik, Keycloak, Authelia or Pocket ID. With Stalwart as the provider, use the additional admin accounts. Providers set up to sign their userinfo answers (a JWT instead of JSON) are not supported.
+
+In the environment the list is `ADMIN_GROUPS`, a JSON list: `ADMIN_GROUPS=["mail-admins"]`.
+
+### Turning the admin password off
+
+The admin password is shared, so a session it opens names no one. Once your admins sign in with their mail accounts, turn **Admin password sign-in** off under **Authentication > Admin access** (`ADMIN_PASSWORD_LOGIN=false`). The password then opens nothing, the sign-in page drops its field, and the sessions the password opened end at once.
+
+The console only lets you do this when mail accounts can open it:
+
+- **Stalwart admin accounts** is set to Automatic, and custom JMAP endpoints are off.
+- You are signed in to the console with your mail account, not with the password. That shows the other way in works before this one closes.
+
+While the password is off, those two settings can't be changed back either.
+
+If you lock yourself out, for example because the last admin account left, set `ADMIN_PASSWORD_LOGIN=true` in the environment and restart. For this one setting the environment wins over the console, so the password works again.
+
 Admin sessions are protected with:
 
 - Strict session secret length validation
@@ -176,7 +210,9 @@ See [Plugins](/docs/guides/plugins) for the full architecture.
 
 ### Audit log
 
-Every admin action (sign-in, config and policy changes, plugin and theme changes) is recorded. **Audit log** shows the time, the action, its details (old and new values for config changes) and the client IP (after `TRUSTED_PROXY_DEPTH` resolution).
+Every admin action (sign-in, config and policy changes, plugin and theme changes) is recorded. **Audit log** shows the time, the action, the admin, its details (old and new values for config changes) and the client IP (after `TRUSTED_PROXY_DEPTH` resolution).
+
+The admin is the mail account that opened the session, as its mail server names it. A session opened with the shared admin password shows as "Admin password", since it names no one; [turn the password off](#turning-the-admin-password-off) to have a name on every entry. Entries written in no admin session, such as a refused sign-in, have none.
 
 <img class="theme-light-only" src="/screenshots/light-admin-audit-log.webp" alt="The Audit log in the admin console, listing admin actions with their time, details and client IP" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-admin-audit-log.webp" alt="The Audit log in the admin console, listing admin actions with their time, details and client IP" width="5120" height="2880" />
@@ -221,7 +257,11 @@ Account security, API keys and app passwords are user settings, not part of the 
 
 ### "Admin login fails with correct password"
 
-Check that `SESSION_SECRET` hasn't changed since you last signed in (which would invalidate stored sessions) and that the admin data directory is on a writable filesystem.
+Check that `SESSION_SECRET` hasn't changed since you last signed in (which would invalidate stored sessions) and that the admin data directory is on a writable filesystem. If the answer is "Signing in with the admin password is turned off", see [Turning the admin password off](#turning-the-admin-password-off).
+
+### "The account you signed in with has no access to the admin dashboard"
+
+The account signed in to the webmail, but it is not a Stalwart admin, not among the additional admin accounts and in no admin group. For a group, open **Authentication > Admin access** as an admin while that account is signed in to the webmail in the same browser: the line under the group list shows what the provider reports for it. No groups there usually means the scope that carries the claim is missing from **Extra scopes**.
 
 ## Next step
 

@@ -353,6 +353,28 @@ Stalwart's own scopes (`urn:stalwart:oauth:scope:security`, `urn:stalwart:oauth:
 - **Dependency:** `password` and `off` need an admin password to exist, from the wizard or `ADMIN_PASSWORD`.
 - **When to set it:** for env-driven deployments. Also editable in the admin console under Authentication, and a value saved there wins.
 
+### `ADMIN_GROUPS`
+
+- **Purpose:** groups at your identity provider whose members get what a Stalwart admin account gets under `STALWART_ADMIN_ACCESS`. See [Admin groups](/docs/guides/admin#admin-groups).
+- **Allowed values:** a JSON list of group names as the provider reports them, for example `["mail-admins"]`.
+- **Default:** empty.
+- **Dependency:** OAuth sign-in through an identity provider whose userinfo answer lists the user's groups. Add the scope that carries the claim (often `groups`) to `OAUTH_EXTRA_SCOPES`.
+- **When to set it:** for env-driven deployments. Also editable in the admin console under Authentication, and a value saved there wins.
+
+### `ADMIN_GROUPS_CLAIM`
+
+- **Purpose:** the userinfo claim that lists a user's groups.
+- **Default:** `groups`
+- **Allowed values:** a claim name. A dot reaches into a nested claim, such as `realm_access.roles`.
+
+### `ADMIN_PASSWORD_LOGIN`
+
+- **Purpose:** whether the shared admin password still opens the admin console. See [Turning the admin password off](/docs/guides/admin#turning-the-admin-password-off).
+- **Allowed values:** `true`, `false`.
+- **Default:** `true`
+- **Behavior:** with `false`, only mail accounts open the console: Stalwart admins, the additional admin accounts and the admin groups. Set this way, nothing checks that such an account exists, so prefer the switch in the admin console, which does. `true` here wins over the console's setting, which makes it the way back in after a lockout.
+- **Dependency:** `false` needs `STALWART_ADMIN_ACCESS=auto` and `ALLOW_CUSTOM_JMAP_ENDPOINT` off, or nothing can sign in.
+
 ### `SEARCH_ENGINE_INDEXING`
 
 - **Purpose:** allow search engines to index the app.

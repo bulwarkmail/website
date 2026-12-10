@@ -58,6 +58,9 @@ JMAP_SERVER_URL=https://mail.example.com
 | `STALWART_FEATURES`           | No              | `true`                                    | Enables the Stalwart-only parts: the account Security tab (password, two-factor, app passwords, API keys) and deleted-mail recovery |
 | `STALWART_JMAP_PASSTHROUGH_ENABLED` | No        | `true`                                    | Server-side switch for the credential-bearing Stalwart JMAP passthrough, independent of the UI flag above |
 | `STALWART_ADMIN_ACCESS`       | No              | `auto`                                    | What a Stalwart admin account grants in the admin console: `auto`, `password`, or `off`  |
+| `ADMIN_GROUPS`                | No              | empty                                     | Identity provider groups whose members get the same access, as a JSON list of names      |
+| `ADMIN_GROUPS_CLAIM`          | No              | `groups`                                  | The userinfo claim that lists a user's groups                                              |
+| `ADMIN_PASSWORD_LOGIN`        | No              | `true`                                    | Whether the shared admin password still opens the admin console                            |
 | `OAUTH_ENABLED`               | No              | `false`                                   | Enables OAuth2 / OpenID Connect login                                                      |
 | `OAUTH_ONLY`                  | No              | `false`                                   | Hides the username/password login form and requires OAuth                                  |
 | `OAUTH_CLIENT_ID`             | OAuth only      | -                                         | OAuth client ID                                                                            |
