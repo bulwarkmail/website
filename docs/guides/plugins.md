@@ -101,7 +101,7 @@ From 1.20 the side panel that sits next to the open message (`email-detail-sideb
 
 The composer's buttons, Options menu and Send menu are actions, so plugin entries look like the app's own. Options entries can be check items, and a composer button can have a keyboard shortcut that works while the composer has focus. When the composer is too narrow for its buttons, plugin buttons move into the Options menu.
 
-From the release after 1.22.1, `composer-format-actions` adds icon buttons to the composer's formatting toolbar, after its own buttons and drawn like them. While the toolbar is folded away (a reply docked under a message, a phone, Mountain View's compose window) they sit next to the Formatting button instead. A press keeps the selection in the text, and the click's `composerId` lets `api.composer.replaceSelection` insert at the caret. Not shown in plain-text mode, and action shortcuts aren't bound here.
+From the release after 1.22.1, `composer-format-actions` adds icon buttons to the composer's formatting toolbar, after its own buttons and drawn like them. The toolbar is folded away until the user opens it with **Formatting**, and Mountain View's compose window never shows it; while it is folded, they sit next to the Formatting button instead. A press keeps the selection in the text, and the click's `composerId` lets `api.composer.replaceSelection` insert at the caret. Not shown in plain-text mode, and action shortcuts aren't bound here.
 
 The plugin reference lists the props and click context each surface passes, with screenshots of every one.
 
@@ -158,7 +158,7 @@ Beyond hooks, a plugin calls into the host through `api`, which `activate` recei
 
 ### Text checkers
 
-From 1.20 a plugin with `compose:check` can check what users write, as they write it: spelling, grammar, style. Bulwark sends it the text and draws its answers as underlines, with a popup of suggestions, a list in the composer's toolbar, keyboard access and plain-text mode handled by the host. The [LanguageTool plugin](/docs/guides/organisation/proofreading) is built on it.
+From 1.20 a plugin with `compose:check` can check what users write, as they write it: spelling, grammar, style. Bulwark sends it the text and draws its answers as underlines, with a popup of suggestions, a list in the row under the composer's subject, keyboard access and plain-text mode handled by the host. The [LanguageTool plugin](/docs/guides/organisation/proofreading) is built on it.
 
 Register a checker once, from `activate`, in the background frame:
 

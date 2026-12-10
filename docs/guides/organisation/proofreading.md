@@ -92,7 +92,7 @@ Even then, nothing is sent while a message is set to be signed or encrypted.
 
 ## Users
 
-Users find proofreading under **Settings > Composing > Proofreading**, and in the composer's toolbar: the control there shows how many issues there are, opens a list of them, and has a switch for the message they are writing. See [Composing emails](/docs/features/email/composing#proofreading).
+Users find proofreading under **Settings > Composing > Proofreading**, and in the row under the composer's subject: the control there shows how many issues there are, opens a list of them, and has a switch for the message they are writing. See [Composing emails](/docs/features/email/composing#proofreading).
 
 LanguageTool's personal dictionary lives in the user's browser, per account: a word added on the laptop isn't known on the phone.
 

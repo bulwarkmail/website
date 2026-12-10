@@ -17,7 +17,11 @@ The composer is a Tiptap rich-text editor. It has a plain-text mode for people w
 <img class="theme-light-only" src="/screenshots/light-composer-mention.webp" alt="An @mention in the editor: the chip and the card with the person's details" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-composer-mention.webp" alt="An @mention in the editor: the chip and the card with the person's details" width="5120" height="2880" />
 
-The formatting toolbar stays pinned to the top of the editor while a long message scrolls, and the address and subject fields stay above it. The editor has:
+**Send** and **Discard** sit in the composer's title row. Under **Subject**, one row holds **Attach**, **Templates**, **Options**, **Tags** and buttons from plugins, with **Formatting** at its end. A reply in the reading pane has no title row, so that row ends with **Discard** and **Send** there.
+
+The formatting toolbar is folded away. When you select text with the mouse, a small bar over it offers bold, italic, underline, the two kinds of list and a link. **Formatting** opens the full toolbar above the text, and it stays open on that device until you close it again. From the keyboard, `Alt+F10` opens the toolbar and moves into it, and `Ctrl+B`, `Ctrl+I`, `Ctrl+U` and `Ctrl+K` work without it. A phone shows no bar over the selection, since the system's own menu is there; **Formatting** opens the toolbar.
+
+While a long message scrolls, the open toolbar stays pinned to the top of the editor, with the address and subject fields above it. The toolbar has:
 
 - **Bold**, _italic_, ~~strikethrough~~, and underline
 - A font-size picker and text and background colors
@@ -42,11 +46,11 @@ On a reply, Bulwark can pick the identity matching the address the original was 
 
 ### Reply-to addresses
 
-Give an identity a Reply-To address in Settings > Account > Email addresses, and replies to mail sent from it go to that address.
+Give an address a **Reply-to address** in Settings > Account > Addresses and signatures, and replies to mail sent from it go to that address.
 
 ### Addresses for replies only
 
-From the release after 1.21.3, turn off **Offer for new mail** in Settings > Account > Email addresses on an address you only want to answer from, such as a group address. It no longer appears in From for new messages, but replies to mail sent to it still go out from it. The default address is always offered.
+From the release after 1.21.3, turn off **Use for new mail** in Settings > Account > Addresses and signatures on an address you only want to answer from, such as a group address. It no longer appears in From for new messages, but replies to mail sent to it still go out from it. The default address is always offered.
 
 ### From-header override and catch-all auto-reply
 
@@ -67,7 +71,7 @@ Turn on "Plain text only" in Settings > Composing to always write plain text, or
 
 ## Replying
 
-On desktop, a reply or forward opens under its message, which stays readable above it. Turn off **Replies under the message** in Settings > Composing > Replying to have it take the whole reading pane instead, like a new message. A reply that is already open stays where it is when you change the setting. The setting doesn't apply on phones, and Mountain View doesn't show it. Your organisation can set it for everyone, or lock it.
+On desktop, a reply or forward opens in the reading pane under its message, which folds to one line above it with the sender, its first words and the time. Click that line to read the message again; the reply folds to a **Back to your reply** bar at the foot and keeps its text. Sending or discarding the reply brings the message back as it was. Turn off **Replies under the message** in Settings > Composing > Replying to have it take the whole reading pane instead, like a new message. A reply that is already open stays where it is when you change the setting. The setting doesn't apply on phones, and Mountain View doesn't show it. Your organisation can set it for everyone, or lock it.
 
 **Archive after replying** in Settings > Composing archives a message in your Inbox once your reply to it, or your forward of it, is sent (from the release after 1.21.3, off by default). Nothing is archived if you undo the send, and a reply that waits in the offline outbox leaves the original in the Inbox. Replies from other folders leave the original where it is. The setting is hidden when the admin turns off Archive.
 
@@ -84,7 +88,7 @@ To send a message again with changes, open it in Sent and choose Edit as new fro
 ## Attachments
 
 - Drag and drop files onto the compose window
-- Click the attachment button to browse
+- Click **Attach** under the subject to pick files from your device or from Files
 - Rename an attachment before sending it. In the reader, you can also rename one when you save a copy
 - Your Stalwart configuration sets the maximum file size
 - Each attachment chip shows progress in bytes while it uploads, and cancelling aborts the transfer rather than just hiding the chip
@@ -93,22 +97,18 @@ To send a message again with changes, open it in Sent and choose Edit as new fro
 
 ## Signatures
 
-Set up multiple signatures via identity management:
+Each address you send from has its own signature. Edit it together with the address in Settings > Account > Addresses and signatures: pick an address in the list, and its name, signature and reply-to address show beside it. Bulwark adds the signature of the address in From, and changing From changes the signature.
 
-- Each identity has its own signature
-- Bulwark appends the signature of the selected identity
-- Switch identities (and signatures) using the dropdown in the composer
+With several addresses, set **Signature** to **Same as** another address to give an address that address's signature (from the release after 1.21.3). Edit it on that address; every change reaches the addresses that use it.
 
-**Signature** in the composer's bottom bar puts the signature into a message that has none: one written with the automatic signature turned off in Settings > Composing, or one where you deleted it (from the release after 1.22.2). It goes to the end of a new message, and above or below the quoted text of a reply as **Signature position** says. The button shows only while the message has no signature and gets none when it is sent.
-
-With several addresses, pick **Same as** another address in Settings > Composing > Signatures to give an address that address's signature (from the release after 1.21.3). Edit it on that address; every change reaches the addresses that use it.
+**Signature** in the row under the subject puts the signature into a message that has none: one written with the automatic signature turned off in Settings > Composing, or one where you deleted it (from the release after 1.22.2). It goes to the end of a new message, and above or below the quoted text of a reply as **Signature position** says. The button shows only while the message has no signature and gets none when it is sent.
 
 ## Templates
 
 <img class="theme-light-only" src="/screenshots/light-templates.webp" alt="The Templates menu in the composer" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-templates.webp" alt="The Templates menu in the composer" width="5120" height="2880" />
 
-Insert reusable email templates from the compose toolbar:
+Insert reusable email templates from **Templates** under the subject:
 
 - Search templates, listed by favorites, recently used and category
 - Placeholders such as `{{date}}` and `{{sender_name}}` fill themselves in; `{{recipient_name}}`, `{{company}}` and custom placeholders are asked for when you insert the template
@@ -144,7 +144,7 @@ When your organisation installed a proofreading plugin, such as Proofreading (La
 
 From the keyboard, `Ctrl+'` goes to the next issue and `Ctrl+;` to the previous one (`Cmd` on a Mac; on a German keyboard the keys are `Ä` and `Ö`). The popup opens with the first suggestion selected: `Enter` takes it, the arrow keys move between the choices, `Esc` goes back to the text.
 
-The control in the composer's toolbar shows how many issues there are. It opens a list of them, each one a button that jumps to the word, and a switch to stop checking the message you are writing. In plain-text mode there are no underlines; the list has the suggestions instead.
+The control in the row under the subject shows how many issues there are. It opens a list of them, each one a button that jumps to the word, and a switch to stop checking the message you are writing. In plain-text mode there are no underlines; the list has the suggestions instead.
 
 Proofreading is off until you turn it on under **Settings > Composing > Proofreading** or in that control, which first says where your text goes. The text you write goes to the plugin and the service it uses, without your signature or the quoted message. Nothing is sent while a message is set to be signed or encrypted. Your organisation can turn proofreading on for everyone; then the control says **Required by your organisation**.
 
@@ -183,6 +183,7 @@ From the release after 1.22.1, a reply you saved as a draft shows on the message
 | `Ctrl/Cmd+'`           | Next proofreading issue |
 | `Ctrl/Cmd+;`           | Previous proofreading issue |
 | `Ctrl/Cmd+Shift+V`     | Paste as plain text  |
+| `Alt+F10`              | Open the formatting toolbar and move into it |
 | `Escape`               | Close the composer (or the proofreading popup) |
 
 ## Next step
