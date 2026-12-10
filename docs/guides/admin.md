@@ -108,14 +108,18 @@ Admin sessions are protected with:
 
 ## Sections
 
-<img class="theme-light-only" src="/screenshots/light-admin-overview.webp" alt="The admin console: server details and enabled features, with the section list on the left" width="2560" height="1440" />
-<img class="theme-dark-only" src="/screenshots/dark-admin-overview.webp" alt="The admin console: server details and enabled features, with the section list on the left" width="2560" height="1440" />
+<img class="theme-light-only" src="/screenshots/light-admin-sidebar.webp" alt="The admin console's sidebar with the state of each page next to its name, and the Server page open" width="2560" height="1440" />
+<img class="theme-dark-only" src="/screenshots/dark-admin-sidebar.webp" alt="The admin console's sidebar with the state of each page next to its name, and the Server page open" width="2560" height="1440" />
 
-The sidebar starts with Overview, Server, Authentication, Branding and User policy. Under **Organisation** are Domains and groups, Signatures, Templates, Security and Sharing; under **Extensions**, Plugins, Themes and Marketplace; under **System**, Updates, Usage stats and Audit log.
+The sidebar starts with Server, Authentication and Branding. Under **Users** are Features and settings, Domains and groups, Signatures, Templates, Security, Sharing, Classification, Proofreading, Team mailboxes, Calendars, Notices and Devices; under **Extensions**, Plugins, Themes and Marketplace; under **System**, Updates, Licence, Usage stats, Monitoring and Audit log.
 
-### Overview
+### What needs attention
 
-Warnings that need attention, the number of accounts, plugins and themes, the running version, the server details (application, storage, JMAP server, last admin login, whether settings sync, OAuth and the Stalwart integration are on) and the latest admin actions. **Storage** says "Local files on this server" for a single instance, or, with [several instances](/docs/deployment/multi-instance), "Shared store" and how many instances checked in during the last minute.
+Each sidebar entry shows the state of its page: the JMAP server's host or **Not set**, the sign-in method, how many plugins and themes are installed and how many plugins wait for approval, whether an update is available, the licence and whether usage stats are on. Warnings are amber.
+
+`/admin` opens the first page that needs you, which says why under its title: Server when no JMAP server is set, Authentication when the session secret is missing or `ADMIN_PASSWORD` is still in the environment, Licence when the licence runs out or has more users than it covers, then Plugins when users wait for an approval and Updates for a security update. With nothing to do it opens Server. On a phone, `/admin` lists the pages with their states.
+
+**Storage** under **Monitoring > Health checks** says "Local files on this server" for a single instance, or, with [several instances](/docs/deployment/multi-instance), "Shared store" and how many instances checked in during the last minute. **Authentication > Admin access** shows the last admin sign-in, and the latest admin actions are in the [audit log](#audit-log).
 
 ### Server, Authentication and Branding
 
