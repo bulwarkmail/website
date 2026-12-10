@@ -26,9 +26,13 @@ Contacts are stored as JMAP ContactCards (RFC 9553 and 9610), which means they l
 - Sort by first name or by last name
 - A-Z grouping with sticky section headers (toggleable in settings)
 - Right-click context menu for contact actions
-- Multi-select with checkboxes and selection toolbar
+- One checkbox per row to select contacts, and a box at the top of the list to select all
 - Resizable sidebar for browsing contacts alongside details
 - Large address books load in full: Bulwark fetches them in batches as large as the server allows
+
+## New contact
+
+**New contact** opens on a short form: a photo with **Upload photo**, first and last name, email and phone with their type beside them, organization and job title. **Address**, **Birthday**, **Notes** and **Nickname** under them each add that field and put the cursor in it. **More fields** shows everything else, such as the name prefix, middle name and suffix, department, categories, more emails and phone numbers, and whether the card is a person or an organization. Editing a contact shows every field it already uses.
 
 ## Detail view
 
@@ -47,7 +51,7 @@ Organize contacts across multiple address books:
 - Mark one address book as the default, so new contacts land there unless you pick another
 - Rename existing address books from settings
 - Drag contacts between address books, shared ones included
-- Address book picker in the contact editor
+- **Save to** next to Save in the contact editor, when you have more than one address book
 - The sidebar lists each address book separately
 - Share address books via JMAP
 
@@ -92,14 +96,9 @@ When composing an email, Bulwark auto-completes recipient addresses (To, Cc, Bcc
 
 <div class="bw-note bw-note-brand"><b>Also in Lite.</b> Everything on this page works in Bulwark Lite. Contacts are plain JMAP, so nothing here needs the Node.js server.</div>
 
-## Bulk operations
+## Several contacts at once
 
-Select multiple contacts for batch actions:
-
-- Multi-select with checkboxes
-- Bulk delete
-- Bulk add to group
-- Bulk export to vCard
+Tick the checkbox on each row, or the box at the top of the list to select all of them. The detail pane then names the contacts you selected and offers **Send email** first, then **Add to group…**, **Move to address book**, **Merge…** (when the cards can be merged), **Export as vCard** and **Delete**, followed by actions from plugins. Contacts you can't change can't be moved or deleted. Esc clears the selection. On a phone, a bar at the foot of the list holds the count, Send email and a menu with the rest.
 
 ## Next step
 
