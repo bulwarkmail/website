@@ -154,14 +154,16 @@ The full write-up, including the algorithm table and what each banner means, is 
 
 ## Filters
 
-<img class="theme-light-only" src="/screenshots/light-filters.webp" alt="The filter settings with the active Sieve rules" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-filters.webp" alt="The filter settings with the active Sieve rules" width="5120" height="2880" />
+<img class="theme-light-only" src="/screenshots/light-filters.webp" alt="The filter list with each rule as a sentence" width="5120" height="2880" />
+<img class="theme-dark-only" src="/screenshots/dark-filters.webp" alt="The filter list with each rule as a sentence" width="5120" height="2880" />
 
 Filtering happens on the server, as Sieve scripts over JMAP (RFC 9661), which means it keeps working while the browser is closed.
 
-Build rules visually (From, To, Cc, Delivered to, Subject, Size, Body, Attachment, and so on, most of them matching against several values) with actions to move, forward, mark read, star, discard, or reject. Reorder them by dragging. An expanded view shows every rule at once for review, and if you'd rather write Sieve directly there's a raw editor with syntax validation. Edits save themselves and roll back if the server rejects the script.
+Build rules visually (From, To, Cc, Delivered to, Subject, Size, Body, Attachment, and so on, most of them matching against several values) with actions to move, forward, mark read, star, tag, discard, or reject. The list shows each rule as one line: which mail, an arrow, and what happens, with a switch to turn the rule off. Click a rule to edit it, and drag it or use its arrows to change the order. A rule made in another app shows **Made in another app** or the app's name, and a rule that is written as a script says **Written as a script**; click it to see its script. Edits save themselves and roll back if the server rejects the script.
 
-The rule dialog reads as a sentence: "If all (or any) of these conditions apply", then a list of actions to tick. While you type the conditions, it counts the mail the rule already matches. Click the count to see the messages.
+**New rule** first asks what should happen: move mail into a folder, tag mail about a topic, star mail from someone important, mark mail as read, forward it, delete mail from a sender, or something else. Then it shows that action under **What happens** and asks **Which mail**. **Add an action** adds more actions, and **More options** holds **Continue to apply other rules**, **Only active during a period** and **Skip this rule**. While you type the conditions, the editor counts the mail the rule already matches. Click the count to see the messages.
+
+To write Sieve directly, turn on **Show advanced settings**: the Filters page then has **Edit rules as code (Sieve)**, an editor for the whole script with syntax validation. When the whole script was written by hand, the page says **Your filters are a script** and opens it in that editor.
 
 A rule on your own account can also act on that mail. **Apply to** offers **New mail only**, new mail and the Inbox (or the folder of the message you made the rule from), or **New mail and all mail**. On mail that is already there:
 

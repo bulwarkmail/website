@@ -55,12 +55,12 @@ Vandelay copies the account's Sieve scripts over ManageSieve and makes the scrip
 
 If Roundcube already talked to Stalwart, the script is already there and nothing needs to move.
 
-Bulwark opens the active script. Settings > Filters lists Roundcube's rules with a lock and the label "Roundcube". You can't edit them in the visual builder; change or delete them in the raw Sieve editor.
+Bulwark opens the active script. Settings > Filters lists Roundcube's rules with "Roundcube" at the end of each row. You can't edit them in the visual builder: click one to see its script, and change or delete them with **Edit rules as code (Sieve)** there.
 
 ### By copying the script
 
 1. In Roundcube, open Settings > Filters, click **Actions** and choose **Download**. Roundcube saves the script as `roundcube.txt`. **Edit filter set** in the same menu shows the script as text.
-2. In Bulwark, open Settings > Filters and click **Raw Sieve editor**.
+2. In Bulwark, open Settings > Filters, turn on **Show advanced settings** at the foot of the settings menu, and click **Edit rules as code (Sieve)**.
 3. Paste the script into the text box and click **Validate**.
 4. Click **Save**. If the script replaces rules you made in Bulwark's visual builder, Bulwark asks **Replace your visual rules?** first.
 
@@ -95,12 +95,12 @@ Check these before you save:
 Roundcube has no export for identities. Copy each one by hand.
 
 1. In Roundcube, open Settings > Identities and an identity. Note the name, email address, reply-to, Bcc and signature.
-2. In Bulwark, open Settings > Account, go to **Email addresses** and click **Manage identities**.
-3. Edit the identity Stalwart made for your account, or click **New identity**. The fields are Display name, Email address, Reply-To, Auto BCC, **Text signature** and **HTML signature**.
+2. In Bulwark, open Settings > Account. **Addresses and signatures** lists the addresses you can send from.
+3. Pick the address Stalwart made for your account, or click **Add address**, which asks for the address and the name. Beside the list are **Your name**, **Signature**, **Reply-to address** and **Default address**, and **Use for new mail** on every address but the default. **Always Bcc** shows once you turn on **Show advanced settings**.
 
-- The HTML signature field takes HTML code, not formatted text. Roundcube stores an HTML signature as HTML in its `identities` table, so an admin can copy the code from there.
+- The signature editor takes formatted text. To paste a signature as HTML code, turn on **Show advanced settings** and click **Edit as HTML** above the signature. Roundcube stores an HTML signature as HTML in its `identities` table, so an admin can copy the code from there.
 - How long a signature can be depends on the server: Stalwart up to 1.2.1 takes 2047 bytes, from 1.2.2 the admin sets it (100 KB by default). If the server refuses a signature, the field says so.
-- Stalwart refuses an identity for an address that isn't on your account. If you sent from other addresses in Roundcube, your admin adds them to your account in Stalwart first.
+- Stalwart refuses an address that isn't on your account. If you sent from other addresses in Roundcube, your admin adds them to your account in Stalwart first.
 - The organization of a Roundcube identity has no field in Bulwark. Put it in the signature.
 
 ## Calendars

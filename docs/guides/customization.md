@@ -199,6 +199,7 @@ Settings has its pages in three groups: Account, Security, Sharing, Notification
 - **Sidebar apps** (Add-ons) - Add your own apps and links to the navigation rail, reorder them and choose which show on phones
 - **Account switcher visibility:** hide or show the account switcher in the sidebar
 - **Account avatars:** show account avatars on the navigation rail
+- **Show total message count:** add the total to the unread count next to folders and tags (off by default)
 - **Junk folder avatars:** show or hide avatars in the Junk folder (off by default)
 - **Folder expansion:** remembered across sessions
 
@@ -226,8 +227,8 @@ Settings has its pages in three groups: Account, Security, Sharing, Notification
 - **Composer mode:** rich text or plain text only
 - **Auto-select reply identity:** match reply identity to original recipient, by exact address or by domain
 - **Message list order:** unread, starred or tagged first, or custom sort levels, for the Inbox or every folder
-- **Reply-to addresses:** configure reply-to in the composer
-- **Signature position:** above or below quoted text, per identity (searchable from settings)
+- **Reply-to addresses** (Account) - set for each address under Addresses and signatures, next to its name and signature
+- **Signature position:** above or below quoted text, one setting for all addresses
 - **From-header override:** allow overriding the From header in the composer for catch-all aliases
 - **Sub-addressing delimiter:** customize the character separating user and tag in plus-addressing (`user+tag@…`)
 - **External content:** ask, block, or allow by default
@@ -235,7 +236,7 @@ Settings has its pages in three groups: Account, Security, Sharing, Notification
 - **Quick reply:** show or hide the quick reply box below messages
 - **Quoted text in replies:** Collapsed hides the earlier messages quoted in a reply behind •••, Expanded shows them in full when you open a reply
 - **Always collapse quoted text** (Reading) - hides the quoted text of a message behind ••• even when a reply or signature follows it. When off, only a quote at the end of a message starts collapsed. In a plain text message it folds every quoted block that has text before it. Admins can set a default or lock it (from the release after 1.22.2)
-- **Replies under the message:** open a reply or forward under its message, or in the whole reading pane like a new message
+- **Replies under the message:** open a reply or forward under its message, which folds to one line, or in the whole reading pane like a new message
 - **Default mail program:** register Bulwark as the system mail handler
 
 ### Notifications
