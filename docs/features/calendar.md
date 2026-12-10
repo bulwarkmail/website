@@ -29,12 +29,16 @@ Month, week and day views scroll freely: keep scrolling past the end of the mont
 
 The desktop toolbar has prev/next buttons, a "Today" button, and a date label, so you can move around the calendar without going back to the mini-calendar.
 
+On a phone the header is one row: the menu, the month as a button that opens Day, Week, Month, Agenda and Tasks, search and Today. A phone opens on Agenda, which shows a week strip with a dot for each event over one list of days. Tap a day in the strip to scroll the list there; scrolling the list moves the strip and the month, and a swipe pages a week at a time. The other views scroll the same way, so there are no previous and next buttons. The menu opens a drawer with every calendar, company calendars included.
+
 ## Creating events
 
 <img class="theme-light-only" src="/screenshots/light-calendar-create.webp" alt="Bulwark calendar event creation" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-calendar-create.webp" alt="Bulwark calendar event creation" width="5120" height="2880" />
 
-Click any time slot, or use the **Create event** button, to create an event:
+Click any time slot, or use the **Create event** button, to create an event. The editor opens on a short form: the title; the date and times, with All day, the time zone and the repeat rule in one line under them; the people, each with Available or their busy time under the name; the place, the meeting link, the calendar, reminders and the description. **More options** at the end shows the rest: **Show as**, **Status**, **Visibility**, the colour, files, invitations and the organizer. It opens by itself for an event that uses one of them.
+
+The editor covers:
 
 - Title and description. The description field is tall, and you can drag its bottom edge to make it bigger
 - Start and end time with automatic timezone detection
@@ -120,20 +124,21 @@ From the release after 1.21.3, the calendar sidebar lists them under **Invitatio
 
 From the release after 1.21.3, use **Forward…** in an event's menu, or on the invitation card in a mail. The composer opens with the invitation attached; add who should get it. When they answer, the organizer gets their reply, and the organizer's card for that reply offers **Add _name_ to the meeting**.
 
-<img class="theme-light-only" src="/screenshots/light-calendar-availability.webp" alt="A new event with attendees added, each with their busy times shown next to the chosen slot" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-calendar-availability.webp" alt="A new event with attendees added, each with their busy times shown next to the chosen slot" width="5120" height="2880" />
 
 <div class="bw-note"><b>Note.</b> On Stalwart 1.0, free/busy and the list of people you can share a calendar with depend on directory queries, which are off by default. An administrator turns them on with <b>Allow Directory Queries</b> under <b>Settings &gt; Files &amp; Sharing &gt; Sharing</b> in the web admin. Stalwart 1.0 also accepts at most 20 participants per event; an administrator can change that with <b>Max iCal Attendees</b> under <b>Settings &gt; Calendar &amp; Contacts &gt; Calendar</b>.</div>
 
-## Suggest times
+## Find a time
 
-When you organise an event with attendees, **Suggest times** under the attendee list proposes up to five free slots in the next ten working days, as long as the event you are planning. Pick one and the event moves there. It uses your working days and day hours from Settings > Calendar and your time zone, and treats tentative time as busy.
+<img class="theme-light-only" src="/screenshots/light-calendar-availability.webp" alt="The event editor's Availability timeline with everyone's busy times and the free times nearest the event" width="5120" height="2880" />
+<img class="theme-dark-only" src="/screenshots/dark-calendar-availability.webp" alt="The event editor's Availability timeline with everyone's busy times and the free times nearest the event" width="5120" height="2880" />
 
-Bulwark can only see busy times in calendars that are shared with you, or with a group you are in. People it couldn't check are listed under **Not checked**: outside your organisation, not found on the server, or "busy times unknown" when it sees no busy time at all and can't tell whether they are free or haven't shared. The suggestions are free for everyone else. Your administrator can set up the sharing for everyone; see [Find a time](/docs/guides/organisation/find-a-time).
+When you organise an event with attendees, **Find a time** under the attendee list opens More options on **Availability**: a timeline of the event's day with a row for you and for each attendee, their busy times in grey and the event marked over them. Click the timeline to move the event. Under it, Bulwark says who is busy at the chosen time and lists up to three free times nearest the event; click one and the event moves there. The arrow keys move the event on the timeline by 15 minutes, and with Shift they change its length. When no time on that day is free for everyone, **Find the next free time** moves the event to the first free time in the next ten working days. It uses your working days and day hours from Settings > Calendar and your time zone, and treats tentative time as busy.
+
+Bulwark can only see busy times in calendars that are shared with you, or with a group you are in. When it can't tell for some people, a note under the timeline says so, and pointing at a name says why: outside your organisation, not found on the server, or "busy times unknown" when it sees no busy time at all and can't tell whether they are free or haven't shared. Your administrator can set up the sharing for everyone; see [Find a time](/docs/guides/organisation/find-a-time).
 
 ## Share your free/busy
 
-**Free/busy** in Settings > Calendar shares the busy times of your default calendar, not what your events are, with a group: the one your organisation chose, or one of your own groups. The same button shows under Suggest times when some people's busy times are unknown. Once shared, it says so instead, and the share is listed with your calendar's other shares.
+**Free/busy** in Settings > Calendar shares the busy times of your default calendar, not what your events are, with a group: the one your organisation chose, or one of your own groups. The same button shows under the Availability timeline when some people's busy times are unknown. Once shared, it says so instead, and the share is listed with your calendar's other shares.
 
 ## Answer for someone else
 
@@ -170,7 +175,7 @@ Bulwark auto-generates a read-only birthday calendar from your contacts. Februar
 
 ## Company calendars
 
-Calendars your organisation set up, such as holidays or office closures, show under **Organisation** in the sidebar. They are read-only. Click one to hide it, and again to show it (on phones, in the calendar list of the toolbar). With settings sync on, the choice follows you to your other devices. Their events don't make you busy for other people. See [Company calendars](/docs/guides/organisation/company-calendars) for administrators.
+Calendars your organisation set up, such as holidays or office closures, show under **Organisation** in the sidebar. They are read-only. Click one to hide it, and again to show it (on phones, in the drawer behind the menu). With settings sync on, the choice follows you to your other devices. Their events don't make you busy for other people. See [Company calendars](/docs/guides/organisation/company-calendars) for administrators.
 
 ## Out-of-office blocks the calendar
 
@@ -244,7 +249,7 @@ Plugins can add buttons to the event editor. For example, the Jitsi Meet plugin 
 
 Settings > Calendar has the default view (month, week, day or agenda), **Show time in month view**, **Light event colors**, **Show week numbers**, **Limit visible hours**, **Hide non-working days**, **Free scrolling**, **Default event length**, **Event hover preview**, **Contact birthday calendar**, **Organize invitations as**, **Parse email invitations** and the tasks switches. Persisted view preferences are validated so the calendar always falls back to a supported view mode.
 
-From the release after 1.22.1, the calendar view syncs with your other settings: the last view you pick, in Settings > Calendar or in the calendar, is the one your other devices open in after their next sign-in or reload.
+From the release after 1.22.1, the calendar view syncs with your other settings: the last view you pick, in Settings > Calendar or in the calendar, is the one your other devices open in after their next sign-in or reload. A view you pick on a phone stays on that phone and doesn't change the synced one.
 
 First day of week (Monday, Saturday or Sunday), 12- or 24-hour time, time zone and date format are in Settings > General and apply to the whole app, including calendar grids, event cards, popovers and import previews.
 

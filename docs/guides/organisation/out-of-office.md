@@ -72,7 +72,7 @@ In Lite the templates come from the `policy.json` next to `index.html`, which an
 
 ## Block the calendar
 
-When a user sets an out-of-office reply with a start and an end in **Settings > Out of office**, a **Block my calendar** checkbox shows under the dates. It is on by default. While the reply is on, Bulwark keeps one busy event for that time in the user's calendar, so colleagues see them as busy and Suggest times leaves the time out.
+When a user sets an out-of-office reply with a start and an end in **Settings > Out of office**, a **Block my calendar** checkbox shows under the dates. It is on by default. While the reply is on, Bulwark keeps one busy event for that time in the user's calendar, so colleagues see them as busy, also in the event editor's free time.
 
 ### Lock it
 

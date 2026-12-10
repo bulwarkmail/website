@@ -17,7 +17,7 @@ The admin console's **Organisation** section holds the settings a company or a h
 | Security | [External sender label, external recipient warning](/docs/guides/organisation/external-mail), [sign-out times](/docs/guides/organisation/sessions), [third-party traffic](/docs/guides/organisation/third-party-traffic), [phishing reports](/docs/guides/organisation/phishing-reports) |
 | [Classification](/docs/guides/organisation/classification-labels) | Labels users pick for outgoing mail (Internal, Confidential, VS-NfD), a default, whether a label is required |
 | Sharing | [Tags in shared mailboxes](/docs/guides/organisation/shared-tags), [delegates](/docs/guides/organisation/delegates), [recovering deleted items](/docs/guides/organisation/recover-deleted-items) |
-| Calendars | [Company calendars](/docs/guides/organisation/company-calendars), [free/busy sharing for Suggest times](/docs/guides/organisation/find-a-time), [out-of-office blocks the calendar](/docs/guides/organisation/out-of-office) |
+| Calendars | [Company calendars](/docs/guides/organisation/company-calendars), [free/busy sharing for Find a time](/docs/guides/organisation/find-a-time), [out-of-office blocks the calendar](/docs/guides/organisation/out-of-office) |
 | [Notices](/docs/guides/organisation/announcements) | An announcement across the top of every app, and how long Trash and Junk keep mail |
 | Devices | [No downloads, no export, no printing, no install prompt, no notification prompt, push without sender and subject, a watermark](/docs/guides/organisation/device-policies), [offline mode](/docs/guides/organisation/offline-mode) |
 | [Proofreading](/docs/guides/organisation/proofreading) | Whether proofreading plugins check what users write: off, the users' choice, or required; per domain, group and plugin; the writing language |
@@ -50,7 +50,7 @@ From the release after 1.21.3, two more lists can be preset in `policy.json` und
 ```
 
 - `attachmentReminderKeywords`: the words and phrases that make the composer warn about a missing attachment. Up to 50, each at most 40 characters, in any case. Your list replaces the built-in one, it doesn't add to it. A list that names the same word twice is ignored, as is one that breaks the limits; users then keep the built-in list.
-- `calendarWorkingDays`: the working days, as numbers from 0 (Sunday) to 6 (Saturday), each once and at least one. They are the days **Hide non-working days** keeps and the days **Suggest times** looks in.
+- `calendarWorkingDays`: the working days, as numbers from 0 (Sunday) to 6 (Saturday), each once and at least one. They are the days **Hide non-working days** keeps and the days **Find a time** looks in.
 
 Both reach every user who never changed the setting, also users who signed in before you set the default. A user who saved their own list keeps it.
 

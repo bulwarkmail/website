@@ -1,13 +1,13 @@
 ---
 title: Find a time
-description: What Suggest times needs from Stalwart, and how to share every user's free/busy with a group.
+description: What the event editor's free time needs from Stalwart, and how to share every user's free/busy with a group.
 order: 16
 edition: both
 ---
 
 # Find a time
 
-In the event editor, **Suggest times** next to the attendees proposes up to five slots in the next ten working days in which nobody Bulwark could check is busy. It looks at the organiser's working days and day hours from **Settings > Calendar** (8:00 to 20:00 and Monday to Friday when those aren't usable), on a 30-minute grid, in the user's time zone. The meeting keeps its length. Tentative time counts as busy.
+In the event editor, each attendee shows Available or their busy time under the name, and **Find a time** opens a timeline of the event's day with everyone's busy times. Under it, Bulwark names up to three free times nearest the event in which nobody it could check is busy, and when the day has none, **Find the next free time** moves the event to the first free slot in the next ten working days. It looks at the organiser's working days and day hours from **Settings > Calendar** (8:00 to 20:00 and Monday to Friday when those aren't usable), on a 30-minute grid, in the user's time zone. The meeting keeps its length. Tentative time counts as busy, and optional attendees don't count.
 
 It needs two things from Stalwart that are off on a fresh server: directory queries, and free/busy shared with the organiser.
 
@@ -19,7 +19,7 @@ With it off, Stalwart 1.0.1 still answers free/busy for people the user already 
 
 ## Free/busy has to be shared
 
-Stalwart shows a person's busy times only from calendars shared with the person asking, with free/busy or read access, by name or through a group they are in. For everyone else it answers with no busy time at all, which looks exactly like a free day. So Bulwark never counts an attendee without any busy time as free, unless the organiser can see their calendar. It lists them under **Not checked** as "busy times unknown" and still suggests slots for the others.
+Stalwart shows a person's busy times only from calendars shared with the person asking, with free/busy or read access, by name or through a group they are in. For everyone else it answers with no busy time at all, which looks exactly like a free day. So Bulwark never counts an attendee without any busy time as free, unless the organiser can see their calendar. It marks them as "busy times unknown", says so under the timeline, and still finds free times for the others.
 
 Attendees outside the organisation can't be checked at all and are listed as "outside your organisation".
 
@@ -37,7 +37,7 @@ Like every Organisation setting it can differ per domain or group: pick one in t
 
 ### Users can share themselves
 
-Without an admin group, users can share their own free/busy with one of their groups under **Settings > Calendar > Free/busy**. The same button shows under Suggest times when some attendees' busy times are unknown.
+Without an admin group, users can share their own free/busy with one of their groups under **Settings > Calendar > Free/busy**. The same button shows under the event editor's timeline when some attendees' busy times are unknown.
 
 ## The availability limit
 

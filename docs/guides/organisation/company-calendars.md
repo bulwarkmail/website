@@ -7,7 +7,7 @@ edition: both
 
 # Company calendars
 
-A company calendar is an ICS feed you list once. Every user it applies to sees it in Calendar under **Organisation**, read-only. Users can hide it by clicking its name in the sidebar (on phones, in the calendar list of the toolbar). With settings sync on, the choice follows them to other devices; in Lite or with sync off it stays in that browser. They can't remove it, edit it or add events to it.
+A company calendar is an ICS feed you list once. Every user it applies to sees it in Calendar under **Organisation**, read-only. Users can hide it by clicking its name in the sidebar (on phones, in the drawer behind the menu). With settings sync on, the choice follows them to other devices; in Lite or with sync off it stays in that browser. They can't remove it, edit it or add events to it.
 
 ## Set it up
 
@@ -91,7 +91,7 @@ Lite has no server, so the browser fetches the feed address itself:
 ## What isn't possible
 
 - **Other colours per user:** every user sees the admin's colour.
-- **Free/busy:** the events live only in the browser, so they don't make anyone busy for Suggest times or other people's free/busy. That is on purpose: a holiday calendar shouldn't block everyone.
+- **Free/busy:** the events live only in the browser, so they don't make anyone busy in the event editor's free time or other people's free/busy. That is on purpose: a holiday calendar shouldn't block everyone.
 - **Answering:** attendees in a feed are dropped. A company calendar shows events, never invitations to answer.
 - **Other apps:** the calendars exist only in Bulwark. Phone and desktop calendar apps that use CalDAV don't see them; subscribe to the feed there instead.
 
