@@ -96,7 +96,7 @@ FCM_SERVICE_ACCOUNT_JSON=/data/fcm-service-account.json
 
 <div class="bw-note"><b>Note.</b> The published app is tied to the project's Firebase project and to the hosted relay's Apple push connection. A relay you run can't push to the published app through Google or Apple. From your own relay, Android phones get push through UnifiedPush only, and iPhones not at all. Web push in the browser works with your own VAPID keys.</div>
 
-To offer your relay in the webmail, add it in the admin console under **Features and settings > Push relays**, and make it the default or lock users to it; no rebuild is needed. Users pick a relay under **Settings > Notifications > Push relay**. In the app, set the relay in its notification settings. `NEXT_PUBLIC_PUSH_RELAY_URL` changes the built-in entry, but only at build time.
+To offer your relay in the webmail, add it in the admin console under **Features and settings > Push relays**, and make it the default or lock users to it; no rebuild is needed. Users pick a relay under **Settings > Notifications > Notification service**, which shows with advanced settings on. In the app, set the relay in its notification settings. `NEXT_PUBLIC_PUSH_RELAY_URL` changes the built-in entry, but only at build time.
 
 ### UnifiedPush on Android
 
@@ -104,7 +104,7 @@ For phones without Google Play services, the Android app can push through Unifie
 
 ## In the browser
 
-Bulwark (not Lite) can show a system notification with the sender and subject of new mail while the tab is closed. Turn it on under **Settings > Notifications > Background notifications** with **Enable**, and choose the **Push relay** there if your admin offers more than one. Mailboxes others share with you don't send these notifications. Calendar reminders show inside the app only.
+Bulwark (not Lite) can show a system notification with the sender and subject of new mail while the tab is closed. Turn it on in **Settings > Notifications** under **Notifications when Bulwark Webmail is closed** (your server may use another name than Bulwark Webmail) with **Turn on for this device**, and with advanced settings on choose the **Notification service** there if your admin offers more than one. Mailboxes others share with you don't send these notifications. Calendar reminders show inside the app only.
 
 <img class="theme-light-only" src="/screenshots/light-settings-notifications.webp" alt="Settings, Notifications: background notifications turned on for this device, with the push relay to use" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-settings-notifications.webp" alt="Settings, Notifications: background notifications turned on for this device, with the push relay to use" width="5120" height="2880" />
