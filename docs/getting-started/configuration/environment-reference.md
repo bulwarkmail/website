@@ -345,6 +345,10 @@ Stalwart's own scopes (`urn:stalwart:oauth:scope:security`, `urn:stalwart:oauth:
 - **Required:** no.
 - **Default:** `3600` (one hour).
 
+### `ADMIN_SESSION_INVENTORY`
+
+Set to `true` on all replicas to list and end Bulwark administrator sessions under **Organisation > Devices**. The default is `false`. Requires the full server. The inventory uses the existing writable admin state and shares it through Redis in multi-instance deployments. No data migration is needed. Disabling tracking hides the panel and stops new activity records. It leaves existing records in admin state.
+
 ### `STALWART_ADMIN_ACCESS`
 
 - **Purpose:** what a Stalwart admin account grants in the Bulwark admin console.

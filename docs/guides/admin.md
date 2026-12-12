@@ -106,6 +106,16 @@ Admin sessions are protected with:
 - Configurable trusted-proxy depth via `TRUSTED_PROXY_DEPTH` for accurate client IP attribution
 - All admin actions are written to the audit log
 
+### Sign out other administrators
+
+Set `ADMIN_SESSION_INVENTORY=true` on every Bulwark server and restart them. Open **Organisation > Devices > Administrator sessions**. New sessions appear at sign-in. Older sessions appear when they next use the dashboard. Refresh the list before making a selection.
+
+Select up to 50 sessions on the page, choose **Sign out of admin** and check the accounts and session references before confirming. The panel lists the sessions it ended. To close your current session, use the account menu. The audit log records the references of the sessions you ended.
+
+This ends access through those Bulwark dashboard sessions on the next request. Mail and identity provider sessions stay open. Automatic sign-in can open a new dashboard session while the account still has admin rights. Remove those rights at their source if you need to prevent another sign-in.
+
+The list shows the account when known, how it got access, browser and platform hints, sign-in time, last dashboard activity and expiry. Browsers supply the hints themselves. Activity updates at most once a minute. Bulwark drops expired rows on the next inventory write. Protect backups of admin state as you would the live data.
+
 ## Sections
 
 <img class="theme-light-only" src="/screenshots/light-admin-sidebar.webp" alt="The admin console's sidebar with the state of each page next to its name, and the Server page open" width="2560" height="1440" />
