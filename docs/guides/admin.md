@@ -122,6 +122,8 @@ Session access requires `ADMIN_SESSION_INVENTORY=true`. Create a custom role to 
 
 Existing administrators keep full access. A limited assignment cannot reduce rights from a Stalwart superuser account, the full administrator lists or the shared administrator password. Use a separate account to check limited access. Keep a working full administrator login for recovery.
 
+Delegated administrators can expand **Your permissions across this installation** to see what their current sign-in allows. `GET /api/admin/v1/access` returns the current session’s permissions, installation scope and expiration in Unix seconds. A full administrator sees `fullAccess: true` and the wildcard `*`. The endpoint accepts no account or group overrides.
+
 Saving assignments invalidates delegated sessions on their next request. They expire after at most five minutes or at an earlier assignment deadline. Provider group membership is checked at sign-in and may be cached for one minute. For urgent removal, remove the assignment in Bulwark as well.
 
 The full administrator can read `GET /api/admin/v1/delegation` and submit the returned `policy` and `version` fields with `PUT`. Use `?dryRun=true` to validate without saving. A 409 means the policy changed. Read the new version before retrying. These endpoints require a same-origin dashboard session. Access assignments are stored in `delegation.json` in the admin configuration store. Include this file in backups. Restore matching configuration across replicas and review grants after a restore.

@@ -205,6 +205,32 @@
     }
   },
   "paths": {
+    "/access": {
+      "get": {
+        "summary": "Inspect the current administrator session's effective permissions",
+        "responses": {
+          "200": {
+            "description": "Full administrators receive a wildcard. Delegated permissions apply only to the current session.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "required": ["scope", "fullAccess", "permissions", "expires"],
+                  "properties": {
+                    "scope": { "const": "installation" },
+                    "fullAccess": { "type": "boolean" },
+                    "permissions": { "type": "array", "items": { "type": "string" } },
+                    "expires": { "type": "integer", "description": "Unix seconds" }
+                  }
+                }
+              }
+            }
+          },
+          "401": { "description": "Invalid, expired or revoked administrator session" },
+          "503": { "description": "Session verification unavailable" }
+        }
+      }
+    },
     "/delegation": {
       "get": {
         "summary": "Read role assignments as a full administrator",
