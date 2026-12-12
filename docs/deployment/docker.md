@@ -122,6 +122,10 @@ The encrypted credentials users save when they connect a plugin to an outside ac
 
 The result of the last [update check](/docs/deployment/updating#the-in-app-update-notice). Default: `/app/data/version-check`. Safe to lose.
 
+### Licence (`LICENSE_DATA_DIR`)
+
+An installed [licence](/docs/guides/licensing) and its sync state. Default: `/app/data/license`. Empty without a licence. Lose it and the licence has to be installed again.
+
 ### Telemetry state (`TELEMETRY_DATA_DIR`)
 
 Random `instance_id`, admin consent choice, HMAC'd login fingerprints. Default: `./data/telemetry` → `/app/data/telemetry`. Mount this so the consent and instance id survive image upgrades. The heartbeat is off until an admin opts in; `BULWARK_TELEMETRY=off` locks it off and greys out the toggle.

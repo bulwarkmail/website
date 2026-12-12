@@ -97,6 +97,7 @@ Environment=TELEMETRY_DATA_DIR=/var/lib/bulwark/telemetry
 Environment=SETTINGS_DATA_DIR=/var/lib/bulwark/settings
 Environment=PLUGIN_SECRETS_DIR=/var/lib/bulwark/plugin-secrets
 Environment=VERSION_CHECK_DATA_DIR=/var/lib/bulwark/version-check
+Environment=LICENSE_DATA_DIR=/var/lib/bulwark/license
 EnvironmentFile=-/opt/bulwark/.env.local
 
 [Install]
