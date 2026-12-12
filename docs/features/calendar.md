@@ -218,6 +218,18 @@ Bulwark's server fetches the feeds. If it has to go through a proxy to reach the
 
 Calendar changes are pushed in real time over JMAP push, so you don't have to refresh by hand. Push reconnects automatically across network blips and preserves any active search/filter state.
 
+## Meeting polls
+
+On full-server installations with `MEETING_POLLS_ENABLED=true`, open **Calendar > More > Meeting polls**. Choose **New poll** and enter a title, guest email addresses, duration, time zone and voting deadline. Propose 2 to 20 different times after the deadline and within the next year. A poll can include up to 50 guests.
+
+If the mail server offers free/busy, enter the guests, meeting duration and deadline, then choose **Suggest times after deadline**. Select a suggestion to fill an option. Bulwark uses your working days and hours and lists guests whose availability it could not check.
+
+Send each guest their own link privately. Anyone with that link can view the title and options and change that guest's vote until voting closes. Guests need no account. Times appear in their browser's time zone. They can choose **Available**, **Preferred** or **Unavailable** for each time. Other guests' addresses and votes stay private.
+
+Choose **Refresh** to see counts. Preferred votes count toward availability. Close voting, then choose **Create event** beside the time you want. Check availability, the calendar and the guest list in the editor before saving. Every guest is included initially. The poll does not reserve time, send invitations or reminders, or schedule automatically. Cancelling a poll disables its links and leaves any calendar events untouched.
+
+Each account can keep 25 polls. Close or cancel a poll before deleting it. Passing the deadline stops votes and leaves the results available to the organizer. Guest access ends at closure or the deadline. Cancelling removes the guest list and votes. Polls are removed on the next organizer refresh or successful update 30 days after cancellation or the last proposed time. Inactive account records expire after 400 days of inactivity. Local expiry is checked on access. Changing calendar access rules pauses guest links until an authorized organizer refreshes the poll list. Directory membership changes alone cannot be detected from an anonymous request. Cancel polls before deactivating an organizer. The bundled desktop server and Lite do not host polls. Protect the `meeting-polls` directory under the administrator state path and shared-store backups. They contain titles, guest addresses, voting links and votes. The shared-store import and export include these records.
+
 ## Event notifications
 
 - Notification reminders are evaluated in the browser and shown as toasts; email reminders are left to the server

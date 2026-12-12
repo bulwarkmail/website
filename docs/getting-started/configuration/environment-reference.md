@@ -345,6 +345,10 @@ Stalwart's own scopes (`urn:stalwart:oauth:scope:security`, `urn:stalwart:oauth:
 - **Required:** no.
 - **Default:** `3600` (one hour).
 
+### `MEETING_POLLS_ENABLED`
+
+Set to `true` on all full-server replicas to enable [meeting polls](/docs/features/calendar#meeting-polls) and guest voting links. Off by default. Requires a configured mail server and a signed-in calendar account. Disabling the flag stops access to all polls, including existing guest links. Stored polls remain available if you enable it again.
+
 ### `ADMIN_DISCOVERY_CASES`
 
 Set to `true` on all full-server replicas to enable restricted case records and draft preservation requests. Off by default. Requires automatic dashboard sign-in through a mail server reporting a verified JMAP username. Sign out and back in after enabling. There is no preservation or search backend in this feature. See [case records](/docs/guides/organisation/announcements#discovery-case-records).
