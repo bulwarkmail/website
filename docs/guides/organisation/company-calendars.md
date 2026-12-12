@@ -29,7 +29,7 @@ Each scope can replace the inherited list with up to 500 entries. A blank list h
 }
 ```
 
-As the organizer, expand **Rooms and resources** below the attendees. Search by name, address, equipment or location and enter the minimum capacity. Bulwark checks the displayed page against the selected time through JMAP free/busy where available. Select **Available** to keep only confirmed free results on the current page. A known busy resource cannot be added from that result. Missing busy information leaves availability unknown. For a recurring event, this check covers only the displayed time.
+As the organizer, expand **Rooms and resources** below the attendees. Search by name, address, equipment or location and enter the minimum capacity. Bulwark checks the displayed page against the selected time through JMAP free/busy where available. Select **Available** to check the first 32 matching resources across pages and show only free results. Choose **Show more** to check another 32. Narrow your search to avoid server lookup limits. A known busy resource cannot be added from that result. Missing busy information leaves availability unknown. For a recurring event, this check covers only the displayed time.
 
 Choose the resource and send invitations. Wait for the resource to accept. Visibility in the directory and a free time slot do not reserve it. The calendar server or resource manager must handle conflicting requests, recurrence and cancellations. Bulwark does not create resource accounts or guarantee exclusive bookings. The Stalwart 1.0 principal interface returns people and groups, so this directory supplies the resource type for the invitation.
 
