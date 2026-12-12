@@ -345,6 +345,10 @@ Stalwart's own scopes (`urn:stalwart:oauth:scope:security`, `urn:stalwart:oauth:
 - **Required:** no.
 - **Default:** `3600` (one hour).
 
+### `ADMIN_DELEGATION`
+
+Set to `true` to let full administrators grant installation-wide access to the audit log and dashboard sessions. The default is `false`. Requires the full server, automatic sign-in and a trusted mail server. Configure all replicas alike. Turning it off disables limited sign-in and invalidates delegated sessions on the next request. Stored assignments remain.
+
 ### `ADMIN_SESSION_INVENTORY`
 
 Set to `true` on all replicas to list and end Bulwark administrator sessions under **Organisation > Devices**. The default is `false`. Requires the full server. The inventory uses the existing writable admin state and shares it through Redis in multi-instance deployments. No data migration is needed. Disabling tracking hides the panel and stops new activity records. It leaves existing records in admin state.

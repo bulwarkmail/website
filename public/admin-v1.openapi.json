@@ -1,0 +1,665 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Bulwark administration",
+    "version": "1.0.0",
+    "description": "Full server. Uses the current same-origin administrator session. All dates in audit filters are UTC. Assignment expiry and session times use Unix seconds."
+  },
+  "servers": [
+    {
+      "url": "/api/admin/v1"
+    }
+  ],
+  "security": [
+    {
+      "admin": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "admin": {
+        "type": "apiKey",
+        "in": "cookie",
+        "name": "admin_session"
+      }
+    },
+    "schemas": {
+      "Policy": {
+        "type": "object",
+        "properties": {
+          "roles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Role"
+            },
+            "maxItems": 100
+          },
+          "assignments": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Assignment"
+            },
+            "maxItems": 1000
+          }
+        },
+        "required": [
+          "roles",
+          "assignments"
+        ]
+      },
+      "Role": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9-]{0,62}$"
+          },
+          "name": {
+            "type": "string",
+            "maxLength": 100
+          },
+          "permissions": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "audit.view",
+                "audit.export",
+                "sessions.view",
+                "sessions.delete"
+              ]
+            },
+            "minItems": 1,
+            "maxItems": 4
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "permissions"
+        ]
+      },
+      "Assignment": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9-]{1,64}$"
+          },
+          "role": {
+            "type": "string",
+            "description": "auditor, helpdesk, security or a custom role ID"
+          },
+          "issuer": {
+            "type": "string"
+          },
+          "principal": {
+            "type": "string",
+            "maxLength": 256
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "account",
+              "idp"
+            ]
+          },
+          "scope": {
+            "type": "object",
+            "maxProperties": 0,
+            "description": "Installation-wide access only"
+          },
+          "expires": {
+            "type": "integer",
+            "minimum": 1
+          }
+        },
+        "required": [
+          "id",
+          "role",
+          "issuer",
+          "principal",
+          "kind",
+          "scope"
+        ]
+      },
+      "Session": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$"
+          },
+          "name": {
+            "type": "string"
+          },
+          "via": {
+            "type": "string"
+          },
+          "started": {
+            "type": "integer"
+          },
+          "active": {
+            "type": "integer"
+          },
+          "expires": {
+            "type": "integer"
+          },
+          "client": {
+            "type": "string"
+          },
+          "current": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "via",
+          "started",
+          "active",
+          "expires",
+          "client",
+          "current"
+        ]
+      },
+      "Entry": {
+        "type": "object",
+        "properties": {
+          "ts": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "action": {
+            "type": "string"
+          },
+          "actor": {
+            "type": "object"
+          },
+          "detail": {
+            "type": "object"
+          },
+          "ip": {
+            "type": "string"
+          },
+          "outcome": {
+            "type": "string",
+            "enum": [
+              "success",
+              "failure",
+              "denied",
+              "unknown"
+            ]
+          },
+          "correlationId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "ts",
+          "action",
+          "detail",
+          "ip",
+          "outcome"
+        ]
+      }
+    }
+  },
+  "paths": {
+    "/delegation": {
+      "get": {
+        "summary": "Read role assignments as a full administrator",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "enabled": {
+                          "const": false
+                        }
+                      },
+                      "required": [
+                        "enabled"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "enabled": {
+                          "const": true
+                        },
+                        "readOnly": {
+                          "type": "boolean"
+                        },
+                        "inventory": {
+                          "type": "boolean"
+                        },
+                        "servers": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        },
+                        "version": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "policy": {
+                          "$ref": "#/components/schemas/Policy"
+                        }
+                      },
+                      "required": [
+                        "enabled",
+                        "readOnly",
+                        "inventory",
+                        "servers",
+                        "version",
+                        "policy"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in again"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "503": {
+            "description": "Shared storage unavailable"
+          }
+        }
+      },
+      "put": {
+        "summary": "Replace assignments as a full administrator or validate without saving",
+        "parameters": [
+          {
+            "name": "dryRun",
+            "in": "query",
+            "schema": {
+              "type": "boolean"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "policy": {
+                    "$ref": "#/components/schemas/Policy"
+                  },
+                  "version": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  }
+                },
+                "required": [
+                  "policy",
+                  "version"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "policy": {
+                      "$ref": "#/components/schemas/Policy"
+                    },
+                    "saved": {
+                      "type": "boolean"
+                    },
+                    "version": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "policy",
+                    "saved"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in again"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Feature disabled"
+          },
+          "409": {
+            "description": "Stale version or read-only installation"
+          },
+          "503": {
+            "description": "Shared storage unavailable"
+          }
+        }
+      }
+    },
+    "/sessions": {
+      "get": {
+        "summary": "List up to 50 administrator sessions with sessions.view",
+        "parameters": [
+          {
+            "name": "offset",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 0
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "enabled": {
+                          "const": false
+                        }
+                      },
+                      "required": [
+                        "enabled"
+                      ]
+                    },
+                    {
+                      "type": "object",
+                      "properties": {
+                        "enabled": {
+                          "const": true
+                        },
+                        "sessions": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/Session"
+                          }
+                        },
+                        "total": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "enabled",
+                        "sessions",
+                        "total"
+                      ]
+                    }
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in again"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "503": {
+            "description": "Shared storage unavailable"
+          }
+        }
+      },
+      "post": {
+        "summary": "End selected sessions with sessions.delete, excluding the current one",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[a-f0-9]{64}$"
+                    },
+                    "minItems": 1,
+                    "maxItems": 50,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "ids"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "revoked": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[a-f0-9]{64}$"
+                      }
+                    }
+                  },
+                  "required": [
+                    "revoked"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in again"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "404": {
+            "description": "Feature disabled"
+          },
+          "503": {
+            "description": "Shared storage unavailable"
+          }
+        }
+      }
+    },
+    "/audit": {
+      "get": {
+        "summary": "Search with audit.view or download matching entries with audit.export",
+        "parameters": [
+          {
+            "name": "q",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "actor",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "action",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "outcome",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "success",
+                "failure",
+                "denied",
+                "unknown"
+              ]
+            }
+          },
+          {
+            "name": "from",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "to",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "page",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 1000000
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 200
+            }
+          },
+          {
+            "name": "format",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "csv",
+                "json"
+              ]
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "oneOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "entries": {
+                          "type": "array",
+                          "items": {
+                            "$ref": "#/components/schemas/Entry"
+                          }
+                        },
+                        "page": {
+                          "type": "integer"
+                        },
+                        "limit": {
+                          "type": "integer"
+                        },
+                        "total": {
+                          "type": "integer"
+                        }
+                      },
+                      "required": [
+                        "entries",
+                        "page",
+                        "limit",
+                        "total"
+                      ]
+                    },
+                    {
+                      "type": "array",
+                      "items": {
+                        "$ref": "#/components/schemas/Entry"
+                      }
+                    }
+                  ]
+                }
+              },
+              "text/csv": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Sign in again"
+          },
+          "403": {
+            "description": "Permission denied"
+          },
+          "413": {
+            "description": "Export exceeds 5000 entries or 8 MiB"
+          },
+          "503": {
+            "description": "Shared storage unavailable"
+          }
+        }
+      }
+    }
+  }
+}

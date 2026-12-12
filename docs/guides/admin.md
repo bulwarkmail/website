@@ -106,6 +106,50 @@ Admin sessions are protected with:
 - Configurable trusted-proxy depth via `TRUSTED_PROXY_DEPTH` for accurate client IP attribution
 - All admin actions are written to the audit log
 
+### Delegate audit and session access
+
+Set `ADMIN_DELEGATION=true` on each full-server replica. Use automatic administrator sign-in and a configured mail server trusted for administration. Under **Authentication > Delegated administration**, choose the sign-in server and enter the JMAP username or an exact group name from the identity provider's group claim. Choose an optional expiry in local time. Check the permissions in the confirmation before saving.
+
+**The permissions apply to the entire installation.** The sign-in server identifies the account. It does not filter the events or sessions the administrator can see. Use this only for people allowed to work across all domains.
+
+| Role | Access |
+|---|---|
+| Read-only auditor | View and search audit entries |
+| Helpdesk administrator | View and end dashboard sessions |
+| Security administrator | View audit entries and manage dashboard sessions |
+
+Session access requires `ADMIN_SESSION_INVENTORY=true`. Create a custom role to allow audit exports, or to grant view-only session access. Copying permissions starts a separate role. Multiple assignments add up.
+
+Existing administrators keep full access. A limited assignment cannot reduce rights from a Stalwart superuser account, the full administrator lists or the shared administrator password. Use a separate account to check limited access. Keep a working full administrator login for recovery.
+
+Saving assignments invalidates delegated sessions on their next request. They expire after at most five minutes or at an earlier assignment deadline. Provider group membership is checked at sign-in and may be cached for one minute. For urgent removal, remove the assignment in Bulwark as well.
+
+The full administrator can read `GET /api/admin/v1/delegation` and submit the returned `policy` and `version` fields with `PUT`. Use `?dryRun=true` to validate without saving. A 409 means the policy changed. Read the new version before retrying. These endpoints require a same-origin dashboard session. Access assignments are stored in `delegation.json` in the admin configuration store. Include this file in backups. Restore matching configuration across replicas and review grants after a restore.
+
+### Administration API
+
+The [OpenAPI document](/admin-v1.openapi.json) describes the delegation, audit and session endpoints. The server uses the same permissions as the dashboard. These examples run in a signed-in administrator's browser on the Bulwark origin. Keep the cookie in the browser.
+
+```js
+const base = '/api/admin/v1'
+const response = await fetch(base + '/delegation')
+if (!response.ok) throw new Error('Sign in as a full administrator')
+const { enabled, version, policy, servers } = await response.json()
+if (!enabled || !servers.length) throw new Error('Check delegation and trusted servers')
+policy.assignments.push({
+  id: crypto.randomUUID(), kind: 'account', issuer: servers[0],
+  principal: 'auditor@example.org', role: 'auditor', scope: {},
+  expires: Math.floor(Date.now() / 1000) + 3600
+})
+const preview = await fetch(base + '/delegation?dryRun=true', {
+  method: 'PUT', headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ version, policy })
+})
+console.log(await preview.json())
+```
+
+The example validates a one-hour assignment without changing access. Check the server and account before saving. For reports, use `GET /api/admin/v1/audit?from=2026-03-01&to=2026-03-31&format=csv`. For active dashboard sessions, use `GET /api/admin/v1/sessions?offset=0`. Advance the offset by 50 for the next page. There is no service-account authentication for these endpoints yet.
+
 ### Sign out other administrators
 
 Set `ADMIN_SESSION_INVENTORY=true` on every Bulwark server and restart them. Open **Organisation > Devices > Administrator sessions**. New sessions appear at sign-in. Older sessions appear when they next use the dashboard. Refresh the list before making a selection.
