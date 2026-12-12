@@ -224,6 +224,10 @@ See [Plugins](/docs/guides/plugins) for the full architecture.
 
 ### Audit log
 
+Filter by action, account, outcome and UTC date range. Search for a request's correlation ID to find related entries. Older entries may have no ID. Searches use the redacted details that the console can display.
+
+**Export CSV** and **Export JSON** download all matching rows across pages. Narrow the date range if the result exceeds 5,000 entries or 8 MiB. Bulwark records the export format and which filters were used, leaving the search terms out of the audit entry. The download requires a working audit store. Keep exports private because they can contain account names and client IP addresses.
+
 Every admin action (sign-in, config and policy changes, plugin and theme changes) is recorded. **Audit log** shows the time, the action, the admin, its details (old and new values for config changes) and the client IP (after `TRUSTED_PROXY_DEPTH` resolution).
 
 The admin is the mail account that opened the session, as its mail server names it. A session opened with the shared admin password shows as "Admin password", since it names no one; [turn the password off](#turning-the-admin-password-off) to have a name on every entry. Entries written in no admin session, such as a refused sign-in, have none.

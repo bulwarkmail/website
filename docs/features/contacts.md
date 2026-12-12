@@ -62,6 +62,10 @@ Organize contacts across multiple address books:
 
 ## Directory
 
+If a shared address book contains a work card for someone in the directory, select their name to see details such as their job title, department and office. The card must belong to the same login and match the person's email address. A shared card alone cannot add anyone to the server's directory.
+
+Search by department, job title or expertise. The department menu appears when shared cards include organisational units. Selecting a parent department includes its teams. These details come from shared address books and can be out of date. Check the source book before relying on them.
+
 **Directory** in Contacts lists the people and groups on your mail server, read-only, with **Send email** and **Add to contacts**. In the composer, **Select from directory** picks recipients from the same list. From the release after 1.21.3, **Show** with All, People or Groups narrows the list. Mailing lists aren't listed: Stalwart doesn't hand them to normal users.
 
 ## Trusted senders

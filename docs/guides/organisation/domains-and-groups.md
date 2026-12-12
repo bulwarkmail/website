@@ -23,6 +23,12 @@ The Features and settings page has the same **Applies to** choice for its locked
 
 Bulwark starts with Everyone's settings, applies the matching domain entries, then the matching group entries, each in the order of the list on the page. A later entry wins for the settings it sets. To make a group override its domain, keep it as it is: groups always come after domains.
 
+## Preview a change
+
+Open **Features and settings** and edit a setting without saving. In the policy simulator, enter an address or a domain and the group addresses to include. For example, try `jo@example.org` first by itself, then with `sales@example.org`. Compare the saved and proposed values, the matching scopes and the locks. A group can override a domain even when the group appears first in the editor.
+
+The simulator uses the membership you supply. It does not look up group membership or count users on the mail server. It can show which scopes change and which settings apply in Bulwark. It cannot confirm enforcement by the mail server or identity provider. Discard the edits to leave the policy unchanged.
+
 ## What a user gets
 
 **Effective policy** on the same page takes an address and the groups the user belongs to, and lists every setting that isn't at Bulwark's default with the entry that set it. It works on the settings as they are on the page, saved or not, so you can check a change before saving it.
