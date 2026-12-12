@@ -284,6 +284,7 @@
                       "create",
                       "member",
                       "removeMember",
+                      "transfer",
                       "custodian",
                       "removeCustodian",
                       "note",
