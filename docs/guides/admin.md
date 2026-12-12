@@ -118,7 +118,7 @@ Set `ADMIN_DELEGATION=true` on each full-server replica. Use automatic administr
 | Helpdesk administrator | View and end dashboard sessions |
 | Security administrator | View audit entries and manage dashboard sessions |
 
-Session access requires `ADMIN_SESSION_INVENTORY=true`. Create a custom role to allow audit exports, or to grant view-only session access. Copying permissions starts a separate role. Multiple assignments add up.
+Session access requires `ADMIN_SESSION_INVENTORY=true`. Create a custom role to allow audit exports, or to grant view-only session access. Open **Manage custom roles** to update a named role. Review the assignment count and new permissions before saving. Remove all its assignments before deleting it. To make a separate role, select **Create a custom role** and copy permissions from the role selected in the assignment form. Multiple assignments add up.
 
 Existing administrators keep full access. A limited assignment cannot reduce rights from a Stalwart superuser account, the full administrator lists or the shared administrator password. Use a separate account to check limited access. Keep a working full administrator login for recovery.
 
