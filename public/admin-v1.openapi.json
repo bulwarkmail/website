@@ -214,6 +214,270 @@
     }
   },
   "paths": {
+    "/retention": {
+      "get": {
+        "summary": "Read preview settings and version",
+        "description": "Full administrators only. Requires ADMIN_RETENTION_PREVIEW=true. No enforcement.",
+        "responses": {
+          "200": {
+            "description": "Preview data only. No items changed."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "403": {
+            "description": "Full administrator required"
+          },
+          "409": {
+            "description": "Draft conflict or read-only installation"
+          },
+          "503": {
+            "description": "Shared storage unavailable"
+          }
+        }
+      },
+      "put": {
+        "summary": "Save preview rules only",
+        "description": "Full administrators only. Requires ADMIN_RETENTION_PREVIEW=true. No enforcement.",
+        "responses": {
+          "200": {
+            "description": "Preview data only. No items changed."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "403": {
+            "description": "Full administrator required"
+          },
+          "409": {
+            "description": "Draft conflict or read-only installation"
+          },
+          "503": {
+            "description": "Shared storage unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "version": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "rules": {
+                    "type": "array",
+                    "maxItems": 100,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "maxLength": 256
+                        },
+                        "scope": {
+                          "enum": [
+                            "organization",
+                            "server",
+                            "domain",
+                            "group",
+                            "user",
+                            "mailbox",
+                            "folder",
+                            "classification"
+                          ]
+                        },
+                        "target": {
+                          "type": "string",
+                          "maxLength": 256
+                        },
+                        "action": {
+                          "enum": [
+                            "retain",
+                            "indefinite",
+                            "exclude",
+                            "review",
+                            "archive",
+                            "delete"
+                          ]
+                        },
+                        "days": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 365000
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "scope",
+                        "target",
+                        "action",
+                        "days"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "version",
+                  "rules"
+                ]
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "summary": "Evaluate metadata samples without performing any mailbox action",
+        "description": "Full administrators only. Requires ADMIN_RETENTION_PREVIEW=true. No enforcement.",
+        "responses": {
+          "200": {
+            "description": "Preview data only. No items changed."
+          },
+          "400": {
+            "description": "Invalid request"
+          },
+          "403": {
+            "description": "Full administrator required"
+          },
+          "409": {
+            "description": "Draft conflict or read-only installation"
+          },
+          "503": {
+            "description": "Shared storage unavailable"
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "rules": {
+                    "type": "array",
+                    "maxItems": 100,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "name": {
+                          "type": "string",
+                          "maxLength": 256
+                        },
+                        "scope": {
+                          "enum": [
+                            "organization",
+                            "server",
+                            "domain",
+                            "group",
+                            "user",
+                            "mailbox",
+                            "folder",
+                            "classification"
+                          ]
+                        },
+                        "target": {
+                          "type": "string",
+                          "maxLength": 256
+                        },
+                        "action": {
+                          "enum": [
+                            "retain",
+                            "indefinite",
+                            "exclude",
+                            "review",
+                            "archive",
+                            "delete"
+                          ]
+                        },
+                        "days": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 365000
+                        }
+                      },
+                      "required": [
+                        "name",
+                        "scope",
+                        "target",
+                        "action",
+                        "days"
+                      ]
+                    }
+                  },
+                  "samples": {
+                    "type": "array",
+                    "maxItems": 500,
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "user": {
+                          "type": "string",
+                          "maxLength": 256
+                        },
+                        "server": {
+                          "type": "string",
+                          "maxLength": 256
+                        },
+                        "groups": {
+                          "type": "array",
+                          "maxItems": 100,
+                          "items": {
+                            "type": "string",
+                            "maxLength": 256
+                          }
+                        },
+                        "mailbox": {
+                          "type": "string",
+                          "maxLength": 256
+                        },
+                        "folder": {
+                          "type": "string",
+                          "maxLength": 256
+                        },
+                        "classification": {
+                          "type": "string",
+                          "maxLength": 256
+                        },
+                        "ageDays": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 365000
+                        },
+                        "hold": {
+                          "enum": [
+                            "unknown",
+                            "active",
+                            "clear"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "user",
+                        "server",
+                        "groups",
+                        "mailbox",
+                        "folder",
+                        "classification",
+                        "ageDays",
+                        "hold"
+                      ]
+                    }
+                  }
+                },
+                "required": [
+                  "rules",
+                  "samples"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
     "/access-reviews": {
       "post": {
         "summary": "Preview or apply a review of delegated assignments",

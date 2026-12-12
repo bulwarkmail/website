@@ -108,3 +108,31 @@ Both work in Lite, from the `policy.json` next to `index.html`. Two things diffe
 - **Formatting.** The text is plain, with links. No bold, no images.
 - **Signed out.** The announcement shows only after sign-in. The login page doesn't show it.
 - **Retention from the server.** Bulwark can't read Stalwart's retention as a user, so the line says what you entered, even if the server does something else.
+
+## Preview retention rules
+
+On the full server, set `ADMIN_RETENTION_PREVIEW=true` on each replica. Sign in as a full administrator and open **Organisation > Notices > Retention preview**. This tool evaluates metadata you supply. It never queries or modifies a mailbox. It has no effect on existing Stalwart retention settings or the notices above.
+
+1. Add up to 100 named rules. Choose an organization-wide rule or match a server, domain, group, user, mailbox, folder or classification. Domain patterns accept `*.example.org` for subdomains. Classification IDs are case sensitive.
+2. Enter whole days for time-based actions. A minimum retention period protects the item until the stated age. Archive, deletion and disposition review become candidates at that age.
+3. Enter a sample address, the item age and any relevant metadata. Set **Assumed hold status** only for the scenario you want to test. Use synthetic values and keep message content out of the samples.
+4. Choose **Run preview**. An active hold overrides the rules. Indefinite retention, exclusion and the longest unexpired retention period take precedence, followed by disposition review. Remaining actions follow list order. Unknown hold status prevents an archive or deletion recommendation.
+5. **Save preview rules** writes the draft separately from other organization settings. Reload if another administrator saved changes first. Read-only installations can run previews against a mounted draft.
+
+To estimate a batch, read the draft with `GET /api/admin/v1/retention`. Send its rules and up to 500 samples to `POST /api/admin/v1/retention`. The following example returns one unverified outcome. Counts refer only to supplied rows.
+
+```json
+{
+  "rules": [{
+    "name": "Old drafts", "scope": "folder", "target": "Drafts",
+    "action": "delete", "days": 120
+  }],
+  "samples": [{
+    "user": "jo@example.org", "server": "mail.example.org", "groups": [],
+    "mailbox": "jo", "folder": "Drafts", "classification": "",
+    "ageDays": 180, "hold": "unknown"
+  }]
+}
+```
+
+The audit log records counts. No sample values are saved. The API reports `enforcement: false`. Production processing would require a backend that can check current holds, prevent concurrent deletion of protected items, apply each disposition once and return recovery and audit records. No such adapter is enabled by this setting.

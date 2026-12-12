@@ -345,6 +345,10 @@ Stalwart's own scopes (`urn:stalwart:oauth:scope:security`, `urn:stalwart:oauth:
 - **Required:** no.
 - **Default:** `3600` (one hour).
 
+### `ADMIN_RETENTION_PREVIEW`
+
+Set to `true` on all full-server replicas to let full administrators save retention drafts and run metadata previews under **Organisation > Notices**. Off by default. Back up `retention-preview.json` with the administrator configuration. No mailbox processing runs. Supplied metadata is not stored in the draft or audit log.
+
 ### `ADMIN_POLICY_HISTORY`
 
 Set to `true` on every full-server replica to save prior policy versions for comparison and rollback. Defaults to `false`. A full administrator can load a previous version as a draft from the policy simulator. The configuration store holds at most 20 versions and 8 MiB of history.
