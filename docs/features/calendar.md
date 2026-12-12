@@ -227,7 +227,7 @@ Guests can use a meeting poll to vote on times or a booking page to request an a
 
 On full-server installations with `BOOKING_PAGES_ENABLED=true`, open **Calendar > More > Booking pages**. Choose **New booking page**. Enter an appointment type, optional public location, time zone and up to 50 start times. Choose **Publish page**, expand the new page and copy its public link. Each account can publish up to ten pages.
 
-**Anyone with the link can submit an email address.** Bulwark does not verify that the guest owns it. Share only information you intend to make public. Keep private conferencing links out of the location. Each email address can have one upcoming pending request per organizer. Each client IP address can make five new request attempts and ten rescheduling attempts an hour across booking pages. Guests see times in their browser's time zone. Booking and voting pages use the browser's preferred language for dates and show instructions in German or English, with English as the fallback. They cannot see the organizer's calendar, other requests or guest details.
+**Anyone with the link can submit an email address.** Bulwark does not verify that the guest owns it. Share only information you intend to make public. Keep private conferencing links out of the location. Each email address can have one upcoming pending request per organizer. Each client IP address can make five new request attempts and ten rescheduling attempts an hour across booking pages. Guests see times in their browser's time zone. Booking and voting pages use the browser's preferred supported language for dates and instructions, with English as the fallback. They cannot see the organizer's calendar, other requests or guest details.
 
 ### Request and approval
 
