@@ -122,6 +122,12 @@ Session access requires `ADMIN_SESSION_INVENTORY=true`. Create a custom role to 
 
 Existing administrators keep full access. A limited assignment cannot reduce rights from a Stalwart superuser account, the full administrator lists or the shared administrator password. Use a separate account to check limited access. Keep a working full administrator login for recovery.
 
+Open **Delegated access report** to review configured grants by sign-in server, account or provider group, role, permissions and expiration. Filter to unexpired assignments with a deadline to check temporary access before renewal. Each page contains up to 50 assignments. CSV and JSON downloads include every matching assignment at the time of export. A new request reads the current configuration, so the results can change between pages.
+
+Full administrators can view and export this report. For a reviewer, create a custom role with **View delegated access report** (`roles.view`). Add **Export delegated access report** (`roles.export`) only if the reviewer needs files. Views and downloads require a successful audit write. Treat exported account and group names as personal data.
+
+For example, `GET /api/admin/v1/reports/delegation?state=temporary&format=json` returns the unexpired temporary assignments. A configured grant may reference a disabled feature. The report excludes full administrators and does not expand group memberships or determine whether a person can currently sign in. Use it as one source of access review evidence alongside the identity provider and mail server records.
+
 Delegated administrators can expand **Your permissions across this installation** to see what their current sign-in allows. `GET /api/admin/v1/access` returns the current session’s permissions, installation scope and expiration in Unix seconds. A full administrator sees `fullAccess: true` and the wildcard `*`. The endpoint accepts no account or group overrides.
 
 Saving assignments invalidates delegated sessions on their next request. They expire after at most five minutes or at an earlier assignment deadline. Provider group membership is checked at sign-in and may be cached for one minute. For urgent removal, remove the assignment in Bulwark as well.

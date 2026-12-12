@@ -66,11 +66,13 @@
                 "audit.view",
                 "audit.export",
                 "sessions.view",
-                "sessions.delete"
+                "sessions.delete",
+                "roles.view",
+                "roles.export"
               ]
             },
             "minItems": 1,
-            "maxItems": 4
+            "maxItems": 6
           }
         },
         "required": [
@@ -205,6 +207,48 @@
     }
   },
   "paths": {
+    "/reports/delegation": {
+      "get": {
+        "summary": "List or export configured delegated assignments",
+        "description": "Requires roles.view for pages, roles.export for files. Reports include configured grants for disabled features. No group expansion or full administrators.",
+        "parameters": [
+          { "name": "page", "in": "query", "description": "50 rows per page. Omit for downloads.", "schema": { "type": "integer", "minimum": 1, "maximum": 999 } },
+          { "name": "state", "in": "query", "schema": { "enum": ["all", "current", "temporary", "expired"], "default": "all" } },
+          { "name": "format", "in": "query", "schema": { "enum": ["csv", "json"] } }
+        ],
+        "responses": {
+          "200": {
+            "description": "Current snapshot with Unix timestamps. Files include all matching rows.",
+            "content": {
+              "text/csv": { "schema": { "type": "string" } },
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "generated": { "type": "integer" },
+                    "total": { "type": "integer" },
+                    "rows": { "type": "array", "items": {
+                      "type": "object",
+                      "properties": {
+                        "principal": { "type": "string" }, "kind": { "enum": ["account", "idp"] },
+                        "issuer": { "type": "string" }, "role": { "type": "string" },
+                        "permissions": { "type": "array", "items": { "type": "string" } },
+                        "expires": { "type": ["integer", "null"] }, "expired": { "type": "boolean" }
+                      }
+                    } }
+                  }
+                }
+              }
+            }
+          },
+          "400": { "description": "Invalid report options" },
+          "401": { "description": "Administrator sign-in required" },
+          "403": { "description": "Missing report permission" },
+          "404": { "description": "Delegation disabled" },
+          "503": { "description": "Shared storage unavailable" }
+        }
+      }
+    },
     "/access": {
       "get": {
         "summary": "Inspect the current administrator session's effective permissions",
