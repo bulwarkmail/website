@@ -345,6 +345,10 @@ Stalwart's own scopes (`urn:stalwart:oauth:scope:security`, `urn:stalwart:oauth:
 - **Required:** no.
 - **Default:** `3600` (one hour).
 
+### `ADMIN_POLICY_HISTORY`
+
+Set to `true` on every full-server replica to save prior policy versions for comparison and rollback. Defaults to `false`. A full administrator can load a previous version as a draft from the policy simulator. The configuration store holds at most 20 versions and 8 MiB of history.
+
 ### `ADMIN_DELEGATION`
 
 Set to `true` to let full administrators grant installation-wide access to the audit log and dashboard sessions. The default is `false`. Requires the full server, automatic sign-in and a trusted mail server. Configure all replicas alike. Turning it off disables limited sign-in and invalidates delegated sessions on the next request. Stored assignments remain.

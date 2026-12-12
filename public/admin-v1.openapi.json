@@ -660,6 +660,37 @@
           }
         }
       }
+    },
+    "/policy/history": {
+      "get": {
+        "summary": "List previous policy versions or read a snapshot as a full administrator",
+        "parameters": [
+          {
+            "name": "version",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "An enabled flag and version list, or the selected policy with capture time and version"
+          },
+          "401": {
+            "description": "Sign in again"
+          },
+          "403": {
+            "description": "Full administrator required"
+          },
+          "404": {
+            "description": "Version not found"
+          },
+          "503": {
+            "description": "Shared storage unavailable"
+          }
+        }
+      }
     }
   }
 }

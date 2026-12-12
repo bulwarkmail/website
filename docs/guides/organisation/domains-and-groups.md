@@ -29,6 +29,14 @@ Open **Features and settings** and edit a setting without saving. In the policy 
 
 The simulator uses the membership you supply. It does not look up group membership or count users on the mail server. It can show which scopes change and which settings apply in Bulwark. It cannot confirm enforcement by the mail server or identity provider. Discard the edits to leave the policy unchanged.
 
+## Restore a policy
+
+Set `ADMIN_POLICY_HISTORY=true` on all replicas to keep a copy of the previous policy before a dashboard save or file import. In **Features and settings**, open the simulator and select a capture time. Check the list of changes, then choose **Preview as draft**. Loading the draft replaces unsaved changes in this editor. Compare the effective values for affected users before saving. Saving replaces the entire policy, including organisation settings and scopes. Discarding the draft leaves the live policy alone.
+
+If someone else saved while you reviewed the draft, reload and compare again. A failed save can leave a copy of the current policy in the list. Editing files directly and automatic cleanups such as removing a plugin do not create copies.
+
+History keeps up to 20 distinct versions or 8 MiB, whichever comes first. If one policy exceeds that limit, back it up before disabling history to save again. Protect `policy-history.json` in the configuration store like `policy.json`. Both can contain private calendar feed addresses. Turning off history hides the list and stops new captures. It leaves existing copies in storage.
+
 ## What a user gets
 
 **Effective policy** on the same page takes an address and the groups the user belongs to, and lists every setting that isn't at Bulwark's default with the entry that set it. It works on the settings as they are on the page, saved or not, so you can check a change before saving it.
