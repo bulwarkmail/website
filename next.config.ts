@@ -26,6 +26,8 @@ const nextConfig: NextConfig = {
       // The branding guidelines moved out of the docs into /brand.
       { source: "/docs/branding/guidelines", destination: "/brand", permanent: true },
       { source: "/docs/branding", destination: "/brand", permanent: true },
+      // The address the admin console's Licence page and the shop link to.
+      { source: "/docs/licensing", destination: "/docs/guides/licensing", permanent: true },
       // Stalwart setup moved from under Configuration to the start of Getting started.
       {
         source: "/docs/getting-started/configuration/stalwart-setup",
