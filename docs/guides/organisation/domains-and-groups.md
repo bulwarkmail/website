@@ -29,6 +29,20 @@ Open **Features and settings** and edit a setting without saving. In the policy 
 
 The simulator uses the membership you supply. It does not look up group membership or count users on the mail server. It can show which scopes change and which settings apply in Bulwark. It cannot confirm enforcement by the mail server or identity provider. Discard the edits to leave the policy unchanged.
 
+### Estimate affected accounts
+
+With unsaved changes in the simulator, open **Estimate affected accounts**. Paste one account per line followed by its group addresses. Separate addresses with spaces or commas. For example, use the following sample to compare a group member with another account in the same domain and an account in a different domain.
+
+```text
+jo@example.org sales@example.org
+lee@example.org
+sam@example.net
+```
+
+Choose **Estimate impact**. Each account counts once if at least one effective setting or lock changes after applying all matching scopes. Moving an unchanged value to a different source does not count. A missing group can change the result. Include the memberships the account actually has in its session.
+
+The estimate covers only the supplied sample. The browser processes up to 5,000 lines, 4,096 characters per line and 512 KiB in total. Correct any duplicate addresses or invalid entries before using the result. Editing the policy or sample clears the result. Closing the section clears the sample. Bulwark does not upload the sample or save it with the policy.
+
 ## Restore a policy
 
 Set `ADMIN_POLICY_HISTORY=true` on all replicas to keep a copy of the previous policy before a dashboard save or file import. In **Features and settings**, open the simulator and select a capture time. Check the list of changes, then choose **Preview as draft**. Loading the draft replaces unsaved changes in this editor. Compare the effective values for affected users before saving. Saving replaces the entire policy, including organisation settings and scopes. Discarding the draft leaves the live policy alone.
