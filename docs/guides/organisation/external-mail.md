@@ -82,7 +82,9 @@ For example, to check external spreadsheet attachments of at least 1 MiB, use th
 }
 ```
 
-The composer and quick replies check the subject and plain text locally, including quoted text when present. Phrase matching ignores case and treats punctuation literally. Card and IBAN checks use checksums. They can miss numbers or match unrelated text. Attachment checks use file names and sizes. They do not read file contents, archives or text that appears only in HTML.
+The composer, quick replies and plugin forwards through `api.email.forward` check the subject and plain text locally, including quoted text when present. Phrase matching ignores case and treats punctuation literally. Card and IBAN checks use checksums. They can miss numbers or match unrelated text. Attachment checks use file names and sizes. They do not read file contents, archives or text that appears only in HTML.
+
+Signatures, disclaimers and quoted text can trigger rules. Test them with your organisation’s templates before enabling a block. Malformed rule lists in a policy file block sending in the affected scope. Correct the list or set it to an empty array to explicitly disable these checks.
 
 These are client checks. Rules are visible to users who receive the policy. Keep secrets out of the rule text. Other clients, automated mail and plugins submitting mail directly can send outside these checks. Use an outbound gateway or mail server policy when every delivery must be checked.
 
