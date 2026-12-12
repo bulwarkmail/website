@@ -66,6 +66,7 @@ Only what you mounted. Everything Bulwark writes lives under `/app/data`, split 
 | `/app/data/plugin-secrets` | `PLUGIN_SECRETS_DIR` | Credentials users saved for plugins, encrypted |
 | `/app/data/telemetry`   | `TELEMETRY_DATA_DIR` | Instance id and telemetry consent                  |
 | `/app/data/version-check` | `VERSION_CHECK_DATA_DIR` | Last update check (safe to lose)            |
+| `/app/data/license`     | `LICENSE_DATA_DIR`   | An installed licence and its sync state            |
 
 An install that mounts only some of these directories loses the others when the container is recreated. Older examples in these docs, and the repository's `docker-compose.yml`, mount four volumes and leave out the plugin credentials; add a volume for `/app/data/plugin-secrets`, or move to the one `/app/data` volume.
 

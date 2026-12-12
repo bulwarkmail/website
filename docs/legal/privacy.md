@@ -92,9 +92,11 @@ The relay accepts a JMAP push from your mail server and passes it on as a Fireba
 
 Source code for the relay is at [github.com/bulwarkmail/relay](https://github.com/bulwarkmail/relay). You can run your own relay for the webmail's browser notifications and for UnifiedPush: admins list it under Admin > Features and settings > Push relays, and the mobile app lets you enter its URL. Push to the published mobile app through Google or Apple only works through ours, because it needs the project's Firebase and Apple keys.
 
-## Self-hosted Bulwark instances (update check and telemetry)
+## Self-hosted Bulwark instances (update check, licence sync and telemetry)
 
 If you run Bulwark on your own server, it asks `version.telemetry.bulwarkmail.org` once an hour whether a newer release exists, sending only its version number. This is on by default. That server keeps no access logs and doesn't log the version it is asked about. Turn it off with `BULWARK_UPDATE_CHECK=off`. Admin > Marketplace loads plugins and themes from `extensions.bulwarkmail.org`, and browser notifications use our push relay unless the admin lists another. The no-third-party switch (`NO_THIRD_PARTY_TRAFFIC=true`, or Admin > Users > Security > Third-party traffic) stops all of these, and telemetry too; see [Third-party traffic](/docs/guides/organisation/third-party-traffic).
+
+An install with a [licence](/docs/guides/licensing) contacts `license.bulwarkmail.org` once a day to renew the licence and fetch notices. It sends the licence, a random id for the installation, its version and platform, which features are on, how many plugins and themes are installed, and the number of accounts that signed in within the last 90 and the last 7 days. Unlike the heartbeat below, this is sent under the licence and with exact numbers. It holds no user names, addresses, hostnames or mail. Nothing is sent without a licence, and `BULWARK_LICENSE_SYNC=off`, the switch on Admin > System > Licence or the no-third-party switch stops it.
 
 The install can also send one anonymous usage heartbeat per day to `telemetry.bulwarkmail.org`. This is **opt-in and off by default**: a fresh install sends nothing until an admin turns it on, in admin settings or with `BULWARK_TELEMETRY=on`. Once enabled, the first heartbeat fires an hour later.
 

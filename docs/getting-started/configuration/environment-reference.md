@@ -517,6 +517,23 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 - **Purpose:** where the check stores its state.
 - **Default:** `./data/version-check`
 
+## Licence
+
+### `BULWARK_LICENSE_SYNC` _(next release)_
+
+- **Purpose:** the daily exchange of an installed licence with the licence server: renewal, notices and the usage report.
+- **Required:** no.
+- **Default:** on, and nothing is sent without a licence. It is also off whenever no third-party traffic is on.
+- **When to set it:** `off` (or `false`, `0`, `no`) on a server that must not contact the licence server. The switch on the Licence page is then locked, activation codes and support requests from the page are refused, and the licence is renewed by uploading the new file.
+- **See also:** [Licences and support](/docs/guides/licensing#daily-sync).
+
+### `LICENSE_DATA_DIR` _(next release)_
+
+- **Purpose:** where an installed licence, the installation id and the sync state are stored.
+- **Required:** no.
+- **Default:** `./data/license` (resolves to `/app/data/license` in Docker).
+- **Docker note:** mount a persistent volume, or mount `/app/data` as one volume, so the licence survives a recreated container.
+
 ## Extension directory and plugins
 
 ### `EXTENSION_DIRECTORY_URL`
