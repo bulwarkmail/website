@@ -12,6 +12,8 @@ On **Admin > Users > Security**, the **External mail** section has two switches.
 - **Label external senders** puts an **External** chip next to the sender of mail from outside the organisation, in the reader and in conversations. Hovering it, or tapping it on a phone, shows the sender's domain.
 - **Confirm external recipients** asks before a message goes to someone outside the organisation. The dialog lists those recipients and offers **Send anyway** or **Back**. It works for the composer, for quick replies and for meeting invitations.
 
+The composer also shows a notice below the subject as you add recipients. It lists up to three external domains from To and Cc. Bcc recipients count toward the warning, but their domains stay out of the notice. The preview uses contacts already loaded in the browser. At send time Bulwark checks again, including addresses you just typed. If the sending account requires a classification, the composer reminds you to choose one.
+
 <img class="theme-light-only" src="/screenshots/light-external-mail.webp" alt="A message labelled External next to the sender, and the dialog that lists the outside recipients before sending" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-external-mail.webp" alt="A message labelled External next to the sender, and the dialog that lists the outside recipients before sending" width="5120" height="2880" />
 
