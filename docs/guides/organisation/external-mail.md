@@ -57,6 +57,35 @@ For meetings, the confirm comes when the event is saved with invitations on, and
 
 Every setting on the section can be set per domain or group. For example, to keep the confirm for everyone but drop the label for a subsidiary on its own domain, add a domain entry for that domain on **Domains and groups**, pick it in **Applies to**, and turn **Label external senders** off. Users of that domain then get no label; everyone else keeps it.
 
+## Check outgoing messages for sensitive data
+
+Open **Users > Security > Data loss prevention**. The rule list starts empty. Select a scope before adding a rule. A list saved for a domain or group replaces the inherited list. To return to the inherited rules, choose **Use Everyone**.
+
+1. Choose **Add a rule**. Select a phrase, a possible payment card number, a possible IBAN, an attachment, or any message.
+2. Choose whether to notify the sender, require confirmation or stop the send in Bulwark. Explain how to fix the message.
+3. Optionally select a classification, limit the rule to external recipients or exclude specific recipient domains. Exceptions match exact domains. A recipient on another domain can still trigger the rule.
+4. Choose **Add to draft**. Under **Test draft rules locally**, enter synthetic text or a sample file name and size. Set the external recipient checkbox to test either case. The sample stays in this browser.
+5. Review the matching rules before saving. Any matching block stops the send. Move a block up to show its message first.
+
+For example, to check external spreadsheet attachments of at least 1 MiB, use this entry under `organisation.dataProtection.rules`.
+
+```json
+{
+  "id": "review-spreadsheet",
+  "action": "confirm",
+  "detector": "attachment",
+  "extension": "xlsx",
+  "minimumBytes": 1048576,
+  "externalOnly": true,
+  "exceptDomains": [],
+  "message": "Check the workbook for hidden sheets and personal details before sending."
+}
+```
+
+The composer and quick replies check the subject and plain text locally, including quoted text when present. Phrase matching ignores case and treats punctuation literally. Card and IBAN checks use checksums. They can miss numbers or match unrelated text. Attachment checks use file names and sizes. They do not read file contents, archives or text that appears only in HTML.
+
+These are client checks. Rules are visible to users who receive the policy. Keep secrets out of the rule text. Other clients, automated mail and plugins submitting mail directly can send outside these checks. Use an outbound gateway or mail server policy when every delivery must be checked.
+
 ## Moving from the External Mail Warning plugin
 
 Bulwark does what the External Mail Warning plugin did, so the plugin is retired:
