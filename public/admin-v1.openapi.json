@@ -150,6 +150,13 @@
           "client": {
             "type": "string"
           },
+          "protected": {
+            "type": "boolean",
+            "description": "Full administrator session protected from delegated sign-out."
+          },
+          "delegated": {
+            "type": "boolean"
+          },
           "current": {
             "type": "boolean"
           }
@@ -553,7 +560,7 @@
         }
       },
       "post": {
-        "summary": "End selected sessions with sessions.delete, excluding the current one",
+        "summary": "End selected sessions except the current one. Delegated callers can end only other delegated sessions.",
         "parameters": [],
         "requestBody": {
           "required": true,
