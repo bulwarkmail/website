@@ -214,6 +214,140 @@
     }
   },
   "paths": {
+    "/cases": {
+      "get": {
+        "summary": "List visible case records or read one case",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "after",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "description": "Named full administrator and case membership required. Requests are drafts only. For updates supply id and version. Supply from and through as ISO dates or empty strings for draft requests.",
+        "responses": {
+          "200": {
+            "description": "Case metadata or directory page"
+          },
+          "400": {
+            "description": "Invalid case operation or date range"
+          },
+          "403": {
+            "description": "Named full administrator required"
+          },
+          "404": {
+            "description": "Case unavailable"
+          },
+          "409": {
+            "description": "Stale version or read-only configuration"
+          },
+          "503": {
+            "description": "Shared storage unavailable"
+          }
+        }
+      },
+      "post": {
+        "summary": "Create a case or update its metadata only",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "action"
+                ],
+                "properties": {
+                  "action": {
+                    "enum": [
+                      "create",
+                      "member",
+                      "removeMember",
+                      "custodian",
+                      "removeCustodian",
+                      "note",
+                      "request",
+                      "withdraw",
+                      "close"
+                    ]
+                  },
+                  "title": {
+                    "type": "string",
+                    "maxLength": 160
+                  },
+                  "version": {
+                    "type": "string"
+                  },
+                  "value": {
+                    "type": "string",
+                    "maxLength": 1000
+                  },
+                  "scope": {
+                    "enum": [
+                      "user",
+                      "case",
+                      "group",
+                      "domain"
+                    ]
+                  },
+                  "from": {
+                    "type": "string"
+                  },
+                  "through": {
+                    "type": "string"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "description": "Named full administrator and case membership required. Requests are drafts only. For updates supply id and version. Supply from and through as ISO dates or empty strings for draft requests.",
+        "responses": {
+          "200": {
+            "description": "Case metadata or directory page"
+          },
+          "400": {
+            "description": "Invalid case operation or date range"
+          },
+          "403": {
+            "description": "Named full administrator required"
+          },
+          "404": {
+            "description": "Case unavailable"
+          },
+          "409": {
+            "description": "Stale version or read-only configuration"
+          },
+          "503": {
+            "description": "Shared storage unavailable"
+          },
+          "201": {
+            "description": "Case created"
+          }
+        }
+      }
+    },
     "/retention": {
       "get": {
         "summary": "Read preview settings and version",

@@ -345,6 +345,10 @@ Stalwart's own scopes (`urn:stalwart:oauth:scope:security`, `urn:stalwart:oauth:
 - **Required:** no.
 - **Default:** `3600` (one hour).
 
+### `ADMIN_DISCOVERY_CASES`
+
+Set to `true` on all full-server replicas to enable restricted case records and draft preservation requests. Off by default. Requires automatic dashboard sign-in through a mail server reporting a verified JMAP username. Sign out and back in after enabling. There is no preservation or search backend in this feature. See [case records](/docs/guides/organisation/announcements#discovery-case-records).
+
 ### `ADMIN_RETENTION_PREVIEW`
 
 Set to `true` on all full-server replicas to let full administrators save retention drafts and run metadata previews under **Organisation > Notices**. Off by default. Back up `retention-preview.json` with the administrator configuration. No mailbox processing runs. Supplied metadata is not stored in the draft or audit log.

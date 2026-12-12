@@ -136,3 +136,24 @@ To estimate a batch, read the draft with `GET /api/admin/v1/retention`. Send its
 ```
 
 The audit log records counts. No sample values are saved. The API reports `enforcement: false`. Production processing would require a backend that can check current holds, prevent concurrent deletion of protected items, apply each disposition once and return recovery and audit records. No such adapter is enabled by this setting.
+
+## Discovery case records
+
+**A preservation request in Bulwark is a draft. It does not preserve mail or prevent deletion.** Arrange preservation directly with your archive operator and verify it independently. There is no cross-mailbox search or content export through these case records.
+
+Set `ADMIN_DISCOVERY_CASES=true` on every full-server replica. Sign in again through a named mail account with full administrative access in automatic sign-in mode. A shared administrator password or a delegated dashboard role cannot identify an authorized case member. The JMAP session must supply a username. The account and configured server together identify each member. Do not reuse usernames while they retain case access.
+
+1. In **Organisation > Notices > Discovery cases**, create a record with a concise title. The creator becomes the owner.
+2. Add other full administrators by their exact JMAP username on the same server. Members can read the entire case history and add notes. Only the owner can change membership, manage custodians, draft or withdraw requests, and close the record.
+3. List custodians. Draft a request for one custodian, all case custodians, a group or a domain. Start and end dates are optional. Record external preservation references in notes. Keep message bodies and secrets out of the case.
+4. To close the record, withdraw outstanding drafts and confirm closure. Withdrawing a draft never releases an external hold. Closed records are read-only.
+
+Records include up to 100 members, 100 custodians, 100 request drafts including withdrawals and 1,000 history entries. Changes save independently of organization policies. If the record changed, reload it and review the latest history before editing again. Back up the `case-*.json` documents with the administrator configuration and protect backups with encryption and access controls. Case records include personal information and have no automatic expiration. Ensure the owner remains available. This version has no owner transfer workflow.
+
+### Case API
+
+Use `GET /api/admin/v1/cases` to list visible cases. Pass the returned `next` as `after` to read another page. Submit `{"action":"create","title":"Contract review"}` by POST to create a case. Use `?id=<case-id>` to read or update one record. Each update requires its latest `version`. For example, submit `{"action":"custodian","value":"jo@example.org","version":"current-version"}`. Audit events contain the operation and case reference. Notes and custodian details stay in the restricted record.
+
+### Backend requirements
+
+The inspected Stalwart 1.0 and 1.0.1 JMAP interfaces do not provide an authoritative case preservation workflow. An integration needs an archive or server capability for each configured mail server. It must bind requests to authorized custodians and an immutable case identifier, issue an idempotent hold reference, return coverage and failure details, and enforce holds against concurrent retention jobs and user deletions. Release must retain overlapping holds. Search and export must independently authorize case members, return stable result identifiers and supply integrity manifests and custody records. Until that is available, all three capability flags in the case API are false.
