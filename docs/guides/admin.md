@@ -122,6 +122,22 @@ Session access requires `ADMIN_SESSION_INVENTORY=true`. Create a custom role to 
 
 Existing administrators keep full access. A limited assignment cannot reduce rights from a Stalwart superuser account, the full administrator lists or the shared administrator password. Use a separate account to check limited access. Keep a working full administrator login for recovery.
 
+Full administrators can open **Review delegated access** and choose **Retain** or **Revoke** for up to 50 assignments. Skipped grants stay unchanged. Provide a reason, preview the selected accounts and permissions, then confirm. Retaining a temporary grant keeps the original deadline. Removing a grant leaves other direct and group grants intact. Every saved review ends delegated dashboard sessions, even when all decisions are to retain access.
+
+Bulwark saves the last 20 reviews with the assignments in `delegation.json`. Back up this document with your administrator configuration. It includes the reviewer, reason, decision time and original assignments. Password sign-in records the sign-in method without a personal name. Use named sign-ins for individual accountability. Avoid confidential details in the reason. The audit log records the review ID and counts. Finish upgrading all replicas before using reviews. Older versions can discard review history when writing assignments.
+
+The API requires the current version and assignment IDs from `GET /api/admin/v1/delegation`. Preview a batch with `POST /api/admin/v1/access-reviews` and a JSON body such as the following, replacing the version and ID with the actual values.
+
+```json
+{
+  "version": "version-from-the-dashboard",
+  "reason": "The project ended",
+  "decisions": [{ "id": "project-auditor", "decision": "revoke" }]
+}
+```
+
+Check the preview, then repeat the same request with the returned `id` in the additional `confirm` field. A changed assignment version requires a fresh review. Repeating an applied request returns its recorded decision while the review remains in history.
+
 Open **Delegated access report** to review configured grants by sign-in server, account or provider group, role, permissions and expiration. Filter to unexpired assignments with a deadline to check temporary access before renewal. Each page contains up to 50 assignments. CSV and JSON downloads include every matching assignment at the time of export. A new request reads the current configuration, so the results can change between pages.
 
 Full administrators can view and export this report. For a reviewer, create a custom role with **View delegated access report** (`roles.view`). Add **Export delegated access report** (`roles.export`) only if the reviewer needs files. Views and downloads require a successful audit write. Treat exported account and group names as personal data.

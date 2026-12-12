@@ -207,6 +207,47 @@
     }
   },
   "paths": {
+    "/access-reviews": {
+      "post": {
+        "summary": "Preview or apply a review of delegated assignments",
+        "description": "Full administrators only. Read the version from GET /delegation. Omit confirm for preview. Repeat the batch with its returned id as confirm to apply. The last 20 reviews appear in GET /delegation.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["version", "reason", "decisions"],
+                "properties": {
+                  "version": { "type": "string" },
+                  "reason": { "type": "string", "minLength": 1, "maxLength": 500 },
+                  "confirm": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+                  "decisions": {
+                    "type": "array", "minItems": 1, "maxItems": 50,
+                    "items": {
+                      "type": "object", "required": ["id", "decision"],
+                      "properties": {
+                        "id": { "type": "string" },
+                        "decision": { "enum": ["retain", "revoke"] }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Preview with saved=false, id and decisions, or saved=true with the recorded review." },
+          "400": { "description": "Invalid decision set or missing reason" },
+          "401": { "description": "Sign in again" },
+          "403": { "description": "Full administrator required" },
+          "404": { "description": "Delegation disabled" },
+          "409": { "description": "Read-only configuration, stale assignments or mismatched confirmation" },
+          "503": { "description": "Shared storage unavailable" }
+        }
+      }
+    },
     "/reports/delegation": {
       "get": {
         "summary": "List or export configured delegated assignments",
