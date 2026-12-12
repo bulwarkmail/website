@@ -111,6 +111,18 @@
             "maxProperties": 0,
             "description": "Installation-wide access only"
           },
+          "window": {
+            "type": "object",
+            "description": "Optional UTC hours for this assignment. Sunday is 0. Start is inclusive, end exclusive, both in minutes from midnight. Different start and end required. Overnight shifts start on the selected days.",
+            "additionalProperties": false,
+            "required": ["mode", "days", "start", "end"],
+            "properties": {
+              "mode": { "type": "string", "enum": ["report", "enforce"] },
+              "days": { "type": "array", "uniqueItems": true, "minItems": 1, "maxItems": 7, "items": { "type": "integer", "minimum": 0, "maximum": 6 } },
+              "start": { "type": "integer", "minimum": 0, "maximum": 1439 },
+              "end": { "type": "integer", "minimum": 0, "maximum": 1440 }
+            }
+          },
           "expires": {
             "type": "integer",
             "minimum": 1

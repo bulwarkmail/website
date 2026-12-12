@@ -110,6 +110,14 @@ Admin sessions are protected with:
 
 Set `ADMIN_DELEGATION=true` on each full-server replica. Use automatic administrator sign-in and a configured mail server trusted for administration. Under **Authentication > Delegated administration**, choose the sign-in server and enter the JMAP username or an exact group name from the identity provider's group claim. Choose an optional expiry in local time. Check the permissions in the confirmation before saving.
 
+To limit an assignment to specific hours, choose **Report only** or **Enforce schedule** under **Conditional access**. Select the days and enter start and end times in UTC. Use **Simulate sign-in time** to check a proposed time before saving. The preview checks the schedule and any expiry entered on the form. The server checks group membership, expiry and other grants during sign-in.
+
+The start is inclusive and the end exclusive. Use 00:00 and **End at midnight** for a full day. A Monday shift from 22:00 to 02:00 ends Tuesday at 02:00 UTC. Times stay fixed when local daylight saving changes. Synchronize server clocks across replicas. An enforced schedule ends a delegated session at the earliest applicable cutoff. Sign in again to use any remaining grants. Other assignments and full administrator access still apply. Keep a working full administrator login for recovery.
+
+Report-only schedules allow the assignment. When a sign-in attempt falls outside scheduled hours, look for `admin.access_window` in the audit log. Repeated schedule decisions are rate limited by client IP and outcome. The entry counts assignments excluded by enforcement and those that would be excluded in report-only mode. These controls cover delegated dashboard access only. They do not restrict mailbox access or enforce provider authentication requirements.
+
+For automation, add `"window":{"mode":"report","days":[1,2,3,4,5],"start":540,"end":1020}` to an assignment in `PUT /api/admin/v1/delegation` to evaluate weekdays from 09:00 to 17:00 UTC. Use `?dryRun=true` to validate the payload. Omit the field for unrestricted hours. Upgrade every replica before saving scheduled grants. Older versions ignore schedules.
+
 **The permissions apply to the entire installation.** The sign-in server identifies the account. It does not filter the events or sessions the administrator can see. Use this only for people allowed to work across all domains.
 
 | Role | Access |
