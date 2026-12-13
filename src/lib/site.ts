@@ -16,9 +16,9 @@ export const ANDROID_RELEASES = "https://github.com/bulwarkmail/native/releases"
 export const AUDIENCE_PAGES = {
   hostingProviders: {
     path: "/hosting-providers",
-    title: "Bulwark for hosting providers",
+    title: "Bulwark for hosters and email providers",
     description:
-      "One Bulwark webmail for every customer on the Stalwart servers you host: branding per web address, the server picked by mail domain, a way into a mailbox from your panel, a policy per domain, and several replicas. Free under AGPL-3.0, with no fee per mailbox.",
+      "One Bulwark webmail for every customer of a hoster or email provider that runs Stalwart: your branding or the customer's per web address, the server picked by mail domain, a way into a mailbox from your panel, a policy per domain or plan, and several replicas. Free under AGPL-3.0, with no fee per mailbox.",
   },
   organisations: {
     path: "/organisations",

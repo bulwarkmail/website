@@ -480,10 +480,10 @@ const FAQS: Faq[] = [
     a: (
       <>
         Anyone who runs Stalwart: one person or a family at home, a small business with a shared mailbox, an IT
-        department with an identity provider and many domains, or a hosting provider with many customers. The pages
+        department with an identity provider and many domains, or a hoster or email provider with many customers. The pages
         for{" "}
         <Link href="/hosting-providers" className="bw-link">
-          hosting providers
+          hosters and email providers
         </Link>
         ,{" "}
         <Link href="/organisations" className="bw-link">
@@ -679,8 +679,8 @@ export default async function Home() {
           heading="Pick the page for your setup."
           tiles={[
             {
-              title: "Hosting providers",
-              text: "One Bulwark for every customer, with their branding on their own web address.",
+              title: "Hosters and email providers",
+              text: "One Bulwark for every customer, under your brand or theirs.",
               href: "/hosting-providers",
             },
             {

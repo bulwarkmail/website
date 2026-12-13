@@ -98,8 +98,8 @@ export default function OrganisationsPage() {
         />
         <FeatureRow
           heading="One Bulwark for many customers."
-          text="For hosting providers and service providers: branding follows the web address Bulwark is opened on, the login page picks the customer's Stalwart server from the address people type, and your panel can open a mailbox for support through a signed link."
-          link={{ label: "Bulwark for hosting providers", href: "/hosting-providers" }}
+          text="For hosters and email providers: branding follows the web address Bulwark is opened on, the login page picks the customer's Stalwart server from the address people type, and your panel can open a mailbox for support through a signed link."
+          link={{ label: "Bulwark for hosters and email providers", href: "/hosting-providers" }}
           shot={{ name: "login-branded", alt: "The login page with a customer's own name, logo and colours", url: "mail.meridianlabs.example" }}
         />
 

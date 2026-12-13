@@ -8,7 +8,7 @@ editionNote: "Branding per web address, opening a mailbox from your panel and em
 
 # Running Bulwark for customers
 
-This page is for hosting providers and service providers who run one Bulwark for many customers. The mailboxes live in Stalwart, on one server or several. Bulwark adds the login page that sends each customer to the right server, the branding of each customer's web address, a way into a mailbox from your panel, and sign-in inside your portal. Everything here is configuration: environment variables, or the same settings in the [admin console](/docs/guides/admin).
+This page is for hosters, email providers and other service providers who run one Bulwark for many customers. The mailboxes live in Stalwart, on one server or several. Bulwark adds the login page that sends each customer to the right server, the branding of each customer's web address, a way into a mailbox from your panel, and sign-in inside your portal. Everything here is configuration: environment variables, or the same settings in the [admin console](/docs/guides/admin).
 
 ## One Bulwark, several Stalwart servers
 
@@ -91,4 +91,4 @@ Run as many replicas as you like behind any load balancer, round robin included,
 
 ## Next step
 
-The [page for hosting providers](/hosting-providers) shows these parts in screenshots, and the [organisations page](/organisations) has what else Bulwark offers an organisation. Or set up [master-user impersonation](/docs/guides/impersonation) for your panel.
+The [page for hosters and email providers](/hosting-providers) shows these parts in screenshots, and the [organisations page](/organisations) has what else Bulwark offers an organisation. Or set up [master-user impersonation](/docs/guides/impersonation) for your panel.

@@ -6,7 +6,7 @@ const COLUMNS: { h: string; links: { label: string; href: string }[] }[] = [
   {
     h: "Bulwark for",
     links: [
-      { label: "Hosting providers", href: "/hosting-providers" },
+      { label: "Hosters and email providers", href: "/hosting-providers" },
       { label: "Organisations", href: "/organisations" },
       { label: "Small businesses", href: "/small-business" },
       { label: "Homelab", href: "/homelab" },

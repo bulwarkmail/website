@@ -16,7 +16,7 @@ export const SIGNUP_WISHES = [
   { value: "lts", label: "The LTS release line" },
   { value: "support", label: "Support requests with a first answer on the next working day" },
   { value: "purchase-order", label: "Buying with a purchase order" },
-  { value: "hosting", label: "Terms for hosting providers" },
+  { value: "hosting", label: "Terms for hosters and email providers" },
 ] as const;
 
 export type SignupField = "name" | "email" | "organisation" | "users" | "wishes" | "message";

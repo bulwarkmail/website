@@ -136,7 +136,7 @@ export default function SupportPlansPage() {
             </div>
             <p className="bw-help" style={{ marginTop: 20, maxWidth: 720 }}>
               {DISCOUNT.who} get {DISCOUNT.percent} % off {STANDARD.name} and the support add-on. Above{" "}
-              {formatUsers(SPECIAL_TERMS_ABOVE)} users, for hosting providers and for buying with a purchase order,
+              {formatUsers(SPECIAL_TERMS_ABOVE)} users, for hosters and email providers and for buying with a purchase order,
               special conditions are planned on request.
             </p>
           </div>

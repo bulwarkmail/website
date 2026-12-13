@@ -11,9 +11,10 @@ import { EDITIONS_NOTE, FullEdition } from "@/components/edition-link";
 import { FeatureRow, PageHero, TableSection, TextSection, TileSection } from "@/components/sections";
 
 // =============================================================================
-// For hosting providers and service providers who run one Bulwark for many
-// customers. Every claim is in docs/deployment/hosting-providers.md or the
-// page a row links to; the table at the end says what each part needs.
+// For hosters and email providers: whoever runs one Bulwark for many
+// customers, on the customers' domains or on domains of their own. Every
+// claim is in docs/deployment/hosting-providers.md or the page a row links
+// to; the table at the end says what each part needs.
 // =============================================================================
 
 const { title: TITLE, description: DESCRIPTION } = AUDIENCE_PAGES.hostingProviders;
@@ -24,7 +25,7 @@ export const metadata: Metadata = pageMetadata({
   title: TITLE,
   description: DESCRIPTION,
   path: "/hosting-providers",
-  image: { url: "/og-hosting-providers.png", width: 1200, height: 630, alt: "Bulwark for hosting providers" },
+  image: { url: "/og-hosting-providers.png", width: 1200, height: 630, alt: "Bulwark for hosters and email providers" },
 });
 
 export default function HostingProvidersPage() {
@@ -34,7 +35,7 @@ export default function HostingProvidersPage() {
       <main>
         <PageHero
           title="One webmail for every customer you host."
-          lead="Bulwark is the browser client for the Stalwart servers you run for customers. One installation serves every customer domain: each customer signs in on their own web address, under their own name and logo, and lands on the server that holds their mail."
+          lead="For hosters and email providers that run Stalwart: Bulwark is the browser client your customers open, whether you host their domains or sell mailboxes on your own. One installation serves all of them, under your name or theirs, and sends everyone to the server that holds their mail."
           primary={{ label: "Running Bulwark for customers", href: DOCS }}
           secondary={{ label: "Try the demo", href: "https://demo.bulwarkmail.org" }}
           shot={{ name: "login-branded", alt: "The login page with a customer's own name, logo and colours", url: "mail.meridianlabs.example" }}
@@ -43,12 +44,12 @@ export default function HostingProvidersPage() {
         <TextSection
           band
           heading="Free to offer, with no fee per mailbox."
-          text="Bulwark is open source under AGPL-3.0, with no paid edition and no licence per user or per customer. You can offer it as part of your hosting, under your brand or your customers'. If you change the code, the AGPL asks you to offer your users the changed source. Bulwark keeps no copy of the mail: mailboxes, accounts and quotas stay in Stalwart."
+          text="Bulwark is open source under AGPL-3.0, with no paid edition and no licence per user or per customer. You can offer it as part of your hosting or your mail plans, under your brand or your customers'. If you change the code, the AGPL asks you to offer your users the changed source. Bulwark keeps no copy of the mail: mailboxes, accounts and quotas stay in Stalwart."
         />
 
         <FeatureRow
-          heading="Each customer gets their own name, logo and colours."
-          text="Branding follows the web address Bulwark is opened on. Point mail.customer-a.com at your Bulwark and that address shows the customer's name, logos, favicon, button colours, imprint and privacy links. Addresses without an entry show your own branding, and a wildcard covers every subdomain of your domain."
+          heading="Your name on it, or each customer's."
+          text="Set your own name, logos, colours, imprint, privacy and forgot password links once, and every mailbox you sell opens under your brand. Branding also follows the web address Bulwark is opened on: point mail.customer-a.com at your Bulwark and that address shows the customer's name, logo and colours instead. A wildcard covers every subdomain of your domain."
           link={{ label: "Branding per web address", href: `${DOCS}#branding-per-web-address` }}
           shot={{ name: "admin-branding", alt: "The admin console's Branding page with an entry for one customer's web address" }}
         />
@@ -73,8 +74,8 @@ export default function HostingProvidersPage() {
         />
         <FeatureRow
           flip
-          heading="A policy per customer domain."
-          text="Switch features off, lock settings and set defaults for one domain or group without touching the others. The Effective policy view shows what a single address gets and which rule decided it."
+          heading="A policy per customer domain or per plan."
+          text="Switch features off, lock settings and set defaults for one domain or one group without touching the others. A domain can be a customer, and a group can be the plan a mailbox was sold on. The Effective policy view shows what a single address gets and which rule decided it."
           link={{ label: "Domains and groups", href: "/docs/guides/organisation/domains-and-groups" }}
           shot={{ name: "admin-domains-effective", alt: "The Effective policy view of the admin console for one address" }}
         />
@@ -93,7 +94,7 @@ export default function HostingProvidersPage() {
         />
 
         <TileSection
-          heading="Also for hosting providers."
+          heading="Also for hosters and email providers."
           compact
           tiles={[
             { title: "Inside your customer portal", text: "Bulwark in a frame of your portal, signed in through the same identity provider.", href: "/docs/guides/embedded-sso" },
@@ -102,8 +103,8 @@ export default function HostingProvidersPage() {
             { title: "Kubernetes", text: "Runs from the same image; a community Helm chart exists.", href: "/docs/deployment/kubernetes" },
             { title: "Monitoring", text: "Prometheus metrics, health checks and OpenTelemetry traces.", href: "/docs/deployment/monitoring" },
             { title: "Security and updates", text: "Published advisories, and attestations on every release since 1.12.0.", href: "/docs/deployment/security-updates" },
-            { title: "Audit log", text: "Bulwark's own admin actions, with time, IP address and old and new values.", href: "/docs/guides/admin" },
-            { title: "Plugins and themes", text: "Install from the extension directory, or publish your own.", href: "/docs/guides/marketplace" },
+            { title: "Phone app", text: "The Bulwark app for Android and iPhone signs in to your Bulwark with a QR code.", href: "/docs/features/mobile" },
+            { title: "Accessibility", text: "What the BFSG asks of mail offered to consumers, and a statement template.", href: "/docs/legal/accessibility" },
           ]}
         />
 
@@ -116,6 +117,7 @@ export default function HostingProvidersPage() {
             ["Branding per web address", <>A web address per customer with a certificate, and <FullEdition /></>],
             ["Opening a mailbox from your panel", <>A Stalwart account with the Impersonate permission, and <FullEdition /></>],
             ["A policy per domain or group", "Nothing extra. In Lite, a policy.json file you write."],
+            ["Your own branding", "Nothing extra. In Lite, the branding keys in config.json."],
             ["Embedding in your portal", <>An OpenID Connect provider your portal also uses, HTTPS, and <FullEdition /></>],
             ["Several replicas", <>A Redis-protocol store such as Valkey, and <FullEdition /></>],
             ["Tenants, tenant quotas and tenant administrators", "A Stalwart Enterprise licence. They are Stalwart's, not Bulwark's."],
@@ -128,7 +130,7 @@ export default function HostingProvidersPage() {
               <h2 className="bw-h2">Support plans are on the way.</h2>
               <p>
                 We are planning support subscriptions with early security notices, an LTS release line and answers to
-                support requests, with terms for hosting providers on request. The{" "}
+                support requests, with terms for hosters and email providers on request. The{" "}
                 <Link href={PLANS_PAGE.path}>support plans</Link> page has the planned prices. Sign up and tell us how
                 many users you host.
               </p>
