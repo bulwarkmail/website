@@ -7,9 +7,9 @@ edition: both
 
 # Privacy policy
 
-Last updated: 31 October 2026
+Last updated: 13 December 2026
 
-This page covers the services we operate at `bulwarkmail.org`, `extensions.bulwarkmail.org`, the public push relay, and the analytics we use across them. Bulwark itself is open-source software you can run on your own server; if you do that, you operate your own privacy-relevant infrastructure and this policy doesn't speak for you.
+This page covers the services we operate at `bulwarkmail.org`, `extensions.bulwarkmail.org`, the Bulwark account (`id.bulwarkmail.org` and `license.bulwarkmail.org`), the public push relay, and the analytics we use across them. Bulwark itself is open-source software you can run on your own server; if you do that, you operate your own privacy-relevant infrastructure and this policy doesn't speak for you.
 
 ## TL;DR
 
@@ -17,6 +17,7 @@ This page covers the services we operate at `bulwarkmail.org`, `extensions.bulwa
 - We use **self-hosted Umami** for site analytics. It sets no cookies and does no cross-site tracking, and we don't use Google Analytics.
 - The **push relay** sees your device's or browser's push token, an account label (your sign-in name, usually your email address) and the ids of changed mailboxes and messages. It doesn't see subjects, senders or bodies.
 - We collect GitHub data about our own repositories (stars, issues, traffic, release downloads) for our internal dashboard. None of it is personal data.
+- If you sign up for the support plans or create a Bulwark account, we keep what you enter there and use it only for that.
 - We don't sell data to anyone. We don't share it with anyone except where strictly needed to deliver the service (e.g. Google FCM for push delivery).
 
 ## Who is "we"
@@ -41,7 +42,7 @@ Hosted by us on our own server. Static content plus a thin Next.js layer for doc
 
 - No advertising or marketing trackers
 - No third-party scripts at all: fonts are self-hosted (downloaded at build time into `/_next/static/media/`, served from `bulwarkmail.org`); the only script the page loads from anywhere is `umami.bulwarkmail.org/script.js`, which is also ours
-- No account or login on this site
+- No login of its own. **Sign in** takes you to the [Bulwark account](#bulwark-account-idbulwarkmailorg-and-licensebulwarkmailorg).
 
 You can opt out of analytics by blocking `umami.bulwarkmail.org` in your browser or a content blocker. If your browser sends "Do Not Track", the analytics script on this website and on the extension directory records nothing.
 
@@ -67,6 +68,18 @@ To count each download once, the directory stores a salted hash of your IP addre
 You can request deletion of your author profile and submissions by opening an issue or emailing us. Submissions tied to extensions that are still listed publicly may be retained as part of the audit trail; we'll discuss what's possible if you ask.
 
 **Reviewers / admins:** the same fields as authors, plus the actions they take on submissions.
+
+## Bulwark account (id.bulwarkmail.org and license.bulwarkmail.org)
+
+One account for the Bulwark sites. You sign in at **Bulwark ID** (`id.bulwarkmail.org`), which runs on our own authentik server, with your email address and password or with GitHub. The licence portal at `license.bulwarkmail.org` is where licences are managed.
+
+**What's stored:**
+
+- Bulwark ID: your email address, name, password hash, linked GitHub account if you linked one, and its sign-in records
+- Licence portal: your email address, name, language, which mails you want from us, when you created the account and last signed in, the organisations you belong to with their name and contact address, and for each licence its installations (with the data described under [Self-hosted Bulwark instances](#self-hosted-bulwark-instances-update-check-licence-sync-and-telemetry)) and your support requests
+- Sign-in links sent by mail, until they are used or expire
+
+Write to dev@bulwarkmail.org to have the account deleted. Once sales open, payment records are kept as long as tax law requires.
 
 ## notifications.relay.bulwarkmail.org (the push relay)
 
@@ -117,7 +130,12 @@ This dashboard is private and never publicly exposed. It contains no personal da
 
 ## Cookies
 
-The marketing site and the marketplace **do not set tracking cookies**. The marketplace sets one cookie, `ext_author_session`, when you sign in with GitHub. It holds the sign-in state during the GitHub login and then keeps you signed in for up to 14 days. Umami does not use cookies.
+None of our sites set tracking cookies, and Umami does not use cookies. These are the cookies they do set:
+
+- `bw_theme`: light or dark, when you pick one with the theme button. Shared by the Bulwark sites, kept for a year.
+- `bw_account`: set by the licence portal when you sign in, so the other Bulwark sites can show your name and GitHub login in the menu. It authorises nothing and is removed when you sign out.
+- The licence portal's session cookie, which keeps you signed in for up to 14 days, and a language cookie when you change the language.
+- `ext_author_session` on the marketplace, when you sign in with GitHub. It holds the sign-in state during the GitHub login and then keeps you signed in for up to 14 days.
 
 ## Data location
 
@@ -127,7 +145,7 @@ All servers we operate are in the European Union (Germany). FCM/APNs delivery ho
 
 You have the right to ask what data we hold about you, request its deletion, request correction, and lodge a complaint with a supervisory authority. The fastest path is to open a GitHub issue or email us; we'll respond within 30 days.
 
-If you've never logged into the marketplace and don't use a relay-backed Bulwark client, the only data we hold tied to you is anonymous Umami events, short-lived nginx access logs and, if you downloaded or reported an extension, the directory's records with a salted hash of your IP address.
+If you have no Bulwark account, haven't signed up for the support plans, have never logged into the marketplace and don't use a relay-backed Bulwark client, the only data we hold tied to you is anonymous Umami events, short-lived nginx access logs and, if you downloaded or reported an extension, the directory's records with a salted hash of your IP address.
 
 ## Changes
 
