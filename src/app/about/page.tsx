@@ -48,7 +48,13 @@ const CONTACTS: [React.ReactNode, React.ReactNode][] = [
       The <a href={DISCORD_URL} className="bw-link">Discord server</a>, where users and maintainers answer
     </>,
   ],
-  ["Paid support, sponsoring or anything else", mail],
+  [
+    "Paid support",
+    <>
+      The <Link href="/support" className="bw-link">support plans</Link> page, with a sign-up for the start
+    </>,
+  ],
+  ["Sponsoring or anything else", mail],
   [
     "Writing about Bulwark",
     <>
@@ -96,9 +102,9 @@ export default function AboutPage() {
               Bulwark is free, with no paid edition and no features held back. Sponsors on{" "}
               <a href="https://github.com/sponsors/bulwarkmail" className="bw-link">GitHub Sponsors</a> pay for the
               work, and the release notes in the{" "}
-              <Link href="/changelog" className="bw-link">changelog</Link> thank them by name. We are planning to offer support and
-              enterprise support contracts; if your organisation would want one,{" "}
-              <Link href="/organisations#support" className="bw-link">tell us what you need</Link>.
+              <Link href="/changelog" className="bw-link">changelog</Link> thank them by name. Support subscriptions are
+              planned, and they will never unlock a feature: the{" "}
+              <Link href="/support" className="bw-link">support plans</Link> page has the planned prices and a sign-up.
             </>
           }
         />

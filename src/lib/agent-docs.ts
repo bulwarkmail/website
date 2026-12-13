@@ -2,6 +2,7 @@ import manifest from "@/generated/screenshots.json";
 import { getAllDocs, getDocSections, getDocSource, getReadingOrder, type DocMeta, type DocSection } from "./docs";
 import { BULWARK_VERSION } from "./version";
 import { docUpdated } from "./doc-dates";
+import { PLANS_PAGE } from "./licensing-plans";
 import { AUDIENCE_PAGES, DEMO_URL, DISCORD_URL, EXTENSIONS_URL, GITHUB_ORG, GITHUB_REPO, SITE_URL } from "./site";
 
 // The docs as plain markdown for AI tools: llms.txt, llms-full.txt and a .md
@@ -168,6 +169,7 @@ export function llmsTxt(): string {
   const start = [
     audience,
     `- [Which way to run it?](${SITE_URL}/choose): a short quiz that recommends Bulwark or Bulwark Lite`,
+    `- [${PLANS_PAGE.title}](${SITE_URL}${PLANS_PAGE.path}): ${PLANS_PAGE.description}`,
     `- [Live demo](${DEMO_URL}): the client on sample data with no mail server behind it; nothing is saved or sent`,
     `- [Changelog](${SITE_URL}/changelog.md): the current version and the notes for every release`,
     `- [Source code](${GITHUB_REPO}): the webmail repository, issue tracker and security advisories`,

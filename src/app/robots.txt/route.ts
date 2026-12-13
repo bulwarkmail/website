@@ -14,6 +14,7 @@ User-agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
 Allow: /
 Disallow: /api/
+Disallow: /support/confirm
 
 Sitemap: ${SITE_URL}/sitemap.xml
 `;

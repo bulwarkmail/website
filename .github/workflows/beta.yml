@@ -83,11 +83,12 @@ jobs:
         if: env.ACTION == 'deploy'
         run: npm run dates
 
-      - name: Lint and typecheck
+      - name: Lint, typecheck and test
         if: env.ACTION == 'deploy'
         run: |
           npm run lint
           npx tsc --noEmit
+          npm test
 
       - name: Build
         if: env.ACTION == 'deploy'
@@ -123,7 +124,7 @@ jobs:
           mkdir -p "$work" && tar -xzf release.tgz -C "$work"
           (cd "$work" && PORT=3100 HOSTNAME=127.0.0.1 NODE_ENV=production node server.js > "$RUNNER_TEMP/server.log" 2>&1 &)
           for i in $(seq 1 30); do curl -fsS -o /dev/null http://127.0.0.1:3100/ && break; sleep 1; done
-          for path in / /docs /docs/getting-started/editions /choose /press /brand /sitemap.xml /this-page-does-not-exist; do
+          for path in / /docs /docs/getting-started/editions /choose /press /brand /hosting-providers /support /support/confirm /sitemap.xml /this-page-does-not-exist; do
             code=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:3100${path}")
             echo "$path $code"
             if [ "$path" = /this-page-does-not-exist ]; then [ "$code" = 404 ]; else [ "$code" = 200 ]; fi

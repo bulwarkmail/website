@@ -6,7 +6,10 @@ import { BULWARK_VERSION } from "@/lib/version";
 import { pageMetadata } from "@/lib/og";
 import { EDITIONS_NOTE, FullEdition } from "@/components/edition-link";
 import { FeatureRow, PageHero, TableSection, TextSection, TileSection } from "@/components/sections";
-import { SupportForm } from "@/components/support-form";
+import Link from "next/link";
+import { ArrowRight } from "@/components/icons";
+import { ICON } from "@/lib/icon";
+import { PLANS_PAGE, SIGNUP_PATH } from "@/lib/licensing-plans";
 
 // =============================================================================
 // For IT departments, schools, the public sector and hosters. Every row is
@@ -146,17 +149,20 @@ export default function OrganisationsPage() {
           ]}
         />
 
-        <section id="support" className="bw-sec">
+        <section id="support" className="bw-sec bw-field">
           <div className="bw-w">
-            <div className="bw-split bw-split-4-8">
-              <div className="bw-head">
-                <h2 className="bw-h2">Talk to us about support.</h2>
-                <p>
-                  We are planning to offer support contracts and enterprise support contracts for Bulwark. Tell us
-                  what your organisation needs and we will get back to you.
-                </p>
+            <div className="bw-stack" style={{ maxWidth: 720 }}>
+              <h2 className="bw-h2">Support plans are on the way.</h2>
+              <p>
+                We are planning support subscriptions with early security notices, an LTS release line and answers to
+                support requests. The <Link href={PLANS_PAGE.path}>support plans</Link> page has the planned prices.
+                Sign up and tell us how many users you have and what your organisation needs.
+              </p>
+              <div className="bw-btns" style={{ marginTop: 8 }}>
+                <Link href={SIGNUP_PATH} className="bw-btn">
+                  Sign up <ArrowRight size={16} {...ICON} />
+                </Link>
               </div>
-              <SupportForm />
             </div>
           </div>
         </section>

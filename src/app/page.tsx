@@ -93,6 +93,24 @@ async function fetchBulwarkInstances(): Promise<number | null> {
 }
 
 // -----------------------------------------------------------------------------
+// The notice above the nav: support plans are planned, and where to sign up.
+// -----------------------------------------------------------------------------
+function SupportNotice() {
+  return (
+    <aside className="bw-notice" aria-label="Announcement">
+      <div className="bw-w">
+        <div className="bw-notice-in">
+          <span>We are planning support plans and an LTS release line for Bulwark.</span>
+          <Link href="/support">
+            See the plans and sign up <ArrowRight size={14} {...ICON} />
+          </Link>
+        </div>
+      </div>
+    </aside>
+  );
+}
+
+// -----------------------------------------------------------------------------
 // SECTION: Hero - on the field, the screenshot leaves it at the right page edge
 // -----------------------------------------------------------------------------
 function HeroSection() {
@@ -507,12 +525,12 @@ const FAQS: Faq[] = [
       <>
         Nothing. Bulwark is open source under AGPL-3.0 and there is no paid edition. If you change the code and let
         people use your version over a network, the AGPL asks you to offer them your changed source; the{" "}
-        <code className="bw-icode">SOURCE_CODE_URL</code> setting points Settings &gt; About at it. There is no paid
-        support for Bulwark today. If your organisation would want it, tell us what you need:{" "}
-        <a href="mailto:dev@bulwarkmail.org" className="bw-link">
-          dev@bulwarkmail.org
-        </a>
-        .
+        <code className="bw-icode">SOURCE_CODE_URL</code> setting points Settings &gt; About at it. Support
+        subscriptions are planned, and they will never unlock a feature: the{" "}
+        <Link href="/support" className="bw-link">
+          support plans
+        </Link>{" "}
+        page has the planned prices and a sign-up.
       </>
     ),
   },
@@ -649,6 +667,7 @@ export default async function Home() {
       <main>
         <HeroSection />
         <SponsorsSection />
+      <SupportNotice />
         <FactsSection langs={langs ?? FALLBACK.langs} />
         <TileSection
           id="who"

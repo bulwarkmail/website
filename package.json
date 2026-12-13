@@ -10,7 +10,8 @@
     "prebuild": "npm run images && npm run dates",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test": "node --test \"src/**/*.test.mjs\""
   },
   "dependencies": {
     "@tabler/icons-react": "^3.47.0",

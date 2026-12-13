@@ -92,11 +92,11 @@ export default function SmallBusinessPage() {
             <>
               Bulwark is open source under AGPL-3.0, with no paid edition and no licence per user. You pay for the server
               it runs on. Some Stalwart features, such as recovering deleted mail, need a Stalwart Enterprise licence.
-              We are planning to offer support contracts; if you would want one,{" "}
-              <Link href="/organisations#support" className="bw-link">
-                tell us what you need
-              </Link>
-              .
+              Support subscriptions are planned, and they will never unlock a feature: the{" "}
+              <Link href="/support" className="bw-link">
+                support plans
+              </Link>{" "}
+              page has the planned prices and a sign-up.
             </>
           }
         />

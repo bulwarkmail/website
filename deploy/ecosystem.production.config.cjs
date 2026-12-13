@@ -2,7 +2,7 @@
 // /opt/bulwarkmail-website-prod/ecosystem.config.cjs by
 // deploy/production-deploy.sh. nginx proxies 127.0.0.1:3010.
 
-// The mailbox the support request form sends from (src/lib/support-request.ts).
+// The mailbox the sign-up for the support plans sends from (src/lib/site-mail.ts).
 // The file holds SUPPORT_FORM_* lines as KEY=value, is owned by root with mode
 // 600, and is not part of a release. Without it the form shows the mail address.
 function supportFormEnv() {
@@ -32,6 +32,9 @@ module.exports = {
         PORT: "3010",
         HOSTNAME: "127.0.0.1",
         NEXT_TELEMETRY_DISABLED: "1",
+        // Pending and confirmed sign-ups (src/lib/support-signup-store.ts). Outside
+        // the releases, so a deploy keeps them.
+        SUPPORT_SIGNUP_DIR: "/opt/bulwarkmail-website-prod/support-signups",
         ...supportFormEnv(),
       },
       max_memory_restart: "512M",

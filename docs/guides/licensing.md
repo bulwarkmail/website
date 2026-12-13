@@ -10,7 +10,7 @@ editionNote: "Licences are installed in Bulwark's admin console (not Lite). Lite
 
 Bulwark is free software under the AGPL, and a licence never switches a feature off. A licence records what you bought (early security notices, the LTS line, support, a listing as a supporter) and for how many users. Without one, Bulwark works the same.
 
-The Licence page is part of the next release, after 1.22.2. Plans and prices are in the shop at [license.bulwarkmail.org](https://license.bulwarkmail.org).
+The Licence page is part of the next release, after 1.22.2. Licences are not on sale yet: the [support plans](/support) page has the planned plans and prices, and a sign-up to hear when sales open.
 
 ## Install a licence
 

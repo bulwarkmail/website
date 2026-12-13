@@ -20,6 +20,7 @@ const COLUMNS: { h: string; links: { label: string; href: string }[] }[] = [
       { label: "Bulwark Lite", href: "/docs/getting-started/lite" },
       { label: "Security and updates", href: "/docs/deployment/security-updates" },
       { label: "Extensions", href: "https://extensions.bulwarkmail.org/" },
+      { label: "Support plans", href: "/support" },
       { label: "Changelog", href: "/changelog" },
     ],
   },
