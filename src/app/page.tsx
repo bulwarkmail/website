@@ -93,24 +93,6 @@ async function fetchBulwarkInstances(): Promise<number | null> {
 }
 
 // -----------------------------------------------------------------------------
-// The notice above the nav: support plans are planned, and where to sign up.
-// -----------------------------------------------------------------------------
-function SupportNotice() {
-  return (
-    <aside className="bw-notice" aria-label="Announcement">
-      <div className="bw-w">
-        <div className="bw-notice-in">
-          <span>We are planning support plans and an LTS release line for Bulwark.</span>
-          <Link href="/support">
-            See the plans and sign up <ArrowRight size={14} {...ICON} />
-          </Link>
-        </div>
-      </div>
-    </aside>
-  );
-}
-
-// -----------------------------------------------------------------------------
 // SECTION: Hero - on the field, the screenshot leaves it at the right page edge
 // -----------------------------------------------------------------------------
 function HeroSection() {
@@ -667,7 +649,6 @@ export default async function Home() {
   return (
     <div className="min-h-screen">
       <JsonLd data={{ "@context": "https://schema.org", "@graph": [ORGANIZATION, WEBSITE, software] }} />
-      <SupportNotice />
       <Navbar />
 
       <main>
