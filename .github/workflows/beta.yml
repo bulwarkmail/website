@@ -154,7 +154,16 @@ jobs:
 
       - name: Deploy
         if: env.ACTION == 'deploy'
-        run: ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes "$DEPLOY_USER@$DEPLOY_HOST" "deploy $GITHUB_SHA" < release.tgz
+        timeout-minutes: 15
+        # The upload to the colo sometimes stalls. Keepalives end a dead
+        # connection within a minute, and the upload is tried three times.
+        run: |
+          for i in 1 2 3; do
+            ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes               -o ServerAliveInterval=15 -o ServerAliveCountMax=4               "$DEPLOY_USER@$DEPLOY_HOST" "deploy $GITHUB_SHA" < release.tgz && exit 0
+            echo "::warning::upload $i failed"
+            sleep 10
+          done
+          exit 1
 
       - name: Roll back
         if: env.ACTION == 'rollback'

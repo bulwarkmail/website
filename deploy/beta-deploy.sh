@@ -92,7 +92,10 @@ case "$cmd" in
     rel="$BASE/releases/$(date -u +%Y%m%d%H%M%S)-${sha:0:12}"
     mkdir -p "$rel"
     log "unpacking into $rel"
-    tar -xz -C "$rel" --no-same-owner
+    # A connection that goes quiet would leave tar waiting for ever, and a
+    # half-unpacked release would count as one of the five that are kept.
+    timeout 600 tar -xz -C "$rel" --no-same-owner ||
+      { log "upload broke off"; rm -rf "$rel"; exit 4; }
     [[ -f "$rel/server.js" && -d "$rel/docs" && -f "$rel/deploy/ecosystem.beta.config.cjs" ]] ||
       { log "not a release tarball"; rm -rf "$rel"; exit 3; }
     echo "$sha" > "$rel/REVISION"
