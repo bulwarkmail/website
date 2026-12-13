@@ -6,12 +6,15 @@
 //   SUPPORT_FORM_JMAP_URL       the mail server, e.g. https://mail.example.com
 //   SUPPORT_FORM_JMAP_USER      the sending account's sign-in name
 //   SUPPORT_FORM_JMAP_PASSWORD  its password or app password
+//   SUPPORT_FORM_FROM           the address to send as, when it is not the
+//                               sign-in name; the account needs an identity
+//                               for it
 //
-// Without all three nothing can be sent, and the sign-up form shows the mail
-// address instead.
+// Without the first three nothing can be sent, and the sign-up form shows the
+// mail address instead.
 // =============================================================================
 
-export type MailConfig = { url: string; user: string; password: string };
+export type MailConfig = { url: string; user: string; password: string; from: string };
 
 export type Address = { name?: string; email: string };
 
@@ -33,7 +36,7 @@ export function mailConfig(env: Record<string, string | undefined> = process.env
   const user = env.SUPPORT_FORM_JMAP_USER?.trim();
   const password = env.SUPPORT_FORM_JMAP_PASSWORD;
   if (!url || !user || !password) return null;
-  return { url, user, password };
+  return { url, user, password, from: env.SUPPORT_FORM_FROM?.trim() || user };
 }
 
 type JmapResponse = { methodResponses?: [string, Record<string, unknown>, string][] };
@@ -89,8 +92,10 @@ export async function sendSiteMail(config: MailConfig, mail: SiteMail, fetchImpl
   }[];
   // A kept copy goes to Sent; an account without that folder keeps it in Drafts.
   const mailbox = mailboxes.find((m) => m.role === "sent") ?? mailboxes.find((m) => m.role === "drafts");
-  const identity = identities.find((i) => i.email.toLowerCase() === config.user.toLowerCase()) ?? identities[0];
-  if (!mailbox || !identity) throw new Error("The sending account has no Sent folder or no identity");
+  // Never another identity than the one asked for: a mail from the wrong address is worse than none.
+  const identity = identities.find((i) => i.email.toLowerCase() === config.from.toLowerCase());
+  if (!identity) throw new Error(`The sending account has no identity for ${config.from}`);
+  if (!mailbox) throw new Error("The sending account has no Sent or Drafts folder");
 
   const bodyValues: Record<string, { value: string }> = { t: { value: mail.text } };
   if (mail.html) bodyValues.h = { value: mail.html };

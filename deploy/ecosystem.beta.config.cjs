@@ -36,6 +36,8 @@ module.exports = {
         SUPPORT_SIGNUP_DIR: "/opt/bulwarkmail-website-beta/support-signups",
         // The confirmation link in the mail points back at the beta.
         SUPPORT_SIGNUP_ORIGIN: "https://beta.bulwarkmail.org",
+        // The sign-in name of the sending account is mailer@; its mails go out as noreply@.
+        SUPPORT_FORM_FROM: "noreply@bulwarkmail.org",
         ...supportFormEnv(),
       },
       max_memory_restart: "512M",

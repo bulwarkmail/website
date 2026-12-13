@@ -235,7 +235,7 @@ function fakeJmap({ refuse = false } = {}) {
       return json({
         methodResponses: [
           ["Mailbox/get", { list: [{ id: "inbox", role: "inbox" }, { id: "sent", role: "sent" }] }, "m"],
-          ["Identity/get", { list: [{ id: "id1", email: "noreply@example.org" }] }, "i"],
+          ["Identity/get", { list: [{ id: "id-login", email: "mailer@example.org" }, { id: "id-noreply", email: "noreply@example.org" }] }, "i"],
         ],
       });
     }
@@ -249,14 +249,18 @@ function fakeJmap({ refuse = false } = {}) {
   return { calls, fetchImpl };
 }
 
-const CONFIG = { url: "https://mail.example.org", user: "noreply@example.org", password: "secret" };
+const CONFIG = { url: "https://mail.example.org", user: "mailer@example.org", password: "secret", from: "noreply@example.org" };
 
 test("without all three settings there is no sending mailbox", () => {
   assert.equal(mailConfig({}), null);
   assert.equal(mailConfig({ SUPPORT_FORM_JMAP_URL: "https://mail.example.org", SUPPORT_FORM_JMAP_USER: "a@example.org" }), null);
   assert.deepEqual(
     mailConfig({ SUPPORT_FORM_JMAP_URL: " https://mail.example.org ", SUPPORT_FORM_JMAP_USER: "a@example.org", SUPPORT_FORM_JMAP_PASSWORD: "p" }),
-    { url: "https://mail.example.org", user: "a@example.org", password: "p" },
+    { url: "https://mail.example.org", user: "a@example.org", password: "p", from: "a@example.org" },
+  );
+  assert.equal(
+    mailConfig({ SUPPORT_FORM_JMAP_URL: "https://m.example", SUPPORT_FORM_JMAP_USER: "mailer@example.org", SUPPORT_FORM_JMAP_PASSWORD: "p", SUPPORT_FORM_FROM: "noreply@example.org" }).from,
+    "noreply@example.org",
   );
 });
 
@@ -266,7 +270,7 @@ test("a confirmation mail is sent with both bodies and deleted once handed over"
 
   const [emailSet, submission] = calls[1].methodCalls;
   assert.equal(calls[1].url, "https://mail.example.org/jmap/");
-  assert.equal(calls[1].auth, `Basic ${Buffer.from("noreply@example.org:secret").toString("base64")}`);
+  assert.equal(calls[1].auth, `Basic ${Buffer.from("mailer@example.org:secret").toString("base64")}`);
   const email = emailSet[1].create.e;
   assert.deepEqual(email.to, [{ email: "ada@example.org" }]);
   assert.deepEqual(email.from, [{ name: "Bulwark", email: "noreply@example.org" }]);
@@ -274,7 +278,18 @@ test("a confirmation mail is sent with both bodies and deleted once handed over"
   assert.equal(email.textBody[0].type, "text/plain");
   assert.equal(email.htmlBody[0].type, "text/html");
   assert.equal(email.replyTo, undefined);
+  // Sent as the address asked for, not as the sign-in name.
+  assert.equal(submission[1].create.s.identityId, "id-noreply");
   assert.deepEqual(submission[1].onSuccessDestroyEmail, ["#s"]);
+});
+
+test("without an identity for the sender address nothing is sent", async () => {
+  const { calls, fetchImpl } = fakeJmap();
+  await assert.rejects(
+    sendSiteMail({ ...CONFIG, from: "ceo@example.org" }, { to: { email: "ada@example.org" }, subject: "s", text: "t", keepCopy: true }, fetchImpl),
+    /no identity for ceo@example.org/,
+  );
+  assert.equal(calls.length, 1, "only the lookup was made");
 });
 
 test("the sign-up mail to the project keeps its copy and answers to the person", async () => {

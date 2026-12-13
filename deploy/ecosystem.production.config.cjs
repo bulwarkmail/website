@@ -35,6 +35,8 @@ module.exports = {
         // Pending and confirmed sign-ups (src/lib/support-signup-store.ts). Outside
         // the releases, so a deploy keeps them.
         SUPPORT_SIGNUP_DIR: "/opt/bulwarkmail-website-prod/support-signups",
+        // The sign-in name of the sending account is mailer@; its mails go out as noreply@.
+        SUPPORT_FORM_FROM: "noreply@bulwarkmail.org",
         ...supportFormEnv(),
       },
       max_memory_restart: "512M",
