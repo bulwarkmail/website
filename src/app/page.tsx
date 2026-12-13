@@ -479,8 +479,13 @@ const FAQS: Faq[] = [
     q: "Who is Bulwark for?",
     a: (
       <>
-        Anyone who runs Stalwart: one person or a family at home, a small business with a shared mailbox, or an IT
-        department with an identity provider and many domains. The pages for{" "}
+        Anyone who runs Stalwart: one person or a family at home, a small business with a shared mailbox, an IT
+        department with an identity provider and many domains, or a hosting provider with many customers. The pages
+        for{" "}
+        <Link href="/hosting-providers" className="bw-link">
+          hosting providers
+        </Link>
+        ,{" "}
         <Link href="/organisations" className="bw-link">
           organisations
         </Link>
@@ -662,18 +667,22 @@ export default async function Home() {
   return (
     <div className="min-h-screen">
       <JsonLd data={{ "@context": "https://schema.org", "@graph": [ORGANIZATION, WEBSITE, software] }} />
+      <SupportNotice />
       <Navbar />
 
       <main>
         <HeroSection />
         <SponsorsSection />
-      <SupportNotice />
         <FactsSection langs={langs ?? FALLBACK.langs} />
         <TileSection
           id="who"
           heading="Pick the page for your setup."
-          columns={3}
           tiles={[
+            {
+              title: "Hosting providers",
+              text: "One Bulwark for every customer, with their branding on their own web address.",
+              href: "/hosting-providers",
+            },
             {
               title: "Organisations",
               text: "Single sign-on, policies per domain or group, accessibility presets and a statement template.",

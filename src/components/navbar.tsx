@@ -14,6 +14,7 @@ import { AccountControl, AccountRows } from "@/components/account-control";
 // One link per kind of reader, then the docs and the extension directory.
 // Install is the Get started button; Sponsor is in the sponsor bar and footer.
 const navLinks = [
+  { label: "Hosting providers", href: "/hosting-providers" },
   { label: "Organisations", href: "/organisations" },
   { label: "Small business", href: "/small-business" },
   { label: "Homelab", href: "/homelab" },
@@ -37,7 +38,7 @@ export function Navbar() {
   const dark = mounted && resolvedTheme === "dark";
 
   return (
-    <header className="bw-field">
+    <header className="bw-field bw-nav-main">
       <div className="bw-w">
         <div className="bw-nav-in">
           <Link
