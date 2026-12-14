@@ -36,7 +36,9 @@ On a phone the header is one row: the menu, the month as a button that opens Day
 <img class="theme-light-only" src="/screenshots/light-calendar-create.webp" alt="Bulwark calendar event creation" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-calendar-create.webp" alt="Bulwark calendar event creation" width="5120" height="2880" />
 
-Click any time slot, or use the **Create event** button, to create an event. The editor opens on a short form: the title; the date and times, with All day, the time zone and the repeat rule in one line under them; the people, each with Available or their busy time under the name; the place, the meeting link, the calendar, reminders and the description. **More options** at the end shows the rest: **Show as**, **Status**, **Visibility**, the colour, files, invitations and the organizer. It opens by itself for an event that uses one of them.
+Click any time slot, or use the **Create event** button, to create an event. The editor opens on a short form: the title; the date and times, with All day, the time zone and the repeat rule in one line under them; the people, each with Available or their busy time under the name; the place, the meeting link, the calendar, reminders and the description. **More options** at the end shows the rest: **Show as**, **Status**, **Visibility**, the colour, **Categories**, files, invitations and the organizer. It opens by itself for an event that uses one of them.
+
+**Categories** takes free text and suggests the categories your other events already have. They are the event's iCalendar CATEGORIES, so categories other apps set show in the event and its hover preview too. A recurring event's categories belong to the whole series, also when you change them from one occurrence.
 
 The editor covers:
 
