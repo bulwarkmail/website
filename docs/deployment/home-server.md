@@ -104,7 +104,7 @@ Mount all of `/app/data`, not single folders inside it. The setup wizard writes 
 
 ## Lite on the web server you already run
 
-If your NAS or router already serves websites, [Bulwark Lite](/docs/getting-started/lite) needs nothing more. Lite is a folder of static files: unzip the release, set `jmapServerUrl` in `config.json`, and turn on CORS in Stalwart. [Static hosting](/docs/deployment/static) has the steps and server snippets. Stalwart 0.16.6 or later can also serve Lite itself, with no other web server; see [Install on Stalwart](/docs/deployment/stalwart-app).
+If your NAS or router already serves websites, [Bulwark Lite](/docs/getting-started/lite) needs nothing more. Lite is a folder of static files: unzip the release, set `jmapServerUrl` in `config.json`, and turn on CORS in Stalwart. [Static hosting](/docs/deployment/static) has the steps and server snippets. Stalwart 1.0.3 or later can also serve Lite itself, with no other web server; see [Install on Stalwart](/docs/deployment/stalwart-app).
 
 Lite signs in with a password and a two-factor code. It has no admin console, no plugins and no web push; [Editions](/docs/getting-started/editions) lists the rest.
 

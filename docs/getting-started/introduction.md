@@ -33,7 +33,7 @@ Every feature, with what it needs, is in [All features](/docs/features/overview)
 
 ## What you need
 
-- **Stalwart** 0.16.6 or newer, or Stalwart 1.0 from Bulwark {{BULWARK_VERSION}} on ([supported versions](/docs/getting-started/stalwart-setup#supported-versions)). A few features need Stalwart 1.0 or a Stalwart Enterprise licence; All features marks them.
+- **Stalwart** 1.0.3 or newer ([supported versions](/docs/getting-started/stalwart-setup#supported-versions)). A few features need a Stalwart Enterprise licence; All features marks them.
 - **For Bulwark**: Docker, or Node.js for a manual install.
 - **For Bulwark Lite**: a web host for static files, or Stalwart itself.
 

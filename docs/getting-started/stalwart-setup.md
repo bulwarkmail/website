@@ -11,18 +11,17 @@ Bulwark requires a running Stalwart Mail Server with JMAP enabled.
 
 ## Supported versions
 
-Bulwark needs **Stalwart 0.16.6 or newer**. Stalwart 1.0 needs **Bulwark {{BULWARK_VERSION}} or newer**. Bulwark Lite has the same version numbers, so the same applies to it.
+Bulwark needs **Stalwart 1.0.3 or newer**. Bulwark Lite has the same version numbers, so the same applies to it.
 
 | Stalwart | What it means for Bulwark |
 | --- | --- |
-| 0.16.5 and older | Not supported |
-| 0.16.6 and newer | Supported |
-| 0.16.16 and newer | Web push leaves out spam, through the JMAP `emailPush` delivery filter |
-| 0.16.19 and newer | Lite served by Stalwart can use its own OAuth client id (`oauthClientId`) |
-| 0.16.23 and newer | A Lite Application keeps its running bundle when an update fails to download |
-| 1.0 | Supported from Bulwark {{BULWARK_VERSION}} on. Read [Upgrading to Stalwart 1.0](/docs/deployment/updating/stalwart-1-0) first |
+| 0.16 | Not supported by releases after 1.22. Bulwark 1.22 works with 0.16.6 and newer |
+| 1.0.0 to 1.0.2 | Not supported by releases after 1.22. Bulwark {{BULWARK_VERSION}} to 1.22 work with them |
+| 1.0.3 and newer | Supported |
 
-The self-service portal (account settings, app passwords, API keys, password change) and the admin features use Stalwart's JMAP `x:` methods, which replaced its REST self-service HTTP API in 0.16. Bulwark only talks to the JMAP endpoint, and the deprecated `STALWART_API_URL` environment variable has no effect from Bulwark 1.5.0 onward.
+On an older server, Bulwark says so at sign-in: "This server runs a Stalwart older than 1.0.3. Bulwark needs Stalwart 1.0.3 or later. Update Stalwart, or use Bulwark 1.22 until then." [Upgrading to Stalwart 1.0](/docs/deployment/updating/stalwart-1-0) covers the move.
+
+The self-service portal (account settings, app passwords, API keys, password change) and the admin features use Stalwart's JMAP `x:` methods. Bulwark only talks to the JMAP endpoint, and the deprecated `STALWART_API_URL` environment variable has no effect from Bulwark 1.5.0 onward.
 
 ## Installing Stalwart
 
@@ -32,7 +31,7 @@ Installing Stalwart itself is out of scope for these docs. Follow the [official 
 
 JMAP is enabled by default in Stalwart. A fresh install serves it on its HTTPS listener (port 443), so there is nothing to add; point Bulwark at that address, such as `https://mail.example.com`. Listeners are `NetworkListener` objects, under **Settings > Network > Listeners** in the web admin, if you need another port.
 
-Stalwart 0.16 and later store every setting as a JMAP object in their data store and read no TOML configuration, so `[server.listener.*]` or `permissive-cors` lines from older guides have no effect.
+Stalwart stores every setting as a JMAP object in its data store and reads no TOML configuration, so `[server.listener.*]` or `permissive-cors` lines from older guides have no effect.
 
 ## CORS configuration
 
@@ -63,21 +62,18 @@ If CORS is wrong, Bulwark says so on the login screen and names the missing head
 
 ## Client address
 
-Sign-in checks and a few other calls go from Bulwark's server to Stalwart, so Stalwart sees Bulwark's address on them. Stalwart counts failed logins per address and bans an address once its allowance is spent. If it bans Bulwark's address, nobody can sign in through the webmail. Bulwark therefore sends the browser's address in an `X-Forwarded-For` header on these calls, but Stalwart ignores that header until you tell it to read it:
+Sign-in checks and a few other calls go from Bulwark's server to Stalwart, so Stalwart sees Bulwark's address on them. Stalwart counts failed logins per address and bans an address once its allowance is spent. If it bans Bulwark's address, nobody can sign in through the webmail. Bulwark therefore sends the browser's address in an `X-Forwarded-For` header on these calls, but Stalwart ignores that header until you tell it to read it.
 
-- **Stalwart 1.0**: set `clientIpSource` to `xForwardedFor` and `forwardedHops` to the number of `X-Forwarded-For` entries Stalwart should count from the right (**Client IP source** and **Trusted proxy hops** under Settings > Network > HTTP > General, section Proxy). That is 1 when Bulwark talks to Stalwart directly, plus one for every proxy between them that appends its own entry.
-- **Stalwart 0.16**: turn on **Obtain remote IP from Forwarded header** (`useXForwarded`). It reads the first `for=` of a `Forwarded` header, or else the first `X-Forwarded-For` entry.
-
-Both settings are on Stalwart's `Http` object. On 1.0, with `stalwart-cli`:
+Set `clientIpSource` to `xForwardedFor` and `forwardedHops` to the number of `X-Forwarded-For` entries Stalwart should count from the right (**Client IP source** and **Trusted proxy hops** under Settings > Network > HTTP > General, section Proxy). That is 1 when Bulwark talks to Stalwart directly, plus one for every proxy between them that appends its own entry. Both settings are on Stalwart's `Http` object. With `stalwart-cli`:
 
 ```bash
 stalwart-cli update Http --field clientIpSource=xForwardedFor --field forwardedHops=1
 stalwart-cli create Action/ReloadSettings
 ```
 
-Stalwart 1.0 renamed `useXForwarded` to these two settings. Stalwart doesn't check where a connection comes from before it believes the header, so only turn the setting on when every HTTP client of Stalwart comes through Bulwark or through a proxy that sets the header. Anyone who reaches Stalwart directly could otherwise claim any address.
+Stalwart 0.16 called this setting `useXForwarded`. Stalwart doesn't check where a connection comes from before it believes the header, so only turn the setting on when every HTTP client of Stalwart comes through Bulwark or through a proxy that sets the header. Anyone who reaches Stalwart directly could otherwise claim any address.
 
-Bulwark never forwards a loopback address, because Stalwart 1.0 set to read the header answers 400 to a request that names one as the client. A proxy between Bulwark and Stalwart on the same host can still append `127.0.0.1` as the last entry, with the same result: every sign-in check fails. Point Bulwark's `JMAP_SERVER_URL` straight at Stalwart, or stop that proxy from adding its own entry.
+Bulwark never forwards a loopback address, because Stalwart set to read the header answers 400 to a request that names one as the client. A proxy between Bulwark and Stalwart on the same host can still append `127.0.0.1` as the last entry, with the same result: every sign-in check fails. Point Bulwark's `JMAP_SERVER_URL` straight at Stalwart, or stop that proxy from adding its own entry.
 
 ## Configuring with the setup wizard
 
@@ -87,7 +83,7 @@ For env-driven deployments, set `JMAP_SERVER_URL` and the wizard is skipped.
 
 ## Stalwart-specific features
 
-On Stalwart 0.16.6 and newer, 1.0 included, Bulwark enables additional features that depend on Stalwart's JMAP `x:` methods. They sit in the Security tab of the settings, apart from deleted-mail recovery:
+On Stalwart, Bulwark enables additional features that depend on Stalwart's JMAP `x:` methods. They sit in the Security tab of the settings, apart from deleted-mail recovery:
 
 - **Password change:** users can change their password from account settings
 - **TOTP 2FA:** enable and disable two-factor authentication

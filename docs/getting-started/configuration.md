@@ -150,7 +150,7 @@ JMAP_SERVER_URL=https://mail.example.com
 
 The table above is the short version. Every variable the server reads is written up individually, with defaults, dependencies, and the reasoning behind each one, on the [environment reference](/docs/getting-started/configuration/environment-reference) page.
 
-`STALWART_API_URL` is the one variable you may still find in old guides. Stalwart 0.16 dropped the REST self-service API it pointed at, Bulwark stopped reading it in 1.5.0, and it has since been removed from `.env.example` entirely. Delete it from your config.
+`STALWART_API_URL` is the one variable you may still find in old guides. Stalwart dropped the REST self-service API it pointed at, Bulwark stopped reading it in 1.5.0, and it has since been removed from `.env.example` entirely. Delete it from your config.
 
 ## Stalwart server setup
 

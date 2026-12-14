@@ -12,12 +12,12 @@ Bulwark is a mail client, so it needs a Stalwart mail server to talk to and some
 
 | | Bulwark | Bulwark Lite |
 | --- | --- | --- |
-| Mail server | Stalwart 0.16.6 or later, or Stalwart 1.0 | the same |
-| Bulwark version for Stalwart 1.0 | {{BULWARK_VERSION}} or later | the same |
+| Mail server | Stalwart 1.0.3 or later | the same |
+| Older Stalwart | Bulwark 1.22 is the last release for Stalwart 0.16 (0.16.6 or later) and 1.0.0 to 1.0.2 | the same |
 | Where it runs | Docker on `linux/amd64` or `linux/arm64`, or Node.js 20.9 or later for the standalone build | any web server that serves static files, the Lite container image, or Stalwart itself |
 | A server process | yes, one Node.js process | none |
 
-Bulwark and Bulwark Lite share version numbers, so the Stalwart versions apply to both. [Supported versions](/docs/getting-started/stalwart-setup#supported-versions) lists which Stalwart release adds what. Before you move a running server to Stalwart 1.0, read [Upgrading to Stalwart 1.0](/docs/deployment/updating/stalwart-1-0).
+Bulwark and Bulwark Lite share version numbers, so the Stalwart versions apply to both. [Supported versions](/docs/getting-started/stalwart-setup#supported-versions) lists which Stalwart release adds what. Before you move a running 0.16 server to Stalwart 1.0.3 or later, read [Upgrading to Stalwart 1.0](/docs/deployment/updating/stalwart-1-0).
 
 The ways to install are on [Docker deployment](/docs/deployment/docker), [Manual deployment](/docs/deployment/manual) (Node.js), [Static hosting](/docs/deployment/static) and [Install on Stalwart](/docs/deployment/stalwart-app) (both Lite).
 
@@ -77,7 +77,7 @@ What this doesn't cover:
 - **Signed-in use was not measured.** Mail sync, search and everything else a signed-in user makes Bulwark's server do are not in these numbers.
 - **Nothing was measured on ARM.** The arm64 images are the same code, but no board was tested.
 
-For comparison, Stalwart 0.16.22 on the same VM used about 170 MiB after running for nine days. Leave room above the load figure when you pick a machine; the figures above are not a recommendation for any number of users. There is no sizing guidance for large installs yet: the project hasn't measured Bulwark with hundreds or thousands of signed-in users, and it hasn't tested more than one replica (see [Several replicas](/docs/deployment/hosting-providers#several-replicas)).
+For comparison, Stalwart 0.16.22, which Bulwark no longer supports, used about 170 MiB on the same VM after running for nine days. Leave room above the load figure when you pick a machine; the figures above are not a recommendation for any number of users. There is no sizing guidance for large installs yet: the project hasn't measured Bulwark with hundreds or thousands of signed-in users, and it hasn't tested more than one replica (see [Several replicas](/docs/deployment/hosting-providers#several-replicas)).
 
 ## HTTPS
 

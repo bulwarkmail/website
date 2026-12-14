@@ -8,7 +8,7 @@ editionNote: "This page is about Bulwark Lite, served by Stalwart itself. The ad
 
 # Install on Stalwart
 
-Stalwart 0.16 and 1.0 can both host web apps. An `Application` is a zip that Stalwart downloads, unpacks and serves under a path of its own HTTP listener, the same way it serves its web admin. Bulwark Lite ships a bundle for exactly that, `bulwark-lite-stalwart.zip`, so the webmail can live at `https://mail.example.com/webmail/` with nothing else to run.
+Stalwart can host web apps. An `Application` is a zip that Stalwart downloads, unpacks and serves under a path of its own HTTP listener, the same way it serves its web admin. Bulwark Lite ships a bundle for exactly that, `bulwark-lite-stalwart.zip`, so the webmail can live at `https://mail.example.com/webmail/` with nothing else to run.
 
 Compared with putting the [static zip](/docs/deployment/static) on a web server:
 
@@ -21,8 +21,8 @@ What works and what is off is the same as for any [Bulwark Lite](/docs/getting-s
 
 ## Requirements
 
-- Stalwart **0.16.6** or later, or Stalwart **1.0** with Lite **{{BULWARK_VERSION}}** or later (see [Upgrading to Stalwart 1.0](/docs/deployment/updating/stalwart-1-0)). A custom OAuth client id (`oauthClientId`, see below) needs **0.16.19**.
-- Stalwart 1.0 only installs a bundle that contains a `stalwart-app.json` manifest. `bulwark-lite-stalwart.zip` carries it from {{BULWARK_VERSION}} on; with an older zip, 1.0 logs "Application bundle does not contain a manifest" and serves nothing.
+- Stalwart **1.0.3** or later. Lite 1.22 is the last release for Stalwart 0.16 and 1.0.0 to 1.0.2 (see [Upgrading to Stalwart 1.0](/docs/deployment/updating/stalwart-1-0)).
+- Stalwart only installs a bundle that contains a `stalwart-app.json` manifest. `bulwark-lite-stalwart.zip` carries it from {{BULWARK_VERSION}} on; with an older zip, Stalwart logs "Application bundle does not contain a manifest" and serves nothing.
 - An administrator account with `sysApplicationCreate` and `actionUpdateApps`. Managing the Application later also needs `sysApplicationGet`, `sysApplicationQuery`, `sysApplicationUpdate` and `sysApplicationDestroy`.
 - Stalwart must be able to fetch the zip from `resourceUrl` (GitHub, or wherever you host your own build).
 
@@ -71,9 +71,9 @@ Then open `https://<your stalwart host>/webmail/` and sign in with a mail accoun
 
 ## Choosing the prefix
 
-`urlPrefix` matches the **first path segment only**, so `/webmail` works and `/apps/webmail` does not: Stalwart 1.0 refuses a prefix with more than one segment when you create or update the Application, and 0.16 accepts it but never serves it. The bundle reads its prefix at runtime, so any free segment works without a rebuild, and one Application may be mounted under several prefixes at once.
+`urlPrefix` matches the **first path segment only**, so `/webmail` works and `/apps/webmail` does not: Stalwart refuses a prefix with more than one segment when you create or update the Application. The bundle reads its prefix at runtime, so any free segment works without a rebuild, and one Application may be mounted under several prefixes at once.
 
-Stalwart routes some segments itself, before it looks at Applications. Stalwart 1.0 refuses them as a prefix ("This URL prefix is reserved for a built-in server endpoint"); on 0.16 a bundle mounted on one is never reached:
+Stalwart routes some segments itself, before it looks at Applications. Stalwart refuses them as a prefix ("This URL prefix is reserved for a built-in server endpoint"):
 
 `jmap`, `dav`, `.well-known`, `auth`, `api`, `scim`, `mail`, `calendar`, `autodiscover`, `login`, `device`, `metrics`, `healthz`, `logo`, `form`, `robots.txt`, and the web admin's `admin` and `account`.
 
@@ -85,9 +85,9 @@ Login goes through Stalwart's own token endpoints on the same origin (`/api/auth
 
 If your Stalwart requires OAuth clients to be registered, register that client id with the redirect URI `https://<your stalwart host>/<prefix>/`, one per prefix you mount.
 
-Stalwart 1.0 always requires registered clients. When it doesn't know the client id, the app registers a client of its own and signs in with that. Mail, contacts, calendars and files work, but the account's Stalwart settings (password, two-factor authentication, app passwords) don't. On Stalwart 1.0.0 to 1.0.2 only a first-party client may manage those: create an `OAuthClient` with the client id (`bulwark-webmail`, or the `oauthClientId` you set), `firstParty` turned on, and the redirect URI above. Stalwart 1.0.3 and later have no `firstParty` and give those settings only to a sign-in that asks for Stalwart's `full` or `security` scope, which the app doesn't, so they stay unavailable there.
+Stalwart always requires registered clients. When it doesn't know the client id, the app registers a client of its own and signs in with that. Mail, contacts, calendars and files work, but the account's Stalwart settings (password, two-factor authentication, app passwords) don't: Stalwart gives those only to a token with the `security` and `settings` scopes, or `full`, and the app asks for the data scopes only, whatever the `OAuthClient` allows. Change those settings in Stalwart's own web interface.
 
-The app runs entirely in the browser, so its client must be a public client with no secret. Stalwart checks a stored secret even when registration is not required: the password is accepted, then `/auth/token` answers `invalid_client`. A sign-in with a two-factor code then fails, and a password-only sign-in falls back to a session that lasts only as long as the tab. If a server-hosted Bulwark already uses `bulwark-webmail` with a secret, register a separate client for the app, for example `bulwark-lite`, and set it as the Application's `oauthClientId`. That needs Stalwart 0.16.19 and also shows the SSO button, so give the client the `.../oauth/callback` redirect URI from the next section as well.
+The app runs entirely in the browser, so its client must be a public client with no secret. Stalwart checks a stored secret even when registration is not required: the password is accepted, then `/auth/token` answers `invalid_client`. A sign-in with a two-factor code then fails, and a password-only sign-in falls back to a session that lasts only as long as the tab. If a server-hosted Bulwark already uses `bulwark-webmail` with a secret, register a separate client for the app, for example `bulwark-lite`, and set it as the Application's `oauthClientId`. That also shows the SSO button, so give the client the `.../oauth/callback` redirect URI from the next section as well.
 
 ### Single sign-on
 
@@ -117,19 +117,15 @@ stalwart-cli create Action/UpdateApps
 
 It always downloads every Application again. Open tabs switch to the new build on their next navigation, with one full page load. Files the app fetches without a content hash carry the build id, so Stalwart's year-long cache headers never pin an old build.
 
-**Check every `resourceUrl` before running the action.** It downloads and unpacks every Application again, Stalwart's own web admin included, whose bundle comes from this URL on Stalwart 1.0:
+**Check every `resourceUrl` before running the action.** It downloads and unpacks every Application again, Stalwart's own web admin included, whose bundle comes from this URL:
 
 ```text
 https://github.com/stalwartlabs/webui/releases/download/v2/webui.zip
 ```
 
-On 0.16 it comes from `https://github.com/stalwartlabs/webui/releases/latest/download/webui.zip`.
+The current web admin from that URL needs Stalwart 1.2.4 or later; Stalwart 1.0.3 logs that the bundle is incompatible and serves no web admin.
 
-A URL that can't be downloaded fails, and so does one that points at an HTML page, a GitHub Actions artifact page or a release listing instead of a zip. What a failure does depends on the Stalwart version:
-
-- **0.16.23 and later, and 1.0,** keep serving the bundle they already had.
-- **Older 0.16 releases** unmount that Application and drop the cached zip. It stays unmounted, across restarts too, until a later restart or "update applications" downloads `resourceUrl` successfully. Open tabs get Stalwart's 404 response at their next navigation.
-- **Every version** leaves the Application unmounted after a restart if the cached zip has expired and `resourceUrl` can't be downloaded.
+A URL that can't be downloaded fails, and so does one that points at an HTML page, a GitHub Actions artifact page or a release listing instead of a zip. Stalwart then keeps serving the bundle it already had. After a restart, though, it leaves the Application unmounted if the cached zip has expired and `resourceUrl` can't be downloaded.
 
 The action reports success either way. The failure shows up in Stalwart's log as a resource error, "Failed to unpack application for prefixes: …", with the URL.
 

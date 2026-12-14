@@ -115,13 +115,13 @@ A value saved by the setup wizard or the admin console (in `ADMIN_CONFIG_DIR/con
 - **Purpose:** the Stalwart version the anonymous telemetry heartbeat reports as `stalwart_version`.
 - **Required:** no.
 - **Default:** empty, and the heartbeat reports `null`: Stalwart doesn't publish its version, so Bulwark doesn't look it up. Before {{BULWARK_VERSION}}, Bulwark read the JMAP server's `Server` response header when this was unset. Stalwart sends no such header, so those releases reported `null` or the version of a reverse proxy in front of it.
-- **When to set it:** when telemetry is on and you want the heartbeat to include your Stalwart version, for example `0.16.23`. Change it when you upgrade Stalwart.
+- **When to set it:** when telemetry is on and you want the heartbeat to include your Stalwart version, for example `1.2.4`. Change it when you upgrade Stalwart.
 - **See also:** [Telemetry privacy](/docs/legal/privacy/telemetry).
 
 ### `STALWART_API_URL` _(deprecated in 1.5.0)_
 
-- **Status:** deprecated. Stalwart 0.16 dropped its REST self-service HTTP API and replaced it with JMAP. Bulwark now talks to the JMAP endpoint exclusively, so this variable has no effect.
-- **Migration:** remove from your `.env.local`. The self-service portal (account settings, app passwords, API keys) requires Stalwart 0.16.6 or newer, or 1.0 with Bulwark {{BULWARK_VERSION}} or newer.
+- **Status:** deprecated. Stalwart dropped its REST self-service HTTP API and replaced it with JMAP. Bulwark now talks to the JMAP endpoint exclusively, so this variable has no effect.
+- **Migration:** remove from your `.env.local`. The self-service portal (account settings, app passwords, API keys) uses Stalwart's JMAP `x:` methods instead.
 
 ## OAuth / OpenID Connect
 
@@ -220,7 +220,7 @@ A value saved by the setup wizard or the admin console (in `ADMIN_CONFIG_DIR/con
 - **Default:** empty.
 - **When to set it:** when you need to add provider-specific scopes (e.g., a custom audience scope) on top of the defaults.
 
-Stalwart's own scopes (`urn:stalwart:oauth:scope:security`, `urn:stalwart:oauth:scope:settings` and `urn:stalwart:oauth:scope:full`, which Account security needs on Stalwart 1.0.3 and later) are only sent to a provider that lists them in its discovery document, or together with `OAUTH_RESOURCE`. This applies to `OAUTH_SCOPES` as well.
+Stalwart's own scopes (`urn:stalwart:oauth:scope:security`, `urn:stalwart:oauth:scope:settings` and `urn:stalwart:oauth:scope:full`, which Account security needs) are only sent to a provider that lists them in its discovery document, or together with `OAUTH_RESOURCE`. This applies to `OAUTH_SCOPES` as well.
 
 ### `OAUTH_RESOURCE`
 
