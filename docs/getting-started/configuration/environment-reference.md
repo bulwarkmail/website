@@ -545,8 +545,19 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 
 ### `EXTENSION_DIRECTORY_ROOT_KEYS`
 
-- **Purpose:** the root keys (base64 raw Ed25519, comma-separated) a self-hosted extension directory signs its keyring with. With root keys known, the marketplace refuses an unsigned or badly signed bundle.
-- **Default:** empty. The official directory's root key is built in. A custom directory without root keys gets its bundles installed without a signature check.
+- **Purpose:** the root keys a self-hosted extension directory signs its keyring with, comma-separated. With root keys known, the marketplace refuses an unsigned or badly signed bundle.
+- **Accepted forms:** the base64 of a raw 32-byte Ed25519 public key (also written `ed25519:<base64>`), or `mldsa65-ed25519:<base64>` for a post-quantum root key.
+- **Default:** empty. The official directory's root key is built in. A custom directory without root keys gets its bundles installed without a signature check, unless `EXTENSION_DIRECTORY_REQUIRE_POST_QUANTUM` is on.
+- **Post-quantum root:** with an `mldsa65-ed25519` entry, Bulwark checks only post-quantum signatures from that directory and ignores its Ed25519 entries. An answer without a post-quantum signature is refused, never checked with Ed25519 instead.
+- **An entry that isn't a key:** from {{BULWARK_VERSION}}, an entry Bulwark can't read stops every install from the directory, the official one included: hex, a PEM block, a `label:` prefix, a key of the wrong length, or an `mldsa65-ed25519` key whose Ed25519 half can't be a public key. The Marketplace page names the entry and the expected form as soon as it opens. Earlier releases ignored such an entry.
+
+### `EXTENSION_DIRECTORY_REQUIRE_POST_QUANTUM` _(next release)_
+
+- **Purpose:** "Require post-quantum signatures" for a self-hosted directory. When on, Bulwark refuses extensions from a directory whose root keys are all Ed25519, or that has none. A directory with an `mldsa65-ed25519` root key is always held to post-quantum signatures, and the setting has no effect on the official directory.
+- **Allowed values:** `auto`, `on`, `off`, in any case. `true` and `1` also mean on, `false` and `0` off.
+- **Default:** `auto`, which is off until 1 January 2030 and on from then.
+- **Any other value:** read as `on`, so a typo never turns the check off. The Marketplace page and the log name the value and where it was set.
+- **Admin console:** the **Require post-quantum signatures** switch is on the Marketplace page while such a directory is configured. A value set there overrides this variable.
 
 ### `EXTENSION_DIRECTORY_CHANNEL`
 
