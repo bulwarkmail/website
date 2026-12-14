@@ -19,7 +19,7 @@ This page is the overview for admins and plugin authors. The full reference for 
 3. **Validate:** on upload, Bulwark checks the manifest, the file types and sizes in the ZIP, and refuses unknown permissions or a plugin that needs a newer webmail (`minAppVersion`). When the code contains `eval(`, `new Function(`, `document.cookie`, `document.write` or an `innerHTML` assignment, an admin upload or marketplace install is refused; a user's own upload installs with a warning.
 4. **Consent or approval:** a plugin an admin installed is managed: users aren't asked to consent, and the admin can force it on for everyone or leave it for each user to turn on. A user upload shows the user a consent dialog with the plugin's permissions. When the admin requires approval (the default), a user's plugin only runs after the admin approved that exact package. The approval is pinned to a hash of the manifest and the code, so a changed package needs approving again.
 5. **Configure:** users set a plugin's own settings on its page under Settings > Add-ons, admins set its admin configuration on the plugin's page in the admin console. Both forms are generated from schemas in the manifest.
-6. **Run:** the enabled plugin loads in a sandboxed frame, registers its hooks, actions and slots, and talks to the app only through the host API.
+6. **Run:** the enabled plugin loads in a sandboxed frame, registers its hooks, actions and slots, and talks to the app only through the host API. A plugin an admin installed loads only with a valid signature, and runs with the permissions and reach its signature names; see [Plugin signing](/docs/guides/plugin-signing).
 
 ## Development workflow
 
@@ -436,7 +436,7 @@ The consent dialog marks these as high risk: `email:read` (it covers every messa
 
 ### Privileged tier
 
-The privileged tier exists for end-to-end encryption plugins that must run WebCrypto and IndexedDB in their own frame. A plugin asks for it with `"tier": "privileged"` and the `crypto:full` permission, and gets it only when an admin installed it. The bundle is signed at install time and checked on every download. A user upload is never privileged, and a privileged request that fails a check is refused, not downgraded.
+The privileged tier exists for end-to-end encryption plugins that must run WebCrypto and IndexedDB in their own frame. A plugin asks for it with `"tier": "privileged"` and the `crypto:full` permission, and gets it only when an admin installed it. The bundle is signed at install time and checked on every download, and the signature names the tier ([Plugin signing](/docs/guides/plugin-signing)). A user upload is never privileged, and a privileged request that fails a check is refused, not downgraded.
 
 The privileged frame is same-origin with the webmail, which amounts to full access. Only install audited code this way. If a submission asks for the privileged tier without an S/MIME or OpenPGP story behind it, that alone is grounds for rejection.
 
@@ -448,6 +448,7 @@ The privileged frame is same-origin with the webmail, which amounts to full acce
 The Plugins and Themes pages of the admin console give you:
 
 - **Listing:** installed plugins, each with its own page for availability, permissions, configuration and earlier versions to roll back to
+- **Signatures:** plugins browsers refuse, with what their signature files show and **Sign as installed** ([Plugin signing](/docs/guides/plugin-signing))
 - **Instance switches:** turn plugins on for the instance, allow or block user uploads, and require approval for user uploads
 - **Approvals:** review and approve the plugin packages users uploaded
 - **Forced enable / disable:** lock plugins on or off for all users
@@ -491,6 +492,7 @@ The **External mail warning** plugin is retired: Bulwark labels mail from outsid
 
 - Plugins run in a sandboxed frame with an opaque origin. They can't read the webmail's cookies, storage or page, the user's password or the JMAP session.
 - The host checks permissions on every call, and the user or admin sees every permission before a plugin runs.
+- A plugin an admin installed runs only with a valid signature over its code, tier, permissions and reach, checked in every browser at every start.
 - Plugins are off until an admin turns them on, and user uploads need admin approval by default, pinned to the exact package.
 - Network access goes only to declared origins, declared webmail routes and declared credentials. Secrets for credentials stay on the server.
 - HTML a plugin hands the host (message bodies, signatures, templates, compose bodies) is sanitised, and links open in a new tab only.
