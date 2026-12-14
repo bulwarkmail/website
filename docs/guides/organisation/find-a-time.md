@@ -15,7 +15,7 @@ It needs two things from Stalwart that are off on a fresh server: directory quer
 
 Bulwark looks attendees up by address with `Principal/query`. In Stalwart 1.0 that needs **Allow Directory Queries** under **Settings > Files & Sharing > Sharing** in the web admin (`x:Sharing.allowDirectoryQueries`, off by default).
 
-With it off, Stalwart 1.0.1 still answers free/busy for people the user already shares an account with, but it refuses to turn any other address into a person. Those attendees are listed as "not found on this server", with "Bulwark can't look up people on this server. Your administrator can turn on directory queries in Stalwart." Stalwart 0.16 lets normal users look people up whatever the setting says.
+With it off, Stalwart still answers free/busy for people the user already shares an account with, but it refuses to turn any other address into a person. Those attendees are listed as "not found on this server", with "Bulwark can't look up people on this server. Your administrator can turn on directory queries in Stalwart."
 
 ## Free/busy has to be shared
 
@@ -41,7 +41,7 @@ Without an admin group, users can share their own free/busy with one of their gr
 
 ## The availability limit
 
-Stalwart 1.0 allows 100 free/busy lookups per account a minute (`x:Calendar.availabilityRateLimit`). A search costs one lookup per attendee plus one for the organiser. Bulwark counts the lookups each tab made and doesn't start a search that would go over: users see "Too many lookups in the last minute. Try again in a minute." Other tabs and devices of the same user spend from the same limit. Stalwart 0.16 has no limit.
+Stalwart allows 100 free/busy lookups per account a minute (`x:Calendar.availabilityRateLimit`). A search costs one lookup per attendee plus one for the organiser. Bulwark counts the lookups each tab made and doesn't start a search that would go over: users see "Too many lookups in the last minute. Try again in a minute." Other tabs and devices of the same user spend from the same limit.
 
 ## The policy file
 

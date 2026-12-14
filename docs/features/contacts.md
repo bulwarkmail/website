@@ -58,7 +58,7 @@ Organize contacts across multiple address books:
 - The sidebar lists each address book separately
 - Share address books via JMAP
 
-<div class="bw-note"><b>Note.</b> On Stalwart 1.0, the list of people you can share an address book with depends on directory queries, which an administrator turns on with <b>Allow Directory Queries</b> under <b>Settings &gt; Files &amp; Sharing &gt; Sharing</b>. Address books shared as "Read &amp; write" on 0.16 show as read-only on 1.0 until the owner saves the share again.</div>
+<div class="bw-note"><b>Note.</b> On Stalwart, the list of people you can share an address book with depends on directory queries, which an administrator turns on with <b>Allow Directory Queries</b> under <b>Settings &gt; Files &amp; Sharing &gt; Sharing</b>. Address books shared as "Read &amp; write" before the server moved from 0.16 show as read-only until the owner saves the share again.</div>
 
 ## Directory
 

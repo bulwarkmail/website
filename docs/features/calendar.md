@@ -45,7 +45,7 @@ The editor covers:
 - Title and description. The description field is tall, and you can drag its bottom edge to make it bigger
 - Start and end time with automatic timezone detection
 - All-day events
-- Recurrence rules: daily, weekly, monthly, yearly or a custom rule. Stalwart 0.16.20 and later expand the occurrences on the server; on older servers Bulwark expands them itself.
+- Recurrence rules: daily, weekly, monthly, yearly or a custom rule. Stalwart expands the occurrences on the server; on a JMAP server that doesn't, Bulwark expands them itself.
 - Reminders as notifications or emails, taken from the calendar's defaults or set per event (see [Reminders](#reminders))
 - Participant scheduling with contact autocomplete
 - Virtual location input for online meetings and video calls
@@ -91,8 +91,8 @@ Reminders that the editor can't show as rows, such as ones at a fixed date and t
 - **Drag-and-drop rescheduling:** move events between time slots in week/day views or between dates in month view
 - **Resize events:** drag the top or bottom edge to change the start or the duration, in 15-minute steps
 - **Duplicate events:** clone an event with a +1 day offset for editing
-- **Status:** Confirmed, Tentative or Cancelled. Only the organizer can change it; an invitation you received keeps the organizer's status. On Stalwart 0.16, cancelling one occurrence of a recurring event removes it from the calendar
-- **Recurring event editing:** choose scope: this event, this and following, or all events. On Stalwart 0.16.20 and later each occurrence is addressed by the synthetic id Stalwart gives it, so an edit to one Tuesday cannot land on another; on older servers Bulwark saves the change as an override on the recurring event
+- **Status:** Confirmed, Tentative or Cancelled. Only the organizer can change it; an invitation you received keeps the organizer's status. On a server that ran Stalwart 0.16, cancelling one occurrence of a recurring event removes it from the calendar
+- **Recurring event editing:** choose scope: this event, this and following, or all events. On Stalwart each occurrence is addressed by the synthetic id Stalwart gives it, so an edit to one Tuesday cannot land on another; on a JMAP server without those ids Bulwark saves the change as an override on the recurring event
 - **Overlap layout:** events that overlap are laid out in columns rather than stacked, so none of them gets truncated
 - **Location on tiles:** month, week and day tiles show the event's location when there is room
 - **Timezone-aware formatting:** event start times display in the user's locale and timezone consistently across grids, popovers, and import previews
@@ -103,7 +103,7 @@ From the release after 1.21.3, files attached to an event show in its details, i
 
 To attach a file, open the event in the editor and click **Add file**. The file is uploaded when you save the event, and invitees receive it with the invitation. Remove a file with the × next to it. Only the organizer can add or remove files.
 
-Adding files needs Stalwart 1.0 or later. On older servers you can see and remove attachments, but not add new ones.
+Adding files needs Stalwart. On other JMAP servers you can see and remove attachments, but not add new ones.
 
 ## Sharing and invitations
 
@@ -150,7 +150,7 @@ When someone shares their calendar with you with edit access, an invitation in t
 - With only read access, or the right to answer their own invitations, you see a note that you can't answer for them and should ask for edit access. Stalwart doesn't allow it with less.
 - In a group mailbox's calendar you answer as the group, without your name: you are a member, not a delegate.
 - The invitation mail in a group mailbox, or in a mailbox someone shared with you, answers the same way from its banner: in that account's calendar, as the group or for the owner.
-- If you are invited too, Stalwart 1.0 shows both: your own answer, sent from your own copy of the event, and the answer for the owner. Stalwart 0.16 can't tell the two answers apart, so there the owner has to answer for themselves.
+- If you are invited too, Bulwark shows both: your own answer, sent from your own copy of the event, and the answer for the owner.
 
 Stalwart doesn't keep SENT-BY in the organiser's stored copy of the event, and its reply mail doesn't name you. Calendar apps that show "on behalf of" read it from the reply's calendar data.
 
@@ -202,7 +202,7 @@ Settings > Calendar > Calendar management lists your calendars to rename, recolo
 
 Calendars shared with you are grouped separately in the sidebar, below your own.
 
-To choose which of them show, turn on **Hide shared calendars you haven't subscribed to** in Settings > Calendar > Calendar management. While it's on, a calendar someone shares with you shows in Calendar only after you subscribe to it with the eye button next to it in that list (in the ⋮ menu on a phone). Unsubscribe there or from the calendar's menu in the sidebar. The subscription is stored on the server, so other apps see it too. On Stalwart 0.16 you can't subscribe to a read-only share; that works from Stalwart 1.0.
+To choose which of them show, turn on **Hide shared calendars you haven't subscribed to** in Settings > Calendar > Calendar management. While it's on, a calendar someone shares with you shows in Calendar only after you subscribe to it with the eye button next to it in that list (in the ⋮ menu on a phone). Unsubscribe there or from the calendar's menu in the sidebar. The subscription is stored on the server, so other apps see it too.
 
 From the release after 1.22.1, if someone shared a calendar with you and gave you the right to share it, you can share it with others too: right-click it in the sidebar and choose **Share**, or open it in Settings > Calendar > Calendar management. You change the sharing of the owner's calendar.
 

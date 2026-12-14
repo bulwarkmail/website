@@ -24,7 +24,7 @@ stalwart-cli update Http --field usePermissiveCors=true
 stalwart-cli create Action/ReloadSettings
 ```
 
-A `permissive-cors` line in a TOML file does nothing, because Stalwart has not read TOML configuration since 0.16.
+A `permissive-cors` line in a TOML file does nothing, because Stalwart reads no TOML configuration.
 
 **Bulwark Lite shows a CORS error on every login.** Lite has no server in between, so the mail server itself must allow the Lite origin: the same Permissive CORS policy in Stalwart, or a reverse-proxy rule that allows the origin with the `Authorization` and `Content-Type` headers on `/.well-known/jmap`, `/jmap/*`, `/api/auth` and `/auth/token`. Or let Stalwart serve Lite [as an Application](/docs/deployment/stalwart-app), which avoids CORS entirely.
 
@@ -46,7 +46,7 @@ On a brand-new account, Stalwart provisions mailboxes lazily and Bulwark retries
 
 ## Account security panels are missing
 
-The self-service panels (password change, TOTP, app passwords, API keys) need **Stalwart 0.16.6 or newer**, or 1.0 with Bulwark {{BULWARK_VERSION}} or newer, because they go through JMAP `x:` methods that versions before 0.16 don't expose. With Stalwart's default roles nothing else is needed; an account with a custom role needs the account password, app password, API key and public key permissions (see [Account security](/docs/guides/account-security#stalwart-permissions)).
+The self-service panels (password change, TOTP, app passwords, API keys) go through Stalwart's JMAP `x:` methods. With Stalwart's default roles nothing else is needed; an account with a custom role needs the account password, app password, API key and public key permissions (see [Account security](/docs/guides/account-security#stalwart-permissions)).
 
 On Stalwart 1.0 the panels say "Account security management is not available for this mail server" for users who signed in with a two-factor code or SSO until Bulwark is registered with Stalwart. Run **Set up with Stalwart** on the admin **Authentication** page once ([details](/docs/deployment/updating/stalwart-1-0#register-bulwark-with-stalwart)).
 
@@ -54,7 +54,7 @@ If you still have `STALWART_API_URL` set anywhere, delete it. It pointed at a RE
 
 ## Sharing finds nobody, or free/busy is missing
 
-The share dialog says "No other users or groups found", or that your server doesn't allow browsing its user directory, and the event editor says "Free/busy isn't available on this server". Stalwart 1.0 answers directory lookups only when the administrator allows directory queries, and that setting is off by default. Without it, the share dialog and recipient autocomplete can only offer your groups and the people who have shared something with you. On 0.16 the setting only matters for accounts whose role lacks the principal permissions.
+The share dialog says "No other users or groups found", or that your server doesn't allow browsing its user directory, and the event editor says "Free/busy isn't available on this server". Stalwart 1.0 answers directory lookups only when the administrator allows directory queries, and that setting is off by default. Without it, the share dialog and recipient autocomplete can only offer your groups and the people who have shared something with you.
 
 Turn on **Allow Directory Queries** under **Settings > Files & Sharing > Sharing** in Stalwart's web admin, or with the CLI:
 
@@ -98,7 +98,7 @@ A URL like `/en/mail/thread/abc` is served by the shell at `/en/mail/index.html`
 
 ## The Lite Application disappears after an update
 
-Lite served by Stalwart answers 404 after "update applications" or a restart. "Update applications" downloads and unpacks every Application's `resourceUrl` again. If that fails, Stalwart 0.16.23 and later and 1.0 keep serving the previous bundle, but older 0.16 releases unmount the Application until a later update succeeds. After a restart, once the cached zip has expired (`autoUpdateFrequency`, on 1.0 `autoUpdateInterval`, 90 days by default), an unreachable URL leaves it unmounted on every version. The action still reports success; the failure shows only in Stalwart's log, as a resource error "Failed to unpack application for prefixes: …".
+Lite served by Stalwart answers 404 after "update applications" or a restart. "Update applications" downloads and unpacks every Application's `resourceUrl` again. If that fails, Stalwart keeps serving the previous bundle. After a restart, once the cached zip has expired (`autoUpdateInterval`, 90 days by default), an unreachable URL leaves it unmounted. The action still reports success; the failure shows only in Stalwart's log, as a resource error "Failed to unpack application for prefixes: …".
 
 Check that `resourceUrl` downloads a zip, for example with `curl -fsSLo bundle.zip <url> && unzip -tq bundle.zip`, correct or [pin](/docs/deployment/stalwart-app#tagged-release-or-latest) it, and run "update applications" again.
 

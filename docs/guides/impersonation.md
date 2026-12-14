@@ -16,7 +16,7 @@ Bulwark takes a short-lived signed JWT from your platform, verifies it, and sign
 
 - A Stalwart account with the Impersonate permission, the master account. Stalwart's administrator (superuser) role has it by default; tenant administrators don't. No Enterprise licence is needed.
 - The mailbox to impersonate must exist on the same Stalwart server.
-- Bulwark 1.11.1 or later and Stalwart 0.16 or later. Bulwark opens mailboxes on the JMAP server set in `JMAP_SERVER_URL` (or on the Server page); servers from `JMAP_SERVERS` can't be used.
+- Stalwart 1.0.3 or later. Bulwark opens mailboxes on the JMAP server set in `JMAP_SERVER_URL` (or on the Server page); servers from `JMAP_SERVERS` can't be used.
 - A shared HS256 signing secret between your platform and the Bulwark process.
 
 ## Configuration

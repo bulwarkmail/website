@@ -9,7 +9,7 @@ edition: both
 
 In a shared mailbox every member sees the same tags on a message: Stalwart keeps one set of keywords per message for the whole group. With shared tags they also see the same names and colors. Someone tags a message "Urgent" in red, and everyone in the group sees "Urgent" in red.
 
-Shared tags need Stalwart v1.0.0 or later. There is no fallback for older servers. Nothing to set up: every Stalwart group with a mailbox gets them.
+Shared tags work on every Stalwart Bulwark supports. Nothing to set up: every Stalwart group with a mailbox gets them.
 
 ## What users see
 
@@ -73,11 +73,11 @@ Every member's Bulwark reads the same entry. Other fields in it are kept when Bu
 
 ## Bulwark Lite
 
-Lite shows and edits shared tags like full Bulwark, on Stalwart v1.0.0 or later. The lock comes from the `policy.json` next to `index.html`.
+Lite shows and edits shared tags like full Bulwark. The lock comes from the `policy.json` next to `index.html`.
 
 ## What isn't possible
 
-- **Servers older than Stalwart v1.0.0:** Stalwart 0.16 keeps no metadata, so there are no shared tags and no editor; Settings says that the server can't keep them. Shared mailboxes show each user's own tag names, and the tags on the messages still show.
+- **JMAP servers without metadata:** there are no shared tags and no editor; Settings says that the server can't keep them. Shared mailboxes show each user's own tag names, and the tags on the messages still show.
 - **About 100 tags per group:** Stalwart keeps at most 8 KB in one metadata entry. Bulwark says so when a new tag doesn't fit.
 - **Folders a person shared:** only shared mailboxes get shared tags.
 - **Other mail clients** see the keywords (such as `$label:urgent`) but not the shared names and colors.

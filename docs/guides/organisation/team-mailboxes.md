@@ -64,7 +64,7 @@ Users can delete their own notes (with Undo) and write a new one. Notes can't be
 
 Stalwart doesn't tell members who else is in a group, so **Assign to…** and the @ list offer the people Bulwark knows are in the team: everyone who has opened the team mailbox, written a note there or been assigned something, plus the server's directory where you allow directory lookups. A new member shows up for the others once they have opened the team mailbox.
 
-On Stalwart 1.0 that list is kept in the group Inbox's shared settings. Stalwart 0.16 has no shared settings, so there each member leaves a small "Team member" entry in the **Team notes** folder the first time they open the team mailbox.
+That list is kept in the group Inbox's shared settings. On a JMAP server without shared settings, each member leaves a small "Team member" entry in the **Team notes** folder the first time they open the team mailbox.
 
 ## How notes are stored
 
@@ -88,8 +88,7 @@ Someone the team mailbox is shared with read-only sees the notes and the assignm
 
 Mentions reach phones and computers through the push set-up Bulwark already has. With **Push without sender and subject** on under [Devices](/docs/guides/organisation/device-policies), the notification says only "You were mentioned in a team mailbox".
 
-- **Stalwart 0.16:** every note wakes each member's device for a moment. Bulwark checks whether that member was mentioned: the mentioned person gets the notification, everyone else gets nothing to see or hear.
-- **Stalwart 1.0:** Stalwart sends no push for a note, so a mention reaches people while Bulwark (in the browser or the desktop app) is open, as a notification in the app. It isn't sent to phones while Bulwark is closed.
+Stalwart sends no push for a note, so a mention reaches people while Bulwark (in the browser or the desktop app) is open, as a notification in the app. It isn't sent to phones while Bulwark is closed.
 
 ## Moving from the Team inbox plugin
 

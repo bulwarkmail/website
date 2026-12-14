@@ -10,7 +10,7 @@ edition: both
 One line per feature, grouped by area, with links to the pages that explain them. The note in parentheses says what a feature needs beyond Bulwark and a supported Stalwart server, when it needs anything:
 
 - **not in Lite**: Bulwark Lite leaves it out, because it needs the Node.js server. The full list is under [what Lite leaves out](/docs/getting-started/lite#what-is-off).
-- **Stalwart 1.0**: it needs Stalwart v1.0.0 or later; on 0.16 it is missing.
+- **Stalwart 1.0**: it needs a feature of Stalwart 1.0. Every Stalwart Bulwark supports has it.
 - **Stalwart Enterprise licence**: Stalwart only answers with a licence.
 - **plugin**: it comes from a plugin, which an admin installs. Plugins don't run in Lite.
 

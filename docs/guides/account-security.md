@@ -15,9 +15,9 @@ This is the panel where users look after their own account rather than filing a 
 
 ## Stalwart version requirement
 
-Account security management requires **Stalwart 0.16.6 or newer**, or Stalwart 1.0 with Bulwark {{BULWARK_VERSION}} or newer. Stalwart 0.16 dropped its REST self-service HTTP API and replaced it with JMAP `x:` methods. Bulwark talks to the new JMAP endpoint exclusively. The deprecated `STALWART_API_URL` environment variable has no effect from Bulwark 1.5.0 onward.
+Account security management uses Stalwart's JMAP `x:` methods, so it needs a Stalwart that Bulwark supports: **Stalwart 1.0.3 or newer**. Bulwark talks to the JMAP endpoint exclusively. The deprecated `STALWART_API_URL` environment variable has no effect from Bulwark 1.5.0 onward.
 
-If you see "Account security management is not available for this mail server" with a recent Bulwark, upgrade Stalwart to 0.16.6 or newer and see [Troubleshooting](#troubleshooting) below.
+If you see "Account security management is not available for this mail server" with a recent Bulwark, see [Troubleshooting](#troubleshooting) below.
 
 ## Stalwart permissions
 
@@ -69,9 +69,9 @@ If the section is missing, see the next section.
 
 ### "Account security management is not available for this mail server"
 
-This message appears when the account doesn't get Stalwart's `urn:stalwart:jmap` capability (the server isn't Stalwart, it is older than 0.16, or on Stalwart 1.0 Bulwark isn't registered with Stalwart), or when the operator set `STALWART_JMAP_PASSTHROUGH_ENABLED=false`. To resolve:
+This message appears when the account doesn't get Stalwart's `urn:stalwart:jmap` capability (the server isn't Stalwart, or Bulwark isn't registered with Stalwart), or when the operator set `STALWART_JMAP_PASSTHROUGH_ENABLED=false`. To resolve:
 
-1. **Confirm Stalwart is on 0.16.6 or newer, or on 1.0 with Bulwark {{BULWARK_VERSION}} or newer.** Versions before 0.16 don't expose the required JMAP `x:` methods.
+1. **Confirm Stalwart is on 1.0.3 or newer.** On an older server Bulwark stops at sign-in and says so.
 2. **On Stalwart 1.0, run Set up with Stalwart** once on the **Authentication** page of Bulwark's admin console, so Bulwark's client gets access to the account settings. Until then, users who signed in with single sign-on or a two-factor code see this message.
 3. **Check that `STALWART_JMAP_PASSTHROUGH_ENABLED`** isn't set to `false`.
 

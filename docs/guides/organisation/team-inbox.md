@@ -21,7 +21,7 @@ Team inbox is coming to the extension directory; it isn't listed there yet. Unti
 3. Click **Upload plugin** and pick the ZIP.
 4. Open **Team inbox** in the plugin list and turn on **Force on for everyone** under **Availability**, so every user gets it without being asked and can't turn it off. The plugin has no settings.
 
-It needs Bulwark 1.19 or later and works with Stalwart 0.16 and 1.0.
+It needs Bulwark 1.19 or later.
 
 ## What users get
 
@@ -57,10 +57,10 @@ In a shared mailbox, Stalwart keeps one read state for everyone: when one member
 The keywords carry ids, not names. The plugin finds names in three places:
 
 - Each user's own name comes from their session.
-- With directory lookups allowed in Stalwart, the plugin names the assignees on rows from the directory, and **Assign to…** searches it and can assign any typed address. This uses the plugin's `directory:read` permission. Stalwart 1.0 has directory lookups off by default; 0.16 has them on.
+- With directory lookups allowed in Stalwart, the plugin names the assignees on rows from the directory, and **Assign to…** searches it and can assign any typed address. This uses the plugin's `directory:read` permission. Stalwart has directory lookups off by default.
 - On Stalwart 1.0 and later, the plugin keeps a short list of names in the shared mailbox (the Inbox's metadata, entry `org.bulwarkmail.plugin.team-inbox`, under 3.5 KB; the oldest names go first). Every member who uses the plugin adds themselves, and whoever assigns a message adds the assignee.
 
-Without a directory and on Stalwart 0.16, other members show as **Assigned** until their name is known, and **Assign to…** offers the user and the members that messages were assigned to lately. To make a colleague assignable there, they assign one message to themselves once.
+Without a directory, other members show as **Assigned** until their name is known, and **Assign to…** offers the user and the members that messages were assigned to lately. To make a colleague assignable there, they assign one message to themselves once.
 
 ## What isn't possible
 

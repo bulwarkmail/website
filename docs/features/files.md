@@ -40,7 +40,7 @@ With several items selected, the details pane shows their icons, how many folder
 - Upload size limits come from the server's configuration, so Bulwark knows what's allowed before you try
 - Clipboard-style cut, copy, paste, and duplicate actions
 - Drop zone fills the available viewport height for easy bulk drops
-- Names that Stalwart 1.0 refuses are adjusted before the upload, on 0.16 as well: a reserved name such as `con.txt` is stored as `con_.txt`, control characters become `_`, and a name longer than 255 bytes is shortened, keeping its extension
+- Names that Stalwart refuses are adjusted before the upload: a reserved name such as `con.txt` is stored as `con_.txt`, control characters become `_`, and a name longer than 255 bytes is shortened, keeping its extension
 
 > **Warning**
 > Stalwart's FileNode storage is still maturing. Very large uploads can occasionally cause server instability. Use with caution in production deployments.

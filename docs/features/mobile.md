@@ -72,14 +72,13 @@ Stalwart posts to the relay, so it needs outbound HTTPS to the relay's public na
 Stalwart checks the relay's address:
 
 - It must be `https`, without a user name or password in the URL.
-- Stalwart 0.16 refuses local and reserved IP addresses written in the URL.
 - Stalwart 1.0 also refuses names without a public suffix, such as `.lan`, `.local` or `home.arpa`, and doesn't deliver to a name that resolves to a private address.
 
 So a relay on your LAN at a private address doesn't work. That matters only for a relay you run; the hosted one is public.
 
 Fetching the mail is a different connection: the phone talks to Stalwart's JMAP directly. To read mail away from home, the phone has to reach Stalwart over HTTPS, or through a VPN.
 
-On Stalwart 0.16.16 and newer, mail filed as spam doesn't trigger a notification.
+Mail that Stalwart files as spam doesn't trigger a notification.
 
 ### A relay you run
 
