@@ -48,7 +48,7 @@ From the release after 1.14.2, plugins draw their UI with the app's own componen
 import { Stack, Field, Input, DialogButtons } from '@plugin-host/ui';
 ```
 
-Plugin dialogs opened with `api.ui.openDialog` look like the app's own dialogs. The host draws the title, the plugin's name, the close button and the footer, and the plugin declares the footer buttons with `DialogButtons`.
+Plugin dialogs opened with `api.ui.openDialog` look like the app's own dialogs. The host draws the title, the plugin's name, the close button and the footer, and the plugin declares the footer buttons with `DialogButtons`. From the release after 1.22.2 a dialog with its own frame (`slot`) gives the frame the focus once it has started, so a field the plugin focuses then gets what the user types, also when a keyboard shortcut opened the dialog. It doesn't when the user has already moved the focus in the dialog, or when another dialog is open on top.
 
 ## Surfaces
 
