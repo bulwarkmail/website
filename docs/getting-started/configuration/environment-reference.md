@@ -577,6 +577,12 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 - **Default:** unset (Bulwark loads `ADMIN_CONFIG_DIR/plugin-signing.key`, or creates it on first start; with `REDIS_URL` the key lives in the shared store and every replica signs with it).
 - **When to set it:** when the key should come from a secret mount (systemd credential, Docker secret, Kubernetes Secret), for example with a read-only config volume. With several replicas, set it on every replica or on none: a replica whose key differs from the others refuses to sign plugins and logs why.
 
+### `PLUGIN_SIGNING_PQ_KEY_FILE` _(next release)_
+
+- **Purpose:** path to the hybrid (ML-DSA-65 + Ed25519) plugin signing key, a JSON file `{"alg":"mldsa65-ed25519","secretKey":"<base64 of 64 random bytes>"}`. `node scripts/plugin-signing-pq-key.mjs <file>` makes one. See [Plugin signing](/docs/guides/plugin-signing).
+- **Default:** unset. Bulwark makes the key in the admin config dir (or the shared store) when the first plugin is installed.
+- **When to set it:** with `ADMIN_CONFIG_READONLY`, or plugins are signed with Ed25519 alone. With this or `PLUGIN_SIGNING_KEY_FILE` set, Bulwark signs no installed plugin on its own; use **Sign as installed** on the Plugins page. Give every instance the same file and keep a backup.
+
 ### `PLUGIN_SECRETS_DIR`
 
 - **Purpose:** where the credentials users connect for plugins are kept: one file per mail account, encrypted with the session secret.
@@ -1177,7 +1183,7 @@ TRUSTED_PROXY_DEPTH=2
 
 ## Using `*_FILE` variables with Docker secrets
 
-Several variables that hold secrets accept a corresponding `*_FILE` variant pointing at a file containing the value: `SESSION_SECRET_FILE`, `OAUTH_CLIENT_SECRET_FILE`, `LIBRETRANSLATE_API_KEY_FILE`, `BULWARK_JWT_AUTH_SECRET_FILE`, `BULWARK_STALWART_MASTER_USER_FILE` and `BULWARK_STALWART_MASTER_PASSWORD_FILE`, and from the next release `ERROR_REPORTING_DSN_FILE` and `METRICS_TOKEN_FILE`. `PLUGIN_SIGNING_KEY_FILE` works the same way for the plugin signing key, which has no plain variant. This is the recommended pattern when running under Docker Swarm, Kubernetes, or any orchestration platform that mounts secrets as files:
+Several variables that hold secrets accept a corresponding `*_FILE` variant pointing at a file containing the value: `SESSION_SECRET_FILE`, `OAUTH_CLIENT_SECRET_FILE`, `LIBRETRANSLATE_API_KEY_FILE`, `BULWARK_JWT_AUTH_SECRET_FILE`, `BULWARK_STALWART_MASTER_USER_FILE` and `BULWARK_STALWART_MASTER_PASSWORD_FILE`, and from the next release `ERROR_REPORTING_DSN_FILE` and `METRICS_TOKEN_FILE`. `PLUGIN_SIGNING_KEY_FILE` works the same way for the plugin signing key, and from the next release `PLUGIN_SIGNING_PQ_KEY_FILE` for the hybrid one; neither has a plain variant. This is the recommended pattern when running under Docker Swarm, Kubernetes, or any orchestration platform that mounts secrets as files:
 
 ```yaml
 services:
