@@ -139,6 +139,16 @@ Beyond hooks, a plugin calls into the host through `api`, which `activate` recei
 - **List selection:** from 1.20 the panel next to the open message (`email-detail-sidebar`) gets a `listSelection` prop with `email:read`: the messages ticked in the list when two or more are, at most 50 by id and account, and how many in all
 - **Mail queries:** from the release after 1.22.2, `api.email.query(options)` (`email:read`) searches the mail and says how many messages match (see [Mail queries and the list on screen](#mail-queries-and-the-list-on-screen))
 - **The list on screen:** from the release after 1.22.2, `api.email.getListView()` (`email:read`) returns the message list the user has in front of them: its folder, the search in effect, its first rows and the ticked rows
+- **Downloads:** `api.ui.downloadFile` (`ui:download-file`) hands the user a file the plugin made. It refuses file types that run, install, mount or change the system when opened, and pages a browser opens as active content:
+  - programs, installers and system files: exe, msi, msp, mst, msu, cab, com, scr, pif, cpl, msc, dll, sys, drv, ocx, gadget, inf, reg, msix, msixbundle, appx, appxbundle, appinstaller, application, appref-ms, xbap, diagcab, diagpkg, chm, hlp, vsto, vsix, wsb, rdp, theme, themepack, deskthemepack, grp, cnt
+  - scripts: bat, cmd, ps1, ps1xml, ps2, ps2xml, psc1, psc2, psd1, psm1, msh, msh1, msh2, mshxml, msh1xml, msh2xml, vb, vbs, vbe, js, jse, mjs, wsf, wsc, wsh, ws, hta, sct, jar, jnlp, sh, bash, zsh, csh, ksh, command, tool, py, pyw, pl, rb
+  - shortcuts and shell locations: lnk, url, scf, shb, shs, website, library-ms, searchconnector-ms, settingcontent-ms, desktop, webloc, inetloc, fileloc
+  - disk images: iso, img, vhd, vhdx, udf, dmg, sparseimage, sparsebundle
+  - other systems' packages: app, pkg, mpkg, mobileconfig, terminal, workflow, scpt, deb, rpm, apk, appimage, run, xpi, crx
+  - Office files with macros, add-ins, web queries, OneNote packages and databases: docm, dotm, xlsm, xltm, xlam, xll, xlsb, xlm, slk, iqy, pptm, potm, ppam, ppsm, sldm, one, onepkg, mdb, mde, accdb, accde, accdr, accdt, ade, adp, mda, mdw, mdt
+  - active pages: html, htm, xhtml, shtml, svg, svgz, mhtml, mht, xml, xsl
+
+  It also refuses the content types `text/html`, `application/xhtml+xml`, `image/svg+xml`, JavaScript, `application/x-msdownload` and XML, whatever the name says.
 - **Composing:** `api.compose.open` opens a new message filled in, and `api.compose.reply` opens a reply to the open message with text to start from
 - **The message being written:** from the release after 1.14.2, `api.composer` reads the text or selection of the message the user is writing and replaces it. It only works in the composer that handed the plugin its id (a click on one of the plugin's composer actions or a composer slot), leaves the signature and the quoted message alone, and each change is one undo step. `api.composer.attach` adds a file through the composer's usual checks.
 - **Proofreading:** from 1.20, `api.composer.registerChecker` makes the plugin a text checker: Bulwark sends it what users write while they type and draws its answers as underlines with a popup (see [text checkers](#text-checkers))

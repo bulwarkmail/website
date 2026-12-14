@@ -96,6 +96,8 @@ These work for plugins and themes.
 
 Bulwark uses a declarative permission model. Each permission string takes the form `resource:action`. The directory shows these on the extension's listing so users can audit what an extension can do before installing.
 
+`permissions`, `optionalPermissions`, `httpOrigins`, `apiPostPaths` and `frameOrigins` must be lists of strings. Bulwark refuses a package that gives any of them as text, such as `"permissions": "email:read"`.
+
 | Category  | Permissions                                                                                                                                                                                            |
 | --------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | Email     | `email:read`, `email:write`, `email:send`, `email:forward`, `email:raw-send`, `email:blob-read`, `email:blob-write`, `email:render-takeover`                                                            |
