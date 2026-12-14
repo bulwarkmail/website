@@ -196,7 +196,7 @@ A value saved by the setup wizard or the admin console (in `ADMIN_CONFIG_DIR/con
 
 - **Purpose:** signing out revokes Bulwark's refresh token at the provider's revocation endpoint.
 - **Required:** no.
-- **Default:** `true`. Stalwart 1.0 then also removes Bulwark from the user's connected applications and asks for consent again on the next sign-in.
+- **Default:** `true`. Stalwart 1.0 then also removes Bulwark from the user's connected applications and asks for consent again on the next sign-in. **Set up with Stalwart** sets it to `false` unless you set it yourself.
 - **When to set it:** set to `false` to keep the consent. Bulwark then only drops the token from the browser, and it stays valid at the provider until it expires.
 
 ### `OAUTH_POST_LOGOUT_REDIRECT_URI`
