@@ -30,7 +30,7 @@ The older `/api/v1` still answers, for Bulwark releases before 1.16.0. Its answe
 | `POST` | `/extensions/:slug/reports`                      | Report an extension to the directory staff.                                                                           |
 | `POST` | `/updates`                                       | Check installed extensions for updates, yanked versions and advisories. Used by Bulwark's Marketplace.                |
 | `GET`  | `/advisories`                                    | Published security advisories. `since` (a date) returns only those published or changed since then.                   |
-| `GET`  | `/keys`                                          | The keys the directory signs bundles with.                                                                            |
+| `GET`  | `/keys`                                          | The Ed25519 keys the directory signs bundles with.                                                                    |
 | `GET`  | `/permissions`                                   | Every permission the directory knows, with the text Bulwark's consent dialog shows and whether it is high risk.       |
 
 ## Listing and search
@@ -178,6 +178,17 @@ Response (shortened):
 - `Cache-Control: public, max-age=3600`: bundles may be cached for an hour.
 
 The directory serves no bundles of a suspended extension.
+
+## Post-quantum signatures
+
+Next to the Ed25519 signature in the headers, the directory signs every version with `mldsa65-ed25519`: ML-DSA-65 and Ed25519 together, valid only when both halves verify. That signature is about 4.5 KB of base64, too large for a response header behind common proxies, so it has endpoints of its own under `/api/v3`:
+
+| Method | Path                                          | Description                                                                                                  |
+| ------ | --------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| `GET`  | `/api/v3/keys`                                | The post-quantum keyring: the directory's post-quantum online keys, signed by its post-quantum root key.      |
+| `GET`  | `/api/v3/bundles/:slug/:version/signature`    | The post-quantum signature of one version: `statement`, `alg`, `keyId` and `signature`.                       |
+
+The statement is base64 canonical JSON that names the extension, version, kind, the bundle's SHA-256 and size, the source, the approval time and `alg`. The signature endpoint answers `404` for a version the bundle download doesn't serve and for one that has no post-quantum signature yet. Bulwark uses these endpoints for a directory whose post-quantum root key it knows, and then ignores the `X-Bundle-*` headers.
 
 ## Rate limiting
 
