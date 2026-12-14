@@ -43,7 +43,7 @@ Set the same `LOGIN_GRANT_SECRET` (at least 32 characters, `openssl rand -base64
 <img class="theme-light-only" src="/screenshots/light-account-switcher.webp" alt="The account switcher with two signed-in accounts" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-account-switcher.webp" alt="The account switcher with two signed-in accounts" width="5120" height="2880" />
 
-Click any account in the account switcher to switch to it. Per-account state (mailboxes, contacts, calendar, filters, identities) is cached in memory, so the switch is immediate. If a per-account store is empty (first switch in a session), it's lazy-loaded on demand.
+Click any account in the account switcher to switch to it. In the Mountain View layout, the top bar shows the active account's address in place of the app name while more than one account is signed in. Per-account state (mailboxes, contacts, calendar, filters, identities) is cached in memory, so the switch is immediate. If a per-account store is empty (first switch in a session), it's lazy-loaded on demand.
 
 ## Per-account state
 

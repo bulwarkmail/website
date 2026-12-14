@@ -88,7 +88,7 @@ The usual OAuth PKCE flow keeps the `code_verifier` in `sessionStorage`, and tha
 
 ### Auto-SSO
 
-When `AUTO_SSO_ENABLED=true` and `OAUTH_ONLY=true`, the login page automatically starts the server-side SSO flow without user interaction. A 30-second loop guard prevents infinite redirect loops if the OAuth flow fails. It doesn't start when more than one JMAP server is configured, or right after a user signed out on purpose.
+When `AUTO_SSO_ENABLED=true` and `OAUTH_ONLY=true`, the login page automatically starts the server-side SSO flow without user interaction. A 30-second loop guard prevents infinite redirect loops if the OAuth flow fails. It doesn't start when more than one JMAP server is configured, right after a user signed out on purpose, or after an idle timeout, so an unattended screen stays on the sign-in page. After the organisation's maximum session length (`organisation.session.maxHours`) it does start, and the user is signed straight back in.
 
 With Auto-SSO and a provider session the portal already started, users see no login screen. If the provider has no session, it shows its own login page. There is no separate non-interactive mode.
 
@@ -110,7 +110,7 @@ Set `NEXT_PUBLIC_PARENT_ORIGIN` to the portal's origin as an environment variabl
 | --------------------- | -------------------- | -------------------------------------------------------------------------------------------- |
 | `sso:auth-success`    | `{ username }`       | User successfully authenticated                                                              |
 | `sso:auth-failure`    | `{ error }`          | Authentication failed                                                                        |
-| `sso:logout`          | -                    | User logged out                                                                              |
+| `sso:logout`          | `{ reason?, draftsUnsaved? }` | Signed out. `reason` is `user`, `idle` or `max` (the maximum session length); `draftsUnsaved: true` when a draft couldn't be saved first |
 | `sso:session-expired` | -                    | Token refresh failed                                                                         |
 | `navigation`          | `{ path }`           | The page the app shows changed (also once on load)                                           |
 | `unread`              | `{ mailbox, count }` | The signed-in account's own inbox unread count changed (also once on load, debounced 500 ms) |
