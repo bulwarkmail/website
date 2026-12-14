@@ -77,6 +77,10 @@ Whatever reverse proxy you use, make sure to forward these headers:
 
 Push notifications ride on a JMAP EventSource that the browser opens to Stalwart directly, not through the proxy in front of Bulwark. If Stalwart sits behind nginx, that proxy must keep long connections open and not buffer them: add `proxy_buffering off;` and a long `proxy_read_timeout` to its JMAP location.
 
+### Firewalls that inspect responses
+
+Bulwark reads a 4xx answer to a whole JMAP request as a request Stalwart never ran. A web application firewall such as ModSecurity that blocks a response answers 403 after Stalwart has already run the request, so a message that went out can show as not sent, and sending it again delivers it twice. Turn response inspection off for Stalwart's `/jmap` paths.
+
 ### Session URL rewriting
 
 Bulwark moves the JMAP session URLs the server returns onto the origin of the configured server URL. Without this, a Stalwart that advertises an internal hostname such as `http://stalwart:8080` would hand the browser an address it cannot reach. URLs the server deliberately serves from another HTTPS host are left alone.
