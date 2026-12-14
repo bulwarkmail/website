@@ -54,6 +54,24 @@ Bulwark reads its configuration at runtime, so an upgrade never requires rewriti
 
 Bulwark releases after 1.22 need Stalwart 1.0.3 or newer. On an older server they stop at sign-in and say why. Bulwark 1.22 is the last release that works with Stalwart 0.16 and with Stalwart 1.0.0 to 1.0.2: keep it while the server moves, click **Set up with Stalwart** under **OAuth / OpenID Connect** on the admin **Authentication** page once the server runs 1.0.3 or newer, then update Bulwark. [Upgrading to Stalwart 1.0](/docs/deployment/updating/stalwart-1-0) has the order, the settings and the differences.
 
+## Plugin signatures (next release)
+
+Plugins installed with Bulwark 1.10.0 to 1.14.2 that were never loaded since have no signature yet. With the signing keys in the data dir or the shared store, the first start of this version signs them once. With `PLUGIN_SIGNING_KEY_FILE` or `PLUGIN_SIGNING_PQ_KEY_FILE`, nothing is signed automatically, and every installed plugin stays refused until an admin signs it on the Plugins page or installs it again. Read each row before you sign it: it says what the plugin is now, with its permissions in words, and what its signature files show.
+
+The button that signs several plugins at once takes only plugins with no permission to read, send or change data: they only show something. Use it only right after the upgrade to this version; at any other time, a plugin without signatures may have been changed by someone who can write the server's files. Every plugin that reads mail, contacts, calendars, files or settings, counts mail in inbox tabs, or opens the composer, is signed on its own. After a key change you made yourself, sign each plugin on its own. After that, Bulwark signs plugins only when they are installed, updated or rolled back, and browsers refuse any plugin without a valid signature.
+
+A plugin installed with 1.14.2 or earlier whose package listed its permissions as text instead of a list shows "its registry entry is damaged" on the Plugins page, and browsers stop it. Install it again.
+
+Browsers now check at every start that a plugin's permissions, tier and reach are what its signature says. A plugin whose registry entry was changed without signing it again stops in every browser, with its data kept, until the entry matches its signature or the plugin is installed again.
+
+With `ADMIN_CONFIG_READONLY`, Bulwark can't write signatures. Plugins from 1.10.0 to 1.14.2 then stay refused until you start once with a writable config, or install them again with a writable config.
+
+Versions kept for rollback from before this release have no signatures and can't be restored; install the version you want instead.
+
+During a rolling update with several instances, plugins installed on an instance of the old version are refused once the update is done; install them again. Privileged plugins on a separate plugin origin may not start until every instance runs the new version; after 20 seconds they show "reload the page once the update is done".
+
+[Plugin signing](/docs/guides/plugin-signing) describes the keys and the Plugins page.
+
 ## What survives an upgrade
 
 Only what you mounted. Everything Bulwark writes lives under `/app/data`, split into directories so they can be given different treatment. Mounting `/app/data` as one volume (`-v bulwark-data:/app/data`) keeps all of them. Docker fills a new named volume from the image, owned by the app's user (uid 1001); a bind-mounted host directory has to be writable by uid 1001.
