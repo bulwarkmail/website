@@ -58,6 +58,7 @@ The editor covers:
 - **Click** an empty time slot to open a quick editor beside it with an event as long as **Default event length**; **More options** opens the full editor
 - **Click and drag** over empty time to set the range (snaps to 15 minutes)
 - **Click** a day in the month view, or the all-day row, for an all-day event
+- **Drag** across days in the month view or the week view's all-day row for one all-day event over all of them; with the keyboard, `Shift+←`/`Shift+→` then `Enter`
 - On phones a tap opens the full editor
 
 **Default event length** in Settings > Calendar sets how long a new event lasts when you click a time in the calendar or create one: 15 minutes to 2 hours, 1 hour by default (from the release after 1.21.3).
