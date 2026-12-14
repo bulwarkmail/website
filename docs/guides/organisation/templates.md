@@ -45,6 +45,8 @@ To make team templates read-only, lock **Team templates** under **Personal and t
 
 When two members edit the same template, the one who saves second is told that someone else changed it and reloads the list first; nobody's change is overwritten without them seeing it. Team templates keep To and Cc recipients but never Bcc.
 
+**Send as** on a team template picks its sender: each member's own identity (the default), the shared mailbox's address, or a fixed address. When a member uses the template, the composer switches to their identity with that address; a member who has none keeps the sender they had.
+
 Only shared mailboxes get team templates. Folders another person shared with a user don't.
 
 ## Users' own templates
