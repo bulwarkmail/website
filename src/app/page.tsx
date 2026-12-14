@@ -461,8 +461,13 @@ const FAQS: Faq[] = [
     q: "Who is Bulwark for?",
     a: (
       <>
-        Anyone who runs Stalwart: one person or a family at home, a small business with a shared mailbox, or an IT
-        department with an identity provider and many domains. The pages for{" "}
+        Anyone who runs Stalwart: one person or a family at home, a small business with a shared mailbox, an IT
+        department with an identity provider and many domains, or a hoster or email provider with many customers. The pages
+        for{" "}
+        <Link href="/hosting-providers" className="bw-link">
+          hosters and email providers
+        </Link>
+        ,{" "}
         <Link href="/organisations" className="bw-link">
           organisations
         </Link>
@@ -507,12 +512,12 @@ const FAQS: Faq[] = [
       <>
         Nothing. Bulwark is open source under AGPL-3.0 and there is no paid edition. If you change the code and let
         people use your version over a network, the AGPL asks you to offer them your changed source; the{" "}
-        <code className="bw-icode">SOURCE_CODE_URL</code> setting points Settings &gt; About at it. There is no paid
-        support for Bulwark today. If your organisation would want it, tell us what you need:{" "}
-        <a href="mailto:dev@bulwarkmail.org" className="bw-link">
-          dev@bulwarkmail.org
-        </a>
-        .
+        <code className="bw-icode">SOURCE_CODE_URL</code> setting points Settings &gt; About at it. Support
+        subscriptions are planned, and they will never unlock a feature: the{" "}
+        <Link href="/support" className="bw-link">
+          support plans
+        </Link>{" "}
+        page has the planned prices and a sign-up.
       </>
     ),
   },
@@ -653,8 +658,12 @@ export default async function Home() {
         <TileSection
           id="who"
           heading="Pick the page for your setup."
-          columns={3}
           tiles={[
+            {
+              title: "Hosters and email providers",
+              text: "One Bulwark for every customer, under your brand or theirs.",
+              href: "/hosting-providers",
+            },
             {
               title: "Organisations",
               text: "Single sign-on, policies per domain or group, accessibility presets and a statement template.",

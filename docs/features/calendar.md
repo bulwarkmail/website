@@ -29,12 +29,18 @@ Month, week and day views scroll freely: keep scrolling past the end of the mont
 
 The desktop toolbar has prev/next buttons, a "Today" button, and a date label, so you can move around the calendar without going back to the mini-calendar.
 
+On a phone the header is one row: the menu, the month as a button that opens Day, Week, Month, Agenda and Tasks, search and Today. A phone opens on Agenda, which shows a week strip with a dot for each event over one list of days. Tap a day in the strip to scroll the list there; scrolling the list moves the strip and the month, and a swipe pages a week at a time. The other views scroll the same way, so there are no previous and next buttons. The menu opens a drawer with every calendar, company calendars included.
+
 ## Creating events
 
 <img class="theme-light-only" src="/screenshots/light-calendar-create.webp" alt="Bulwark calendar event creation" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-calendar-create.webp" alt="Bulwark calendar event creation" width="5120" height="2880" />
 
-Click any time slot, or use the **Create event** button, to create an event:
+Click any time slot, or use the **Create event** button, to create an event. The editor opens on a short form: the title; the date and times, with All day, the time zone and the repeat rule in one line under them; the people, each with Available or their busy time under the name; the place, the meeting link, the calendar, reminders and the description. **More options** at the end shows the rest: **Show as**, **Status**, **Visibility**, the colour, **Categories**, files, invitations and the organizer. It opens by itself for an event that uses one of them.
+
+**Categories** takes free text and suggests the categories your other events already have. They are the event's iCalendar CATEGORIES, so categories other apps set show in the event and its hover preview too. A recurring event's categories belong to the whole series, also when you change them from one occurrence.
+
+The editor covers:
 
 - Title and description. The description field is tall, and you can drag its bottom edge to make it bigger
 - Start and end time with automatic timezone detection
@@ -120,20 +126,21 @@ From the release after 1.21.3, the calendar sidebar lists them under **Invitatio
 
 From the release after 1.21.3, use **Forward…** in an event's menu, or on the invitation card in a mail. The composer opens with the invitation attached; add who should get it. When they answer, the organizer gets their reply, and the organizer's card for that reply offers **Add _name_ to the meeting**.
 
-<img class="theme-light-only" src="/screenshots/light-calendar-availability.webp" alt="A new event with attendees added, each with their busy times shown next to the chosen slot" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-calendar-availability.webp" alt="A new event with attendees added, each with their busy times shown next to the chosen slot" width="5120" height="2880" />
 
 <div class="bw-note"><b>Note.</b> On Stalwart 1.0, free/busy and the list of people you can share a calendar with depend on directory queries, which are off by default. An administrator turns them on with <b>Allow Directory Queries</b> under <b>Settings &gt; Files &amp; Sharing &gt; Sharing</b> in the web admin. Stalwart 1.0 also accepts at most 20 participants per event; an administrator can change that with <b>Max iCal Attendees</b> under <b>Settings &gt; Calendar &amp; Contacts &gt; Calendar</b>.</div>
 
-## Suggest times
+## Find a time
 
-When you organise an event with attendees, **Suggest times** under the attendee list proposes up to five free slots in the next ten working days, as long as the event you are planning. Pick one and the event moves there. It uses your working days and day hours from Settings > Calendar and your time zone, and treats tentative time as busy.
+<img class="theme-light-only" src="/screenshots/light-calendar-availability.webp" alt="The event editor's Availability timeline with everyone's busy times and the free times nearest the event" width="5120" height="2880" />
+<img class="theme-dark-only" src="/screenshots/dark-calendar-availability.webp" alt="The event editor's Availability timeline with everyone's busy times and the free times nearest the event" width="5120" height="2880" />
 
-Bulwark can only see busy times in calendars that are shared with you, or with a group you are in. People it couldn't check are listed under **Not checked**: outside your organisation, not found on the server, or "busy times unknown" when it sees no busy time at all and can't tell whether they are free or haven't shared. The suggestions are free for everyone else. Your administrator can set up the sharing for everyone; see [Find a time](/docs/guides/organisation/find-a-time).
+When you organise an event with attendees, **Find a time** under the attendee list opens More options on **Availability**: a timeline of the event's day with a row for you and for each attendee, their busy times in grey and the event marked over them. Click the timeline to move the event. Under it, Bulwark says who is busy at the chosen time and lists up to three free times nearest the event; click one and the event moves there. The arrow keys move the event on the timeline by 15 minutes, and with Shift they change its length. When no time on that day is free for everyone, **Find the next free time** moves the event to the first free time in the next ten working days. It uses your working days and day hours from Settings > Calendar and your time zone, and treats tentative time as busy.
+
+Bulwark can only see busy times in calendars that are shared with you, or with a group you are in. When it can't tell for some people, a note under the timeline says so, and pointing at a name says why: outside your organisation, not found on the server, or "busy times unknown" when it sees no busy time at all and can't tell whether they are free or haven't shared. Your administrator can set up the sharing for everyone; see [Find a time](/docs/guides/organisation/find-a-time).
 
 ## Share your free/busy
 
-**Free/busy** in Settings > Calendar shares the busy times of your default calendar, not what your events are, with a group: the one your organisation chose, or one of your own groups. The same button shows under Suggest times when some people's busy times are unknown. Once shared, it says so instead, and the share is listed with your calendar's other shares.
+**Free/busy** in Settings > Calendar shares the busy times of your default calendar, not what your events are, with a group: the one your organisation chose, or one of your own groups. The same button shows under the Availability timeline when some people's busy times are unknown. Once shared, it says so instead, and the share is listed with your calendar's other shares.
 
 ## Answer for someone else
 
@@ -176,7 +183,7 @@ Bulwark auto-generates a read-only birthday calendar from your contacts. Februar
 
 ## Company calendars
 
-Calendars your organisation set up, such as holidays or office closures, show under **Organisation** in the sidebar. They are read-only. Click one to hide it, and again to show it (on phones, in the calendar list of the toolbar). With settings sync on, the choice follows you to your other devices. Their events don't make you busy for other people. See [Company calendars](/docs/guides/organisation/company-calendars) for administrators.
+Calendars your organisation set up, such as holidays or office closures, show under **Organisation** in the sidebar. They are read-only. Click one to hide it, and again to show it (on phones, in the drawer behind the menu). With settings sync on, the choice follows you to your other devices. Their events don't make you busy for other people. See [Company calendars](/docs/guides/organisation/company-calendars) for administrators.
 
 ## Out-of-office blocks the calendar
 
@@ -219,6 +226,42 @@ Bulwark's server fetches the feeds. If it has to go through a proxy to reach the
 
 Calendar changes are pushed in real time over JMAP push, so you don't have to refresh by hand. Push reconnects automatically across network blips and preserves any active search/filter state.
 
+## Booking pages
+
+Guests can use a meeting poll to vote on times or a booking page to request an appointment. Both work in a browser without a Bulwark account.
+
+<img class="theme-light-only" src="/screenshots/light-guest-scheduling.webp" alt="A guest selects preferred meeting times in a poll and chooses an appointment on a separate booking page" width="977" height="775" />
+<img class="theme-dark-only" src="/screenshots/dark-guest-scheduling.webp" alt="A saved vote in a meeting poll and an appointment request awaiting submission on a separate booking page" width="1039" height="900" />
+
+On full-server installations with `BOOKING_PAGES_ENABLED=true`, open **Calendar > More > Booking pages**. Choose **New booking page**. Enter an appointment type, optional public location, time zone and up to 50 start times. Choose **Publish page**, expand the new page and copy its public link. Each account can publish up to ten pages.
+
+**Anyone with the link can submit an email address.** Bulwark does not verify that the guest owns it. Share only information you intend to make public. Keep private conferencing links out of the location. Each email address can have one upcoming pending request per organizer. Each client IP address can make five new request attempts and ten rescheduling attempts an hour across booking pages. Guests see times in their browser's time zone. Booking and voting pages use the browser's preferred supported language for dates and instructions, with English as the fallback. They cannot see the organizer's calendar, other requests or guest details.
+
+### Request and approval
+
+1. A guest chooses a time, enters an email address and submits a request. The address bar changes to a private link. Save this link to check approval, change the requested time or withdraw a pending request. Anyone with this private link can manage the pending request.
+2. The organizer refreshes **Booking pages** to review requests. **Check and approve** checks the organizer's calendar when free/busy is available. If unavailable, check the calendar manually. Confirming approval updates the guest page.
+3. Choose **Create invitation** and review the time, guest address, location and destination calendar before sending. Approval alone does not reserve a calendar or send a message. Recheck availability if the calendar has changed. Invitations and reminders follow the calendar server's behavior.
+4. To decline a request or cancel an approval, notify the guest, remove the request and cancel any existing event separately. Removing the request makes its time eligible again. Pause requests before removing a time you no longer want to offer. A paused page with no requests can be deleted.
+
+### Availability and storage
+
+The public page offers explicit times within the advance window and outside the minimum notice period. It does not publish live free/busy. Pending and approved requests block overlapping times across the organizer's pages, including each appointment's buffer on both sides. Two appointments with five minutes of buffer on each side need a ten-minute gap. Other calendar clients can still create conflicting events. There is no automatic scheduling or team assignment.
+
+Keep the `booking-pages` state directory and shared-store backups private. They contain appointment details, guest email addresses and private links. Import and export include this collection. Requests expire 30 days after the appointment and pages 30 days after the final offered time, checked on page read or successful update. Inactive account records expire after 400 days. Calendar rule changes pause guest links until an authorized organizer refreshes the list. Refresh the list regularly. After 30 days without an organizer check-in, public pages stop accepting new requests and changes. Pause pages before deactivating an organizer. Guest requests cannot check current directory membership. Lite and the bundled desktop server cannot host pages.
+
+## Meeting polls
+
+On full-server installations with `MEETING_POLLS_ENABLED=true`, open **Calendar > More > Meeting polls**. Choose **New poll** and enter a title, guest email addresses, duration, time zone and voting deadline. Propose 2 to 20 different times after the deadline and within the next year. A poll can include up to 50 guests.
+
+If the mail server offers free/busy, enter the guests, meeting duration and deadline, then choose **Suggest times after deadline**. Select a suggestion to fill an option. Bulwark uses your working days and hours and lists guests whose availability it could not check.
+
+Send each guest their own link privately. Anyone with that link can view the title and options and change that guest's vote until voting closes. Guests need no account. Times appear in their browser's time zone. They can choose **Available**, **Preferred** or **Unavailable** for each time. Other guests' addresses and votes stay private. If voting closes while the page is open, a submission shows that voting has closed. The new choices are discarded.
+
+Choose **Refresh** to see counts. Preferred votes count toward availability. Close voting, then choose **Create event** beside the time you want. Check availability, the calendar and the guest list in the editor before saving. Every guest is included initially. The poll does not reserve time, send invitations or reminders, or schedule automatically. Cancelling a poll disables its links and leaves any calendar events untouched.
+
+Each account can keep 25 polls. Close or cancel a poll before deleting it. Passing the deadline stops votes and leaves the results available to the organizer. Refresh your poll list regularly. After 30 days without an organizer check-in, links stop accepting votes until you refresh the list. Guest access ends at closure or the deadline. Cancelling removes the guest list and votes. Polls are removed on the next page read or successful update 30 days after cancellation or the last proposed time. Inactive account records expire after 400 days of inactivity. Local expiry is checked on access. Changing calendar access rules pauses guest links until an authorized organizer refreshes the poll list. Directory membership changes alone cannot be detected from an anonymous request. Cancel polls before deactivating an organizer. The bundled desktop server and Lite do not host polls. Protect the `meeting-polls` directory under the administrator state path and shared-store backups. They contain titles, guest addresses, voting links and votes. The shared-store import and export include these records.
+
 ## Event notifications
 
 - Notification reminders are evaluated in the browser and shown as toasts; email reminders are left to the server
@@ -250,7 +293,7 @@ Plugins can add buttons to the event editor. For example, the Jitsi Meet plugin 
 
 Settings > Calendar has the default view (month, week, day or agenda), **Show time in month view**, **Light event colors**, **Show week numbers**, **Limit visible hours**, **Hide non-working days**, **Free scrolling**, **Default event length**, **Event hover preview**, **Contact birthday calendar**, **Organize invitations as**, **Parse email invitations** and the tasks switches. Persisted view preferences are validated so the calendar always falls back to a supported view mode.
 
-From the release after 1.22.1, the calendar view syncs with your other settings: the last view you pick, in Settings > Calendar or in the calendar, is the one your other devices open in after their next sign-in or reload.
+From the release after 1.22.1, the calendar view syncs with your other settings: the last view you pick, in Settings > Calendar or in the calendar, is the one your other devices open in after their next sign-in or reload. A view you pick on a phone stays on that phone and doesn't change the synced one.
 
 First day of week (Monday, Saturday or Sunday), 12- or 24-hour time, time zone and date format are in Settings > General and apply to the whole app, including calendar grids, event cards, popovers and import previews.
 

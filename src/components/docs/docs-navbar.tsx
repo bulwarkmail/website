@@ -7,6 +7,7 @@ import { useTheme } from "@/components/theme-provider";
 import { BulwarkMark } from "@/components/bulwark-mark";
 import { ICON } from "@/lib/icon";
 import { AccountControl } from "@/components/account-control";
+import { SupportNotice } from "@/components/support-notice";
 
 const links = [
   { label: "Docs", href: "/docs" },
@@ -34,42 +35,45 @@ export function DocsNavbar() {
   const dark = mounted && resolvedTheme === "dark";
 
   return (
-    <header className="bw-field bw-docs-nav">
-      <div className="bw-w bw-w-docs">
-        <div className="bw-nav-in">
-          <Link
-            href="/"
-            className="bw-brandmark"
-            onContextMenu={(e) => {
-              e.preventDefault();
-              window.location.href = "/brand";
-            }}
-          >
-            <BulwarkMark size={24} color="currentColor" />
-            <span>Bulwark</span>
-          </Link>
-
-          <nav className="bw-nav-links" aria-label="Documentation">
-            {links.map((link) => (
-              <Link key={link.href} href={link.href}>
-                {link.label}
-              </Link>
-            ))}
-          </nav>
-
-          <div className="bw-nav-r">
-            <button
-              type="button"
-              onClick={() => setTheme(dark ? "light" : "dark")}
-              className="bw-iconbtn"
-              aria-label="Switch between light and dark"
+    <>
+      <SupportNotice wide />
+      <header className="bw-field bw-docs-nav">
+        <div className="bw-w bw-w-docs">
+          <div className="bw-nav-in">
+            <Link
+              href="/"
+              className="bw-brandmark"
+              onContextMenu={(e) => {
+                e.preventDefault();
+                window.location.href = "/brand";
+              }}
             >
-              {dark ? <Sun size={16} {...ICON} /> : <Moon size={16} {...ICON} />}
-            </button>
-            <AccountControl />
+              <BulwarkMark size={24} color="currentColor" />
+              <span>Bulwark</span>
+            </Link>
+  
+            <nav className="bw-nav-links" aria-label="Documentation">
+              {links.map((link) => (
+                <Link key={link.href} href={link.href}>
+                  {link.label}
+                </Link>
+              ))}
+            </nav>
+  
+            <div className="bw-nav-r">
+              <button
+                type="button"
+                onClick={() => setTheme(dark ? "light" : "dark")}
+                className="bw-iconbtn"
+                aria-label="Switch between light and dark"
+              >
+                {dark ? <Sun size={16} {...ICON} /> : <Moon size={16} {...ICON} />}
+              </button>
+              <AccountControl />
+            </div>
           </div>
         </div>
-      </div>
-    </header>
+      </header>
+    </>
   );
 }

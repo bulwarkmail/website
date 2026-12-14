@@ -70,7 +70,7 @@ The zip ships with `config.json` next to `index.html`. It is read at runtime, so
 }
 ```
 
-The shipped file also holds a `_comment`, `noThirdPartyTraffic`, `loginShowTotp` and `loginShowVersion`. Leave `allowCustomJmapEndpoint` out to show the server field on the login page only while `jmapServerUrl` is empty.
+The shipped file also holds a `_comment`, `noThirdPartyTraffic` and `loginShowTotp`. Leave `allowCustomJmapEndpoint` out to show the server field on the login page only while `jmapServerUrl` is empty.
 
 Branding keys (`loginLogoLightUrl`, `loginCompanyName`, the `loginShow*` toggles and so on) use the same names as the full edition's environment variables, camel-cased. The full list, and the `LITE_*` inputs that bake defaults into a build, are on the [static hosting](/docs/deployment/static) page.
 

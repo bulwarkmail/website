@@ -58,6 +58,9 @@ JMAP_SERVER_URL=https://mail.example.com
 | `STALWART_FEATURES`           | No              | `true`                                    | Enables the Stalwart-only parts: the account Security tab (password, two-factor, app passwords, API keys) and deleted-mail recovery |
 | `STALWART_JMAP_PASSTHROUGH_ENABLED` | No        | `true`                                    | Server-side switch for the credential-bearing Stalwart JMAP passthrough, independent of the UI flag above |
 | `STALWART_ADMIN_ACCESS`       | No              | `auto`                                    | What a Stalwart admin account grants in the admin console: `auto`, `password`, or `off`  |
+| `ADMIN_GROUPS`                | No              | empty                                     | Identity provider groups whose members get the same access, as a JSON list of names      |
+| `ADMIN_GROUPS_CLAIM`          | No              | `groups`                                  | The userinfo claim that lists a user's groups                                              |
+| `ADMIN_PASSWORD_LOGIN`        | No              | `true`                                    | Whether the shared admin password still opens the admin console                            |
 | `OAUTH_ENABLED`               | No              | `false`                                   | Enables OAuth2 / OpenID Connect login                                                      |
 | `OAUTH_ONLY`                  | No              | `false`                                   | Hides the username/password login form and requires OAuth                                  |
 | `OAUTH_CLIENT_ID`             | OAuth only      | -                                         | OAuth client ID                                                                            |
@@ -81,6 +84,7 @@ JMAP_SERVER_URL=https://mail.example.com
 | `ADMIN_CONFIG_READONLY`       | No              | `false`                                   | Enforce read-only mode at the app layer (pair with `:ro` mount of the config volume)        |
 | `ADMIN_DATA_DIR`              | No              | -                                         | Legacy single dir used by pre-1.6.4 installs. Honoured when neither split var is set        |
 | `ADMIN_SESSION_TTL`           | No              | `3600`                                    | Admin session lifetime in seconds                                                          |
+| `ADMIN_SESSION_INVENTORY`     | No              | `false`                                   | List and end dashboard sessions under Organisation > Devices                               |
 | `BULWARK_TELEMETRY`           | No              | `off`                                     | Set to `on` to enable the anonymous daily heartbeat. Setting it either way locks the admin toggle |
 | `BULWARK_TELEMETRY_DISABLED`  | No              | -                                         | Legacy kill switch, honoured only when `BULWARK_TELEMETRY` is unset                         |
 | `BULWARK_TELEMETRY_ALLOW_PRIVATE` | No          | -                                         | Let heartbeats reach a private or loopback collector (development only)                      |
@@ -88,6 +92,8 @@ JMAP_SERVER_URL=https://mail.example.com
 | `BULWARK_UPDATE_CHECK`        | No              | `on`                                      | Set to `off` to stop the startup release check and the in-app update notice                 |
 | `BULWARK_UPDATE_CHECK_URL`    | No              | project release feed                      | Point the check at your own feed; an empty value disables it                                |
 | `VERSION_CHECK_DATA_DIR`      | No              | `./data/version-check`                    | Where the update check stores its state                                                     |
+| `BULWARK_LICENSE_SYNC`        | No              | `on`                                      | Set to `off` to stop the daily sync of an installed licence with the licence server         |
+| `LICENSE_DATA_DIR`            | No              | `./data/license`                          | Where an installed licence and its sync state are stored                                    |
 | `TRUSTED_PROXY_DEPTH`         | No              | `1`                                       | Number of `X-Forwarded-For` hops to trust                                                  |
 | `REQUEST_BODY_BUDGET_MB`      | No              | `128`                                     | Megabytes of request bodies held in memory at once; over it, large requests get 503. `0` turns it off |
 | `SEARCH_ENGINE_INDEXING`      | No              | `false`                                   | Allow search engines to index the app; off emits `noindex`/`nofollow`                      |
@@ -121,7 +127,7 @@ JMAP_SERVER_URL=https://mail.example.com
 | `LOGIN_LAYOUT`                | No              | `centered`                                | `centered` (card over the background) or `split` (form in a side panel)                   |
 | `LOGIN_BACKGROUND_LIGHT_URL` / `_DARK_URL` | No | none                                     | Picture behind the login form; dark mode falls back to the light one                       |
 | `LOGIN_BACKGROUND_DIM` / `_BLUR` | No           | `0`                                       | Darken (0-80 %) and blur (0-24 px) the login background                                    |
-| `LOGIN_SHOW_HEADING` / `_SUBTITLE` / `_TOTP` / `_VERSION` | No | `true`             | Hide individual login page elements                                                        |
+| `LOGIN_SHOW_HEADING` / `_SUBTITLE` / `_TOTP` | No | `true`                        | Hide individual login page elements                                                        |
 | `LOGIN_SHOW_REMEMBER_ME`      | No              | `false`                                   | Show the "Remember me" box instead of remembering every sign-in                          |
 | `DOMAIN_BRANDING`             | No              | empty                                     | JSON array of per-hostname branding overrides, matched on `Host`; `*.` wildcards allowed   |
 | `NEXT_PUBLIC_DEFAULT_LOCALE`  | Build-time      | `en`                                      | Fallback UI locale when `Accept-Language` matches nothing supported                        |

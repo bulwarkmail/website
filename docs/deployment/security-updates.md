@@ -27,13 +27,14 @@ The advisories are published on the repository, not in GitHub's global advisory 
 
 <div class="bw-note bw-note-brand"><b>Not in Lite.</b> The update check runs on Bulwark's server. Bulwark Lite has no update notice; watch the releases instead.</div>
 
-Bulwark's server asks the project's version server whether a newer release exists, about 30 seconds after it starts and then every hour. The request carries the running version and nothing else about your install. When a newer release exists, Bulwark shows it in three places:
+Bulwark's server asks the project's version server whether a newer release exists, about 30 seconds after it starts and then every hour. The request carries the running version and nothing else about your install. When a newer release exists, Bulwark shows it to people who are signed in, in two places:
 
-- **The login page:** the version line under the sign-in card turns amber and says "New version available", with a link to the release notes. Turn the version line off with `LOGIN_SHOW_VERSION=false`.
-- **The admin console's Updates page:** it shows the running version, the latest release, the severity, when the last check ran and when the next one is due, with a **Check now** button. The Admin entry in the navigation gets a dot for Stalwart administrators.
+- **The admin console's Updates page:** it shows the running version, the latest release, the severity, when the last check ran and when the next one is due, with a **Check now** button. The Admin entry in the navigation gets an amber dot for Stalwart administrators.
 - **Settings:** the About card at the bottom of the settings sidebar, shown with **Show advanced settings** on, adds a tag next to the version.
 
-The version server can mark a release as a security update. Bulwark then shows the notice in red ("Security update available") and gives signed-in users the advisory id. Every release that fixed a published advisory is marked this way. A fix without a published advisory can still arrive with an amber notice, so read the release notes either way. A version below the oldest one the project still supports gets a red "Version no longer supported".
+The login page shows neither the version nor the notice, and the server tells a visitor who isn't signed in nothing about either: a pending security update names the hole that is still open.
+
+The version server can mark a release as a security update. Bulwark then shows the dot and the tag in red, and the Updates page names the advisory. Every release that fixed a published advisory is marked this way. A fix without a published advisory can still arrive with an amber notice, so read the release notes either way. A version below the oldest one the project still supports is shown in red too.
 
 <img class="theme-light-only" src="/screenshots/light-admin-updates.webp" alt="The admin console's Updates page showing that the running version is up to date" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-admin-updates.webp" alt="The admin console's Updates page showing that the running version is up to date" width="5120" height="2880" />

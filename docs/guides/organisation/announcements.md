@@ -7,7 +7,7 @@ edition: both
 
 # Announcements and retention notice
 
-Both live on **Admin > Organisation > Notices**.
+Both live on **Admin > Users > Notices**.
 
 ## Announcement
 
@@ -15,7 +15,7 @@ An announcement is one message across the top of mail, calendar, contacts, files
 
 To write one:
 
-1. Open **Admin > Organisation > Notices**.
+1. Open **Admin > Users > Notices**.
 2. Pick **Everyone**, or a domain or group, in the **Applies to** bar.
 3. Click **Write an announcement** and type the text. Web addresses in it become links.
 4. Pick a **Severity**: Information (grey), Warning (amber) or Critical (red).
@@ -48,7 +48,7 @@ Mail servers delete mail from Trash and Junk after a while. Bulwark can show one
 
 To turn it on:
 
-1. Open **Admin > Organisation > Notices**.
+1. Open **Admin > Users > Notices**.
 2. Under **Trash and Junk**, set **Trash keeps mail for** and **Junk keeps mail for** to the number of days.
 3. Click **Save**.
 
@@ -108,3 +108,52 @@ Both work in Lite, from the `policy.json` next to `index.html`. Two things diffe
 - **Formatting.** The text is plain, with links. No bold, no images.
 - **Signed out.** The announcement shows only after sign-in. The login page doesn't show it.
 - **Retention from the server.** Bulwark can't read Stalwart's retention as a user, so the line says what you entered, even if the server does something else.
+
+## Preview retention rules
+
+On the full server, set `ADMIN_RETENTION_PREVIEW=true` on each replica. Sign in as a full administrator and open **Organisation > Notices > Retention preview**. This tool evaluates metadata you supply. It never queries or modifies a mailbox. It has no effect on existing Stalwart retention settings or the notices above.
+
+1. Add up to 100 named rules. Choose an organization-wide rule or match a server, domain, group, user, mailbox, folder or classification. Domain patterns accept `*.example.org` for subdomains. Classification IDs are case sensitive.
+2. Enter whole days for time-based actions. A minimum retention period protects the item until the stated age. Archive, deletion and disposition review become candidates at that age.
+3. Enter a sample address, the item age and any relevant metadata. Set **Assumed hold status** only for the scenario you want to test. Use synthetic values and keep message content out of the samples.
+4. Choose **Run preview**. An active hold overrides the rules. Indefinite retention, exclusion and the longest unexpired retention period take precedence, followed by disposition review. Archive takes precedence over deletion, regardless of list order. Unknown hold status prevents an archive or deletion recommendation.
+5. **Save preview rules** writes the draft separately from other organization settings. Reload if another administrator saved changes first. Read-only installations can run previews against a mounted draft.
+
+To estimate a batch, read the draft with `GET /api/admin/v1/retention`. Send its rules and up to 500 samples to `POST /api/admin/v1/retention`. The following example returns one unverified outcome. Counts refer only to supplied rows.
+
+```json
+{
+  "rules": [{
+    "name": "Old drafts", "scope": "folder", "target": "Drafts",
+    "action": "delete", "days": 120
+  }],
+  "samples": [{
+    "user": "jo@example.org", "server": "mail.example.org", "groups": [],
+    "mailbox": "jo", "folder": "Drafts", "classification": "",
+    "ageDays": 180, "hold": "unknown"
+  }]
+}
+```
+
+The audit log records counts. No sample values are saved. The API reports `enforcement: false`. Production processing would require a backend that can check current holds, prevent concurrent deletion of protected items, apply each disposition once and return recovery and audit records. No such adapter is enabled by this setting.
+
+## Discovery case records
+
+**A preservation request in Bulwark is a draft. It does not preserve mail or prevent deletion.** Arrange preservation directly with your archive operator and verify it independently. There is no cross-mailbox search or content export through these case records.
+
+Set `ADMIN_DISCOVERY_CASES=true` on every full-server replica. Sign in again through a named mail account with full administrative access in automatic sign-in mode. A shared administrator password or a delegated dashboard role cannot identify an authorized case member. The JMAP session must supply a username. The account and configured server together identify each member. Do not reuse usernames while they retain case access.
+
+1. In **Organisation > Notices > Discovery cases**, create a record with a concise title. The creator becomes the owner.
+2. Add other full administrators by their exact JMAP username on the same server. Members can read the entire case history and add notes. Only the owner can change membership, manage custodians, draft or withdraw requests, and close the record.
+3. List custodians. Draft a request for one custodian, all case custodians, a group or a domain. Start and end dates are optional. Record external preservation references in notes. Keep message bodies and secrets out of the case.
+4. To close the record, withdraw outstanding drafts and confirm closure. Withdrawing a draft never releases an external hold. After closure, the owner can still remove members. All other changes are disabled.
+
+Records include up to 100 members, 100 custodians, 100 request drafts including withdrawals and 1,000 history entries. Changes save independently of organization policies. If the record changed, reload it and review the latest history before editing again. Back up the `case-*.json` documents with the administrator configuration and protect backups with encryption and access controls. Case records include personal information and have no automatic expiration. Before the owner leaves, verify the successor's account, add them as a member and choose **Transfer ownership** on the open case. Confirming removes the old owner's access immediately. There is no password-based recovery. Keep the case files out of configuration repositories. A read-only configuration mount prevents case edits.
+
+### Case API
+
+Use `GET /api/admin/v1/cases` to list visible cases. Pass the returned `next` as `after` to read another page. Submit `{"action":"create","title":"Contract review"}` by POST to create a case. Use `?id=<case-id>` to read or update one record. Each update requires its latest `version`. For example, submit `{"action":"custodian","value":"jo@example.org","version":"current-version"}`. Use the action `transfer` with an existing member username as `value` to hand over an open case. Changes require a persisted request audit entry before the write. A request alone does not establish that the write succeeded. Audit events contain the operation and case reference. Notes and custodian details stay in the restricted record.
+
+### Backend requirements
+
+The inspected Stalwart 1.0 and 1.0.1 JMAP interfaces do not provide an authoritative case preservation workflow. An integration needs an archive or server capability for each configured mail server. It must bind requests to authorized custodians and an immutable case identifier, issue an idempotent hold reference, return coverage and failure details, and enforce holds against concurrent retention jobs and user deletions. Release must retain overlapping holds. Search and export must independently authorize case members, return stable result identifiers and supply integrity manifests and custody records. Until that is available, all three capability flags in the case API are false.

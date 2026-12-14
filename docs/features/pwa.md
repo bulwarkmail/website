@@ -82,7 +82,7 @@ Without offline mode it caches nothing: every page and all mail come fresh from 
 
 ## Web push notifications
 
-When the user grants notification permission, Bulwark subscribes the browser to web push through a push relay (the hosted Bulwark relay by default, or one your admin adds under User policy → Push relays) and registers a JMAP push subscription on Stalwart that points at it. With third-party traffic switched off, only a relay the admin added is offered. Notifications:
+When the user grants notification permission, Bulwark subscribes the browser to web push through a push relay (the hosted Bulwark relay by default, or one your admin adds under Features and settings → Push relays) and registers a JMAP push subscription on Stalwart that points at it. With third-party traffic switched off, only a relay the admin added is offered. Notifications:
 
 - Fire only on new deliveries, not on flag changes or moves. Spam, Junk and muted folders stay quiet; turn on **Inbox only** in the notification settings to skip mail that a filter files into other folders too.
 - Click to open the message, or the account's mail list when several messages are waiting
@@ -117,7 +117,7 @@ The service worker lives at the site root by design. If you serve Bulwark from a
 
 When a new Bulwark version is deployed, users get it on their next page load. Tabs that stay open ask `/api/version` which build the server runs, when they get focus and every 15 minutes, and right away when one of their files fails to load. When it is another build, they show **A new version of Bulwark is ready** with a **Reload** button. Until then such a tab keeps working with its own build's files; with offline mode on they come from the worker's cache, so a deploy never mixes the files of two builds. Lite shows the same prompt, comparing with `lite-build.json`.
 
-Separately, the server checks version.telemetry.bulwarkmail.org about 30 seconds after start and then every hour (turn it off with `BULWARK_UPDATE_CHECK=off`). When a newer release exists, it logs it, admins see a dot on the admin button in the navigation rail, the About card in settings tags the version, and the sign-in page's version line says "New version available" or, in red, "Security update available". Deploying the new version is up to the admin. Lite has no update check.
+Separately, the server checks version.telemetry.bulwarkmail.org about 30 seconds after start and then every hour (turn it off with `BULWARK_UPDATE_CHECK=off`). When a newer release exists, it logs it, admins see a dot on the admin button in the navigation rail, amber for a routine update and red for a security update, and the About card in settings tags the version. The sign-in page shows neither the version nor the notice. Deploying the new version is up to the admin. Lite has no update check.
 
 ## Troubleshooting
 

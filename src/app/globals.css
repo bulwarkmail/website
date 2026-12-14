@@ -280,6 +280,11 @@ h3 {
   font-size: var(--bw-h2);
   line-height: 1.12;
 }
+/* A link inside running text on the field has only its underline to show. */
+.bw-field p a {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
 .bw-h3 {
   font-size: var(--bw-h3);
   line-height: 1.2;
@@ -454,6 +459,7 @@ h3 {
   gap: 28px;
   font-size: 14.5px;
   margin-right: auto;
+  white-space: nowrap;
 }
 .bw-nav-links a:hover,
 .bw-nav-menu a:hover {
@@ -565,6 +571,59 @@ h3 {
 @media (min-width: 901px) {
   .bw-nav-phone {
     display: none;
+  }
+}
+/* The site's own nav has six links. They fit next to the buttons only with
+   closer gaps and the account control as a picture, and from 1120px with the
+   GitHub button gone until 1280px. Below 1120px it uses the menu, like a
+   phone. The docs nav has fewer links and keeps the rules above. */
+.bw-nav-main .bw-acct-btn {
+  width: var(--bw-control-height);
+  padding: 0;
+  justify-content: center;
+}
+.bw-nav-main .bw-acct-first {
+  display: none;
+}
+@media (min-width: 1120px) {
+  .bw-nav-main .bw-nav-in {
+    gap: 26px;
+  }
+  .bw-nav-main .bw-nav-links {
+    gap: 22px;
+  }
+}
+@media (min-width: 1120px) and (max-width: 1279px) {
+  .bw-nav-main .bw-nav-in {
+    gap: 20px;
+  }
+  .bw-nav-main .bw-nav-links {
+    gap: 18px;
+  }
+  .bw-nav-main .bw-nav-r .bw-gh-wrap {
+    display: none;
+  }
+}
+@media (min-width: 901px) and (max-width: 1119px) {
+  .bw-nav-main .bw-nav-in {
+    gap: 12px;
+  }
+  .bw-nav-main .bw-nav-links,
+  .bw-nav-main .bw-nav-r .bw-btn,
+  .bw-nav-main .bw-nav-r .bw-nav-desk {
+    display: none;
+  }
+  .bw-nav-main .bw-nav-r .bw-gh-wrap {
+    display: block;
+  }
+  .bw-nav-main .bw-nav-r .bw-gh-wrap .bw-gh {
+    display: inline-flex;
+  }
+  .bw-nav-main .bw-iconbtn.bw-nav-phone {
+    display: inline-grid;
+  }
+  .bw-nav-main .bw-nav-menu.bw-nav-phone {
+    display: grid;
   }
 }
 
@@ -2293,10 +2352,137 @@ a.bw-tile:hover {
   margin: 0;
   accent-color: var(--bw-brand);
 }
+.bw-checks {
+  display: grid;
+  gap: 10px;
+  justify-items: start;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.bw-checks legend {
+  padding: 0;
+  margin-bottom: 10px;
+}
+.bw-checks .bw-check {
+  align-items: flex-start;
+}
+.bw-checks .bw-check input {
+  flex: none;
+  margin-top: 3px;
+}
 @media (max-width: 640px) {
   .bw-form {
     grid-template-columns: 1fr;
   }
+}
+
+/* ----------------------------------------------------------------------
+   Support plans (/support). Plan tiles are tiles that are not links: name,
+   price and what the plan includes. They share their edges like every other
+   tile. The calculator is one field and a definition list of the prices it
+   works out.
+   ---------------------------------------------------------------------- */
+.bw-plans {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-top: 1px solid var(--bw-rule);
+  border-left: 1px solid var(--bw-rule);
+}
+.bw-plan {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+  padding: var(--bw-tile-pad);
+  border-right: 1px solid var(--bw-rule);
+  border-bottom: 1px solid var(--bw-rule);
+  background: var(--bw-page);
+}
+.bw-plan-price {
+  font-size: 32px;
+  line-height: 1.1;
+  letter-spacing: var(--bw-heading-tracking);
+  font-variant-numeric: tabular-nums;
+}
+.bw-plan-price small {
+  display: block;
+  margin-top: 6px;
+  font-size: var(--bw-small);
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: var(--bw-text-muted);
+}
+.bw-plan-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  align-content: start;
+  font-size: var(--bw-small);
+}
+.bw-plan-list li {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr);
+  gap: 10px;
+}
+.bw-plan-list svg {
+  margin-top: 3px;
+  color: var(--bw-brand);
+}
+@media (max-width: 900px) {
+  .bw-plans {
+    grid-template-columns: 1fr;
+  }
+}
+.bw-calc {
+  display: grid;
+  gap: 24px;
+}
+.bw-calc-users {
+  max-width: 220px;
+}
+.bw-calc .bw-deflist {
+  margin: 0;
+}
+.bw-calc .bw-deflist dd {
+  margin: 0;
+  font-variant-numeric: tabular-nums;
+}
+.bw-calc .bw-deflist dd small {
+  display: block;
+  font-size: 14px;
+  color: var(--bw-text-muted);
+}
+.bw-calc-total dd {
+  font-size: var(--bw-h3);
+  letter-spacing: var(--bw-heading-tracking);
+}
+
+/* ----------------------------------------------------------------------
+   The notice above the homepage's nav: one line and its link, on the ink
+   surface so it reads as apart from the field below it.
+   ---------------------------------------------------------------------- */
+.bw-notice {
+  background: var(--bw-ink);
+  color: var(--bw-on-ink);
+  font-size: var(--bw-small);
+}
+.bw-notice-in {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 20px;
+  padding-block: 10px;
+}
+.bw-notice a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 /* ----------------------------------------------------------------------

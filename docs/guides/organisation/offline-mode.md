@@ -65,7 +65,7 @@ An undo-send delay that passed while the message waited is dropped: the message 
 
 ## Forbid it
 
-Open **Admin > Organisation > Devices**, pick **Everyone** or a domain or group in the **Applies to** bar, and turn on **Don't let people keep mail on their devices**. Users in the scope no longer see the switch; Settings says that the organisation doesn't allow it, with **Set by your organisation**.
+Open **Admin > Users > Devices**, pick **Everyone** or a domain or group in the **Applies to** bar, and turn on **Don't let people keep mail on their devices**. Users in the scope no longer see the switch; Settings says that the organisation doesn't allow it, with **Set by your organisation**.
 
 A device that already keeps mail deletes it, unsent messages included, at its next policy fetch: when the tab is opened, reloaded or focused (at most once a minute), every 15 minutes while it stays open, and before the outbox sends anything once the connection is back. The user is told. For an account other than the one shown, Bulwark decides once it knows that account's groups.
 

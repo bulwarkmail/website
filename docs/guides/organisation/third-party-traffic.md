@@ -17,7 +17,7 @@ Set the environment variable and restart Bulwark:
 NO_THIRD_PARTY_TRAFFIC=true
 ```
 
-Or turn on **No third-party traffic** on **Admin > Organisation > Security**. The server stops at once; browsers follow the next time Bulwark loads in them.
+Or turn on **No third-party traffic** on **Admin > Users > Security**. The server stops at once; browsers follow the next time Bulwark loads in them.
 
 <img class="theme-light-only" src="/screenshots/light-admin-third-party.webp" alt="Organisation, Security in the admin console: No third-party traffic turned on, with the list of hosts that stay reachable" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-admin-third-party.webp" alt="Organisation, Security in the admin console: No third-party traffic turned on, with the list of hosts that stay reachable" width="5120" height="2880" />
@@ -46,7 +46,8 @@ Every outside host Bulwark knows about, and what happens to it:
 | --- | --- | --- | --- |
 | `telemetry.bulwarkmail.org` | Anonymous daily heartbeat, sent only after an admin turned telemetry on, and error counts within a minute if an admin chose that too (server) | Off by default; `BULWARK_TELEMETRY=off` or **Admin > System > Usage stats** | Never sent, whatever the telemetry setting says. The error counts that can ride on it (next release) are off too |
 | `version.telemetry.bulwarkmail.org` | Hourly check for a newer release, shown to admins (server) | `BULWARK_UPDATE_CHECK=off` | Not checked; checks resume when you turn the switch off again |
-| `notifications.relay.bulwarkmail.org` | Built-in Web Push relay that wakes the browser for new mail (browser) | Your own relays under **User policy > Push relays**, choice locked | Not offered; push needs a relay you run |
+| `license.bulwarkmail.org` | Daily [licence sync](/docs/guides/licensing#daily-sync), activation codes and support requests, only with a licence installed (server) | `BULWARK_LICENSE_SYNC=off` or **Admin > System > Licence** | Not contacted; renew by uploading the licence file |
+| `notifications.relay.bulwarkmail.org` | Built-in Web Push relay that wakes the browser for new mail (browser) | Your own relays under **Features and settings > Push relays**, choice locked | Not offered; push needs a relay you run |
 | `extensions.bulwarkmail.org` | Marketplace, installs and update checks in the admin console (server) | `EXTENSION_DIRECTORY_URL` pointing at your own directory | Off, unless `EXTENSION_DIRECTORY_URL` points at another host |
 | `connector.bulwarkmail.org` | Links in the docs and the directory that open your instance; the connector asks your server what it can open | `CONNECTOR_ENABLED=false` | The capabilities endpoint answers 404 |
 | `icons.duckduckgo.com` | Sender logos next to messages, fetched by your server | Users can turn sender icons off in **Settings > Message list** | Avatars show initials; `/api/favicon` answers 403 |
@@ -55,7 +56,7 @@ Every outside host Bulwark knows about, and what happens to it:
 | `www.google.com` | Tapping the address of a calendar event opens Google Maps, the default map service (browser) | Nothing; it's a link the user taps. From the release after 1.22.2, **Maps for event addresses** under **User policy > Locked settings** picks another service, or locks one | The address is plain text with a copy button |
 | `www.openstreetmap.org` | From the release after 1.22.2, tapping the address of a calendar event opens OpenStreetMap, when the user or the admin chose it (browser) | Nothing; it's a link the user taps. **Maps for event addresses** under **User policy > Locked settings** can lock another service | The address is plain text with a copy button |
 | `cartes.app` | From the release after 1.22.2, tapping the address of a calendar event opens cartes.app, when the user or the admin chose it (browser) | Nothing; it's a link the user taps. **Maps for event addresses** under **User policy > Locked settings** can lock another service | The address is plain text with a copy button |
-| `openpgpkey.<recipient domain>` | OpenPGP key lookup (WKD) for PGP plugins (browser) | Don't install a PGP plugin that looks keys up | The lookup is refused |
+| `openpgpkey.<recipient domain>` | OpenPGP key lookup (WKD) for PGP plugins: your server fetches the key, from the release after 1.22.2 (up to 1.22.2 the browser does) | Don't install a PGP plugin that looks keys up | The lookup is refused; `/api/wkd-lookup` answers 403 |
 | `redirector.gvt1.com` | Desktop app only: a spellcheck dictionary from Google, for a language the operating system has no checker for. The text being written isn't sent | Answer no when the composer asks. It asks once, and nothing is fetched before a yes | The composer doesn't ask, and the app has no address to fetch dictionaries from |
 | `randomuser.me`, `img.freepik.com` | Sample photos with the built-in mock server only (`DEV_MOCK_JMAP=true`) | Don't run the mock server | Not shown |
 
@@ -69,11 +70,11 @@ Avatar plugins such as Gravatar or Libravatar don't declare network access: they
 
 ## What still works
 
-Everything you configured yourself stays reachable. **Admin > Organisation > Security** lists it under **Still reachable**, and the page's security policy allows exactly these hosts:
+Everything you configured yourself stays reachable. **Admin > Users > Security** lists it under **Still reachable**, and the page's security policy allows exactly these hosts:
 
 - JMAP servers (`JMAP_SERVER_URL`, `JMAP_SERVERS`)
 - the OAuth issuer and its logout URL (`OAUTH_ISSUER_URL`, per-server `oauth.issuerUrl`)
-- push relays you added under **User policy > Push relays**, and the relay the image was built with (`NEXT_PUBLIC_PUSH_RELAY_URL` at build time; a different value set only at runtime is flagged, because browsers keep using the built-in one)
+- push relays you added under **Features and settings > Push relays**, and the relay the image was built with (`NEXT_PUBLIC_PUSH_RELAY_URL` at build time; a different value set only at runtime is flagged, because browsers keep using the built-in one)
 - a self-hosted extension directory (`EXTENSION_DIRECTORY_URL`)
 - default sidebar apps
 - the WOPI document editor (`WOPI_CLIENT_URL`)
@@ -93,7 +94,7 @@ The same page lists the built-in hosts above, so you can compare.
 
 Links users click, in mail or anywhere else, open in a new tab as usual.
 
-**Remote images in mail don't load at all with the switch on.** They are the usual way senders track who opened a message. Instead of the button to load them, the message says that your organisation blocks content from other servers, and there is no option to always load them from a sender. **External content** in **Settings > Reading** shows as blocked and "Set by your organisation". The page's security policy refuses those images as well. Images attached to the message still show. **Remote pictures through this server** in the user policy fetches nothing while the switch is on.
+**Remote images in mail don't load at all with the switch on.** They are the usual way senders track who opened a message. Instead of the button to load them, the message says that your organisation blocks content from other servers, and there is no option to always load them from a sender. **External content** in **Settings > Reading** shows as blocked and "Set by your organisation". The page's security policy refuses those images as well. Images attached to the message still show. **Remote pictures through this server** on the Features and settings page fetches nothing while the switch is on.
 
 Fonts are part of the Bulwark image: they are downloaded when the image is built, never when it runs.
 

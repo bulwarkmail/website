@@ -74,7 +74,7 @@ Three modes: light, dark, and system, which follows the OS preference. The choic
 <img class="theme-light-only" src="/screenshots/light-themes.webp" alt="Theme picker, each card a mini mailbox drawn in that theme's colors" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-themes.webp" alt="Theme picker, each card a mini mailbox drawn in that theme's colors" width="5120" height="2880" />
 
-Seven color themes ship with Bulwark alongside the default, among them Aurora Glass and Roundcube Elastic. In Appearance settings each one renders as a card: a miniature mailbox drawn in that theme's own colors, with light and dark variant chips, so you see both modes before you commit. Clicking the theme that's already active does nothing. Admins can add more themes as ZIP bundles in the admin console or from the marketplace, set the default and force one theme on for everybody.
+Eight color themes ship with Bulwark alongside the default, among them Aurora Glass, Roundcube Elastic and Onyx, a neutral black and graphite theme without a brand color. In Appearance settings each one renders as a card: a miniature mailbox drawn in that theme's own colors, with light and dark variant chips, so you see both modes before you commit. Clicking the theme that's already active does nothing. Admins can add more themes as ZIP bundles in the admin console or from the marketplace, set the default and force one theme on for everybody.
 
 ## App name
 
@@ -199,6 +199,7 @@ Settings has its pages in three groups: Account, Security, Sharing, Notification
 - **Sidebar apps** (Add-ons) - Add your own apps and links to the navigation rail, reorder them and choose which show on phones
 - **Account switcher visibility:** hide or show the account switcher in the sidebar
 - **Account avatars:** show account avatars on the navigation rail
+- **Show total message count:** add the total to the unread count next to folders and tags (off by default)
 - **Junk folder avatars:** show or hide avatars in the Junk folder (off by default)
 - **Folder expansion:** remembered across sessions
 
@@ -217,6 +218,7 @@ Settings has its pages in three groups: Account, Security, Sharing, Notification
 ### Mail behavior
 
 - **Conversation threading:** enable or disable
+- **Show the whole conversation** (Reading) - a message opens with the other messages of its conversation around it. When off, the reader shows only the message you open, in the default layout and in Mountain View, and a click on a conversation in the list unfolds it into its messages. On a phone the conversation opens as a list with its newest message open. Admins can set a default or lock it (from the release after 1.22.2)
 - **Mark as read delay:** instant, delayed (configurable), or never
 - **Delete action:** move to trash or permanent delete
 - **Archive mode:** direct, by year, or by year/month
@@ -225,8 +227,8 @@ Settings has its pages in three groups: Account, Security, Sharing, Notification
 - **Composer mode:** rich text or plain text only
 - **Auto-select reply identity:** match reply identity to original recipient, by exact address or by domain
 - **Message list order:** unread, starred or tagged first, or custom sort levels, for the Inbox or every folder
-- **Reply-to addresses:** configure reply-to in the composer
-- **Signature position:** above or below quoted text, per identity (searchable from settings)
+- **Reply-to addresses** (Account) - set for each address under Addresses and signatures, next to its name and signature
+- **Signature position:** above or below quoted text, one setting for all addresses
 - **From-header override:** allow overriding the From header in the composer for catch-all aliases
 - **Sub-addressing delimiter:** customize the character separating user and tag in plus-addressing (`user+tag@…`)
 - **External content:** ask, block, or allow by default
@@ -234,7 +236,7 @@ Settings has its pages in three groups: Account, Security, Sharing, Notification
 - **Quick reply:** show or hide the quick reply box below messages
 - **Quoted text in replies:** Collapsed hides the earlier messages quoted in a reply behind •••, Expanded shows them in full when you open a reply
 - **Always collapse quoted text** (Reading) - hides the quoted text of a message behind ••• even when a reply or signature follows it. When off, only a quote at the end of a message starts collapsed. In a plain text message it folds every quoted block that has text before it. Admins can set a default or lock it (from the release after 1.22.2)
-- **Replies under the message:** open a reply or forward under its message, or in the whole reading pane like a new message
+- **Replies under the message:** open a reply or forward under its message, which folds to one line, or in the whole reading pane like a new message
 - **Default mail program:** register Bulwark as the system mail handler
 
 ### Notifications

@@ -7,21 +7,49 @@ edition: both
 
 # Domains and groups
 
-By default every user gets the same settings. To give some of them different ones, for a customer on a shared instance, a department, or a team, add an entry on **Admin > Organisation > Domains and groups**:
+By default every user gets the same settings. To give some of them different ones, for a customer on a shared instance, a department, or a team, add an entry on **Admin > Users > Domains and groups**:
 
 - **Domains** match users by the domain of the address they sign in with. `example.com` matches `anna@example.com`; `*.example.com` matches `anna@eu.example.com` but not `anna@example.com`.
 - **Groups** match the members of a Stalwart group, by the group's address (`sales@example.com`). A user counts as a member when the group's mailbox is in their session, which is the case for every group Stalwart lets them use. Groups without a mailbox are invisible to Bulwark.
 
 Then pick the entry in the **Applies to** bar at the top of any other Organisation page and change the settings there. A value the entry doesn't set comes from **Everyone**; the page shows it as "From Everyone: …". When the entry sets its own value, the page shows Everyone's value next to it, with **Use Everyone's value** to go back to it.
 
-The User policy page has the same **Applies to** choice for its locked settings and defaults, once an entry exists.
+The Features and settings page has the same **Applies to** choice for its locked settings and defaults, once an entry exists.
 
-<img class="theme-light-only" src="/screenshots/light-admin-policy.webp" alt="The User policy page in the admin console, with some features switched off and settings locked to a value" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-admin-policy.webp" alt="The User policy page in the admin console, with some features switched off and settings locked to a value" width="5120" height="2880" />
+<img class="theme-light-only" src="/screenshots/light-admin-policy.webp" alt="The Features and settings page in the admin console, with some features switched off and settings locked to a value" width="5120" height="2880" />
+<img class="theme-dark-only" src="/screenshots/dark-admin-policy.webp" alt="The Features and settings page in the admin console, with some features switched off and settings locked to a value" width="5120" height="2880" />
 
 ## When several apply
 
 Bulwark starts with Everyone's settings, applies the matching domain entries, then the matching group entries, each in the order of the list on the page. A later entry wins for the settings it sets. To make a group override its domain, keep it as it is: groups always come after domains.
+
+## Preview a change
+
+Open **Features and settings** and edit a setting without saving. In the policy simulator, enter an address or a domain and the group addresses to include. For example, try `jo@example.org` first by itself, then with `sales@example.org`. Compare the saved and proposed values, the matching scopes and the locks. A group can override a domain even when the group appears first in the editor.
+
+The simulator uses the membership you supply. It does not look up group membership or count users on the mail server. It can show which scopes change and which settings apply in Bulwark. It cannot confirm enforcement by the mail server or identity provider. Discard the edits to leave the policy unchanged.
+
+### Estimate affected accounts
+
+With unsaved changes in the simulator, open **Estimate affected accounts**. Paste one account per line followed by its group addresses. Separate addresses with spaces or commas. For example, use the following sample to compare a group member with another account in the same domain and an account in a different domain.
+
+```text
+jo@example.org sales@example.org
+lee@example.org
+sam@example.net
+```
+
+Choose **Estimate impact**. Each account counts once if at least one effective setting or lock changes after applying all matching scopes. Moving an unchanged value to a different source does not count. A missing group can change the result. Include the memberships the account actually has in its session.
+
+The estimate covers only the supplied sample. The browser processes up to 5,000 lines, 4,096 characters per line and 512 KiB in total. Correct any duplicate addresses or invalid entries before using the result. Editing the policy or sample clears the result. Closing the section clears the sample. Bulwark does not upload the sample or save it with the policy.
+
+## Restore a policy
+
+Set `ADMIN_POLICY_HISTORY=true` on all replicas to keep a copy of the previous policy before a dashboard save or file import. In **Features and settings**, open the simulator and select a capture time. Check the list of changes, then choose **Preview as draft**. Loading the draft replaces unsaved changes in this editor. Compare the effective values for affected users before saving. Saving replaces the entire policy, including organisation settings and scopes. Discarding the draft leaves the live policy alone.
+
+If someone else saved while you reviewed the draft, reload and compare again. A failed save can leave a copy of the current policy in the list. Editing files directly and automatic cleanups such as removing a plugin do not create copies.
+
+History keeps up to 20 distinct versions or 8 MiB, whichever comes first. If one policy exceeds that limit, back it up before disabling history to save again. Protect `policy-history.json` in the configuration store like `policy.json`. Both can contain private calendar feed addresses. Turning off history hides the list and stops new captures. It leaves existing copies in storage.
 
 ## What a user gets
 
@@ -54,7 +82,7 @@ Locks from domain entries also hold when settings are saved to the server (setti
 
 ## The policy file
 
-Everything on the Organisation pages and the User policy page is stored in `policy.json` in `ADMIN_CONFIG_DIR`, except the No third-party traffic switch, which is in `config.json`. Export and import don't carry it.
+Everything on the Organisation pages and the Features and settings page is stored in `policy.json` in `ADMIN_CONFIG_DIR`, except the No third-party traffic switch, which is in `config.json`. Export and import don't carry it.
 
 - **Export policy.json** downloads the file as the server uses it.
 - **Import a file** shows what the file would change (entries, organisation settings, locked settings, features, defaults) and replaces the policy only when you confirm. The file goes through the same checks as a `policy.json` read from disk: anything invalid is dropped.

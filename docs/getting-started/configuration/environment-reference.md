@@ -10,7 +10,7 @@ editionNote: "These variables configure Bulwark (not Lite). Lite reads config.js
 
 Every environment variable the Bulwark server reads in this release: the ones in `.env.example`, and the ones the code reads without advertising them there. Order and grouping follow the code's config map (`lib/admin/types.ts`) rather than the example file. Variables that only the test and build tooling read are listed at the end.
 
-Nearly all variables are evaluated at runtime, so Docker deployments can be reconfigured without rebuilding. The exceptions are `NEXT_PUBLIC_BASE_PATH`, `NEXT_PUBLIC_LOCALE_PREFIX`, `NEXT_PUBLIC_DEFAULT_LOCALE` and `NEXT_PUBLIC_PUSH_RELAY_URL`, which Next.js bakes in at build time. The Dockerfile takes the first three as `--build-arg`. For the push relay it has no build argument; add an `ARG`/`ENV` line for it before `next build`, or offer your relay under User policy > Push relays in the admin console instead.
+Nearly all variables are evaluated at runtime, so Docker deployments can be reconfigured without rebuilding. The exceptions are `NEXT_PUBLIC_BASE_PATH`, `NEXT_PUBLIC_LOCALE_PREFIX`, `NEXT_PUBLIC_DEFAULT_LOCALE` and `NEXT_PUBLIC_PUSH_RELAY_URL`, which Next.js bakes in at build time. The Dockerfile takes the first three as `--build-arg`. For the push relay it has no build argument; add an `ARG`/`ENV` line for it before `next build`, or offer your relay under Features and settings > Push relays in the admin console instead.
 
 A value saved by the setup wizard or the admin console (in `ADMIN_CONFIG_DIR/config.json`) wins over the environment, and the environment wins over the built-in default. Two exceptions: `SESSION_SECRET` and `SESSION_SECRET_FILE` win over a session secret saved in the admin config, and `NO_THIRD_PARTY_TRAFFIC=true` in the environment can't be switched off from the admin console.
 
@@ -196,7 +196,7 @@ A value saved by the setup wizard or the admin console (in `ADMIN_CONFIG_DIR/con
 
 - **Purpose:** signing out revokes Bulwark's refresh token at the provider's revocation endpoint.
 - **Required:** no.
-- **Default:** `true`. Stalwart 1.0 then also removes Bulwark from the user's connected applications and asks for consent again on the next sign-in.
+- **Default:** `true`. Stalwart 1.0 then also removes Bulwark from the user's connected applications and asks for consent again on the next sign-in. **Set up with Stalwart** sets it to `false` unless you set it yourself.
 - **When to set it:** set to `false` to keep the consent. Bulwark then only drops the token from the browser, and it stays valid at the provider until it expires.
 
 ### `OAUTH_POST_LOGOUT_REDIRECT_URI`
@@ -345,6 +345,34 @@ Stalwart's own scopes (`urn:stalwart:oauth:scope:security`, `urn:stalwart:oauth:
 - **Required:** no.
 - **Default:** `3600` (one hour).
 
+### `BOOKING_PAGES_ENABLED`
+
+Set to `true` on all full-server replicas to let calendar users [publish appointment request pages](/docs/features/calendar#booking-pages). Off by default. Requires a configured mail server. Disabling the flag stops access for organizers and guests without clearing stored records. The public page accepts unverified addresses. Review the privacy and abuse risks before enabling it.
+
+### `MEETING_POLLS_ENABLED`
+
+Set to `true` on all full-server replicas to enable [meeting polls](/docs/features/calendar#meeting-polls) and guest voting links. Off by default. Requires a configured mail server and a signed-in calendar account. Disabling the flag stops access to all polls, including existing guest links. Stored polls remain available if you enable it again.
+
+### `ADMIN_DISCOVERY_CASES`
+
+Set to `true` on all full-server replicas to enable restricted case records and draft preservation requests. Off by default. Requires automatic dashboard sign-in through a mail server reporting a verified JMAP username. Sign out and back in after enabling. There is no preservation or search backend in this feature. See [case records](/docs/guides/organisation/announcements#discovery-case-records).
+
+### `ADMIN_RETENTION_PREVIEW`
+
+Set to `true` on all full-server replicas to let full administrators save retention drafts and run metadata previews under **Organisation > Notices**. Off by default. Back up `retention-preview.json` with the administrator configuration. No mailbox processing runs. Supplied metadata is not stored in the draft or audit log.
+
+### `ADMIN_POLICY_HISTORY`
+
+Set to `true` on every full-server replica to save prior policy versions for comparison and rollback. Defaults to `false`. A full administrator can load a previous version as a draft from the policy simulator. The configuration store holds at most 20 versions and 8 MiB of history.
+
+### `ADMIN_DELEGATION`
+
+Set to `true` to let full administrators grant installation-wide access to the audit log and dashboard sessions. The default is `false`. Requires the full server, automatic sign-in and a trusted mail server. Configure all replicas alike. Turning it off disables limited sign-in and invalidates delegated sessions on the next request. Stored assignments remain.
+
+### `ADMIN_SESSION_INVENTORY`
+
+Set to `true` on all replicas to list and end Bulwark administrator sessions under **Organisation > Devices**. The default is `false`. Requires the full server. The inventory uses the existing writable admin state and shares it through Redis in multi-instance deployments. No data migration is needed. Disabling tracking hides the panel and stops new activity records. It leaves existing records in admin state.
+
 ### `STALWART_ADMIN_ACCESS`
 
 - **Purpose:** what a Stalwart admin account grants in the Bulwark admin console.
@@ -352,6 +380,28 @@ Stalwart's own scopes (`urn:stalwart:oauth:scope:security`, `urn:stalwart:oauth:
 - **Default:** `auto`
 - **Dependency:** `password` and `off` need an admin password to exist, from the wizard or `ADMIN_PASSWORD`.
 - **When to set it:** for env-driven deployments. Also editable in the admin console under Authentication, and a value saved there wins.
+
+### `ADMIN_GROUPS`
+
+- **Purpose:** groups at your identity provider whose members get what a Stalwart admin account gets under `STALWART_ADMIN_ACCESS`. See [Admin groups](/docs/guides/admin#admin-groups).
+- **Allowed values:** a JSON list of group names as the provider reports them, for example `["mail-admins"]`.
+- **Default:** empty.
+- **Dependency:** OAuth sign-in through an identity provider whose userinfo answer lists the user's groups. Add the scope that carries the claim (often `groups`) to `OAUTH_EXTRA_SCOPES`.
+- **When to set it:** for env-driven deployments. Also editable in the admin console under Authentication, and a value saved there wins.
+
+### `ADMIN_GROUPS_CLAIM`
+
+- **Purpose:** the userinfo claim that lists a user's groups.
+- **Default:** `groups`
+- **Allowed values:** a claim name. A dot reaches into a nested claim, such as `realm_access.roles`.
+
+### `ADMIN_PASSWORD_LOGIN`
+
+- **Purpose:** whether the shared admin password still opens the admin console. See [Turning the admin password off](/docs/guides/admin#turning-the-admin-password-off).
+- **Allowed values:** `true`, `false`.
+- **Default:** `true`
+- **Behavior:** with `false`, only mail accounts open the console: Stalwart admins, the additional admin accounts and the admin groups. Set this way, nothing checks that such an account exists, so prefer the switch in the admin console, which does. `true` here wins over the console's setting, which makes it the way back in after a lockout.
+- **Dependency:** `false` needs `STALWART_ADMIN_ACCESS=auto` and `ALLOW_CUSTOM_JMAP_ENDPOINT` off, or nothing can sign in.
 
 ### `SEARCH_ENGINE_INDEXING`
 
@@ -466,6 +516,23 @@ Stalwart's own scopes (`urn:stalwart:oauth:scope:security`, `urn:stalwart:oauth:
 
 - **Purpose:** where the check stores its state.
 - **Default:** `./data/version-check`
+
+## Licence
+
+### `BULWARK_LICENSE_SYNC` _(next release)_
+
+- **Purpose:** the daily exchange of an installed licence with the licence server: renewal, notices and the usage report.
+- **Required:** no.
+- **Default:** on, and nothing is sent without a licence. It is also off whenever no third-party traffic is on.
+- **When to set it:** `off` (or `false`, `0`, `no`) on a server that must not contact the licence server. The switch on the Licence page is then locked, activation codes and support requests from the page are refused, and the licence is renewed by uploading the new file.
+- **See also:** [Licences and support](/docs/guides/licensing#daily-sync).
+
+### `LICENSE_DATA_DIR` _(next release)_
+
+- **Purpose:** where an installed licence, the installation id and the sync state are stored.
+- **Required:** no.
+- **Default:** `./data/license` (resolves to `/app/data/license` in Docker).
+- **Docker note:** mount a persistent volume, or mount `/app/data` as one volume, so the licence survives a recreated container.
 
 ## Extension directory and plugins
 
@@ -758,7 +825,7 @@ These ship with the next release, after 1.19.1. All of them are off until set; t
 
 ### `LOGIN_COMPANY_NAME`
 
-- **Purpose:** company or organization name shown above the version on the login page.
+- **Purpose:** company or organization name shown under the sign-in card on the login page.
 
 ### `LOGIN_IMPRINT_URL`
 
@@ -830,11 +897,11 @@ These ship with the next release, after 1.19.1. All of them are off until set; t
 - **Default:** `0`.
 - **Accepted values:** dim 0 to 80 (percent), blur 0 to 24 (px). Larger values are capped.
 
-### `LOGIN_SHOW_HEADING` / `LOGIN_SHOW_SUBTITLE` / `LOGIN_SHOW_TOTP` / `LOGIN_SHOW_VERSION`
+### `LOGIN_SHOW_HEADING` / `LOGIN_SHOW_SUBTITLE` / `LOGIN_SHOW_TOTP`
 
-- **Purpose:** hide parts of the login page: the heading (the app name), the subtitle, the optional "I have a 2FA code" toggle, and the version number.
+- **Purpose:** hide parts of the login page: the heading (the app name), the subtitle, and the optional "I have a 2FA code" toggle.
 - **Default:** all `true`.
-- **When to set it:** turn the heading and subtitle off when the logo already reads as the brand. Turn the TOTP toggle off when authentication lives in an external directory with no server-side TOTP; a server that requires TOTP still asks for it. Turn the version off so it isn't disclosed to unauthenticated visitors.
+- **When to set it:** turn the heading and subtitle off when the logo already reads as the brand. Turn the TOTP toggle off when authentication lives in an external directory with no server-side TOTP; a server that requires TOTP still asks for it.
 
 ### `LOGIN_SHOW_TOKEN_LOGIN`
 
@@ -928,7 +995,7 @@ See [Running several instances](/docs/deployment/multi-instance) for the setup.
 - **Purpose:** the relay that turns JMAP push into web push, so self-hosters need no VAPID keys or Firebase project of their own.
 - **Default:** `https://notifications.relay.bulwarkmail.org`
 - **When to set it:** point at your own relay ([github.com/bulwarkmail/relay](https://github.com/bulwarkmail/relay)) to avoid the hosted one. The admin console picks the relay from an admin-defined list at runtime; this variable sets the build-time default.
-- **Docker note:** setting it with `-e` on the published image does nothing for browsers, which use the relay the bundle was built with, and the Dockerfile has no build argument for it. Add your relay under User policy > Push relays in the admin console, or add an `ARG`/`ENV` line for this variable before `next build` and build your own image.
+- **Docker note:** setting it with `-e` on the published image does nothing for browsers, which use the relay the bundle was built with, and the Dockerfile has no build argument for it. Add your relay under Features and settings > Push relays in the admin console, or add an `ARG`/`ENV` line for this variable before `next build` and build your own image.
 
 ## Demo mode
 

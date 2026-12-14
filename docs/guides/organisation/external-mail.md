@@ -7,10 +7,12 @@ edition: both
 
 # External mail
 
-On **Admin > Organisation > Security**, the **External mail** section has two switches. Both are off until you turn them on.
+On **Admin > Users > Security**, the **External mail** section has two switches. Both are off until you turn them on.
 
 - **Label external senders** puts an **External** chip next to the sender of mail from outside the organisation, in the reader and in conversations. Hovering it, or tapping it on a phone, shows the sender's domain.
 - **Confirm external recipients** asks before a message goes to someone outside the organisation. The dialog lists those recipients and offers **Send anyway** or **Back**. It works for the composer, for quick replies and for meeting invitations.
+
+The composer also shows a notice below the subject as you add recipients. It lists up to three external domains from To and Cc. Bcc recipients count toward the warning, but their domains stay out of the notice. The preview uses contacts already loaded in the browser. At send time Bulwark checks again, including addresses you just typed. If the sending account requires a classification, the composer reminds you to choose one.
 
 <img class="theme-light-only" src="/screenshots/light-external-mail.webp" alt="A message labelled External next to the sender, and the dialog that lists the outside recipients before sending" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-external-mail.webp" alt="A message labelled External next to the sender, and the dialog that lists the outside recipients before sending" width="5120" height="2880" />
@@ -54,6 +56,37 @@ For meetings, the confirm comes when the event is saved with invitations on, and
 ## Per domain or group
 
 Every setting on the section can be set per domain or group. For example, to keep the confirm for everyone but drop the label for a subsidiary on its own domain, add a domain entry for that domain on **Domains and groups**, pick it in **Applies to**, and turn **Label external senders** off. Users of that domain then get no label; everyone else keeps it.
+
+## Check outgoing messages for sensitive data
+
+Open **Users > Security > Data loss prevention**. The rule list starts empty. Select a scope before adding a rule. A list saved for a domain or group replaces the inherited list. To return to the inherited rules, choose **Use Everyone**.
+
+1. Choose **Add a rule**. Select a phrase, a possible payment card number, a possible IBAN, an attachment, or any message.
+2. Choose whether to notify the sender, require confirmation or stop the send in Bulwark. Explain how to fix the message.
+3. Optionally select a classification, limit the rule to external recipients or exclude specific recipient domains. Exceptions match exact domains. A recipient on another domain can still trigger the rule.
+4. Choose **Add to draft**. Under **Test draft rules locally**, enter synthetic text or a sample file name and size. Set the external recipient checkbox to test either case. The sample stays in this browser.
+5. Review the matching rules before saving. Any matching block stops the send. Move a block up to show its message first.
+
+For example, to check external spreadsheet attachments of at least 1 MiB, use this entry under `organisation.dataProtection.rules`.
+
+```json
+{
+  "id": "review-spreadsheet",
+  "action": "confirm",
+  "detector": "attachment",
+  "extension": "xlsx",
+  "minimumBytes": 1048576,
+  "externalOnly": true,
+  "exceptDomains": [],
+  "message": "Check the workbook for hidden sheets and personal details before sending."
+}
+```
+
+The composer, quick replies and plugin forwards through `api.email.forward` check the subject and plain text locally, including quoted text when present. Phrase matching ignores case and treats punctuation literally. Card and IBAN checks use checksums. They can miss numbers or match unrelated text. Attachment checks use file names and sizes. They do not read file contents, archives or text that appears only in HTML.
+
+Signatures, disclaimers and quoted text can trigger rules. Test them with your organisation’s templates before enabling a block. Malformed rule lists in a policy file block sending in the affected scope. Correct the list or set it to an empty array to explicitly disable these checks.
+
+These are client checks. Rules are visible to users who receive the policy. Keep secrets out of the rule text. Other clients, automated mail and plugins submitting mail directly can send outside these checks. Use an outbound gateway or mail server policy when every delivery must be checked.
 
 ## Moving from the External Mail Warning plugin
 

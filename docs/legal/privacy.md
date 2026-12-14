@@ -7,9 +7,9 @@ edition: both
 
 # Privacy policy
 
-Last updated: 31 October 2026
+Last updated: 13 December 2026
 
-This page covers the services we operate at `bulwarkmail.org`, `extensions.bulwarkmail.org`, the public push relay, and the analytics we use across them. Bulwark itself is open-source software you can run on your own server; if you do that, you operate your own privacy-relevant infrastructure and this policy doesn't speak for you.
+This page covers the services we operate at `bulwarkmail.org`, `extensions.bulwarkmail.org`, the Bulwark account (`id.bulwarkmail.org` and `license.bulwarkmail.org`), the public push relay, and the analytics we use across them. Bulwark itself is open-source software you can run on your own server; if you do that, you operate your own privacy-relevant infrastructure and this policy doesn't speak for you.
 
 ## TL;DR
 
@@ -17,6 +17,7 @@ This page covers the services we operate at `bulwarkmail.org`, `extensions.bulwa
 - We use **self-hosted Umami** for site analytics. It sets no cookies and does no cross-site tracking, and we don't use Google Analytics.
 - The **push relay** sees your device's or browser's push token, an account label (your sign-in name, usually your email address) and the ids of changed mailboxes and messages. It doesn't see subjects, senders or bodies.
 - We collect GitHub data about our own repositories (stars, issues, traffic, release downloads) for our internal dashboard. None of it is personal data.
+- If you sign up for the support plans or create a Bulwark account, we keep what you enter there and use it only for that.
 - We don't sell data to anyone. We don't share it with anyone except where strictly needed to deliver the service (e.g. Google FCM for push delivery).
 
 ## Who is "we"
@@ -35,13 +36,13 @@ Hosted by us on our own server. Static content plus a thin Next.js layer for doc
   - A hashed session ID. Umami changes the salt behind it every day, so visits on the same day can be linked to each other, but not across days
   - No cookies, no fingerprinting, no `localStorage` tracking
 
-- The **support request form** on the page for organisations: your name, email address, organisation and what you write. It reaches us as a mail and we use it only to answer you. The site keeps no copy; we delete the mail when you ask us to.
+- The **sign-up for the support plans** on the [support plans](/support) page: your name, email address, organisation, number of users and what you tick and write. We send one mail with a link to confirm the address. A sign-up that is not confirmed within 7 days is deleted. A confirmed one reaches us as a mail and is kept on a list on the web server, in Germany. We use it to write to you when the plans go on sale and to answer what you wrote, and for nothing else. Write to dev@bulwarkmail.org to be taken off the list; we then delete the entry and the mail.
 
 **What is _not_ collected:**
 
 - No advertising or marketing trackers
 - No third-party scripts at all: fonts are self-hosted (downloaded at build time into `/_next/static/media/`, served from `bulwarkmail.org`); the only script the page loads from anywhere is `umami.bulwarkmail.org/script.js`, which is also ours
-- No account or login on this site
+- No login of its own. **Sign in** takes you to the [Bulwark account](#bulwark-account-idbulwarkmailorg-and-licensebulwarkmailorg).
 
 You can opt out of analytics by blocking `umami.bulwarkmail.org` in your browser or a content blocker. If your browser sends "Do Not Track", the analytics script on this website and on the extension directory records nothing.
 
@@ -68,6 +69,18 @@ You can request deletion of your author profile and submissions by opening an is
 
 **Reviewers / admins:** the same fields as authors, plus the actions they take on submissions.
 
+## Bulwark account (id.bulwarkmail.org and license.bulwarkmail.org)
+
+One account for the Bulwark sites. You sign in at **Bulwark ID** (`id.bulwarkmail.org`), which runs on our own authentik server, with your email address and password or with GitHub. The licence portal at `license.bulwarkmail.org` is where licences are managed.
+
+**What's stored:**
+
+- Bulwark ID: your email address, name, password hash, linked GitHub account if you linked one, and its sign-in records
+- Licence portal: your email address, name, language, which mails you want from us, when you created the account and last signed in, the organisations you belong to with their name and contact address, and for each licence its installations (with the data described under [Self-hosted Bulwark instances](#self-hosted-bulwark-instances-update-check-licence-sync-and-telemetry)) and your support requests
+- Sign-in links sent by mail, until they are used or expire
+
+Write to dev@bulwarkmail.org to have the account deleted. Once sales open, payment records are kept as long as tax law requires.
+
 ## notifications.relay.bulwarkmail.org (the push relay)
 
 The relay does one thing: when your mail server has something new, it wakes your phone or browser.
@@ -90,11 +103,13 @@ The relay accepts a JMAP push from your mail server and passes it on as a Fireba
 
 **Third party:** we hand pushes for the mobile app to **Google Firebase Cloud Messaging** (Android) or Apple's APNs (iOS), browser pushes to your browser vendor's push service, and UnifiedPush messages to the distributor you chose. Their privacy policies apply to that hop. We hand them the change type, the account label, the account id and the ids of changed messages, but nothing from the messages themselves. FCM messages are not end-to-end encrypted, so Google can read the account label. Web Push messages, and UnifiedPush messages when the app supplies keys, are encrypted for the receiving browser or app, so the push service in between can't read them.
 
-Source code for the relay is at [github.com/bulwarkmail/relay](https://github.com/bulwarkmail/relay). You can run your own relay for the webmail's browser notifications and for UnifiedPush: admins list it under Admin > User policy > Push relays, and the mobile app lets you enter its URL. Push to the published mobile app through Google or Apple only works through ours, because it needs the project's Firebase and Apple keys.
+Source code for the relay is at [github.com/bulwarkmail/relay](https://github.com/bulwarkmail/relay). You can run your own relay for the webmail's browser notifications and for UnifiedPush: admins list it under Admin > Features and settings > Push relays, and the mobile app lets you enter its URL. Push to the published mobile app through Google or Apple only works through ours, because it needs the project's Firebase and Apple keys.
 
-## Self-hosted Bulwark instances (update check and telemetry)
+## Self-hosted Bulwark instances (update check, licence sync and telemetry)
 
-If you run Bulwark on your own server, it asks `version.telemetry.bulwarkmail.org` once an hour whether a newer release exists, sending only its version number. This is on by default. That server keeps no access logs and doesn't log the version it is asked about. Turn it off with `BULWARK_UPDATE_CHECK=off`. Admin > Marketplace loads plugins and themes from `extensions.bulwarkmail.org`, and browser notifications use our push relay unless the admin lists another. The no-third-party switch (`NO_THIRD_PARTY_TRAFFIC=true`, or Admin > Organisation > Security > Third-party traffic) stops all of these, and telemetry too; see [Third-party traffic](/docs/guides/organisation/third-party-traffic).
+If you run Bulwark on your own server, it asks `version.telemetry.bulwarkmail.org` once an hour whether a newer release exists, sending only its version number. This is on by default. That server keeps no access logs and doesn't log the version it is asked about. Turn it off with `BULWARK_UPDATE_CHECK=off`. Admin > Marketplace loads plugins and themes from `extensions.bulwarkmail.org`, and browser notifications use our push relay unless the admin lists another. The no-third-party switch (`NO_THIRD_PARTY_TRAFFIC=true`, or Admin > Users > Security > Third-party traffic) stops all of these, and telemetry too; see [Third-party traffic](/docs/guides/organisation/third-party-traffic).
+
+An install with a [licence](/docs/guides/licensing) contacts `license.bulwarkmail.org` once a day to renew the licence and fetch notices. It sends the licence, a random id for the installation, its version and platform, which features are on, how many plugins and themes are installed, and the number of accounts that signed in within the last 90 and the last 7 days. Unlike the heartbeat below, this is sent under the licence and with exact numbers. It holds no user names, addresses, hostnames or mail. Nothing is sent without a licence, and `BULWARK_LICENSE_SYNC=off`, the switch on Admin > System > Licence or the no-third-party switch stops it.
 
 The install can also send one anonymous usage heartbeat per day to `telemetry.bulwarkmail.org`. This is **opt-in and off by default**: a fresh install sends nothing until an admin turns it on, in admin settings or with `BULWARK_TELEMETRY=on`. Once enabled, the first heartbeat fires an hour later.
 
@@ -115,7 +130,12 @@ This dashboard is private and never publicly exposed. It contains no personal da
 
 ## Cookies
 
-The marketing site and the marketplace **do not set tracking cookies**. The marketplace sets one cookie, `ext_author_session`, when you sign in with GitHub. It holds the sign-in state during the GitHub login and then keeps you signed in for up to 14 days. Umami does not use cookies.
+None of our sites set tracking cookies, and Umami does not use cookies. These are the cookies they do set:
+
+- `bw_theme`: light or dark, when you pick one with the theme button. Shared by the Bulwark sites, kept for a year.
+- `bw_account`: set by the licence portal when you sign in, so the other Bulwark sites can show your name and GitHub login in the menu. It authorises nothing and is removed when you sign out.
+- The licence portal's session cookie, which keeps you signed in for up to 14 days, and a language cookie when you change the language.
+- `ext_author_session` on the marketplace, when you sign in with GitHub. It holds the sign-in state during the GitHub login and then keeps you signed in for up to 14 days.
 
 ## Data location
 
@@ -125,7 +145,7 @@ All servers we operate are in the European Union (Germany). FCM/APNs delivery ho
 
 You have the right to ask what data we hold about you, request its deletion, request correction, and lodge a complaint with a supervisory authority. The fastest path is to open a GitHub issue or email us; we'll respond within 30 days.
 
-If you've never logged into the marketplace and don't use a relay-backed Bulwark client, the only data we hold tied to you is anonymous Umami events, short-lived nginx access logs and, if you downloaded or reported an extension, the directory's records with a salted hash of your IP address.
+If you have no Bulwark account, haven't signed up for the support plans, have never logged into the marketplace and don't use a relay-backed Bulwark client, the only data we hold tied to you is anonymous Umami events, short-lived nginx access logs and, if you downloaded or reported an extension, the directory's records with a salted hash of your IP address.
 
 ## Changes
 

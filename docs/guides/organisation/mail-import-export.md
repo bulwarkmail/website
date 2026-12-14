@@ -38,7 +38,7 @@ Two more Stalwart limits matter:
 
 ## Turn export off
 
-**Admin > Organisation > Devices > No export** hides export, for everyone or for a domain or group. Import stays. In `policy.json` it is `organisation.devices.noExport`:
+**Admin > Users > Devices > No export** hides export, for everyone or for a domain or group. Import stays. In `policy.json` it is `organisation.devices.noExport`:
 
 ```json
 {

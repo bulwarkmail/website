@@ -25,7 +25,10 @@ Single-letter shortcuts only fire when focus isn't in a text field, so typing a 
 | `Shift+G` | Refresh emails           |
 | `Ctrl+A`  | Select all               |
 | `Shift+↓` / `Shift+↑` | Extend the selection down / up |
+| `Alt+1` … `Alt+9` | Switch to the account in that place of the account menu (`Option` on a Mac) |
 | `Esc`     | Close overlay / deselect |
+
+`Ctrl/Cmd+K` opens the command palette on the actions of the app you are in: in Mail, **Compose**, **Search mail** and **Search everything** come first, then what the open message or folder offers. Under them, **Go to** lists the apps and **Folders** the mail folders, each with the folder it sits in, so typing a folder's name jumps to it. **General** (theme, keyboard shortcuts, accessibility), **Account** and **Plugins** come last.
 
 ## Accessibility
 

@@ -21,13 +21,19 @@ Stalwart stores files as JMAP FileNodes, and Bulwark browses them. Documents and
 - Grid and list views
 - Sorting by name, size, or date
 - Starred folders and files, and recent files, in the sidebar
-- Bulk multi-select actions
-- Right-click context menu
+- **Upload** in the header, and **New** beside it for **Upload folder…**, **New folder…** and a new file
+- Select items with their checkboxes: the header says how many, and the details pane carries the selection (see below)
+- Right-click context menu, which also has **Refresh**
+- In the grid view a sort button in the header; the list sorts by its column headings
+
+### The details pane
+
+With several items selected, the details pane shows their icons, how many folders and files they are and their size, with **Download** as the main button and **Move to…**, **Copy** and **Delete** under it. With one item selected, it shows the item's preview, opens it with **Preview**, **Edit document** or **Open**, and lists **Download**, **Share**, **Rename**, **Duplicate**, **Move to…**, **Copy**, **Keep offline** and **Delete** with the item's details. In the Trash, **Restore** is the main button. Actions from plugins show there too. Where there is no room for the pane, on a tablet or a phone, a bar at the foot of the list holds the selection instead.
 
 ## Upload and download
 
 - Upload individual files with progress tracking
-- Folder upload via drag-and-drop or toolbar button (recursive)
+- Folder upload via drag-and-drop or **New** > **Upload folder…** (recursive)
 - Uploads go straight from the browser to the mail server's JMAP upload address, with progress and cancel. The file isn't loaded into memory first, so large uploads work, up to the server's upload limit.
 - Download files or entire selections, unless your organisation turned downloads off ([device policies](/docs/guides/organisation/device-policies)); files then only preview
 - From the release after 1.21.3, right-click a folder and choose **Download to a folder…** to save it with its folders and files into a folder on your computer, without a zip (Chrome and Edge on a computer). **Download as zip** works everywhere; photos and videos go into the zip without being compressed again, which makes it faster

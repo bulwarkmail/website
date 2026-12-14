@@ -16,7 +16,7 @@ The website and documentation for [Bulwark Webmail](https://github.com/bulwarkma
 
 ## What's in here
 
-One Next.js app serves the landing page at `/`, the pages for organisations, small businesses and homelab users, the /choose quiz, /brand and /press, and the documentation at `/docs`, rendered from the Markdown under [`docs/`](docs/).
+One Next.js app serves the landing page at `/`, the pages for hosting providers, organisations, small businesses and homelab users, the support plans with their sign-up at `/support`, the /choose quiz, /brand and /press, and the documentation at `/docs`, rendered from the Markdown under [`docs/`](docs/).
 
 ## Quick start
 
@@ -45,11 +45,13 @@ src/
 ├── app/                      # Next.js App Router
 │   ├── layout.tsx            # Fonts, metadata, favicon, theme bootstrap script
 │   ├── page.tsx              # Landing page
-│   ├── organisations/, small-business/, homelab/   # Audience pages
+│   ├── hosting-providers/, organisations/, small-business/, homelab/   # Audience pages
+│   ├── support/              # Planned support plans, the sign-up and its confirmation page
 │   ├── choose/, brand/, press/                     # Quiz, brand page, press kit
 │   ├── docs/                 # Documentation index and [...slug] pages
 │   ├── install/              # curl-able install script redirect
 │   ├── api/docs-search/      # Docs search endpoint
+│   ├── api/support-signup/   # The sign-up and its confirmation
 │   ├── sitemap.ts, robots.ts
 │   └── globals.css           # Tokens (raspberry, light and dark), editorial styles
 ├── components/

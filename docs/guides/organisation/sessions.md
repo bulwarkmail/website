@@ -7,7 +7,7 @@ edition: both
 
 # Sign-out times
 
-On **Admin > Organisation > Security**, the **Sessions** section has two limits. Both are off until you set them.
+On **Admin > Users > Security**, the **Sessions** section has two limits. Both are off until you set them.
 
 - **Sign out after inactivity** signs users out after this many minutes without activity.
 - **Maximum session length** signs users out this many hours after they signed in, whether they were active or not.

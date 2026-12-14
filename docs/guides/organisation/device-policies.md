@@ -7,13 +7,13 @@ edition: both
 
 # Device policies
 
-**Admin > Organisation > Devices** has switches that make it harder to copy mail out of Bulwark on the devices people use. Each is off until you turn it on, for everyone or for a domain or group.
+**Admin > Users > Devices** has switches that make it harder to copy mail out of Bulwark on the devices people use. Each is off until you turn it on, for everyone or for a domain or group.
 
 <div class="bw-note"><b>This is weak protection.</b> These settings make copying harder in Bulwark. They don't stop screenshots, a phone camera, other mail apps (IMAP, Outlook, Thunderbird, the mail app on a phone), or someone who knows the browser's developer tools. The browser fetches mail from Stalwart directly with the user's own sign-in, so Bulwark's server can't see or stop most of it. Use them to keep honest people from saving files by habit, not to keep mail from someone who wants it. If mail must not leave a device, that takes device management and a mail server that only that device can reach.</div>
 
 To turn a switch on:
 
-1. Open **Admin > Organisation > Devices**.
+1. Open **Admin > Users > Devices**.
 2. Pick **Everyone**, or a domain or group, in the **Applies to** bar.
 3. Switch on what you need.
 4. Click **Save**.

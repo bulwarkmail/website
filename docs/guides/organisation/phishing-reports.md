@@ -11,7 +11,7 @@ With a report address set, users get **Report phishing…** in the message menus
 
 ## Turn it on
 
-1. Open **Admin > Organisation > Security** and go to **Phishing reports**.
+1. Open **Admin > Users > Security** and go to **Phishing reports**.
 2. Pick who it is for in the **Applies to** bar: Everyone, or a domain or group from [Domains and groups](/docs/guides/organisation/domains-and-groups).
 3. Enter the address under **Send reports to**, for example `security@example.com` or the address of your ticket system.
 4. Pick the **Report format** (see below). Leave it on **Forward as an attachment** unless your tool asks for ARF.

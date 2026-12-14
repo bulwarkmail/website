@@ -19,8 +19,8 @@ If you want no server process at all, skip this page: [Bulwark Lite](/docs/getti
 
 ## Quickest path: Docker + setup wizard
 
-<img class="theme-light-only" src="/screenshots/light-setup-server.webp" alt="The setup wizard's server step, with the connection test passed" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-setup-server.webp" alt="The setup wizard's server step, with the connection test passed" width="5120" height="2880" />
+<img class="theme-light-only" src="/screenshots/light-setup-server.webp" alt="The setup wizard's Mail server step, with the connection test passed" width="5120" height="2880" />
+<img class="theme-dark-only" src="/screenshots/dark-setup-server.webp" alt="The setup wizard's Mail server step, with the connection test passed" width="5120" height="2880" />
 
 The published Docker image is the shortest route to a working inbox, and there is nothing to write to `.env.local` first.
 
@@ -38,17 +38,15 @@ The wizard is locked behind a one-time setup token, which the container prints t
 docker logs bulwark
 ```
 
-Open the link it prints (`http://<host>:3000/setup#token=…`), or open `http://localhost:3000` and paste the token on the first screen. The token is valid for an hour; restart the container to get a new one. The wizard then takes seven steps:
+Open the link it prints (`http://<host>:3000/setup#token=…`), or open `http://localhost:3000` and paste the token on the first screen. The token is valid for an hour; restart the container to get a new one. After the token the wizard takes three steps:
 
 | Step | What it does |
 | --- | --- |
-| Welcome | Asks for the setup token from the container log |
-| Server | Probes the JMAP server URL, takes optional extra servers with auto-pick by email domain, and toggles the Stalwart-specific features |
-| Auth | Turns OAuth2 / OIDC sign-in on or off and takes the client ID, secret and issuer URL; password sign-in stays available unless you make OAuth the only method |
-| Security | Generates or accepts a session secret, offers settings sync, and asks whether to send anonymous usage stats (off by default) |
-| Logging | Text or JSON, and a log level |
-| Branding | Uploads for the favicon, app logos, and login logos, plus company and legal URLs |
-| Review | A grouped summary, the admin password, and an option to drop a `.config-locked` marker so the config volume can be remounted read-only |
+| Mail server | Probes the JMAP server URL, takes optional extra servers with auto-pick by email domain, and toggles the Stalwart-specific features |
+| Sign-in | Turns OAuth2 / OIDC sign-in on or off and takes the client ID, secret and issuer URL; password sign-in stays available unless you make OAuth the only method |
+| Admin password | The password for `/admin`, and **More settings** for everything else |
+
+**More settings** on the last step holds what nearly everyone leaves as it is, and its line spells out the current values: the session secret (generated for you), settings sync, anonymous usage stats (off by default), the log format and level, branding with the application name, logos and company details, and **Lock the configuration after setup**, which drops a `.config-locked` marker so the config volume can be remounted read-only. All of it is saved when you click **Apply and finish**; if a part can't be saved, More settings opens and names the part and the reason.
 
 The wizard writes to `ADMIN_CONFIG_DIR` (`/app/data/admin` in the container). Setting `JMAP_SERVER_URL` in the environment skips the wizard entirely and hands configuration to the environment.
 

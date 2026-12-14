@@ -16,7 +16,7 @@ Nothing goes to the AI service until you ask the assistant something. Before the
 
 ## Where you find it
 
-- **In the composer**: click **Assistant** in the composer's bottom bar or press **Alt+A**. The assistant opens as a panel next to the message. Alt+A or the arrow at its top folds it again; drag its edge to make it wider.
+- **In the composer**: click **Assistant** in the row under the subject or press **Alt+A**. The assistant opens as a panel next to the message. Alt+A or the arrow at its top folds it again; drag its edge to make it wider.
 - **Next to a message**: click **Assistant** in the toolbar of the open message.
 - **On selected text**: right-click a passage in the message you read or write. The menu offers Improve writing, Fix spelling, Shorten, Translate and Ask the assistant in the composer, and Explain, Translate and Draft a reply in the reader.
 - **In Calendar, Contacts, Files and Settings** (from 1.20): the panel button at the end of the toolbar row opens the assistant, in the same place as next to a message. It is the same chat as in Mail and knows what you have open there: the event, the contact, the selected files and the folder, or the settings page. A chip in the input says which. In Files the assistant and the details panel take turns.

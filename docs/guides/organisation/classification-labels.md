@@ -13,7 +13,7 @@ Classification labels mark how a message should be handled, such as Public, Inte
 
 ## Set it up
 
-1. Open **Admin > Organisation > Classification**.
+1. Open **Admin > Users > Classification**.
 2. Pick who it is for in the **Applies to** bar. Everyone is the usual start.
 3. Under **Start from a preset**, pick one:
    - **Generic**: Public, Internal, Confidential and Strictly confidential, with Internal as the default. Confidential and Strictly confidential set Sensitivity and a subject prefix.
@@ -102,6 +102,18 @@ The section is `organisation.labels` in `policy.json`:
 ```
 
 Each label also takes `description`. `sensitivity` is `""`, `Personal`, `Private` or `Company-Confidential`. An empty `list` turns labels off; `required` is ignored then, and a `defaultId` that isn't in the list is dropped.
+
+## Require encryption for a label
+
+Expand a label under **Organisation → Classification**, enable **Require encryption** and save. For file-based configuration, add `"requireEncryption": true` to that label in `organisation.labels.list`. Existing labels keep their current behaviour unless you enable this setting.
+
+Install a trusted S/MIME or OpenPGP plugin and provision keys for the sender and every recipient. Test the rule with a synthetic message before rollout. Select the label and try sending with encryption off. Bulwark should keep the message open. Then enable encryption in the composer and send to a recipient who can decrypt the test message.
+
+Quick replies that inherit this requirement open in the full composer. Automatic plugin forwards stop. Bulwark checks the outgoing S/MIME or OpenPGP/MIME container and waits for the plugin to submit or queue it. A signature alone does not satisfy the requirement. If sending stops, check the plugin, sender identity and recipient certificates or keys.
+
+The rule applies to labelled mail. Automatic messages such as read receipts, invitations, unsubscribe requests and phishing reports have no label and remain outside this check.
+
+This check relies on the plugin for cryptography and key selection. It cannot verify that each intended recipient can decrypt the message. The subject and classification headers remain visible. Users who can change the label can also change the applicable requirement. Configure a mail gateway to enforce delivery rules across clients.
 
 ## What isn't possible
 

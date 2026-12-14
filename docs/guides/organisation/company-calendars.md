@@ -7,11 +7,35 @@ edition: both
 
 # Company calendars
 
-A company calendar is an ICS feed you list once. Every user it applies to sees it in Calendar under **Organisation**, read-only. Users can hide it by clicking its name in the sidebar (on phones, in the calendar list of the toolbar). With settings sync on, the choice follows them to other devices; in Lite or with sync off it stays in that browser. They can't remove it, edit it or add events to it.
+A company calendar is an ICS feed you list once. Every user it applies to sees it in Calendar under **Organisation**, read-only. Users can hide it by clicking its name in the sidebar (on phones, in the drawer behind the menu). With settings sync on, the choice follows them to other devices; in Lite or with sync off it stays in that browser. They can't remove it, edit it or add events to it.
+
+## Rooms and resources
+
+In **Admin > Users > Calendars**, select the intended policy scope and open **Rooms and resources**. Use an existing calendar invitation address. Choose **Room or location** for a meeting space or **Equipment or other resource** for a desk, vehicle or device. Add a category, building and floor, capacity, equipment and accessibility information. Save the policy after editing the directory.
+
+Each scope can replace the inherited list with up to 500 entries. A blank list hides the finder. Policy recipients can read configuration data, so keep private details out of this directory. File-based installations can set `organisation.resources.list` to an array of entries like this one.
+
+```json
+{
+  "id": "north",
+  "name": "North",
+  "email": "north@example.org",
+  "kind": "location",
+  "category": "Conference room",
+  "location": "Building 2, floor 1",
+  "capacity": 12,
+  "equipment": "Projector, whiteboard",
+  "accessibility": "Step-free access"
+}
+```
+
+As the organizer, expand **Rooms and resources** below the attendees. Search by name, address, equipment or location and enter the minimum capacity. Bulwark checks the displayed page against the selected time through JMAP free/busy where available. Select **Available** to check the first 32 matching resources across pages and show only free results. Choose **Show more** to check another 32. Narrow your search to avoid server lookup limits. A known busy resource cannot be added from that result. Missing busy information leaves availability unknown. For a recurring event, this check covers only the displayed time.
+
+Choose the resource and send invitations. Wait for the resource to accept. Visibility in the directory and a free time slot do not reserve it. The calendar server or resource manager must handle conflicting requests, recurrence and cancellations. Bulwark does not create resource accounts or guarantee exclusive bookings. The Stalwart 1.0 principal interface returns people and groups, so this directory supplies the resource type for the invitation.
 
 ## Set it up
 
-1. Open **Admin > Organisation > Calendars**.
+1. Open **Admin > Users > Calendars**.
 2. In the **Applies to** bar, pick **Everyone**, or a domain or group to give only those users the calendar.
 3. Under **Company calendars**, click **Add calendar** and enter a name, the ICS address and a colour. `webcal://` addresses are saved as `https://`.
 4. Set **Refresh every** if the feed changes rarely. The shortest interval is 60 minutes.
@@ -91,7 +115,7 @@ Lite has no server, so the browser fetches the feed address itself:
 ## What isn't possible
 
 - **Other colours per user:** every user sees the admin's colour.
-- **Free/busy:** the events live only in the browser, so they don't make anyone busy for Suggest times or other people's free/busy. That is on purpose: a holiday calendar shouldn't block everyone.
+- **Free/busy:** the events live only in the browser, so they don't make anyone busy in the event editor's free time or other people's free/busy. That is on purpose: a holiday calendar shouldn't block everyone.
 - **Answering:** attendees in a feed are dropped. A company calendar shows events, never invitations to answer.
 - **Other apps:** the calendars exist only in Bulwark. Phone and desktop calendar apps that use CalDAV don't see them; subscribe to the feed there instead.
 

@@ -20,7 +20,7 @@ Related pages: [Email](/docs/features/email), [Composing](/docs/features/email/c
 
 - **Composer**: rich text (Tiptap) with inline images, drag-and-drop embedding and tables, or plain text; reply, reply-all, forward and Reply-To
 - **Conversations**: Gmail-style threads, expanded inline; the conversation view can be switched off
-- **Unified mailbox**: one Inbox, Sent, Drafts, Junk, Archive and Trash for the active account, its shared mailboxes and the folders shared with it, off until you turn it on; across all your accounts only if the admin allows it ([how it works](/docs/guides/multi-account#unified-inbox))
+- **Unified mailbox**: one Inbox, Sent, Drafts, Junk, Archive and Trash for the active account, its shared mailboxes and the folders shared with it, off until you turn it on; across all your accounts, as **All accounts** in the account menu, only if the admin allows it ([how it works](/docs/guides/multi-account#unified-inbox))
 - **All mail, Unread and Starred**: views across your folders, narrowed to the folders you pick, each row naming its folder (each one only if the admin allows it)
 - **Search**: full-text search with a filter panel, search chips and searches across folders and the unified views; `word*` prefix search (Stalwart 1.0)
 - **Drafts**: saved as you type, keeping the identity, the HTML body and the reply headers
@@ -85,10 +85,10 @@ Related pages: [Contacts](/docs/features/contacts).
 Related pages: [Email](/docs/features/email), [Composing](/docs/features/email/composing).
 
 - **Filters**: server-side Sieve scripts over JMAP (RFC 9661)
-- **Rule builder**: conditions on From, To, Cc, Delivered to, Subject, headers, size, body and attachments, and actions such as move, copy, forward, star, tag, mark read, reject or discard, with an optional date range per rule
+- **Rule builder**: a new rule starts from what should happen, and the list shows each rule as a sentence; conditions on From, To, Cc, Delivered to, Subject, headers, size, body and attachments, and actions such as move, copy, forward, star, tag, mark read, reject or discard, with an optional date range per rule
 - **Rules on existing mail**: the rule dialog counts and lists the mail a rule already matches and can apply it to the Inbox or all mail; a folder's **Rules** menu runs a saved rule on that folder
 - **Other clients' rules**: survive the round trip
-- **Raw Sieve editor**: with syntax checks
+- **Raw Sieve editor**: with syntax checks, shown with advanced settings on
 - **Vacation responder**: can be scheduled to a date range
 - **Templates**: with placeholders; `{{date}}`, `{{day_of_week}}` and `{{sender_name}}` fill in by themselves, `{{recipient_name}}` and `{{company}}` are asked for on insert
 - **Save as template**: any message becomes a template from its menu, without the Re:/Fwd: prefix or the quoted original, its inline images kept ([composing](/docs/features/email/composing#save-a-message-as-a-template))
@@ -126,7 +126,7 @@ Related pages: [Customization](/docs/guides/customization), [Keyboard shortcuts]
 
 - **Layouts**: split three-pane, focused list, or reading pane at the bottom, with resizable columns; for desktop, tablet and phone
 - **Dark mode**: email colours are remapped by luminance, so dark-on-white mail stays readable
-- **Themes**: Flat fields, Qui, Nord, Catppuccin, Solarized, Roundcube Elastic and Aurora Glass, each previewed as a small mailbox in its own colours
+- **Themes**: Flat fields, Qui, Nord, Catppuccin, Solarized, Roundcube Elastic, Aurora Glass and Onyx, each previewed as a small mailbox in its own colours
 - **Keyboard**: full keyboard navigation
 - **Drag and drop**: to file mail and assign tags
 - **Guided tour**: for first-time users
@@ -179,7 +179,7 @@ Related pages: [Multiple accounts](/docs/guides/multi-account), [Stalwart setup]
 
 Related pages: [Organisation settings](/docs/guides/organisation), [Roll Bulwark out to an organisation](/docs/guides/organisation/rollout). Admins set or limit these in the admin console; Bulwark Lite reads the same settings from a `policy.json` written by hand.
 
-- **Locks and defaults**: switch features off, lock settings at a value or preset them; users see "Set by your organisation" next to a locked setting ([user policy](/docs/guides/admin#user-policy))
+- **Locks and defaults**: switch features off, lock settings at a value or preset them; users see "Set by your organisation" next to a locked setting ([features and settings](/docs/guides/admin#features-and-settings))
 - **Per domain or group**: different settings for some mail domains or Stalwart groups, with a view of the policy one address gets ([domains and groups](/docs/guides/organisation/domains-and-groups))
 - **Organisation signature**: filled in with each user's details, per domain or group, optionally locked ([signatures](/docs/guides/organisation/signatures))
 - **Disclaimer**: a legal footer added to every message when it is sent ([signatures](/docs/guides/organisation/signatures))
@@ -202,8 +202,8 @@ Related pages: [Organisation settings](/docs/guides/organisation), [Roll Bulwark
 
 Related pages: [Admin console](/docs/guides/admin), [Configuration](/docs/getting-started/configuration). None of this is in Lite.
 
-- **Setup wizard**: on a fresh install without `JMAP_SERVER_URL`, asks for the setup token from the server log, then walks through JMAP servers, OAuth/OIDC, the session secret, settings sync and telemetry, logging, branding and the admin password; it writes to the admin config directory, not `.env.local`
-- **Admin console**: at `/admin`, one page per area: server, authentication, branding, user policy, organisation, plugins, themes, marketplace, updates, usage stats and the audit log
+- **Setup wizard**: on a fresh install without `JMAP_SERVER_URL`, asks for the setup token from the server log, then for the mail server, the sign-in method and the admin password; the session secret, settings sync, usage stats, logging and branding wait under More settings on the last step. It writes to the admin config directory, not `.env.local`
+- **Admin console**: at `/admin`, one page per area: server, authentication, branding, features and settings, organisation, plugins, themes, marketplace, updates, usage stats and the audit log. Each entry in the sidebar shows its state, and `/admin` opens the page that needs attention
 - **Admin sign-in**: Stalwart administrators sign in without a separate admin password
 - **Unified mailbox switches**: All mail, Unread and Starred each on or off for everyone, and the cross-account mode on its own switch (off by default, turned on at upgrade for installs that already used it); a view that is allowed still follows the user's own toggle
 - **Config and state apart**: `ADMIN_CONFIG_DIR` holds what the operator writes and can be mounted read-only after setup; `ADMIN_STATE_DIR` holds the audit log and login times

@@ -31,7 +31,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     // One page per kind of reader.
-    ...["organisations", "small-business", "homelab"].map((page) => ({
+    ...["hosting-providers", "organisations", "small-business", "homelab"].map((page) => ({
       url: `${SITE_URL}/${page}`,
       changeFrequency: "monthly" as const,
       priority: 0.9,
@@ -50,6 +50,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${SITE_URL}/brand`,
       changeFrequency: "monthly",
       priority: 0.5,
+    },
+    {
+      url: `${SITE_URL}/support`,
+      changeFrequency: "monthly",
+      priority: 0.8,
     },
     {
       url: `${SITE_URL}/changelog`,

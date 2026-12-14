@@ -34,7 +34,7 @@ It works without any configuration. You only need to act if you want to hide it 
 
 ## Hide it or limit the rights
 
-On **Admin > Organisation > Sharing**, the **Delegates** section has two settings. Pick **Everyone** or a domain or group in the **Applies to** bar first.
+On **Admin > Users > Sharing**, the **Delegates** section has two settings. Pick **Everyone** or a domain or group in the **Applies to** bar first.
 
 - **Delegates: Hide** removes Settings > Sharing for those users.
 - **Rights users can give**: untick **write** and every share dialog in Bulwark offers read access only: Delegates, and sharing a single folder, calendar, address book or file. A grant that already gives more stays as it is and is shown, but users can't choose it again. "Set by your organisation" says why.

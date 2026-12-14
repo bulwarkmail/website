@@ -6,6 +6,7 @@ const COLUMNS: { h: string; links: { label: string; href: string }[] }[] = [
   {
     h: "Bulwark for",
     links: [
+      { label: "Hosters and email providers", href: "/hosting-providers" },
       { label: "Organisations", href: "/organisations" },
       { label: "Small businesses", href: "/small-business" },
       { label: "Homelab", href: "/homelab" },
@@ -19,6 +20,7 @@ const COLUMNS: { h: string; links: { label: string; href: string }[] }[] = [
       { label: "All features", href: "/docs/features/overview" },
       { label: "Bulwark Lite", href: "/docs/getting-started/lite" },
       { label: "Security and updates", href: "/docs/deployment/security-updates" },
+      { label: "Support plans", href: "/support" },
       { label: "Extensions", href: "https://extensions.bulwarkmail.org/" },
       { label: "Changelog", href: "/changelog" },
     ],

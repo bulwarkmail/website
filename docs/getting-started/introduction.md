@@ -17,7 +17,8 @@ Bulwark talks to Stalwart over [JMAP](https://jmap.io). With JMAP the server doe
 
 ## Who it is for
 
-- [Organisations](/organisations): IT departments, schools and hosters who give Bulwark to many users and decide settings for them
+- [Hosters and email providers](/hosting-providers): one Bulwark for many customers, under your brand or theirs
+- [Organisations](/organisations): IT departments, schools and public bodies who give Bulwark to many users and decide settings for them
 - [Small businesses](/small-business): a team that shares a support address, calendars and files
 - [Home servers](/homelab): you, your family or a club on your own Stalwart
 

@@ -14,7 +14,7 @@ export {
   IconChevronDown as ChevronDown,
   IconChevronRight as ChevronRight,
   IconCode as Code2,
-  IconAddressBook as Contact,
+  IconUsers as Contact,
   IconCopy as Copy,
   IconFolder as Folder,
   IconWorld as Globe,

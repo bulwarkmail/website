@@ -43,7 +43,7 @@ Set the same `LOGIN_GRANT_SECRET` (at least 32 characters, `openssl rand -base64
 <img class="theme-light-only" src="/screenshots/light-account-switcher.webp" alt="The account switcher with two signed-in accounts" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-account-switcher.webp" alt="The account switcher with two signed-in accounts" width="5120" height="2880" />
 
-Click any account in the account switcher to switch to it. Per-account state (mailboxes, contacts, calendar, filters, identities) is cached in memory, so the switch is immediate. If a per-account store is empty (first switch in a session), it's lazy-loaded on demand.
+Click any account in the account switcher to switch to it, or press `Alt+1` to `Alt+9` (`Option` on a Mac) for the account in that place of the menu, the default first. The shortcut does nothing in a text field, while a message is being written, or in a pop-out window. In the Mountain View layout, the top bar shows the active account's address in place of the app name while more than one account is signed in. Per-account state (mailboxes, contacts, calendar, filters, identities) is cached in memory, so the switch is immediate. If a per-account store is empty (first switch in a session), it's lazy-loaded on demand.
 
 ## Per-account state
 
@@ -68,7 +68,7 @@ You can mark one account as the default. The default account loads on initial si
 <img class="theme-light-only" src="/screenshots/light-unified-inbox.webp" alt="The unified inbox: mail from both accounts and the shared mailbox in one list" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-unified-inbox.webp" alt="The unified inbox: mail from both accounts and the shared mailbox in one list" width="5120" height="2880" />
 
-Turn on **Unified mailbox** in Settings > Account > Multiple accounts to get one Inbox, Sent, Drafts and so on for the active account, its shared mailboxes and the folders shared with it. It is off by default. If your admin allows it (**Unified Mailbox: Cross-account** in the admin console, off on new installs), **Across all accounts** adds every signed-in account. Rows show the folder they come from, and **Tell accounts apart** marks each with its account's color. From the release after 1.22.1, each account gets a color none of your other accounts has, and red isn't used. Accounts added earlier whose colors were too close get a new one once. There's no color picker.
+Turn on **Unified mailbox** in Settings > Account > Multiple accounts to get one Inbox, Sent, Drafts and so on for the active account, its shared mailboxes and the folders shared with it. It is off by default. If your admin allows it (**Unified Mailbox: Cross-account** in the admin console, off on new installs), **Across all accounts** adds every signed-in account, and **All accounts** becomes the first choice in the account menu. Pick it to see the merged folders in place of the account's own folders, favourites, shared mailboxes and tags; pick an account, the open one included, to go back to its folders. Rows show the folder they come from, and **Tell accounts apart** marks each with its account's color. From the release after 1.22.1, each account gets a color none of your other accounts has, and red isn't used. Accounts added earlier whose colors were too close get a new one once. There's no color picker.
 
 To empty the Trash of every account the unified Trash shows, right-click it and choose **Empty trash (all accounts)**. That includes the shared and group accounts whose Trash you may delete from. The confirmation names those accounts, and the ones whose Trash stays as it is because you can't delete there.
 
@@ -97,7 +97,7 @@ In the account switcher choose **Sign out of** the account, or **Remove account*
 
 ## Account list backup
 
-When the administrator turns on **Account List Backup** under **User policy** in the admin console, users can keep the list of accounts in their browser on the Bulwark server and bring it back on another device. The list is encrypted in the browser with a backup password the user picks, at least 10 characters long, which can't be recovered. Save, restore and delete it under **Settings → Account → Account list backup**.
+When the administrator turns on **Account List Backup** under **Features and settings** in the admin console, users can keep the list of accounts in their browser on the Bulwark server and bring it back on another device. The list is encrypted in the browser with a backup password the user picks, at least 10 characters long, which can't be recovered. Save, restore and delete it under **Settings → Account → Account list backup**.
 
 Mailbox passwords aren't saved, so after a restore you sign in to each new account from the account list. With **Account List Backup: Passwords** also on, users can include the passwords of accounts that signed in with one, and those accounts then sign in by themselves after a restore. Anyone who learns the backup password gets into every mailbox in that list.
 

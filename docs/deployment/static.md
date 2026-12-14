@@ -47,7 +47,7 @@ The file is read by the browser at runtime, so edits take effect on the next pag
 | `loginUsernamePlaceholder` | translated example | Placeholder of the login email field, in every language |
 | `loginForgotPasswordUrl` | empty | "Forgot your password?" link under the password field, to where users reset it. An http(s) URL |
 | `loginLogoMaxHeight`, `loginLogoMaxWidth` | natural size | Any CSS length |
-| `loginShowHeading`, `loginShowSubtitle`, `loginShowTotp`, `loginShowVersion` | `true` | Hide parts of the login page |
+| `loginShowHeading`, `loginShowSubtitle`, `loginShowTotp` | `true` | Hide parts of the login page |
 | `loginShowTokenLogin` | `false` | Show the access token sign-in |
 | `embeddedMode`, `parentOrigin` | `false`, empty | Framing a password login inside another page |
 | `noThirdPartyTraffic` | `false` | `true` keeps the browser off every built-in outside host |

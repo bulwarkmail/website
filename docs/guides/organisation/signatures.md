@@ -7,7 +7,7 @@ edition: both
 
 # Signatures and disclaimers
 
-On **Admin > Organisation > Signatures** you write one signature for the organisation, or one per domain or group, and a disclaimer that goes below every message. Bulwark fills the signature in for the address each message is sent from.
+On **Admin > Users > Signatures** you write one signature for the organisation, or one per domain or group, and a disclaimer that goes below every message. Bulwark fills the signature in for the address each message is sent from.
 
 ## Set up a signature
 

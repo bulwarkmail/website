@@ -42,7 +42,7 @@ docker run -d --name bulwark \
 docker logs bulwark   # the SETUP REQUIRED block has the setup token
 ```
 
-Open http://localhost:3000. The wizard asks for a setup token first: copy it, or the full `/setup#token=…` link, from the SETUP REQUIRED block in `docker logs bulwark`. It expires after an hour; restart the container for a new one. The wizard then walks through the server, sign-in, security, logging and branding, and ends with the admin password. It writes the config to `ADMIN_CONFIG_DIR` (`config.json`, and the admin password hash in `admin.json`) and keeps the generated session secret in `ADMIN_STATE_DIR`.
+Open http://localhost:3000. The wizard asks for a setup token first: copy it, or the full `/setup#token=…` link, from the SETUP REQUIRED block in `docker logs bulwark`. It expires after an hour; restart the container for a new one. The wizard then asks for the mail server, the sign-in method and the admin password; the session secret, settings sync, usage stats, logging and branding wait under **More settings** on the last step. It writes the config to `ADMIN_CONFIG_DIR` (`config.json`, and the admin password hash in `admin.json`) and keeps the generated session secret in `ADMIN_STATE_DIR`.
 
 Afterwards you can remount the config volume read-only; give `/app/data/admin` a volume of its own for that (see [Persistent volumes](#persistent-volumes)). Set `ADMIN_CONFIG_READONLY=true` as well, so the app refuses config writes with a clear message. The wizard's "Lock the configuration after setup" box only leaves a `.config-locked` reminder file; it doesn't lock anything by itself.
 
@@ -121,6 +121,10 @@ The encrypted credentials users save when they connect a plugin to an outside ac
 ### Update check (`VERSION_CHECK_DATA_DIR`)
 
 The result of the last [update check](/docs/deployment/updating#the-in-app-update-notice). Default: `/app/data/version-check`. Safe to lose.
+
+### Licence (`LICENSE_DATA_DIR`)
+
+An installed [licence](/docs/guides/licensing) and its sync state. Default: `/app/data/license`. Empty without a licence. Lose it and the licence has to be installed again.
 
 ### Telemetry state (`TELEMETRY_DATA_DIR`)
 

@@ -14,11 +14,17 @@ export const ANDROID_RELEASES = "https://github.com/bulwarkmail/native/releases"
 
 /** The pages written for one kind of reader. Their metadata and llms.txt both read this. */
 export const AUDIENCE_PAGES = {
+  hostingProviders: {
+    path: "/hosting-providers",
+    title: "Bulwark for hosters and email providers",
+    description:
+      "One Bulwark webmail for every customer of a hoster or email provider that runs Stalwart: your branding or the customer's per web address, the server picked by mail domain, a way into a mailbox from your panel, a policy per domain or plan, and several replicas. Free under AGPL-3.0, with no fee per mailbox.",
+  },
   organisations: {
     path: "/organisations",
     title: "Bulwark for organisations",
     description:
-      "Webmail for IT departments, schools, the public sector and hosters that run Stalwart: single sign-on, policies per domain and group, organisation signatures, and a switch that stops third-party traffic.",
+      "Webmail for IT departments, schools and the public sector that run Stalwart: single sign-on, policies per domain and group, organisation signatures, and a switch that stops third-party traffic.",
   },
   smallBusiness: {
     path: "/small-business",

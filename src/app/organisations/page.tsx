@@ -6,10 +6,13 @@ import { BULWARK_VERSION } from "@/lib/version";
 import { pageMetadata } from "@/lib/og";
 import { EDITIONS_NOTE, FullEdition } from "@/components/edition-link";
 import { FeatureRow, PageHero, TableSection, TextSection, TileSection } from "@/components/sections";
-import { SupportForm } from "@/components/support-form";
+import Link from "next/link";
+import { ArrowRight } from "@/components/icons";
+import { ICON } from "@/lib/icon";
+import { PLANS_PAGE, SIGNUP_PATH } from "@/lib/licensing-plans";
 
 // =============================================================================
-// For IT departments, schools, the public sector and hosters. Every row is
+// For IT departments, schools and the public sector. Every row is
 // one thing they evaluate, shown in a real screenshot; requirements such as
 // Stalwart 1.0, an Enterprise licence or Bulwark (full) are stated where
 // they apply and again in the table at the end.
@@ -31,10 +34,10 @@ export default function OrganisationsPage() {
       <main>
         <PageHero
           title="Webmail for an organisation that runs its own Stalwart."
-          lead="Bulwark gives an IT department, a school, a public body or a hoster one browser client for everyone, signed in through their identity provider and set up the way the organisation decides."
+          lead="Bulwark gives an IT department, a school or a public body one browser client for everyone, signed in through their identity provider and set up the way the organisation decides."
           primary={{ label: "Plan a rollout", href: "/docs/guides/organisation/rollout" }}
           secondary={{ label: "Try the demo", href: "https://demo.bulwarkmail.org" }}
-          shot={{ name: "admin-policy", alt: "The User policy page of the admin console with several settings locked" }}
+          shot={{ name: "admin-policy", alt: "The Features and settings page of the admin console with several settings locked" }}
         />
 
         <TextSection
@@ -95,8 +98,8 @@ export default function OrganisationsPage() {
         />
         <FeatureRow
           heading="One Bulwark for many customers."
-          text="For hosters and service providers: branding follows the web address Bulwark is opened on, the login page picks the customer's Stalwart server from the address people type, and your panel can open a mailbox for support through a signed link."
-          link={{ label: "Running Bulwark for customers", href: "/docs/deployment/hosting-providers" }}
+          text="For hosters and email providers: branding follows the web address Bulwark is opened on, the login page picks the customer's Stalwart server from the address people type, and your panel can open a mailbox for support through a signed link."
+          link={{ label: "Bulwark for hosters and email providers", href: "/hosting-providers" }}
           shot={{ name: "login-branded", alt: "The login page with a customer's own name, logo and colours", url: "mail.meridianlabs.example" }}
         />
 
@@ -146,17 +149,20 @@ export default function OrganisationsPage() {
           ]}
         />
 
-        <section id="support" className="bw-sec">
+        <section id="support" className="bw-sec bw-field">
           <div className="bw-w">
-            <div className="bw-split bw-split-4-8">
-              <div className="bw-head">
-                <h2 className="bw-h2">Talk to us about support.</h2>
-                <p>
-                  We are planning to offer support contracts and enterprise support contracts for Bulwark. Tell us
-                  what your organisation needs and we will get back to you.
-                </p>
+            <div className="bw-stack" style={{ maxWidth: 720 }}>
+              <h2 className="bw-h2">Support plans are on the way.</h2>
+              <p>
+                We are planning support subscriptions with early security notices, an LTS release line and answers to
+                support requests. The <Link href={PLANS_PAGE.path}>support plans</Link> page has the planned prices.
+                Sign up and tell us how many users you have and what your organisation needs.
+              </p>
+              <div className="bw-btns" style={{ marginTop: 8 }}>
+                <Link href={SIGNUP_PATH} className="bw-btn">
+                  Sign up <ArrowRight size={16} {...ICON} />
+                </Link>
               </div>
-              <SupportForm />
             </div>
           </div>
         </section>
