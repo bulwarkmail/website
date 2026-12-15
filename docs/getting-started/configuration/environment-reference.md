@@ -574,13 +574,13 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 ### `PLUGIN_SIGNING_KEY_FILE`
 
 - **Purpose:** path to an existing PEM PKCS#8 Ed25519 private key that signs managed plugin bundles. Bulwark reads the file and never changes it.
-- **Default:** unset (Bulwark loads `ADMIN_CONFIG_DIR/plugin-signing.key`, or creates it on first start; with `REDIS_URL` the key lives in the shared store and every replica signs with it).
+- **Default:** unset (Bulwark loads `ADMIN_CONFIG_DIR/plugin-signing.key`, or creates it when it is first needed: at the first plugin install, or at the first start with plugins installed; with `REDIS_URL` the key lives in the shared store and every replica signs with it).
 - **When to set it:** when the key should come from a secret mount (systemd credential, Docker secret, Kubernetes Secret), for example with a read-only config volume. With several replicas, set it on every replica or on none: a replica whose key differs from the others refuses to sign plugins and logs why.
 
 ### `PLUGIN_SIGNING_PQ_KEY_FILE` _(next release)_
 
 - **Purpose:** path to the hybrid (ML-DSA-65 + Ed25519) plugin signing key, a JSON file `{"alg":"mldsa65-ed25519","secretKey":"<base64 of 64 random bytes>"}`. `node scripts/plugin-signing-pq-key.mjs <file>` makes one. See [Plugin signing](/docs/guides/plugin-signing).
-- **Default:** unset. Bulwark makes the key in the admin config dir (or the shared store) when the first plugin is installed.
+- **Default:** unset. Bulwark makes the key in the admin config dir (or the shared store) when it is first needed: at the first plugin install, or at the first start with plugins installed.
 - **When to set it:** with `ADMIN_CONFIG_READONLY`, or plugins are signed with Ed25519 alone. With this or `PLUGIN_SIGNING_KEY_FILE` set, Bulwark signs no installed plugin on its own; use **Sign as installed** on the Plugins page. Give every instance the same file and keep a backup.
 
 ### `PLUGIN_SECRETS_DIR`
