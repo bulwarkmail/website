@@ -26,10 +26,10 @@ A licence is signed, and Bulwark checks the signature against the keys it ships 
 
 ## Post-quantum licences
 
-From the release that ships the post-quantum licence key, a licence comes in one of two formats:
+A coming release ships a post-quantum licence key. From then on, a licence comes in one of two formats:
 
 - **BWL1** is signed with Ed25519. Every release with the Licence page reads it.
-- **BWL2** is signed with ML-DSA-65 and Ed25519 together, and both signatures must check out. Only releases from the one that ships the post-quantum licence key read it.
+- **BWL2** is signed with ML-DSA-65 and Ed25519 together, and both signatures must check out. Releases from then on read it.
 
 Both carry the same licence. A BWL1 licence stays valid until its end date. A later release may stop taking BWL1 licences that run past a set date; its release notes will say so.
 
@@ -37,14 +37,15 @@ Both carry the same licence. A BWL1 licence stays valid until its end date. A la
 
 With the daily sync on, there is nothing to do. After the update, the next sync fetches the BWL2 licence and installs it.
 
-Without the sync, download the licence file in your account at the licence portal. The main file is the BWL2 one, and the portal names the first version that reads it. **File for older versions** is the BWL1 file. If you are not sure which version your server runs, take the file for older versions.
+Without the sync, download the licence file in your account at the licence portal. The main file is the BWL2 one: it is for the release the portal names next to it and every later one. **File for older versions** is the BWL1 file, for earlier releases. If a newer Bulwark refuses the file for older versions, download the main file.
 
 ### What the Licence page may say
 
 - **This licence needs a newer version of Bulwark**: the file is a BWL2 licence and this release can't read it yet. Update Bulwark, or upload the file for older versions.
 - **The licence server can't sign licences in the current format right now**: the installed licence stays and nothing is switched off. It renews once the licence server is fixed. To renew sooner, upload the file for older versions.
 - **The licence server no longer signs licences with a key this version of Bulwark knows**: update Bulwark.
-- **This licence file is in a format this version of Bulwark no longer accepts**: run **Sync now**, or download the current licence file from the portal and upload it. If the portal offers only the file for older versions, update Bulwark first.
+- **The licence server can't issue this licence in the format this version of Bulwark needs right now**: nothing is switched off and nothing is lost. Wait: the next sync after the licence server is fixed brings the licence.
+- **...in a format this version of Bulwark no longer accepts**: the page says this about an uploaded file, the stored licence or the last sync. With the daily sync on, run **Sync now**. With the sync off, download the current licence file from the portal and upload it. If the portal offers only the file for older versions, update Bulwark first.
 
 ## What the page shows
 
