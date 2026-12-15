@@ -46,9 +46,9 @@ export const STANDARD = {
    * falls in. The last tier has no upper end (`upTo: null`).
    */
   tiers: [
-    { upTo: 100, perUser: 3.0 },
-    { upTo: 500, perUser: 1.5 },
-    { upTo: null, perUser: 0.8 },
+    { upTo: 100, perUser: 1.8 },
+    { upTo: 500, perUser: 0.9 },
+    { upTo: null, perUser: 0.48 },
   ] as { upTo: number | null; perUser: number }[],
   /** Above this number special conditions are available on request. */
   specialTermsAbove: 2500,
@@ -69,9 +69,9 @@ export const SUPPORT_ADDON = {
    * means no fixed number. The last size has no upper end (`upTo: null`).
    */
   tiers: [
-    { upTo: 100, price: 600, requests: 4 },
-    { upTo: 500, price: 1500, requests: 12 },
-    { upTo: null, price: 3500, requests: null },
+    { upTo: 100, price: 360, requests: 4 },
+    { upTo: 500, price: 900, requests: 12 },
+    { upTo: null, price: 2100, requests: null },
   ] as { upTo: number | null; price: number; requests: number | null }[],
   firstAnswer: "on the next working day (Monday to Friday)",
   summary: "Added to Standard: support requests sent from the admin console.",
@@ -131,7 +131,7 @@ export function standardPrice(users: number): { users: number; lines: StandardLi
     if (tier.upTo === null) break;
     from = tier.upTo + 1;
   }
-  // Whole cents, so sums of 0.80 don't show floating-point dust.
+  // Whole cents, so sums of 0.48 don't show floating-point dust.
   const total = Math.round(lines.reduce((sum, l) => sum + l.amount, 0) * 100) / 100;
   return { users: billed, lines, total };
 }

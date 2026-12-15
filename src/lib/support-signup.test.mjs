@@ -319,12 +319,12 @@ test("a mail the server refuses is an error, not a silent success", async () => 
 // ---------------------------------------------------------------------------
 
 test("the Standard price is graduated and never below the minimum size", () => {
-  assert.equal(standardPrice(300).total, 100 * 3 + 200 * 1.5);
-  assert.equal(standardPrice(1000).total, 100 * 3 + 400 * 1.5 + 500 * 0.8);
+  assert.equal(standardPrice(300).total, 360);
+  assert.equal(standardPrice(1000).total, 780);
   // Twelve users are priced as the smallest licence.
-  assert.deepEqual({ users: standardPrice(12).users, total: standardPrice(12).total }, { users: 100, total: 300 });
+  assert.deepEqual({ users: standardPrice(12).users, total: standardPrice(12).total }, { users: 100, total: 180 });
   assert.equal(standardPrice(100_001), null);
-  assert.equal(addonTier(100).price, 600);
-  assert.equal(addonTier(101).price, 1500);
+  assert.equal(addonTier(100).price, 360);
+  assert.equal(addonTier(101).price, 900);
   assert.equal(addonTier(5000).requests, null);
 });
