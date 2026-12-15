@@ -226,6 +226,7 @@ Settings has its pages in three groups: Account, Security, Sharing, Notification
 - **Double-click a message** (Reading) - open the message in the reading pane or in a new window. Only shown in the installed app; the desktop app has its own switch in its window settings. Admins can set a default or lock it
 - **Composer mode:** rich text or plain text only
 - **Auto-select reply identity:** match reply identity to original recipient, by exact address or by domain
+- **Collect addresses you write to** (Composing) - keeps recipients who are in none of your address books in a Collected Addresses book on the server and suggests them when you compose ([details](/docs/features/contacts#autocomplete)). Off by default. Admins can set a default or lock it (from the release after 1.22.2)
 - **Message list order:** unread, starred or tagged first, or custom sort levels, for the Inbox or every folder
 - **Reply-to addresses** (Account) - set for each address under Addresses and signatures, next to its name and signature
 - **Signature position:** above or below quoted text, one setting for all addresses
