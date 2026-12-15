@@ -19,7 +19,7 @@ Bulwark needs **Stalwart 1.0.3 or newer**. Bulwark Lite has the same version num
 | 1.0.0 to 1.0.2 | Not supported by releases after 1.22. Bulwark {{BULWARK_VERSION}} to 1.22 work with them |
 | 1.0.3 and newer | Supported |
 
-On an older server, Bulwark says so at sign-in: "This server runs a Stalwart older than 1.0.3. Bulwark needs Stalwart 1.0.3 or later. Update Stalwart, or use Bulwark 1.22 until then." [Upgrading to Stalwart 1.0](/docs/deployment/updating/stalwart-1-0) covers the move.
+On an older server, Bulwark says so at sign-in: "Bulwark needs Stalwart 1.0.3 or later. Update Stalwart, or use Bulwark 1.22 until then." [Upgrading to Stalwart 1.0](/docs/deployment/updating/stalwart-1-0) covers the move.
 
 The self-service portal (account settings, app passwords, API keys, password change) and the admin features use Stalwart's JMAP `x:` methods. Bulwark only talks to the JMAP endpoint, and the deprecated `STALWART_API_URL` environment variable has no effect from Bulwark 1.5.0 onward.
 
