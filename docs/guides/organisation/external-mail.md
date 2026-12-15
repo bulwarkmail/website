@@ -35,7 +35,7 @@ A domain covers its subdomains: `example.com` also covers `eu.example.com`. Ever
 
 International domain names work in either form: `bücher.de` in the list matches mail from `xn--bcher-kva.de` and the other way round. Entries that aren't domains are named under the field when you leave it, and aren't saved.
 
-**Trust contacts** (on by default) leaves recipients out of the confirm when they are in the user's contacts, shared address books included. Addresses that are only in the **Trusted Senders** book (the senders whose images always load) don't count as contacts. Trust contacts doesn't change the label: a contact's mail from outside is still marked External.
+**Trust contacts** (on by default) leaves recipients out of the confirm when they are in the user's contacts, shared address books included. Addresses that are only in the **Trusted Senders** book (the senders whose images always load) or only in the **Collected Addresses** book (people you wrote to, see [Autocomplete](/docs/features/contacts#autocomplete)) don't count as contacts. Trust contacts doesn't change the label: a contact's mail from outside is still marked External.
 
 With several accounts signed in, each message is judged by its own account: its domain or group settings and its addresses. A message sent from another account's address is checked with that account's settings.
 
