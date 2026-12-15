@@ -24,6 +24,28 @@ A licence is signed, and Bulwark checks the signature against the keys it ships 
 
 **Replace licence file** installs another licence over the current one. **Remove licence** takes the licence off this server and stops the daily sync; it does not cancel the subscription. Do that under **Manage subscription**, which opens your account at the shop.
 
+## Post-quantum licences
+
+From the release that ships the post-quantum licence key, a licence comes in one of two formats:
+
+- **BWL1** is signed with Ed25519. Every release with the Licence page reads it.
+- **BWL2** is signed with ML-DSA-65 and Ed25519 together, and both signatures must check out. Only releases from the one that ships the post-quantum licence key read it.
+
+Both carry the same licence. A BWL1 licence stays valid until its end date. A later release may stop taking BWL1 licences that run past a set date; its release notes will say so.
+
+### Get the BWL2 licence
+
+With the daily sync on, there is nothing to do. After the update, the next sync fetches the BWL2 licence and installs it.
+
+Without the sync, download the licence file in your account at the licence portal. The main file is the BWL2 one, and the portal names the first version that reads it. **File for older versions** is the BWL1 file. If you are not sure which version your server runs, take the file for older versions.
+
+### What the Licence page may say
+
+- **This licence needs a newer version of Bulwark**: the file is a BWL2 licence and this release can't read it yet. Update Bulwark, or upload the file for older versions.
+- **The licence server can't sign licences in the current format right now**: the installed licence stays and nothing is switched off. It renews once the licence server is fixed. To renew sooner, upload the file for older versions.
+- **The licence server no longer signs licences with a key this version of Bulwark knows**: update Bulwark.
+- **This licence file is in a format this version of Bulwark no longer accepts**: run **Sync now**, or download the current licence file from the portal and upload it. If the portal offers only the file for older versions, update Bulwark first.
+
 ## What the page shows
 
 - **Customer**, **Plan** and **Licence ID** as they were issued.
@@ -86,3 +108,4 @@ With [several instances](/docs/deployment/multi-instance) the licence is in the 
 | --- | --- | --- |
 | `BULWARK_LICENSE_SYNC` | on | `off` stops the daily sync and locks the switch on the Licence page |
 | `LICENSE_DATA_DIR` | `./data/license` | Where the licence and its sync state are stored |
+| `BULWARK_LICENSE_PUBLIC_KEYS` | unset | Extra keys to check licences with, for testing against a licence server of your own _(next release)_ |
