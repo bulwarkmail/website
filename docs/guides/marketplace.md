@@ -81,7 +81,7 @@ Your directory signs with an online key, which the directory's worker holds, and
 4. Sign the versions published before with `resign-hybrid.cjs --write`. The worker also signs every served version that lacks the current key's signature at start and every minute, for example after an extension is unsuspended.
 5. Give Bulwark the root key: `EXTENSION_DIRECTORY_ROOT_KEYS=mldsa65-ed25519:<root public key>`. From then on Bulwark installs only post-quantum signed versions from your directory.
 
-To rotate the online key, sign and import a keyring that lists the old and the new key as active, and wait at least 10 minutes: Bulwark keeps a directory's keyring for 10 minutes. From {{BULWARK_VERSION}} it fetches the keyring once more when a version is signed by a key it doesn't know yet, at most once a minute; earlier releases wait for the 10 minutes to pass. Then switch the worker to the new key, re-sign, and import a keyring with the old key retired, or revoked if it leaked. Bulwark accepts a post-quantum signature only from a key the keyring lists as active.
+To rotate the online key, sign and import a keyring that lists the old and the new key as active, and wait at least 10 minutes: Bulwark keeps a directory's keyring for 10 minutes. From 1.23 it fetches the keyring once more when a version is signed by a key it doesn't know yet, at most once a minute; earlier releases wait for the 10 minutes to pass. Then switch the worker to the new key, re-sign, and import a keyring with the old key retired, or revoked if it leaked. Bulwark accepts a post-quantum signature only from a key the keyring lists as active.
 
 The directory's [README](https://github.com/bulwarkmail/extensions-directory#post-quantum-signatures) has the commands for each step.
 

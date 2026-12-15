@@ -95,5 +95,5 @@ Until a plugin is signed under the new key, browsers keep running it as they che
 ## Related pages
 
 - [Plugins](/docs/guides/plugins)
-- [Updating](/docs/deployment/updating#plugin-signatures-next-release)
+- [Updating](/docs/deployment/updating#plugin-signatures-123)
 - [Several instances](/docs/deployment/multi-instance)

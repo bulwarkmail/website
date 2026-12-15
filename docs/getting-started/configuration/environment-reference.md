@@ -534,7 +534,7 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 - **Default:** `./data/license` (resolves to `/app/data/license` in Docker).
 - **Docker note:** mount a persistent volume, or mount `/app/data` as one volume, so the licence survives a recreated container.
 
-### `BULWARK_LICENSE_PUBLIC_KEYS` _(next release)_
+### `BULWARK_LICENSE_PUBLIC_KEYS` _(from 1.23)_
 
 - **Purpose:** extra keys to check licences with, for testing against a licence server of your own. Production servers don't need it.
 - **Required:** no.
@@ -558,9 +558,9 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 - **Accepted forms:** the base64 of a raw 32-byte Ed25519 public key (also written `ed25519:<base64>`), or `mldsa65-ed25519:<base64>` for a post-quantum root key.
 - **Default:** empty. The official directory's root key is built in. A custom directory without root keys gets its bundles installed without a signature check, unless `EXTENSION_DIRECTORY_REQUIRE_POST_QUANTUM` is on.
 - **Post-quantum root:** with an `mldsa65-ed25519` entry, Bulwark checks only post-quantum signatures from that directory and ignores its Ed25519 entries. An answer without a post-quantum signature is refused, never checked with Ed25519 instead.
-- **An entry that isn't a key:** from {{BULWARK_VERSION}}, an entry Bulwark can't read stops every install from the directory, the official one included: hex, a PEM block, a `label:` prefix, a key of the wrong length, or an `mldsa65-ed25519` key whose Ed25519 half can't be a public key. The Marketplace page names the entry and the expected form as soon as it opens. Earlier releases ignored such an entry.
+- **An entry that isn't a key:** from 1.23, an entry Bulwark can't read stops every install from the directory, the official one included: hex, a PEM block, a `label:` prefix, a key of the wrong length, or an `mldsa65-ed25519` key whose Ed25519 half can't be a public key. The Marketplace page names the entry and the expected form as soon as it opens. Earlier releases ignored such an entry.
 
-### `EXTENSION_DIRECTORY_REQUIRE_POST_QUANTUM` _(next release)_
+### `EXTENSION_DIRECTORY_REQUIRE_POST_QUANTUM` _(from 1.23)_
 
 - **Purpose:** "Require post-quantum signatures" for a self-hosted directory. When on, Bulwark refuses extensions from a directory whose root keys are all Ed25519, or that has none. A directory with an `mldsa65-ed25519` root key is always held to post-quantum signatures, and the setting has no effect on the official directory.
 - **Allowed values:** `auto`, `on`, `off`, in any case. `true` and `1` also mean on, `false` and `0` off.
@@ -586,7 +586,7 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 - **Default:** unset (Bulwark loads `ADMIN_CONFIG_DIR/plugin-signing.key`, or creates it when it is first needed: at the first plugin install, or at the first start with plugins installed; with `REDIS_URL` the key lives in the shared store and every replica signs with it).
 - **When to set it:** when the key should come from a secret mount (systemd credential, Docker secret, Kubernetes Secret), for example with a read-only config volume. With several replicas, set it on every replica or on none: a replica whose key differs from the others refuses to sign plugins and logs why.
 
-### `PLUGIN_SIGNING_PQ_KEY_FILE` _(next release)_
+### `PLUGIN_SIGNING_PQ_KEY_FILE` _(from 1.23)_
 
 - **Purpose:** path to the hybrid (ML-DSA-65 + Ed25519) plugin signing key, a JSON file `{"alg":"mldsa65-ed25519","secretKey":"<base64 of 64 random bytes>"}`. `node scripts/plugin-signing-pq-key.mjs <file>` makes one. See [Plugin signing](/docs/guides/plugin-signing).
 - **Default:** unset. Bulwark makes the key in the admin config dir (or the shared store) when it is first needed: at the first plugin install, or at the first start with plugins installed.

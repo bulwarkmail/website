@@ -10,7 +10,7 @@ editionNote: "Licences are installed in Bulwark's admin console (not Lite). Lite
 
 Bulwark is free software under the AGPL, and a licence never switches a feature off. A licence records what you bought (early security notices, the LTS line, support, a listing as a supporter) and for how many users. Without one, Bulwark works the same.
 
-The Licence page is part of the next release, after 1.22.2. Licences are not on sale yet: the [support plans](/support) page has the planned plans and prices, and a sign-up to hear when sales open.
+The Licence page is there from 1.23. Licences are not on sale yet: the [support plans](/support) page has the planned plans and prices, and a sign-up to hear when sales open.
 
 ## Install a licence
 
@@ -109,4 +109,4 @@ With [several instances](/docs/deployment/multi-instance) the licence is in the 
 | --- | --- | --- |
 | `BULWARK_LICENSE_SYNC` | on | `off` stops the daily sync and locks the switch on the Licence page |
 | `LICENSE_DATA_DIR` | `./data/license` | Where the licence and its sync state are stored |
-| `BULWARK_LICENSE_PUBLIC_KEYS` | unset | Extra keys to check licences with, for testing against a licence server of your own _(next release)_ |
+| `BULWARK_LICENSE_PUBLIC_KEYS` | unset | Extra keys to check licences with, for testing against a licence server of your own _(from 1.23)_ |

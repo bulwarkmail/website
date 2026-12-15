@@ -54,7 +54,7 @@ Bulwark reads its configuration at runtime, so an upgrade never requires rewriti
 
 Bulwark releases after 1.22 need Stalwart 1.0.3 or newer. On an older server they stop at sign-in and say why. Bulwark 1.22 is the last release that works with Stalwart 0.16 and with Stalwart 1.0.0 to 1.0.2: keep it while the server moves, click **Set up with Stalwart** under **OAuth / OpenID Connect** on the admin **Authentication** page once the server runs 1.0.3 or newer, then update Bulwark. [Upgrading to Stalwart 1.0](/docs/deployment/updating/stalwart-1-0) has the order, the settings and the differences.
 
-## Plugin signatures (next release)
+## Plugin signatures (1.23)
 
 Plugins installed with Bulwark 1.10.0 to 1.14.2 that were never loaded since have no signature yet. With the signing keys in the admin config dir or the shared store, the first start of this version signs them once. With `PLUGIN_SIGNING_KEY_FILE` or `PLUGIN_SIGNING_PQ_KEY_FILE`, nothing is signed automatically. Every installed plugin then stays refused until an admin signs it on the Plugins page or installs it again. Read each row before you sign it: it says what the plugin is now, with its permissions in words, and what its signature files show.
 
