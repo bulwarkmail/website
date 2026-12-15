@@ -534,6 +534,15 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 - **Default:** `./data/license` (resolves to `/app/data/license` in Docker).
 - **Docker note:** mount a persistent volume, or mount `/app/data` as one volume, so the licence survives a recreated container.
 
+### `BULWARK_LICENSE_PUBLIC_KEYS` _(next release)_
+
+- **Purpose:** extra keys to check licences with, for testing against a licence server of your own. Production servers don't need it.
+- **Required:** no.
+- **Default:** unset. Only the keys built into Bulwark are trusted.
+- **Format:** comma-separated entries, each `kid:alg:base64` with `alg` set to `ed25519` or `mldsa65-ed25519`, or `kid:base64` for an Ed25519 key. An entry with another algorithm, or a key of the wrong length, is ignored.
+- **Notes:** a licence checked with one of these keys shows as signed by a test key. These keys are not sent to the licence server, so it hands out licences for the built-in keys only.
+- **See also:** [Licences and support](/docs/guides/licensing#post-quantum-licences).
+
 ## Extension directory and plugins
 
 ### `EXTENSION_DIRECTORY_URL`
