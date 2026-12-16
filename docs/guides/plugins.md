@@ -58,7 +58,7 @@ Plugin dialogs opened with `api.ui.openDialog` look like the app's own dialogs. 
 A plugin can show up in about 50 places. There are three kinds:
 
 - **Frame:** the plugin renders a React component in its own sandboxed frame. Used for banners, panels, sections and pages.
-- **Action:** the plugin declares buttons or menu entries as data with `api.ui.setActions`, and the host draws them in its own style. A click reaches the plugin's `onAction` hook. An action can carry a `badge`, a whole number the host shows as a count on the button, or after the label in a menu; `0` shows none. On a button surface, `pressed: true` or `false` draws the button as a toggle, with `aria-pressed`, for example while the plugin's filter runs. Where the button ends up in a menu (the phone header's, or a toolbar's overflow menu) it shows as a tick. Menu surfaces use `checked` instead.
+- **Action:** the plugin declares buttons or menu entries as data with `api.ui.setActions`, and the host draws them in its own style. A click reaches the plugin's `onAction` hook. An action can carry a `badge`, a whole number the host shows as a count on the button, or after the label in a menu; `0` shows none. On a button surface, `pressed: true` or `false` draws the button as a toggle, with `aria-pressed`, for example while the plugin's filter runs. Where the button ends up in a menu (the phone header's, or a toolbar's overflow menu) it shows as a tick. Menu surfaces use `checked` instead. From 1.24, `primary: true` marks the plugin's main action on a surface: it comes first among the plugin's buttons and is the last of them to fold into More (the app's own buttons still stay longer). `static: true` says nothing of the plugin's own changes the action, so the host may draw it from the last start before the plugin is up; without it the host waits for the plugin for actions with `pressed`, `checked`, `badge` or `disabled`.
 - **Data:** the plugin hands the host plain data to draw, such as labels and dots on calendar days.
 
 | Area | Surfaces | Permission |
@@ -354,6 +354,10 @@ A plugin frame can't make requests of its own. It has three ways out, each decla
 
 The proxy only reaches public addresses. To let plugins reach a server on your own network, such as a Nextcloud on the LAN, list its origin in `PLUGIN_PROXY_PRIVATE_ORIGINS` (comma separated, for example `http://nextcloud.lan:8080`). Those origins may also be plain http.
 
+The plugin's page in Settings > Add-ons lists the accounts a user connected for it, with **Disconnect**. From 1.24 the plugin hears it first: its `onDisconnect({ credentialId })` hook (`http:proxy`) runs for up to 5 seconds while the proxy still reaches the service with that account, so the plugin can revoke the token or app password it made there; then the account is deleted whatever the plugin did. The hook isn't called when the plugin disconnects an account itself with `api.proxy.disconnect`, nor on removal, where `onUninstall` is the place. A plugin whose user pasted a key they made themselves says that the key stays on the service instead of revoking it.
+
+Files a plugin moves between a service and mail go through the browser: it reads the file into its frame and uploads it again. The proxy keeps at most 24 MB of one answer in memory and the mail server takes attachments up to 25 MB, so the official plugins refuse larger files with a message that names the file and what to do instead.
+
 ### App passwords for the mail account
 
 From the release after 1.21.3, a plugin that works with the user's own Stalwart account, for example to read their calendars, doesn't need the user to make an app password and type it in. Its user-scope credential lists the Stalwart permissions it needs under `appPassword`:
@@ -374,7 +378,7 @@ When the plugin calls `api.proxy.connect("stalwart")`, the dialog has no fields.
 - `appPassword` needs `"scope": "user"` and `"inject": { "type": "basic" }`. The credential's origin is always the mail server the user is signed in to; a manifest that fixes another `origin` is refused.
 - The permissions are limited to the user's own data: names starting with `jmap`, `dav`, `imap`, `pop3` or `sieve`, plus `authenticateWithAlias`, `emailSend`, `calendarAlarmsSend` and `calendarSchedulingSend`, at most 128. A manifest that lists anything else is refused. That includes server administration (`sys…`), `impersonate`, and the account management permissions `jmapPrincipalCreate`, `jmapPrincipalUpdate` and `jmapPrincipalDestroy`, although they start with `jmap`.
 - Bulwark reads the app password back and deletes it again unless Stalwart limited it to the listed permissions, so a server that ignores the list never hands a plugin the account's full rights.
-- Connecting again makes a new app password and deletes the old one. Disconnecting, from the plugin or in Settings > Plugins, deletes it on the mail server.
+- Connecting again makes a new app password and deletes the old one. Disconnecting, from the plugin or in Settings > Add-ons, deletes it on the mail server.
 - Each connected plugin uses one of the account's app passwords, and they count against Stalwart's limit on app passwords per account. A user at the limit sees Stalwart's error in the dialog and has to delete an app password under Settings > Security first.
 - It needs Stalwart features on (`STALWART_FEATURES`), and it is refused in a support session opened through impersonation.
 - Bulwark's server must reach Stalwart over https at a public address. When it reaches Stalwart on your own network instead, such as `http://stalwart:8080` in Docker Compose, list that origin in `PLUGIN_PROXY_PRIVATE_ORIGINS`. Otherwise an http address gets "The mail server must be reached over https" in the dialog, and the plugin's requests to a private https address are refused.
@@ -480,8 +484,8 @@ Themes use the same delivery pipeline as plugins:
 
 The [plugins repository](https://github.com/bulwarkmail/plugins) holds the official plugins. Most of them are in the [marketplace](/docs/guides/marketplace); the team inbox plugin isn't yet, so an admin installs it by uploading its ZIP. Among them:
 
-- **Nextcloud:** attach files from Nextcloud, send large files as share links, save attachments and messages there
-- **Paperless-ngx:** send attachments and messages to Paperless and attach documents from it. **From Paperless** in the composer's Attach menu opens the document browser; **Attach** adds the picked documents to the message you are writing
+- **Nextcloud:** attach files from Nextcloud, send large files as share links, save attachments and messages there, and add a Talk meeting to an event. **Disconnect** in Settings deletes the chunks of uploads that never finished and revokes the plugin's app password in Nextcloud, and so does removing the plugin
+- **Paperless-ngx:** send attachments and messages to Paperless and attach documents from it. **From Paperless** in the composer's Attach menu opens the document browser; **Attach** adds the picked documents to the message you are writing. Paperless has one API token per user, which other apps may use too, so **Disconnect** leaves it valid in Paperless and says so
 - **Immich:** **From Immich** in the composer's Attach menu picks photos and videos from your library, by search or album, and **Save to Immich** in an attachment's menu uploads a photo or video you received. The plugin never changes or deletes anything in Immich
 - **Papra:** **From Papra** in the composer's Attach menu picks documents, with Papra's search and your organizations, and **Save to Papra** saves an attachment, or the whole message as an `.eml` file, to Papra
 - **Email to task:** turn a message into a task in Bulwark, Vikunja, Todoist or a CalDAV task list
@@ -492,7 +496,7 @@ The [plugins repository](https://github.com/bulwarkmail/plugins) holds the offic
 - **External link warning**, **Reply-all guardrail**, **Spam score**, **Impersonation notice**
 - **Gravatar** and **Libravatar** avatars (the Libravatar entry in the marketplace is a community upload, not the repository's plugin)
 
-For Immich and Papra, each user connects their own account with an API key in Settings > Immich or Settings > Papra. The key goes into Bulwark's own Connect dialog and stays on the webmail server. The admin can enter the server URL in the plugin's settings so users don't have to type it. A server on a private address (a LAN IP, a `.lan` or Docker host name) has to be listed in [`PLUGIN_PROXY_PRIVATE_ORIGINS`](/docs/getting-started/configuration/environment-reference#plugin_proxy_private_origins). A key limited to what the plugin needs takes these permissions:
+For Immich and Papra, each user connects their own account with an API key in Settings > Add-ons > Immich or Settings > Add-ons > Papra, or the first time they use one of the plugin's entries. The key goes into Bulwark's own Connect dialog and stays on the webmail server. **Disconnect** there removes it from Bulwark only; the key stays in Immich or Papra, and the plugin says so. The admin can enter the server URL in the plugin's settings so users don't have to type it. A server on a private address (a LAN IP, a `.lan` or Docker host name) has to be listed in [`PLUGIN_PROXY_PRIVATE_ORIGINS`](/docs/getting-started/configuration/environment-reference#plugin_proxy_private_origins). A key limited to what the plugin needs takes these permissions:
 
 | Plugin | API key permissions |
 | --- | --- |
