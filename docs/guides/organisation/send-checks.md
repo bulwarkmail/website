@@ -11,7 +11,7 @@ The **Send Checks** plugin looks at a message when the user presses Send and war
 
 ## Set it up
 
-1. Install **Send Checks** 1.0.0 under **Admin > Extensions > Plugins** (from the marketplace, or upload its ZIP). It needs Bulwark 1.20.0.
+1. Install **Send Checks** 1.1.0 under **Admin > Extensions > Plugins** (from the marketplace, or upload its ZIP). It needs Bulwark 1.24.0.
 2. Open it in the plugin list and turn on **Force on for everyone** under **Availability**.
 3. Check the rules on the plugin's page. With the defaults it warns about IBANs and card numbers in mail that goes outside the organisation, and does nothing else until you fill in the lists.
 
@@ -19,20 +19,20 @@ Rules are global: the plugin can't use different rules per domain or group. Whic
 
 ## Rules
 
-Each rule is **Warn** (the user confirms) or **Block** (the message can't be sent), and most can apply only when a recipient is outside the organisation.
+The plugin's page has one group per check: IBANs, Payment card numbers, Keywords, Patterns and Attachments. In each, **When found** is **Warn** (the user confirms) or **Block** (the message can't be sent); IBANs and card numbers also have **Don't check**. **Only outside the organisation** makes a check count only when a recipient is outside; for IBANs and card numbers it shows only while the check is on.
 
 | Setting | Key | Default | What it checks |
 | --- | --- | --- | --- |
 | IBANs | `ibanAction`, `ibanExternalOnly` | Warn, outside only | IBANs with the right length for their country and a valid check digit (mod 97), written together or in groups of four |
 | Payment card numbers | `cardAction`, `cardExternalOnly` | Warn, outside only | 13 to 19 digits that pass the Luhn check and start like a card network's number |
-| Keywords | `keywords`, `keywordAction`, `keywordExternalOnly` | Empty, Warn | One word or phrase per line, any case, whole words |
+| Keywords | `keywords`, `keywordAction`, `keywordExternalOnly` | Empty, Warn | A list of words and phrases, any case, whole words |
 | Patterns | `patterns`, `patternAction`, `patternExternalOnly` | Empty, Warn | One regular expression per line, `Name: pattern` |
-| Blocked file types | `blockedTypes` | Empty | Extensions and MIME types, for example `exe, bat, cmd, scr, js, vbs, ps1, msi` |
-| Allowed file types | `allowedTypes` | Empty | When set, only these may be attached, for example `pdf, docx, xlsx, image/*` |
-| Largest attachment (MB) | `maxSizeMb` | 0 (no limit) | Per file |
+| Blocked file types | `blockedTypes` | Empty | A list of extensions and MIME types, for example `exe`, `bat`, `cmd`, `scr`, `js`, `vbs`, `ps1`, `msi` |
+| Allowed file types | `allowedTypes` | Empty | A list; when set, only these may be attached, for example `pdf`, `docx`, `xlsx`, `image/*` |
+| Largest attachment | `maxSizeMb` | 0 (no limit) | Per file, in MB |
 | Attachments: action | `attachmentAction`, `attachmentExternalOnly` | Block | For the three attachment rules |
 
-Patterns that could freeze the browser are refused: lines over 200 characters, a repeat inside a repeated group such as `(a+)+` or `((\w+)\s?)+`, repeats next to each other that can match the same characters such as `\s*\s*x`, repeated alternatives and back references. A refused line counts as a rule that couldn't be checked (see below). In the lists, a line starting with `# ` (hash and space) or `//` is a comment, so `#confidential` works as a keyword.
+Patterns that could freeze the browser are refused: lines over 200 characters, a repeat inside a repeated group such as `(a+)+` or `((\w+)\s?)+`, repeats next to each other that can match the same characters such as `\s*\s*x`, repeated alternatives and back references. A refused line counts as a rule that couldn't be checked (see below). In the patterns, a line starting with `# ` (hash and space) or `//` is a comment. Keywords and file types written as text by version 1.0 are kept as list entries.
 
 ## What is scanned
 
@@ -58,10 +58,11 @@ The plugin fails closed. A blocking rule that couldn't be checked stops the send
 
 ## What users see
 
-- **Warn:** "Check before sending" lists what was found, with **Send anyway** and **Go back**.
-- **Block:** "This message can't be sent" lists what was found, and the message stays in the composer.
+- **Warn:** "Check before sending" lists what was found, one per line, with **Send anyway** and **Go back**. Go back returns to the message without another note.
+- **Block:** "This message can't be sent" lists what was found, and the message stays in the composer. Warnings found at the same time follow under "Also check".
+- On a phone the dialog is a sheet from the bottom.
 - Matches are named by rule and masked: "IBAN DE89 … 3000", "Card number ending 4242", "The word “confidential”". The full number is never shown.
-- When a rule counted only because a recipient is outside, the dialog says so.
+- When a rule counted only because a recipient is outside, a line under the list names up to three of them: "Checked because the message goes to dana@partner.example, outside your organisation."
 
 ## Outside the organisation
 

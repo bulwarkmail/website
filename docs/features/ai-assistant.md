@@ -12,7 +12,7 @@ The AI Assistant is a plugin that puts a chat next to your mail. Ask it about th
 
 Nothing goes to the AI service until you ask the assistant something. Before the first request to a service you see which service it is, which server your text goes to and which model answers, and you have to confirm. The notice says in one sentence what goes along, and **Read more** unfolds the full list, one point per thing that can be sent. It comes once more when an update makes the assistant send more.
 
-<div class="bw-note bw-note-brand"><b>Next release.</b> This page describes version 2.4 of the plugin. The parts marked "after 1.22.2" need a webmail release after 1.22.2. On 1.22.2 and older the plugin installs and works, and leaves those parts out.</div>
+<div class="bw-note bw-note-brand"><b>Next release.</b> This page describes version 2.6 of the plugin, which needs Bulwark 1.24.</div>
 
 ## Where you find it
 
@@ -21,7 +21,7 @@ Nothing goes to the AI service until you ask the assistant something. Before the
 - **On selected text**: right-click a passage in the message you read or write. The menu offers Improve writing, Fix spelling, Shorten, Translate and Ask the assistant in the composer, and Explain, Translate and Draft a reply in the reader.
 - **In Calendar, Contacts, Files and Settings** (from 1.20): the panel button at the end of the toolbar row opens the assistant, in the same place as next to a message. It is the same chat as in Mail and knows what you have open there: the event, the contact, the selected files and the folder, or the settings page. A chip in the input says which. In Files the assistant and the details panel take turns.
 - **Alt+A** outside the composer opens and closes the panel of the view you are in, or the one next to the message. The composer keeps its own Alt+A.
-- **On phones** there is no side panel. In the reader the actions sit in a bar above the message, and the composer opens the assistant in a dialog. From 1.20 the panel button in the header of Calendar, Contacts, Files and Settings (and Settings on screens narrower than 1024 px) opens the assistant as a dialog that stays above the keyboard. In Contacts the button also sits over an open contact.
+- **On phones** the assistant opens full screen, under the webmail's own title, with Back to return. In the reader it is an entry of the message's **More** panel, and a notice above the message offers **Summarize**, **To-dos and dates** and **Reply ideas**, which open the assistant with the answer. In the composer it is an entry of the **Options** menu. The panel button in the header of Calendar, Contacts, Files and Settings (and Settings on screens narrower than 1024 px) opens it too; in Contacts the button also sits over an open contact.
 
 ## Quick actions
 
@@ -320,7 +320,7 @@ PLUGIN_PROXY_PRIVATE_ORIGINS=http://ollama:11434
 
 ### Webmail versions
 
-The plugin needs Bulwark 1.17.0 or newer. It checks what the webmail offers and shows only what works there. On 1.19.1 you get the composer and reader panels, quick actions, lookups, actions, chat tools, @ mentions, Catch me up in Mail, and of the more actions changing events, tags and contacts. These need the next release after 1.19.1 (1.20):
+Version 2.6 needs Bulwark 1.24 or newer. Version 2.5 runs on Bulwark 1.17.0 and newer and shows only what the webmail offers. On 1.19.1 it has the composer and reader panels, quick actions, lookups, actions, chat tools, @ mentions, Catch me up in Mail, and of the more actions changing events, tags and contacts. These need the next release after 1.19.1 (1.20):
 
 - reading attachments and pictures, whole conversations and the messages selected in the list
 - the panel in Calendar, Contacts, Files and Settings, Alt+A there, and Catch me up in that panel

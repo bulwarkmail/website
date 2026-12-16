@@ -9,7 +9,7 @@ edition: full
 
 Proofreading underlines spelling, grammar and style mistakes in the composer while users type. A click (or a tap, or `Ctrl+'`) on an underline shows what is wrong and up to five suggestions; picking one replaces the word, and `Ctrl+Z` takes it back.
 
-Bulwark doesn't check text itself. A proofreading plugin does, and the official one is **Proofreading (LanguageTool)**. [LanguageTool](https://languagetool.org) is open source (LGPL 2.1), checks about 30 languages, German and English included, and runs as one container next to Bulwark, so the text never leaves your servers.
+Bulwark doesn't check text itself. A proofreading plugin does, and the official one is **LanguageTool**. [LanguageTool](https://languagetool.org) is open source (LGPL 2.1), checks about 30 languages, German and English included, and runs as one container next to Bulwark, so the text never leaves your servers.
 
 What is sent, and when:
 
@@ -49,9 +49,9 @@ Memory: the container needs its Java heap (`Java_Xmx`) and a few hundred MB more
 
 ## Set up the plugin
 
-1. Install **Proofreading (LanguageTool)** under **Admin > Extensions > Plugins**. It needs Bulwark 1.20.0.
+1. Install **LanguageTool** under **Admin > Extensions > Plugins**. Version 1.1 needs Bulwark 1.24.0; version 1.0 runs from 1.20.0.
 2. On its page, set **LanguageTool server** to the container, for example `http://languagetool:8010`. If the server sits behind a proxy that wants a token, put it in **Access token**; it is sent to your server only, never to the public API.
-3. Optionally set the **Default language** and **Preferred variants** (such as `de-CH` or `en-GB`), the **Default level** (picky finds more), **Rules turned off for everyone**, and an **Organisation word list** with your company and product names. The word list counts as correct for everyone, on top of each user's own dictionary.
+3. Optionally set the **Default language** and **Preferred variants** (such as `de-CH` or `en-GB`), the **Default level** (picky finds more), **Rules turned off for everyone**, and an **Organisation word list** with your company and product names. The variants, rules, categories and word list are lists: type an entry and press Enter. The word list counts as correct for everyone, on top of each user's own dictionary. Changes reach open composers without a reload.
 4. Decide on **Users may change language, level and turned-off rules**. Turned off, the plugin's settings show your values with a lock.
 5. Turn on **Force on for everyone** under **Availability** if users shouldn't be able to remove it.
 
@@ -94,6 +94,6 @@ Even then, nothing is sent while a message is set to be signed or encrypted.
 
 Users find proofreading under **Settings > Composing > Proofreading**, and in the row under the composer's subject: the control there shows how many issues there are, opens a list of them, and has a switch for the message they are writing. See [Composing emails](/docs/features/email/composing#proofreading).
 
-LanguageTool's personal dictionary lives in the user's browser, per account: a word added on the laptop isn't known on the phone.
+LanguageTool's personal dictionary lives in the user's browser, per account: a word added on the laptop isn't known on the phone. Users edit it on the plugin's page in Settings: type a word and press Enter, remove one with its button. A word added from a suggestion in the composer shows there at once.
 
 Without n-gram data, LanguageTool misses some grammar mistakes that need context, such as the case in "Ich habe dem Brief geschrieben". Spelling, agreement ("Wir gehst"), repeated words and most punctuation are caught without it.

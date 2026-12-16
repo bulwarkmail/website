@@ -145,7 +145,7 @@ These controls come from the S/MIME plugin in the extension directory, which an 
 
 ## Proofreading
 
-When your organisation installed a proofreading plugin, such as Proofreading (LanguageTool), the composer underlines mistakes while you type: spelling with a wavy line, grammar with a double line, style with a dotted one. Click or tap an underline, or right-click it, to see what is wrong and up to five suggestions. Picking one replaces the word; `Ctrl+Z` takes it back. **Ignore** hides that one, **Add to dictionary** stops a word being flagged, **Turn off this rule** stops that kind of hint.
+When your organisation installed a proofreading plugin, such as LanguageTool, the composer underlines mistakes while you type: spelling with a wavy line, grammar with a double line, style with a dotted one. Click or tap an underline, or right-click it, to see what is wrong and up to five suggestions. Picking one replaces the word; `Ctrl+Z` takes it back. **Ignore** hides that one, **Add to dictionary** stops a word being flagged, **Turn off this rule** stops that kind of hint.
 
 From the keyboard, `Ctrl+'` goes to the next issue and `Ctrl+;` to the previous one (`Cmd` on a Mac; on a German keyboard the keys are `Ä` and `Ö`). The popup opens with the first suggestion selected: `Enter` takes it, the arrow keys move between the choices, `Esc` goes back to the text.
 
