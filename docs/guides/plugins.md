@@ -33,7 +33,7 @@ Plugins can be developed with hot reload outside the registry:
 - Dev plugins show up in the admin plugin list next to installed ones and are enabled the same way.
 - Try a plugin in a production build before you release it. In `next dev` the plugin frames get `allow-same-origin` so the dev server can hydrate them, and things that work there can fail in the real sandbox.
 
-The plugins repository has a build script that packages a plugin into its ZIP, a fake `api` for unit tests, Playwright helpers for end-to-end tests and a Docker setup with test services. `hello-world` is the smallest example, and `slot-showcase` fills every surface.
+The plugins repository has a build script that packages a plugin into its ZIP, a fake `api` for unit tests, Playwright helpers for end-to-end tests and a Docker setup with test services. `hello-world` is the smallest example. `plugin-template` is the one to copy: a sidebar section as rows the webmail draws, a command palette entry, one dialog drawn with the UI kit, change events instead of polling and `onUninstall`. `slot-showcase` fills every surface.
 
 ## How a plugin runs
 

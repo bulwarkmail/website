@@ -121,15 +121,17 @@ With the Impersonation Notice plugin (1.5.0 or later) the button is in the plugi
 
 ## Optional: impersonation notice plugin
 
-The [Impersonation Notice](https://extensions.bulwarkmail.org/extension/impersonation-notice) plugin adds a persistent "You are viewing X as Platform Admin" banner across every authenticated page, with a "Back to platform" button. Bulwark tells the plugin when a session was opened through this route, and the plugin reads that from version 1.4.1 on. Older plugin versions only looked for `%` in the username, which sessions since Bulwark 1.11.1 no longer have, so update the plugin if the banner doesn't show.
+The [Impersonation Notice](https://extensions.bulwarkmail.org/extension/impersonation-notice) plugin adds a persistent "You are viewing X" banner across every authenticated page, with a "Back to platform" button. On a phone it stays one line: "Viewing X", with its buttons in one menu. Bulwark tells the plugin when a session was opened through this route, and the plugin reads that from version 1.4.1 on. Older plugin versions only looked for `%` in the username, which sessions since Bulwark 1.11.1 no longer have, so update the plugin if the banner doesn't show.
 
 From plugin 1.5.0, on Bulwark releases after 1.21.0, the banner also has the **Return to my account** button described above. It needs the optional `auth:impersonation-return` permission: an admin install grants it, and a user is asked once. While the plugin draws the button, Bulwark leaves out its own strip.
 
-Admins can configure:
+Admins set on the plugin's page in the admin dashboard:
 
-- Platform return URL (where **Back to platform** goes; empty hides the button)
-- Button label
-- Actor role label (the text after the mailbox, default "as Platform Admin")
+- **Platform address**: where **Back to platform** goes, an `https://` address; empty hides the button.
+- **Button label**: empty shows "Back to platform" in each user's language.
+- **Role after the mailbox**: for example "as Platform Admin", giving "You are viewing alice@example.org as Platform Admin"; empty shows none.
+
+From plugin 1.6.0 (Bulwark 1.24.0) a change there reaches open banners without a reload, and the banner is in the user's language.
 
 The banner takes its colours from the theme, and **Back to platform** signs out. Signing out ends the session and deletes the app password at Stalwart. Closing the tab doesn't; the session then ends when the browser quits or after 8 hours.
 
