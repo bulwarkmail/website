@@ -21,14 +21,44 @@ Bulwark is built and tested against Stalwart. Changes that make Bulwark work wit
 
 ### Core or plugin
 
-Core is for what most people expect from a mail, calendar, contacts and files client. Everything narrower belongs in a [plugin](/docs/guides/plugins) or a [theme](/docs/guides/customization#theming). That covers niche workflows, integrations with other services, and features that only a few deployments want. If a plugin can't do what you need because an API, slot or hook is missing, a pull request that adds that extension point is welcome.
+Core holds two things: what people expect from a mail, calendar, contacts and files client, and the settings an organisation makes for its users. A [plugin](/docs/guides/plugins) holds what connects Bulwark to another service, what needs storage the mail server doesn't have, and what serves one team's way of working. Changes to the look go into a [theme](/docs/guides/customization#theming).
 
-These don't go in core:
+A feature goes into core when all four are true:
 
-- **Other protocols:** IMAP, POP3 and other non-JMAP backends. Bridges such as the [legacy proxy](https://github.com/bulwarkmail/legacy-proxy) are separate projects.
-- **Integrations with other services:** CRMs, chat, cloud storage, AI assistants and the like. Write them as plugins.
+- **It belongs to mail, calendar, contacts or files.** People know it from other mail clients and would look for it in Bulwark. A notes app, a parcel tracker or mail statistics are apps of their own.
+- **It runs on the user's mail account alone.** Its data is in JMAP objects on the mail server or in Bulwark's own settings. It calls no other service and keeps no database, file store or public page of its own.
+- **It extends what is there.** It builds on an existing view or setting. It doesn't add a second way to do something Bulwark already does, or a subsystem with its own pages, storage and background jobs.
+- **A plugin couldn't do it as well.** It has to work in [Lite](/docs/getting-started/lite), where plugins don't run, or it changes how core itself behaves. A button, a panel, a banner or a check before sending can be a plugin.
+
+Features for organisations go into core on the same terms: policies, defaults and limits that an admin sets for every user, such as classification labels, sign-out times or device policies. They are off until an admin turns them on, they are stored in the policy file, and they follow the [settings](#settings) rule below. A check that asks another service, or a workflow for one team, is a plugin the admin installs.
+
+When a plugin can't do what you need because an API, slot or hook is missing, send a pull request that adds the extension point. That is a core change and is welcome. The [plugins guide](/docs/guides/plugins) lists what exists.
+
+### How past requests were decided
+
+| Request | Decision | Reason |
+| --- | --- | --- |
+| Keyboard shortcut to switch accounts | Core | A mail client feature that runs in the browser |
+| Choose the map service that opens an event's address | Core | Extends the event view, with one default |
+| Assigning messages in team mailboxes | Core, after starting as a plugin | Its data is stored in the shared mailbox itself, and it works in Lite |
+| Notes app | Plugin | JMAP has no notes standard, so the notes need their own storage |
+| Meeting polls with votes from outside | Plugin | Needs storage and a public page the mail server doesn't have |
+| Meeting links for Jitsi and others | Plugin | Another service; the event's action slot covers it |
+| Newsletter management with automatic routing | Plugin | A subsystem of its own. An unsubscribe view alone would fit core |
+| Smart folders | Declined as built | Overlapped the unified mailbox and the search filters. A saved search would fit core |
+| A switch to hide the tags in the sidebar | Declined | The section collapses and each tag can be hidden already |
+| CardDAV address books | [Legacy proxy](https://github.com/bulwarkmail/legacy-proxy) | Bulwark only speaks JMAP |
+| Snoozing mail, deleting mail after a set age | [Stalwart](https://support.stalw.art/) | The server has to do it, or other clients and signed-out users miss it |
+
+If you can't tell where your feature goes, open an issue and ask before you write it.
+
+### Never in core
+
+- **Other protocols:** IMAP, POP3, CalDAV, CardDAV and other non-JMAP backends. Bridges such as the [legacy proxy](https://github.com/bulwarkmail/legacy-proxy) are separate projects.
+- **Integrations with other services:** CRMs, chat, video calls, cloud storage, AI assistants and the like. Write them as plugins.
+- **What the mail server has to do:** anything that must also work for other clients or while the user is signed out. Ask for it at [support.stalw.art](https://support.stalw.art/); Bulwark adds the interface once Stalwart supports it.
 - **Stalwart server administration:** domains, queues, DNS and server settings stay in Stalwart's own admin interface. Bulwark covers what users manage for their own account and what the webmail's admin console needs.
-- **Personalising the app's look beyond themes:** per-user fonts, colour pickers and alternative layouts. Changes to the look go through themes.
+- **Personalising the app's look beyond themes:** per-user fonts, colour pickers and alternative layouts.
 
 ### Settings
 
