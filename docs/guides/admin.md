@@ -286,7 +286,7 @@ In the desktop app, sign-in pop-ups of an inline app (for example single sign-on
 - Install plugins from the [marketplace](/docs/guides/marketplace) (the official directory unless `EXTENSION_DIRECTORY_URL` points elsewhere) or upload a ZIP. Plugins installed here are for every user.
 - Plugins as a whole are off until you turn on **Plugins** under **Plugin policy**.
 - Users can also upload plugins for their own account while **Users may upload plugins** is on (the default). With **Require approval** (also the default) each upload stays off until an admin approves it under **Approval requests**.
-- Turn an installed plugin on or off, or open it and turn on **Force on for everyone** so users can't turn it off.
+- Turn an installed plugin on or off, or open it and turn on **Force on for everyone** so users can't turn it off. Turning a plugin off keeps what users stored in it and the accounts they connected for it. **Remove** on a plugin's page deletes those accounts for every user; see [Plugins](/docs/guides/plugins#lifecycle).
 - Settings you save on a plugin's page apply to every user.
 - Review each plugin's manifest, declared permissions, `frameOrigins`, and `httpOrigins`.
 - Configure a plugin in its inline config panel, without leaving the page.
