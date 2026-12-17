@@ -12,7 +12,15 @@ Plugins never hold up sign-in, the message list or the reader. A plugin's part s
 
 ## When a plugin starts
 
-A plugin whose last start showed only parts of the reader, the composer, the calendar, contacts or files, and that registered only `onEmailOpen`, `onEmailClose`, `onThreadExpand`, `onEmailContentRender`, `onAction` or shortcuts, starts when a message opens or when the page is idle, at most 3 seconds after the others. It still gets `onEmailOpen` for the message open when it comes up. Any other hook (`onAppReady`, list hooks, new mail, sending, settings) or a part on every page makes it start with the app. A new version starts with the app the first time.
+On a page load, plugins start once the mail list (or the message the page opened on) is drawn and the page is idle, at most 10 seconds later. Then, a few at a time:
+
+1. plugins with a part on every page (a sidebar section, a top banner, a list header, a page);
+2. plugins that draw in the reader (a reader slot, `onReaderNotices` or `onEmailDetailRows`), the one that gave notices for the most messages lately first;
+3. the other plugins the app needs from the start (`onAppReady`, list hooks, new mail, sending, settings).
+
+A plugin whose last start showed only parts of the composer, the calendar, contacts or files, and that registered only `onEmailOpen`, `onEmailClose`, `onThreadExpand`, `onEmailContentRender`, `onAction` or shortcuts, starts when a message opens or when the page is idle, at most 3 seconds after the others. It still gets `onEmailOpen` for the message open when it comes up. A new version starts with the app the first time.
+
+Because the list is drawn before the plugins start, `onEmailsFetched` gets the rows on screen once the plugins are up.
 
 So a plugin that needs to start early registers the hook that needs it, and one that doesn't avoids hooks it doesn't use.
 
@@ -21,8 +29,9 @@ So a plugin that needs to start early registers the hook that needs it, and one 
 - **Draw from data you have.** Host-drawn surfaces and actions are remembered and drawn from the first render of the next page load. In a frame, draw the finished layout on the first render, from `api.storage` or memory, or a kit `Skeleton` of the same height. See [Frames](/docs/extensions/plugins/frames#height-and-the-first-render).
 - **Set `placeholderHeight`** on a frame slot whose height you know, so even its first appearance doesn't move the page.
 - **Mark actions `static`** when nothing of the plugin's changes them, so they are drawn before the plugin starts. See [Actions](/docs/extensions/plugins/actions#drawn-before-the-plugin-has-started).
-- **Answer list hooks fast.** A list waits 300 ms for `onEmailsFetched`. A slower plugin's rows replace the shown ones when it is done, so a plugin that hides or rewrites rows makes the list change under the user. `onSearchResults` waits the same 300 ms; later ids join the results.
-- **Answer reader hooks within 5 seconds**, or with a busy notice first. The message never waits for a plugin.
+- **Answer list hooks fast.** A list (every folder, Scheduled included) waits 300 ms for `onEmailsFetched`. A slower plugin's rows replace the shown ones when it is done, so a plugin that hides or rewrites rows makes the list change under the user; once the user has gone to another list, the late rows are dropped. `onSearchResults` waits the same 300 ms; later ids join the results.
+- **Answer reader hooks within 5 seconds**, or with a busy notice first. The message never waits for a plugin: `onEmailOpen`, `onReaderNotices` and `onRenderEmailBody` for an opened message arrive after its body is drawn, a frame and an idle moment later. A message closed before that gets neither its open nor its close.
+- **Reader notices are remembered.** A plugin's last notices for a message are drawn with the message's body when it is opened again, also after a reload; your new answer replaces them. Notices for a message that come after the user started reading don't move the text: the reader's scroll position moves with them.
 - **Listen, don't poll.** Use `api.storage.onChange`, `api.config.onChange`, `onMailAccountsChange` and the other change hooks instead of timers.
 - **`shouldShow` answers are remembered** (yes or no) per slot and device type. A slot whose plugin said yes the last times starts its frame while it asks again, so keep the answer stable.
 - **No work at module level of slot code.** Frames may start ahead of need and be kept for later (see [Frames kept for later](/docs/extensions/plugins/frames#frames-kept-for-later)).

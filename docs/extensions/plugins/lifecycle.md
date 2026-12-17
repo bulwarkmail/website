@@ -50,7 +50,7 @@ A plugin the admin turns off, or one that reaches outside hosts while the no-thi
 
 ## Disconnect
 
-The plugin's page in Settings > Add-ons lists the accounts a user connected for it (`credentials` with `"scope": "user"`), each with **Disconnect**. Before the host deletes the account, it calls the plugin's `onDisconnect({ credentialId })` hook (`http:proxy`). The proxy still reaches the service with that account then, so the plugin can revoke the token or app password it made there. It has 5 seconds, and the button is busy meanwhile; then the account is deleted whatever the plugin did.
+The plugin's page in Settings > Add-ons lists the accounts a user connected for it (`credentials` with `"scope": "user"`), each with **Disconnect**. Before the host deletes the account, it calls the plugin's `onDisconnect({ credentialId })` hook (`http:proxy`). The proxy still reaches the service with that account then, so the plugin can revoke the token or app password it made there. It has 5 seconds, and the button is busy meanwhile; then the account is deleted whatever the plugin did. A plugin that is turned on but hasn't started yet (one that starts on demand, or right after a reload) is started for it first, when it registered `onDisconnect` the last time it ran.
 
 ```js
 export const hooks = {

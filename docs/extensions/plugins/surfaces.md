@@ -124,7 +124,7 @@ A group is `{ id, category, title, rows }`. With a `category` (`recipients_routi
 
 ## Keyword badges
 
-`api.ui.setKeywordBadges(badges)` (`ui:message-list`) declares badges once per keyword. Every message-list row whose message has the keyword shows the badge next to the subject, in every list layout and on phones, without a call into the plugin per row.
+`api.ui.setKeywordBadges(badges)` (`ui:message-list`) declares badges once per keyword. Every message-list row whose message has the keyword shows the badge next to the subject, in every list layout and on phones, without a call into the plugin per row. It is drawn like the kit's `Badge`: small text after a dot in its tone, or its icon in the tone.
 
 ```js
 await api.ui.setKeywordBadges([
@@ -169,7 +169,7 @@ A click in the form reaches `onAction` with `eventData` (with `calendar:read`: t
 
 `api.ui.setOfferedSlots(slots)` narrows which of the plugin's declared frame slots the host shows. It needs no permission, since it only takes slots away. The host takes the slots not listed down at once and puts them back when they are listed again; `null` offers every declared slot. A name that isn't a slot is refused, and a slot the plugin didn't declare stays absent. A slot taken away frees what it held: an `email-detail-sidebar` that isn't offered no longer reserves the reader's side panel.
 
-The list is kept in the browser per plugin, so the next page load offers only those slots from the first render. Call it in `activate` and whenever the setting that decides it changes:
+The list is kept per plugin and account (another account signed in on the same browser has its own), so the next page load offers only those slots from the first render. Call it in `activate` and whenever the setting that decides it changes:
 
 ```js
 async function applyPosition(settings) {

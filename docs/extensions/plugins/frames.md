@@ -55,11 +55,12 @@ function Panel({ hostShowsTitle }) {
 
 ## Frames kept for later
 
-A frame may start before it is needed, when the page is idle after the plugins started: the bundle runs in the frame and the component mounts only when the slot is shown. A frame that showed one message can be kept and shown again for the next: the component mounts afresh with the new props, but module-level variables keep what they had.
+A frame may start before it is needed, when the page is idle after the plugins started, for a slot the user saw in one of their last page loads on that kind of device: the bundle runs in the frame and the component mounts only when the slot is shown. Phones, devices with little memory or few cores and data saving start none ahead of need. A frame that showed one message can be kept and shown again for the next: the component mounts afresh with the new props right after the message's body is drawn, but module-level variables keep what they had. Every sign-out and wipe ends the kept frames.
 
 - Keep per-message data in component state, not in module scope.
 - Do no work at the top level of slot code.
-- A kept frame gets no answers to API calls until it is shown again.
+- A kept frame gets no answers to API calls until it is shown again, and at most 32 calls wait; more are refused at once with "The plugin's frame is parked; at most 32 calls wait".
+- A `shouldShow` answer for a message is remembered while the page is open: the slot is drawn from it with the message's body and asked again behind it.
 
 ## When a frame fails
 
