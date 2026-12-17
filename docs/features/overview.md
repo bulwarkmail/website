@@ -212,15 +212,18 @@ Related pages: [Admin console](/docs/guides/admin), [Configuration](/docs/gettin
 
 ## Plugins and themes
 
-Related pages: [Plugins](/docs/guides/plugins), [Marketplace](/docs/guides/marketplace), [Extensions](/docs/extensions/introduction), [AI assistant](/docs/features/ai-assistant). None of this is in Lite.
+Related pages: [Add-ons](/docs/features/add-ons), [Plugins](/docs/guides/plugins), [Marketplace](/docs/guides/marketplace), [Extensions](/docs/extensions/introduction), [Writing plugins](/docs/extensions/plugins), [AI assistant](/docs/features/ai-assistant). None of this is in Lite.
 
 - **Plugins**: add buttons, panels, banners, hooks and settings to mail, calendar and contacts, run in a sandbox, and are off until an admin turns them on; the hooks, surfaces and APIs are on the [Plugins](/docs/guides/plugins) page
 - **Marketplace**: browse and install plugins and themes from a directory in the admin console, the official one or your own (`EXTENSION_DIRECTORY_URL`)
 - **Users' own plugins**: users upload them in Settings → Add-ons when the admin allows it, and an admin approves each one
 - **Themes**: uploaded as ZIP bundles, and admins can enforce one
+- **Plugin settings pages**: each plugin has its own page under Settings → Add-ons with its settings, connected accounts and details ([Add-ons](/docs/features/add-ons))
+- **Plugins on phones**: plugin panels open full screen, dialogs as sheets, and plugin buttons sit in the More menus ([Add-ons](/docs/features/add-ons#on-a-phone))
+- **Translate**: translate mail in another language through your organisation's own LibreTranslate (plugin) ([Add-ons](/docs/features/add-ons#translate))
 - **Plugins from the directory**: such as Jitsi Meet for video calls in calendar events
 - **AI assistant**: a chat next to the reader and the composer that writes, summarises, looks things up in your mail, calendar and contacts, and does small tasks for you, with an OpenAI-compatible service or Anthropic; from 1.20 also next to Calendar, Contacts, Files and Settings, and it reads attachments, pictures and whole conversations (plugin) ([AI assistant](/docs/features/ai-assistant))
-- **Plugin development**: load a plugin from a dev folder (`PLUGIN_DEV_DIR`), rebuilt from `src/` on each page load; the [extension docs](/docs/extensions/introduction) cover the manifest and publishing
+- **Plugin development**: load a plugin from a dev folder (`PLUGIN_DEV_DIR`), rebuilt from `src/` on each page load; [Writing plugins](/docs/extensions/plugins) covers the surfaces, the UI kit, phones and the API, and the [extension docs](/docs/extensions/introduction) the manifest and publishing
 
 ## Operations
 
