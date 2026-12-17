@@ -74,6 +74,16 @@ During a rolling update with several instances, plugins installed on an instance
 
 [Plugin signing](/docs/guides/plugin-signing) describes the keys and the Plugins page.
 
+## Translation (1.24)
+
+Bulwark 1.24 no longer sends message text to the public MyMemory service. Plugins translate only through your own LibreTranslate at `LIBRETRANSLATE_URL`. A server that relied on the old default, with no `LIBRETRANSLATE_URL` set, has no translation after the update: the Translate plugin tells users to ask their administrator. To keep translating, run a LibreTranslate and set `LIBRETRANSLATE_URL` (and `LIBRETRANSLATE_API_KEY` when it needs one). `TRANSLATION_PROVIDER=mymemory` now turns translation off; remove it. See [`TRANSLATION_PROVIDER`](/docs/getting-started/configuration/environment-reference#translation_provider).
+
+## Plugins (1.24)
+
+- Turning a plugin off keeps every user's data and connected accounts; removing it deletes the accounts all users connected for it at once. See [Lifecycle](/docs/guides/plugins#lifecycle).
+- A device wipe now removes every plugin from that browser. Plugins you installed come back at the next sign-in.
+- The official plugins need Bulwark 1.24 in their new versions. Update Bulwark first, then the plugins from the marketplace.
+
 ## What survives an upgrade
 
 Only what you mounted. Everything Bulwark writes lives under `/app/data`, split into directories so they can be given different treatment. Mounting `/app/data` as one volume (`-v bulwark-data:/app/data`) keeps all of them. Docker fills a new named volume from the image, owned by the app's user (uid 1001); a bind-mounted host directory has to be writable by uid 1001.

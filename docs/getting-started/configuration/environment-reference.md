@@ -478,7 +478,7 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 
 ### `NO_THIRD_PARTY_TRAFFIC`
 
-- **Purpose:** fail-closed switch that turns off every built-in outside host: the telemetry heartbeat, the update check, the hosted push relay, the official extension directory, the connector, sender favicons, MyMemory translation, map links and WKD key lookup. Plugins that declare network access don't run.
+- **Purpose:** fail-closed switch that turns off every built-in outside host: the telemetry heartbeat, the update check, the hosted push relay, the official extension directory, the connector, sender favicons, map links and WKD key lookup. Plugins that declare network access don't run.
 - **Required:** no.
 - **Default:** `false`. Accepts `true`, `1`, `yes` or `on`.
 - **Precedence:** also a switch in the admin console (Security > Third-party traffic). When the environment turns it on, the admin console can't turn it off.
@@ -1042,8 +1042,16 @@ See [Running several instances](/docs/deployment/multi-instance) for the setup.
 
 ### `LIBRETRANSLATE_URL` / `LIBRETRANSLATE_API_KEY` / `LIBRETRANSLATE_API_KEY_FILE`
 
-- **Purpose:** point the in-app translate action at a LibreTranslate instance instead of the public MyMemory API it defaults to, so message text stays on infrastructure you control. The API key can come from a file instead.
+- **Purpose:** the address of your own LibreTranslate, through which plugins with the `translate` permission translate (the Translate plugin, for example). Message text goes only there. Without it translation is off, and plugins tell users to ask their administrator. The API key, when your LibreTranslate needs one, can come from a file instead.
 - **Required:** no.
+- **Default:** unset: no translation. Up to 1.23 Bulwark sent text to the public MyMemory service when this was unset; it no longer does.
+
+### `TRANSLATION_PROVIDER`
+
+- **Purpose:** turn translation off while `LIBRETRANSLATE_URL` is set.
+- **Required:** no.
+- **Default:** unset, which is the same as `libretranslate`: translation runs through `LIBRETRANSLATE_URL` when it is set. `off`, or any other value such as `mymemory` from older setups, turns translation off.
+- **Limits:** each user can translate 30 times a minute and 300 times an hour, 5,000 characters at a time, counted across all instances through the shared store.
 
 ## Master-user impersonation
 
