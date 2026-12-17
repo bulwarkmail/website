@@ -289,7 +289,7 @@ In the desktop app, sign-in pop-ups of an inline app (for example single sign-on
 - Turn an installed plugin on or off, or open it and turn on **Force on for everyone** so users can't turn it off. Turning a plugin off keeps what users stored in it and the accounts they connected for it. **Remove** on a plugin's page deletes those accounts for every user; see [Plugins](/docs/guides/plugins#lifecycle).
 - Settings you save on a plugin's page apply to every user.
 - Review each plugin's manifest, declared permissions, `frameOrigins`, and `httpOrigins`.
-- Configure a plugin in its inline config panel, without leaving the page.
+- Configure a plugin under **Settings** on its page. The form comes from the plugin's manifest and looks like the app's own settings: fields in groups, some shown only when another field needs them, lists of domains or addresses as tags, and a message under a field that says what to fix. **Save** refuses while a required field is empty and names it. Secret fields stay on the server and never reach a browser. Running plugins get the change at their next policy refresh, at the latest after 15 minutes. A plugin can add its own admin page under the form.
 - Hot-reload and `PLUGIN_DEV_DIR` dev-folder loading for live plugin development (esbuild bundles `src/` on demand).
 
 See [Plugins](/docs/guides/plugins) for the full architecture.
