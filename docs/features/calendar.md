@@ -288,7 +288,9 @@ From the release after 1.22.2, the task editor lists a task's links, up to 10. A
 
 ## Plugin integration
 
-Plugins can add buttons to the event editor. For example, the Jitsi Meet plugin from the extension directory adds **Add Jitsi meeting**, which fills in the meeting link (it needs its small sidecar service).
+Plugins can add buttons to the event editor, under the meeting link field, and to an event's details, under its meeting link. They look like Bulwark's own buttons and wrap onto more lines on a phone. For example, the Jitsi Meet plugin from the extension directory adds **Add Jitsi meeting**, which fills in the meeting link and asks before it replaces one already there, and **Join as moderator** (it needs its small sidecar service). A plugin can show a button only for events that have, or don't have, a meeting link of its service.
+
+Plugins can also list your coming events in the mail sidebar, as Calendar agenda does: each row has the colour of its calendar, the rows are grouped under Today, Tomorrow and the days after, and a click opens the event.
 
 ## Settings
 
