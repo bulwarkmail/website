@@ -21,15 +21,16 @@ Team inbox is coming to the extension directory; it isn't listed there yet. Unti
 3. Click **Upload plugin** and pick the ZIP.
 4. Open **Team inbox** in the plugin list and turn on **Force on for everyone** under **Availability**, so every user gets it without being asked and can't turn it off. The plugin has no settings.
 
-It needs Bulwark 1.19 or later.
+Version 1.1 needs Bulwark 1.24 or later. On Bulwark 1.19 to 1.23, install version 1.0.
 
 ## What users get
 
 In the folders of a shared mailbox:
 
-- **Assign to me**, **Assign to…**, **Unassign**, **Mark done** and **Reopen** in a message's right-click menu, its hover buttons and the reader toolbar. On phones they are in the row menu and the reader's **More** menu. Each appears only where it applies: Reopen on done messages, Unassign on assigned ones.
-- On each row, a chip with the assignee's name and a **Done** mark.
-- **Assigned to me** and **Open** chips in the list header. Tap one to filter the list, tap it again to remove the filter. Both can be on at once.
+- **Assign to me**, **Assign to…**, **Unassign**, **Mark done** and **Reopen** in a message's right-click menu, its hover buttons and the reader toolbar. **Assign to me** is the first of them on a row's hover and the last to move into the reader's **More** menu when the toolbar is full. On phones they are in the row menu and the reader's **More** panel. Each appears only where it applies: Reopen on done messages, Unassign on assigned ones.
+- On each row, the assignee's first name; when two people share it, the full name, or the part of the address before the @ when the name is longer than 20 characters; and a **Done** mark. The Done mark shows as soon as the list does.
+- **Assigned to me** and **Open** chips in the list header, drawn like the filters of team mailboxes. Tap one to filter the list, tap it again to remove the filter. Both can be on at once. On a phone the row of chips scrolls sideways.
+- **Assign to…** opens a dialog with a field for a name or address. Click a person to pick them and **Assign** to assign, or double-click to do both. Until someone is picked, the dialog says "Pick someone from the list, or type their full address." On a phone the dialog fills the screen with its buttons at the bottom.
 
 <img class="theme-light-only" src="/screenshots/light-team-inbox.webp" alt="The Support mailbox with the team inbox plugin: rows with the assignee's name and Done marks, and the Assigned to me and Open filters" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-team-inbox.webp" alt="The Support mailbox with the team inbox plugin: rows with the assignee's name and Done marks, and the Assigned to me and Open filters" width="5120" height="2880" />
