@@ -10,7 +10,7 @@ editionNote: "Plugins and sidebar apps need the sandbox routes and the admin ser
 
 A plugin adds something to the interface that isn't in the box, such as an extra button on a calendar event, a panel down the side of the composer or a bridge to some service you already pay for. Each one ships as a ZIP bundle holding a manifest, optional settings and configuration schemas, translations and the frontend code itself.
 
-This page is the overview for admins and plugin authors. The full reference for writing a plugin, with every hook, surface, API method and the permission each one needs, is [Writing plugins for Bulwark](https://github.com/bulwarkmail/plugins/blob/main/WRITING_PLUGINS.md) in the plugins repository. Its tables are generated from the webmail source.
+This page is the overview for admins and plugin authors. Plugin authors start with [Writing plugins](/docs/extensions/plugins): host-drawn surfaces, frames, the UI kit, phones and tablets, actions, settings, lifecycle and permissions. The full reference, with every hook, surface, API method and the permission each one needs, is [Writing plugins for Bulwark](https://github.com/bulwarkmail/plugins/blob/main/WRITING_PLUGINS.md) in the plugins repository. Its tables are generated from the webmail source.
 
 ## Lifecycle
 
@@ -18,11 +18,14 @@ This page is the overview for admins and plugin authors. The full reference for 
 2. **Install:** an admin uploads a plugin ZIP from the admin console or installs it from the [extension marketplace](/docs/guides/marketplace). If the admin allows user uploads, users can also upload a plugin under Settings > Add-ons.
 3. **Validate:** on upload, Bulwark checks the manifest, the file types and sizes in the ZIP, and refuses unknown permissions or a plugin that needs a newer webmail (`minAppVersion`). When the code contains `eval(`, `new Function(`, `document.cookie`, `document.write` or an `innerHTML` assignment, an admin upload or marketplace install is refused; a user's own upload installs with a warning.
 4. **Consent or approval:** a plugin an admin installed is managed: users aren't asked to consent, and the admin can force it on for everyone or leave it for each user to turn on. A user upload shows the user a consent dialog with the plugin's permissions. When the admin requires approval (the default), a user's plugin only runs after the admin approved that exact package. The approval is pinned to a hash of the manifest and the code, so a changed package needs approving again.
-5. **Configure:** users set a plugin's own settings on its page under Settings > Add-ons, admins set its admin configuration on the plugin's page in the admin console. Both forms are generated from schemas in the manifest.
+5. **Configure:** each plugin has its own page under Settings > Add-ons, where users set its settings, see its connected accounts with **Disconnect**, and under **Details** its version, permissions, **Reset settings** and, for their own uploads, **Remove**. Admins set its admin configuration on the plugin's page in the admin console. Both forms are drawn from schemas in the manifest, with the rows and controls of the app's own settings (see [Settings and configuration](/docs/extensions/plugins/settings)).
 6. **Run:** the enabled plugin loads in a sandboxed frame, registers its hooks, actions and slots, and talks to the app only through the host API. A plugin an admin installed loads only with a valid signature, and runs with the permissions and reach its signature names; see [Plugin signing](/docs/guides/plugin-signing).
 7. **Update:** an update replaces the code and keeps the plugin's settings. A user's own plugin stays on: its frames reload with the new version, and the user is asked only for the permissions the new version adds, or again for web access when it reaches more hosts. If they don't allow them, the update is installed and the plugin stays off until they turn it on. With approval required, the new package waits for approval like the first one.
 8. **Turn off:** a plugin the admin turns off, or one that reaches outside hosts while the no-third-party mode is on, stops for every user. What it stored and the accounts users connected for it stay, and turning it on again brings it back as each user left it. An open Bulwark stops it at its next policy refresh, at the latest after 15 minutes.
 9. **Remove:** a user removing their own plugin gives it its `onUninstall` hook first, and a plugin they turned off starts once for it. Then Bulwark deletes what the plugin stored in the browser and in the account's synced settings, the accounts every login in that browser connected for it, and the approval request if no admin decided on it yet. An admin removing a plugin deletes its admin configuration and the accounts all users connected for it on the server at once. Each browser removes the plugin's own data the next time it opens Bulwark, and one that is open runs the plugin's `onUninstall` first. App passwords Bulwark made on a user's mail server for the plugin are revoked when that user next opens Bulwark. Keys and app passwords users made themselves on other services stay there; to keep users' data and accounts, turn the plugin off instead.
+10. **Device wipe:** when Bulwark deletes all data from a device, because an admin asked for a wipe or the organisation asks for deletion after a forced sign-out, and no other account stays signed in there, it removes every plugin from that browser with its code, settings and data. Plugins an admin installed come back from the server at the next sign-in; plugins the user uploaded are gone. A wipe of one account of several removes that account's plugin data and leaves the plugins.
+
+Filter rules a plugin wrote into a user's Sieve script keep running after the plugin is gone, unless the plugin removed them in `onUninstall`. Users see them in Settings > Filters as "Rules from" and the plugin's id, with "Added by a plugin that isn't installed here. They still run on your mail.", and can remove them there.
 
 ## Development workflow
 
@@ -45,7 +48,7 @@ React and the plugin API come from the host. The host also copies its theme into
 
 ## The app's controls
 
-From the release after 1.14.2, plugins draw their UI with the app's own components from `@plugin-host/ui`: buttons, text fields, selects, check boxes and switches, settings rows, tabs, lists, info bars, badges, alerts, side panels, detail rows and a change preview, among others. The sandbox provides them like React, so they add nothing to the bundle, match the app version they run in and take their colours from the theme.
+From the release after 1.14.2, plugins draw their UI with the app's own components from `@plugin-host/ui`: buttons, text fields, selects, check boxes and switches, settings rows, tabs, lists, info bars, badges, alerts, side panels, detail rows and a change preview, among others. The sandbox provides them like React, so they add nothing to the bundle, match the app version they run in and take their colours from the theme. Kit 4, in Bulwark 1.24, adds menus, date and time fields, tag fields, colour swatches, a chat box, Markdown, skeletons and error states, and gives every part a 44 px touch target. The [UI kit](/docs/extensions/plugins/kit) page lists every part.
 
 ```js
 import { Stack, Field, Input, DialogButtons } from '@plugin-host/ui';
@@ -55,11 +58,13 @@ Plugin dialogs opened with `api.ui.openDialog` look like the app's own dialogs. 
 
 ## Surfaces
 
-A plugin can show up in about 50 places. There are three kinds:
+A plugin can show up in about 60 places. There are three kinds:
 
 - **Frame:** the plugin renders a React component in its own sandboxed frame. Used for banners, panels, sections and pages.
 - **Action:** the plugin declares buttons or menu entries as data with `api.ui.setActions`, and the host draws them in its own style. A click reaches the plugin's `onAction` hook. An action can carry a `badge`, a whole number the host shows as a count on the button, or after the label in a menu; `0` shows none. On a button surface, `pressed: true` or `false` draws the button as a toggle, with `aria-pressed`, for example while the plugin's filter runs. Where the button ends up in a menu (the phone header's, or a toolbar's overflow menu) it shows as a tick. Menu surfaces use `checked` instead. From 1.24, `primary: true` marks the plugin's main action on a surface: it comes first among the plugin's buttons and is the last of them to fold into More (the app's own buttons still stay longer). `static: true` says nothing of the plugin's own changes the action, so the host may draw it from the last start before the plugin is up; without it the host waits for the plugin for actions with `pressed`, `checked`, `badge` or `disabled`.
-- **Data:** the plugin hands the host plain data to draw, such as labels and dots on calendar days.
+- **Data:** the plugin hands the host plain data to draw, such as labels and dots on calendar days. From 1.24 this covers notices above a message, sections of rows in the mail sidebar, rows in the message details, badges for keywords on list rows and buttons on events, drawn by the host without a frame (see [Host-drawn surfaces](/docs/extensions/plugins/surfaces)).
+
+Plugin buttons that don't fit a toolbar go into that toolbar's own menu, as a section named after the plugin at its end: the top bar's ⋮, the reader's More, the selection bar's ⋮ and the composer's Options. On a phone, panels open over the whole screen and dialogs fill the screen or come up as sheets from the bottom. The [slot catalog](/docs/extensions/plugins/slots) lists every surface with its permission and what it becomes on a phone and a tablet, and [Slots on phones and tablets](/docs/extensions/plugins/phones-and-tablets) explains the phone forms. In short:
 
 | Area | Surfaces | Permission |
 | --- | --- | --- |
@@ -67,41 +72,41 @@ A plugin can show up in about 50 places. There are three kinds:
 | | `command-palette` | `ui:commands` |
 | | `app-page` (own page with a navigation rail entry) | `ui:app-page` |
 | | `plugin-dialog` | none (opened by the plugin) |
-| | `side-panel` (a panel next to the mail and, from the release after 1.21.2, next to a plugin's pages; not on phones) | `ui:sidebar-widget` |
+| | `side-panel` (a panel next to the mail and, from the release after 1.21.2, next to a plugin's pages; on phones a full-screen view from 1.24) | `ui:sidebar-widget` |
 | | `app-side-panel` (a side panel next to Calendar, Contacts, Files and Settings, from 1.20) | `ui:side-panel` |
 | | `plugin-notice` (a notice in the toasts' stack, from the release after 1.21.2) | `ui:notices` |
 | Navigation | `navigation-rail-bottom` | `ui:navigation-rail` |
-| | `sidebar-widget`, `sidebar-section`, `sidebar-section-actions` | `ui:sidebar-widget` |
+| | `sidebar-widget`, `sidebar-section`, `sidebar-section-actions`, `sidebar-rows` (data, from 1.24) | `ui:sidebar-widget` |
 | | `top-bar-actions` | `ui:toolbar` |
-| Message list | `message-list-header`, `message-list-empty`, `message-row-actions`, `message-bulk-actions` | `ui:message-list` |
-| | `toolbar-actions` | `ui:toolbar` |
-| | `context-menu-email` | `ui:context-menu` |
+| Message list | `message-list-header`, `message-list-empty`, `message-row-actions`, `message-bulk-actions`, `keyword-badges` (data, from 1.24) | `ui:message-list` |
+| | `toolbar-actions` (deprecated) | `ui:toolbar` |
+| | `context-menu-email` (deprecated) | `ui:context-menu` |
 | | `search-results` (data) | `email:read` |
-| Reader | `reader-header`, `reader-below-subject`, `email-banner`, `reader-above-quote`, `thread-summary` | `ui:email-banner` |
+| Reader | `reader-header`, `reader-below-subject`, `email-banner`, `reader-above-quote`, `thread-summary`, `reader-notices` (data, from 1.24) | `ui:email-banner` |
 | | `email-footer` | `ui:email-footer` |
 | | `reader-actions` | `ui:toolbar` |
-| | `email-detail-sidebar`, `email-details-section` | `ui:email-details` |
-| | `attachment-actions`, `attachment-menu` | `email:read` |
+| | `email-detail-sidebar`, `email-details-section`, `email-details-rows` (data, from 1.24) | `ui:email-details` |
+| | `attachment-menu`, `attachment-actions` (deprecated) | `email:read` |
 | | `reader-selection-menu` (right-click on selected text) | `ui:context-menu` or `ui:toolbar` |
-| Composer | `composer-toolbar`, `composer-toolbar-actions`, `composer-format-actions`, `composer-options-menu`, `composer-send-menu`, `composer-attach-menu`, `composer-selection-menu` | `ui:composer-toolbar` |
-| | `composer-above-body`, `composer-below-body`, `composer-attachment-source` | `ui:composer-toolbar` or `ui:composer-sidebar` |
+| Composer | `composer-toolbar-actions`, `composer-header-actions`, `composer-format-actions`, `composer-options-menu`, `composer-send-menu`, `composer-attach-menu`, `composer-selection-menu`, `composer-toolbar` (deprecated) | `ui:composer-toolbar` |
+| | `composer-above-body`, `composer-below-body`, `composer-attachment-source` (deprecated) | `ui:composer-toolbar` or `ui:composer-sidebar` |
 | | `composer-sidebar`, `composer-sidebar-right` | `ui:composer-sidebar` |
 | Calendar | `calendar-event-actions`, `calendar-event-detail`, `calendar-event-form`, `calendar-day-header`, `mini-calendar-marks` | `ui:calendar-action` |
 | Contacts | `contact-detail-section`, `contact-list-actions` | `ui:contacts` |
 | | `contact-cryptokeys` | `ui:contact-cryptokeys` |
-| Tasks | `task-detail-section`, `task-list-actions` | `ui:tasks` |
+| Tasks | `task-detail-section`, `task-list-actions`, `calendar-task-view` | `ui:tasks` |
 | Files | `file-actions`, `file-preview-section` | `ui:files` |
 | | `file-search-results` (data, from the release after 1.22.2) | `files:read` |
 | Settings | `settings-section`, `settings-page` | `ui:settings-section` |
 | Admin | `admin-plugin-page` | `ui:admin-page` or `admin:config` |
 
-`side-panel` is a plugin's own panel at the end of the mail view (the right, or the left in right-to-left languages), one per plugin; at most one is open, and this browser remembers which. `api.ui.setSidePanel({ title, icon, rail })` names it, and the button that opens it sits in a rail at the edge (under Mountain View, in its side panel's rail); with `rail: false` there is no button, and the panel opens only when the plugin calls `api.ui.openPanel` or `togglePanel` (for instance from its own action or navigation rail entry). Phones have no room for it: there `openPanel` answers `null`, so the plugin can open a dialog instead. From the release after 1.21.2 the same panel also shows next to a plugin's pages (`app-page`), which narrow by its width. It stays open from the mail to a page and back, but the plugin's frame starts anew on each switch. Users can drag the panel's inner edge to make it between 200 and 500 px wide; a double-click on the edge puts back the 300 px default, and this browser remembers the width.
+`side-panel` is a plugin's own panel at the end of the mail view (the right, or the left in right-to-left languages), one per plugin; at most one is open, and this browser remembers which. `api.ui.setSidePanel({ title, icon, rail })` names it, and the button that opens it sits in a rail at the edge (under Mountain View, in its side panel's rail); with `rail: false` there is no button, and the panel opens only when the plugin calls `api.ui.openPanel` or `togglePanel` (for instance from its own action or navigation rail entry). Up to 1.23 phones had no room for it and `openPanel` answered `null`. From 1.24 a phone opens it as a view over the whole screen, from an entry in the phone header's ⋮ menu or from `openPanel` right after the user acted on the plugin. From the release after 1.21.2 the same panel also shows next to a plugin's pages (`app-page`), which narrow by its width. It stays open from the mail to a page and back, but the plugin's frame starts anew on each switch. Users can drag the panel's inner edge to make it between 200 and 500 px wide; a double-click on the edge puts back the 300 px default, and this browser remembers the width.
 
 A plugin's pages (`app-page`) are declared with `api.ui.setPages([{ id, title, icon }])`; each gets an entry in the navigation rail and the phone's tab bar, after the app's own, and `api.ui.openPage(id, path)` moves the tab there. From the release after 1.22.1 a page can carry a count, for example the missed calls on a "Calls" page: `badge`, a whole number, in its entry of `setPages`, and `api.ui.setPageBadge(id, count)` changes it without declaring the pages again (`null` or `0` removes it; declaring the pages again replaces their counts too). The host draws it like the mail's unread count, under the user's unread-count setting (a number, up to 99+, a dot, or nothing), and adds it to the entry's name for screen readers ("Calls, 2"). No permission beyond `ui:app-page`; on older webmails `setPageBadge` is missing and `badge` is ignored. From the release after 1.22.2, when the rail has no room for all its entries, the last ones go into a **More** entry at the end of its upper part. Its menu lists them with their counts, More shows a dot while one of them has a count, and it is marked as current while one of them is open. The order stays the same, so plugin pages, which come after the app's own, are among the first to move there. The phone's tab bar still scrolls.
 
 From the release after 1.21.2 a plugin can show a notice, for something the user should see while they go on working, such as an incoming call. `api.ui.showNotice({ slot, extraProps, title, height })` draws the plugin's `plugin-notice` frame (or another of its frame slots that `slot` names) at the bottom end corner, in the same stack, width and look as the app's toasts, across the bottom on phones. The host draws a line over the frame with the plugin's name and a close button. A notice has no backdrop and the host never moves the focus, so the user can go on typing. Don't focus a field in the frame by script: if the frame takes the focus in the first 2 seconds, the host gives it back to where the user had it. The `title` is read out to screen readers with the plugin's name, not shown. Without `height` the frame takes its content's height, up to 400 px; with it (40 to 400 px) the frame has that height and the plugin's root fills it. On a short screen each notice gets less, so all notices up fit on the screen, and what doesn't fit scrolls. The frame gets `extraProps` and `noticeId`. It stays until `api.ui.closeNotice(id)`, the user's close button, or the frame that showed it goes, so a notice shown from the background stays while the plugin runs and closes when it is turned off. A plugin has at most three notices up: a fourth closes the oldest, and it can show 20 a minute. The notice's frame may open a dialog with `api.ui.openDialog`, which stands above it. Plugins ask for `ui:notices` as an optional permission, so older webmails still install them; there `api.ui.showNotice` is missing.
 
-From 1.20 the side panel that sits next to the open message (`email-detail-sidebar`) has a sibling in the other views: `app-side-panel` shows next to Calendar, Contacts, Files and Settings, under a button at the end of each view's toolbar row. The plugin learns which view it is in and what the view shows (the open event, the open contact, the selected files and folder, or the settings page), each part only with the matching read permission. Phones and Settings below 1024 px have no room for it: there the panel button asks the plugin to open a dialog instead. Plugins ask for `ui:side-panel` as an optional permission, so older webmails still install them.
+From 1.20 the side panel that sits next to the open message (`email-detail-sidebar`) has a sibling in the other views: `app-side-panel` shows next to Calendar, Contacts, Files and Settings, under a button at the end of each view's toolbar row. The plugin learns which view it is in and what the view shows (the open event, the open contact, the selected files and folder, or the settings page), each part only with the matching read permission. On phones, and in Settings below 1024 px, the panel button asks the plugin to open a dialog of its own; from 1.24 the host opens the panel as a full-screen view when the plugin opens none within 3 seconds or has no `onAction` hook. Plugins ask for `ui:side-panel` as an optional permission, so older webmails still install them.
 
 The composer's buttons, Options menu and Send menu are actions, so plugin entries look like the app's own. Options entries can be check items, and a composer button can have a keyboard shortcut that works while the composer has focus. When the composer is too narrow for its buttons, plugin buttons move into the Options menu.
 
@@ -349,7 +354,7 @@ await api.jmap.removeKeyword('email-id', '$label:work');  // email:write
 A plugin frame can't make requests of its own. It has three ways out, each declared in the manifest:
 
 - **`api.http.fetch`** (`http:fetch`) - requests to the origins listed in `httpOrigins`, sent from the browser without cookies. The other site has to allow the webmail's origin through CORS. The URL is checked again after redirects. `api.http.eventSource` subscribes to Server-Sent Events from the same origins, for a plugin that should hear of something the moment it happens instead of asking again and again (see [Server-Sent Events](#server-sent-events)).
-- **`api.http.post`** (`http:post`) - requests to the webmail's own `/api/` routes listed in `apiPostPaths`, with the user's login. Admin, auth, settings, plugin and similar routes are never allowed, whatever the manifest says. `/api/translate` is open to a plugin that lists it in `apiPostPaths`. For anything else, post to your plugin's own sidecar routes.
+- **`api.http.post`** (`http:post`) - requests to the webmail's own `/api/` routes listed in `apiPostPaths`, with the user's login. Admin, auth, settings, plugin and similar routes are never allowed, whatever the manifest says. `/api/translate` is still open to a plugin that lists it in `apiPostPaths`, but deprecated: from 1.24 a plugin translates with `api.translate` and the `translate` permission (see [Translation](/docs/extensions/plugins/host-api#translation)). For anything else, post to your plugin's own sidecar routes.
 - **`api.proxy.fetch`** (`http:proxy`) - requests through Bulwark's server with an account or API key declared under `credentials`. The secret stays on the server and is only sent to the credential's own origin, and the plugin never sees it. A user-scope credential is an account each user connects in a dialog the host draws; an admin-scope credential is a `secret` field in the plugin's admin configuration. The proxy supports streaming, upload progress and WebDAV methods, and has per-user rate limits.
 
 The proxy only reaches public addresses. To let plugins reach a server on your own network, such as a Nextcloud on the LAN, list its origin in `PLUGIN_PROXY_PRIVATE_ORIGINS` (comma separated, for example `http://nextcloud.lan:8080`). Those origins may also be plain http.
@@ -425,21 +430,9 @@ Entries are https origins, optionally with a port or one level of `*.` subdomain
 
 Plugins declare the permissions they need in the manifest. An admin sees that list before enabling anything, and a user sees it in the consent dialog, with high-risk permissions listed first and marked. Without a permission, an API call is refused, a hook isn't registered, a surface isn't drawn, and props or click context that need the permission are left out.
 
-**Mail and composing:** `email:read`, `email:write`, `email:send`, `email:forward` (forward a message without the composer; the host asks the user once per address), `compose:open`, `compose:read`, `compose:write`, `compose:check` (from 1.20: get the text of every message being written while proofreading is on, see [text checkers](#text-checkers); shown as high risk at install).
+Every permission, and what each surface and API call needs, is listed under [Permissions](/docs/extensions/plugins/permissions) in the plugin guide. `ui:observe` and `app:lifecycle` are granted to every plugin. A manifest can also list `optionalPermissions`, which a webmail grants when it knows them and leaves out otherwise, so a plugin with newer permissions still installs on older webmails.
 
-**Other data:** `calendar:read/write`, `contacts:read/write`, `files:read/write`, `identity:read/write`, `filters:read/write`, `tasks:read/write`, `templates:read/write`, `vacation:read/write`, `settings:read/write`, `security:read`, `account:read`, `directory:read` (look people up in the server's directory). From 1.20 also `calendar:respond` (answer invitations; the answer goes to the organiser) and `settings:change` (change the user's settings from the allow-list). The consent dialog now names `settings:write` "Change your tags": it adds, renames and reorders tags and can stop settings changes, but changes no other settings.
-
-**Sign-in:** `auth:observe` (be told about sign-in, account switches and session renewal) and `auth:emit` (sign the user out).
-
-**UI:** `ui:toolbar`, `ui:app-top-banner`, `ui:email-banner`, `ui:email-footer`, `ui:email-details`, `ui:message-list`, `ui:message-list-tabs`, `ui:composer-toolbar`, `ui:composer-sidebar`, `ui:sidebar-widget`, `ui:settings-section`, `ui:context-menu`, `ui:navigation-rail`, `ui:calendar-action`, `ui:contacts`, `ui:contact-cryptokeys`, `ui:tasks`, `ui:files`, `ui:commands`, `ui:app-page`, `ui:admin-page`, `ui:keyboard`, `ui:download-file`, `ui:notifications`, from 1.20 `ui:side-panel` (a panel next to Calendar, Contacts, Files and Settings), and from the release after 1.21.2 `ui:notices` (notices in the toasts' stack).
-
-**Network and admin:** `http:fetch`, `http:post`, `http:proxy`, `admin:config`. `admin:config` reads the plugin's admin configuration without its secrets and, from the release after 1.22.2, also covers `api.admin.hasSession` and `api.admin.openConfigPage`.
-
-`ui:observe` and `app:lifecycle` are granted implicitly and don't belong in a manifest.
-
-From 1.20 a manifest can also list `optionalPermissions`: permissions the plugin uses when the webmail offers them. A webmail that knows them grants them like the others, consent dialog included, and leaves out the ones it doesn't know with a warning; older webmails ignore the field. A plugin built this way installs on older webmails too and checks `api.host.features` before it uses the newer calls. A permission an older webmail doesn't know in `permissions` itself refuses the install there.
-
-The consent dialog marks these as high risk: `email:read` (it covers every message in the account, not only the open one), `email:send`, `email:forward`, `identity:write`, `filters:write`, `vacation:write`, `http:fetch`, `http:post`, `http:proxy`, and the permissions below.
+The consent dialog marks these as high risk: `email:read` (it covers every message in the account, not only the open one), `email:send`, `email:forward`, `identity:write`, `filters:write`, `vacation:write`, `compose:check`, `http:fetch`, `http:post`, `http:proxy`, `links:check` (sees every link the user opens), from 1.24 `translate` (sends the text of messages to the server's translation service), `keystore`, and the permissions below.
 
 | Permission              | What it grants                                                    |
 | ----------------------- | ----------------------------------------------------------------- |
@@ -469,7 +462,7 @@ The Plugins and Themes pages of the admin console give you:
 - **Instance switches:** turn plugins on for the instance, allow or block user uploads, and require approval for user uploads
 - **Approvals:** review and approve the plugin packages users uploaded
 - **Forced enable / disable:** lock plugins on or off for all users
-- **Plugin configuration:** each plugin's admin settings, including secrets for admin-scope credentials, and its own admin page if it has one
+- **Plugin configuration:** each plugin's admin settings under **Settings** on its page, drawn from its `configSchema` in groups, with fields that show only when another field needs them, a check on each value that says what to fix, and **Save**. Secrets for admin-scope credentials stay on the server. A plugin can add its own admin page below
 - **Audit log:** every plugin enable, disable and config change is recorded
 
 ## Themes
@@ -492,7 +485,8 @@ The [plugins repository](https://github.com/bulwarkmail/plugins) holds the offic
 - **AI Assistant:** a chat next to your mail, calendar, contacts and files that writes, summarises, looks things up and does small tasks, with an OpenAI-compatible service or Anthropic (see [AI assistant](/docs/features/ai-assistant))
 - **S/MIME:** sign, encrypt, verify and decrypt messages (privileged tier)
 - **Jitsi Meet:** add a meeting link to calendar events
-- **Package tracking**, **Birthday reminders**, **Calendar agenda**, **Time zone helper**, **Translate**, **Quick notes**
+- **Translate:** offers a translation above mail in another language and shows it in the message's place, through your own LibreTranslate (see [Translation](/docs/getting-started/configuration/environment-reference#translation_provider)). Without one, users see that translation isn't set up
+- **Package tracking**, **Birthday reminders**, **Calendar agenda**, **Time zone helper**, **Quick notes**
 - **External link warning**, **Reply-all guardrail**, **Spam score**, **Impersonation notice**
 - **Gravatar** and **Libravatar** avatars (the Libravatar entry in the marketplace is a community upload, not the repository's plugin)
 
