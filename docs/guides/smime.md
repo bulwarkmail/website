@@ -62,14 +62,14 @@ Set whether new messages start signed or encrypted under **Defaults for new mess
 
 ## Receiving signed and encrypted mail
 
-The email viewer shows a banner above the message body:
+Bulwark shows a notice above the message, with the plugin's name when you hover it:
 
-- **Encrypted:** Bulwark decrypts with your unlocked key. If your key is locked, the banner says "Encrypted — unlock your key to read" and offers **Unlock now**; if none of your keys fits, it says "Encrypted — couldn't be decrypted with your keys". Mail in an algorithm the plugin can't read shows "Encrypted — unsupported encryption algorithm" with its name.
-- **Valid signature by …:** the signature matches the message. A **self-signed** or **signer ≠ From** mark warns you. **Show certificate details** lists subject, issuer and validity, and says that the issuer chain is not checked.
-- **Invalid signature:** the banner names the reason, such as a changed message or an expired certificate.
+- **Encrypted:** Bulwark decrypts with your unlocked key. If your key is locked, the notice says "Encrypted: unlock your key to read" and offers **Unlock now**; if none of your keys fits, it says "Encrypted: couldn't be decrypted with your keys". Mail in an algorithm the plugin can't read shows "Encrypted: unsupported encryption algorithm" with its name.
+- **Valid signature by …:** the signature matches the message. A **self-signed** or **signer ≠ From** mark warns you. **Show certificate details** opens a dialog with the checks and the certificate's subject, issuer and validity, says that the issuer chain is not checked, and offers **Trust this certificate**.
+- **Invalid signature:** the notice names the reason, such as a changed message or an expired certificate.
 
-<img class="theme-light-only" src="/screenshots/light-smime-signed.webp" alt="A signed message with the S/MIME plugin's banner above the body, saying the signature is valid" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-smime-signed.webp" alt="A signed message with the S/MIME plugin's banner above the body, saying the signature is valid" width="5120" height="2880" />
+<img class="theme-light-only" src="/screenshots/light-smime-signed.webp" alt="A signed message with the S/MIME plugin's notice above the body, saying the signature is valid" width="5120" height="2880" />
+<img class="theme-dark-only" src="/screenshots/dark-smime-signed.webp" alt="A signed message with the S/MIME plugin's notice above the body, saying the signature is valid" width="5120" height="2880" />
 
 When verification succeeds, Bulwark auto-imports the signer's certificate so you can encrypt your reply without an extra step. You can turn this off in the plugin's settings.
 
@@ -81,17 +81,17 @@ Keys and recipient certificates are stored per browser, not per account: every a
 
 - Private keys are stored in the browser (IndexedDB), encrypted with AES-256-GCM under a key derived from your storage passphrase. The raw key bytes are never written to disk and never sent to the server.
 - Unlocking a key loads it as a non-extractable WebCrypto key. Unlocked keys are wiped when the app starts and on logout or account switch, so you enter the passphrase again after a reload (the logout behaviour can be changed in the plugin's settings).
-- The signature itself is always verified cryptographically; there is no "skip verification" option. The issuer chain is not checked against a trust store: the banner shows the signer and issuer, flags self-signed certificates and a signer that differs from the From address, and leaves the trust decision to you.
+- The signature itself is always verified cryptographically; there is no "skip verification" option. The issuer chain is not checked against a trust store: the notice shows the signer and issuer, flags self-signed certificates and a signer that differs from the From address, and leaves the trust decision to you.
 
 ## Troubleshooting
 
-### "Encrypted — couldn't be decrypted with your keys"
+### "Encrypted: couldn't be decrypted with your keys"
 
 The message was encrypted to a certificate that matches none of your imported keys. Either import the correct private key, or ask the sender to re-encrypt.
 
 ### "Invalid signature"
 
-The banner names the reason: the message was changed after signing, the signature is damaged, the signer's certificate is missing, or the certificate has expired or isn't valid yet.
+The notice names the reason: the message was changed after signing, the signature is damaged, the signer's certificate is missing, or the certificate has expired or isn't valid yet.
 
 ### Self-signed certificate
 
