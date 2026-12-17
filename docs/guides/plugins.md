@@ -363,6 +363,26 @@ The plugin's page in Settings > Add-ons lists the accounts a user connected for 
 
 Files a plugin moves between a service and mail go through the browser: it reads the file into its frame and uploads it again. The proxy keeps at most 24 MB of one answer in memory and the mail server takes attachments up to 25 MB, so the official plugins refuse larger files with a message that names the file and what to do instead.
 
+### Revoking when an administrator removes the plugin
+
+When an administrator removes a plugin, every account users connected for it is deleted on Bulwark's server at once. `onUninstall` runs later, in each user's browser, and has no account left to revoke with. From 1.24 a user-scope credential can say how the server revokes it first:
+
+```json
+"credentials": {
+  "nextcloud": {
+    "label": "Nextcloud",
+    "scope": "user",
+    "inject": { "type": "basic" },
+    "revoke": { "method": "DELETE", "path": "/ocs/v2.php/core/apppassword", "headers": { "OCS-APIRequest": "true" } }
+  }
+}
+```
+
+- The server sends one request per connected account, to that account's own server, with that account's secret added the way `inject` says. Redirects aren't followed.
+- `method` is `DELETE` or `POST`. `path` starts with `/` and has no query, no `..` and no `//`. Up to 4 plain headers; `Authorization`, `Cookie` and the credential's own header can't be set.
+- Each request has 5 seconds and all of them together 20 seconds. An account whose server doesn't answer stays valid there, and the removal goes on. The Remove dialog tells the administrator what stays valid.
+- `revoke` needs `"scope": "user"` and an `inject` that sends a secret. It can't go with `appPassword`: those are deleted on the mail server anyway.
+
 ### App passwords for the mail account
 
 From the release after 1.21.3, a plugin that works with the user's own Stalwart account, for example to read their calendars, doesn't need the user to make an app password and type it in. Its user-scope credential lists the Stalwart permissions it needs under `appPassword`:
