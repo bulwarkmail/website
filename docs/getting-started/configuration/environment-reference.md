@@ -347,11 +347,11 @@ Stalwart's own scopes (`urn:stalwart:oauth:scope:security`, `urn:stalwart:oauth:
 
 ### `BOOKING_PAGES_ENABLED`
 
-Set to `true` on all full-server replicas to let calendar users [publish appointment request pages](/docs/features/calendar#booking-pages). Off by default. Requires a configured mail server. Disabling the flag stops access for organizers and guests without clearing stored records. The public page accepts unverified addresses. Review the privacy and abuse risks before enabling it.
+Set to `true` on all full-server replicas to let calendar users [publish appointment request pages](/docs/features/calendar#booking-pages). Off by default. In versions after 1.23.0 the switch under **Admin > Settings > Scheduling** does the same for every replica and wins over this variable. Requires a configured mail server. Disabling the flag stops access for organizers and guests without clearing stored records. The public page accepts unverified addresses. Review the privacy and abuse risks before enabling it.
 
 ### `MEETING_POLLS_ENABLED`
 
-Set to `true` on all full-server replicas to enable [meeting polls](/docs/features/calendar#meeting-polls) and guest voting links. Off by default. Requires a configured mail server and a signed-in calendar account. Disabling the flag stops access to all polls, including existing guest links. Stored polls remain available if you enable it again.
+Set to `true` on all full-server replicas to enable [meeting polls](/docs/features/calendar#meeting-polls) and guest voting links. Off by default. In versions after 1.23.0 the switch under **Admin > Settings > Scheduling** does the same for every replica and wins over this variable. Requires a configured mail server and a signed-in calendar account. Disabling the flag stops access to all polls, including existing guest links. Stored polls remain available if you enable it again.
 
 ### `ADMIN_DISCOVERY_CASES`
 
