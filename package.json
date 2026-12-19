@@ -17,7 +17,7 @@
     "@tabler/icons-react": "^3.47.0",
     "clsx": "^2.1.1",
     "gray-matter": "^4.0.3",
-    "next": "16.1.6",
+    "next": "16.5.3",
     "react": "19.2.3",
     "react-dom": "19.2.3",
     "rehype-autolink-headings": "^7.1.0",
@@ -38,7 +38,7 @@
     "@types/react-dom": "^19",
     "babel-plugin-react-compiler": "1.0.0",
     "eslint": "^9",
-    "eslint-config-next": "16.1.6",
+    "eslint-config-next": "16.5.3",
     "tailwindcss": "^4",
     "typescript": "^5"
   }

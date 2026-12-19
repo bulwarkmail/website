@@ -108,12 +108,8 @@ export function DocsSearch({ listen = false }: DocsSearchProps) {
   }, [open]);
 
   useEffect(() => {
-    if (!query.trim()) {
-      setResults([]);
-      setActiveIndex(0);
-      return;
-    }
     clearTimeout(debounceRef.current);
+    if (!query.trim()) return;
     debounceRef.current = setTimeout(async () => {
       setLoading(true);
       try {
@@ -127,6 +123,7 @@ export function DocsSearch({ listen = false }: DocsSearchProps) {
         setLoading(false);
       }
     }, 150);
+    return () => clearTimeout(debounceRef.current);
   }, [query]);
 
   // Results are shown grouped by docs section, sections in the order of their
@@ -203,7 +200,14 @@ export function DocsSearch({ listen = false }: DocsSearchProps) {
               ref={inputRef}
               type="text"
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => {
+                const next = e.target.value;
+                setQuery(next);
+                if (!next.trim()) {
+                  setResults([]);
+                  setActiveIndex(0);
+                }
+              }}
               onKeyDown={handleKeyDown}
               placeholder="Search the docs"
               aria-label="Search the docs"
