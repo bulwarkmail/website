@@ -9,7 +9,7 @@ edition: both
 
 This sub-page covers the **anonymous usage heartbeat** sent by self-hosted Bulwark webmail instances that opt in. The general project privacy policy is at [/docs/legal/privacy](/docs/legal/privacy). The [feature page](/docs/features/telemetry) is the plain-language version; this page is the formal terms.
 
-Last updated: 1 November 2026. Schema v1, and schema v2 with the separately consented error counts and the optional instant error counts from the next release, after 1.19.1 (see [Error counts](#error-counts-schema-2) and [Instant error counts](#instant-error-counts)). Schema v1: the `push_relay` and `webdav_enabled` feature booleans were removed in an earlier revision (`push_relay` was always reported false, `webdav_enabled` duplicated `files`). From Bulwark {{BULWARK_VERSION}} on, `stalwart_version` is only what the admin sets in the `STALWART_VERSION` environment variable. Earlier releases, when it was unset, read it from the JMAP server's `Server` response header, which Stalwart doesn't send, so they reported null or the version of a reverse proxy in front of Stalwart.
+Last updated: 1 November 2026. Schema v1, and schema v2 with the separately consented error counts and the optional instant error counts from 1.20 (see [Error counts](#error-counts-schema-2) and [Instant error counts](#instant-error-counts)). Schema v1: the `push_relay` and `webdav_enabled` feature booleans were removed in an earlier revision (`push_relay` was always reported false, `webdav_enabled` duplicated `files`). From Bulwark {{BULWARK_VERSION}} on, `stalwart_version` is only what the admin sets in the `STALWART_VERSION` environment variable. Earlier releases, when it was unset, read it from the JMAP server's `Server` response header, which Stalwart doesn't send, so they reported null or the version of a reverse proxy in front of Stalwart.
 
 ## Scope
 
@@ -93,7 +93,7 @@ The collector rejects a schema 2 heartbeat with any other field, with free text 
 
 ### Instant error counts
 
-With **Send error counts right away** on (from the next release, after 1.19.1), the install also posts error counts to `/v1/errors` on the collector, at most once a minute. A post holds `schema` (`"1"`), the `instance_id`, `day` (the current UTC day) and `errors`: entries with exactly the fields of the schema 2 errors above, for the errors of that day that are new or reached a higher count bucket since the last post. Nothing is posted when nothing changed.
+With **Send error counts right away** on (from 1.20), the install also posts error counts to `/v1/errors` on the collector, at most once a minute. A post holds `schema` (`"1"`), the `instance_id`, `day` (the current UTC day) and `errors`: entries with exactly the fields of the schema 2 errors above, for the errors of that day that are new or reached a higher count bucket since the last post. Nothing is posted when nothing changed.
 
 What this adds: the collector sees roughly when during the day errors happen on an install, to the minute, from when the post arrives. It doesn't store that time; it stores the counts for the day, like the heartbeat's, and the next heartbeat replaces them with the complete day. The first report of an error on a day, from any install, goes to our error tracker at once, without the `instance_id`, stamped with the time it came in.
 

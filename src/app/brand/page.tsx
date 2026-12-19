@@ -573,7 +573,7 @@ export default function BrandPage() {
                 {[
                   { icon: Mail, title: "Open source", text: "AGPL-3.0, developed in public." },
                   { icon: Calendar, title: "Built on JMAP", text: "The client fetches only the difference." },
-                  { icon: Contact, title: "29 languages", text: "Including Arabic, Hebrew and Persian, right to left." },
+                  { icon: Contact, title: "34 languages", text: "Including Arabic, Hebrew and Persian, right to left." },
                   { icon: Folder, title: "Built in the EU", text: "Runs on your hardware." },
                 ].map(({ icon: Icon, title, text }) => (
                   <div key={title}>

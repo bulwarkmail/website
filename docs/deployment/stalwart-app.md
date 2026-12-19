@@ -156,7 +156,7 @@ To change the app name, logos or any other [`config.json` key](/docs/deployment/
 
   `NEXT_PUBLIC_BASE_PATH` must stay unset for this target; the prefix comes from `urlPrefix` at runtime.
 
-Then set `resourceUrl` to your zip's URL and run "update applications". A private `http://` address works too, and so does a `file://` path the Stalwart process can read. With the Docker image that path is inside the container: put the zip on a mounted volume, because files copied into the container are lost when it is recreated. Stalwart refuses bundle downloads over 100 MB; the release zip with all 29 locales is about 19 MB, and `LITE_LOCALES` makes it smaller.
+Then set `resourceUrl` to your zip's URL and run "update applications". A private `http://` address works too, and so does a `file://` path the Stalwart process can read. With the Docker image that path is inside the container: put the zip on a mounted volume, because files copied into the container are lost when it is recreated. Stalwart refuses bundle downloads over 100 MB; the release zip with all 34 locales is about 35 MB, and `LITE_LOCALES` makes it smaller.
 
 ## Inside a portal
 

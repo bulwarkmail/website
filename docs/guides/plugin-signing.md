@@ -22,7 +22,7 @@ On a server with Ed25519 alone, the signature covers the code only, and the brow
 
 ## The keys
 
-Bulwark makes each key when it is first needed: at the first plugin install, or at the first start with plugins installed. It keeps them in the admin config dir (`plugin-signing.key` and `plugin-signing-pq.key`), or in the shared store with `REDIS_URL`. To keep both keys outside, set [`PLUGIN_SIGNING_KEY_FILE`](/docs/getting-started/configuration/environment-reference#plugin_signing_key_file) and [`PLUGIN_SIGNING_PQ_KEY_FILE`](/docs/getting-started/configuration/environment-reference#plugin_signing_pq_key_file-next-release). Make the hybrid key file with the script in a checkout, or with openssl:
+Bulwark makes each key when it is first needed: at the first plugin install, or at the first start with plugins installed. It keeps them in the admin config dir (`plugin-signing.key` and `plugin-signing-pq.key`), or in the shared store with `REDIS_URL`. To keep both keys outside, set [`PLUGIN_SIGNING_KEY_FILE`](/docs/getting-started/configuration/environment-reference#plugin_signing_key_file) and [`PLUGIN_SIGNING_PQ_KEY_FILE`](/docs/getting-started/configuration/environment-reference#plugin_signing_pq_key_file-from-123). Make the hybrid key file with the script in a checkout, or with openssl:
 
 ```bash
 node scripts/plugin-signing-pq-key.mjs /run/secrets/plugin-signing-pq.key

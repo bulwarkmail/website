@@ -62,7 +62,7 @@ A value saved by the setup wizard or the admin console (in `ADMIN_CONFIG_DIR/con
 - **Example:** `https://mail.example.com`
 - **When to set it:** for env-driven deployments. A server URL already saved by the wizard or the admin console takes priority over this variable. For several servers, see `JMAP_SERVERS` below.
 
-### `JMAP_INTERNAL_SERVER_URL` _(next release)_
+### `JMAP_INTERNAL_SERVER_URL` _(from 1.22)_
 
 - **Purpose:** where Bulwark's server reaches the JMAP server when the public URL doesn't work from inside its network, for example a container name. Browsers keep using `JMAP_SERVER_URL`. Bulwark's own requests to the public URL, or below it, go to this address instead. OIDC discovery still uses the public URL.
 - **Required:** no.
@@ -247,7 +247,7 @@ Stalwart's own scopes (`urn:stalwart:oauth:scope:security`, `urn:stalwart:oauth:
 - **Required:** no.
 - **When to set it:** use with Docker secrets or Kubernetes secrets. `SESSION_SECRET` takes precedence if both are set.
 
-### `LOGIN_GRANT_SECRET` / `LOGIN_GRANT_SECRET_FILE` _(next release)_
+### `LOGIN_GRANT_SECRET` / `LOGIN_GRANT_SECRET_FILE` _(from 1.22)_
 
 - **Purpose:** a secret Bulwark shares with a legacy-proxy listed as an extra-account-only server (`extraAccountOnly` in `JMAP_SERVERS`). When one of your users adds an address there, Bulwark's server sends the proxy a short-lived grant signed with this secret, and a proxy with the same secret takes new addresses only with such a grant, so only from your users. The browser never sees the grant.
 - **Required:** no.
@@ -417,7 +417,7 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 - **Default:** `1`
 - **When to set it:** increase if Bulwark sits behind multiple reverse proxies (e.g., CDN -> ingress -> app).
 
-### `LOGIN_RATE_LIMIT_ALLOWLIST` _(next release)_
+### `LOGIN_RATE_LIMIT_ALLOWLIST` _(from 1.22)_
 
 - **Purpose:** client addresses that skip the cap of 5 failed sign-ins per address in 15 minutes. Everyone behind one NAT address (an office, a branch) shares that cap, so a few wrong passwords there would block every further sign-in from that address until the window ends.
 - **Required:** no.
@@ -426,7 +426,7 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 - **Example:** `203.0.113.10,198.51.100.0/24,2001:db8::/48`
 - **When to set it:** only behind a proxy that sets or appends `X-Forwarded-For`. The client address is resolved as for `TRUSTED_PROXY_DEPTH`; without such a proxy any client can claim a listed address. Wrong passwords from these addresses reach the mail server unthrottled, and a mail server that doesn't trust Bulwark's `X-Forwarded-For` counts them against Bulwark's own address.
 
-### `REQUEST_BODY_BUDGET_MB` _(next release)_
+### `REQUEST_BODY_BUDGET_MB` _(from 1.22)_
 
 - **Purpose:** how many megabytes of request bodies the server holds in memory at once. Next copies each request body, up to 10 MB, before a route sees it. Over the limit, requests with a body over 64 KB get 503 with `Retry-After: 5` until others finish. A body sent without a length counts as 10 MB.
 - **Required:** no.
@@ -444,7 +444,7 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 - **When to set it:** set to `on` to opt in from the environment, or `off` to lock it off. Setting it to either value greys out the admin toggle.
 - **See also:** [Anonymous Usage Stats](/docs/features/telemetry) and [Telemetry privacy](/docs/legal/privacy/telemetry).
 
-### `BULWARK_TELEMETRY_ERRORS` _(next release)_
+### `BULWARK_TELEMETRY_ERRORS` _(from 1.20)_
 
 - **Purpose:** the separate consent to add anonymous error counts to the heartbeat (schema 2).
 - **Required:** no.
@@ -519,7 +519,7 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 
 ## Licence
 
-### `BULWARK_LICENSE_SYNC` _(next release)_
+### `BULWARK_LICENSE_SYNC` _(from 1.23)_
 
 - **Purpose:** the daily exchange of an installed licence with the licence server: renewal, notices and the usage report.
 - **Required:** no.
@@ -527,7 +527,7 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 - **When to set it:** `off` (or `false`, `0`, `no`) on a server that must not contact the licence server. The switch on the Licence page is then locked, activation codes and support requests from the page are refused, and the licence is renewed by uploading the new file.
 - **See also:** [Licences and support](/docs/guides/licensing#daily-sync).
 
-### `LICENSE_DATA_DIR` _(next release)_
+### `LICENSE_DATA_DIR` _(from 1.23)_
 
 - **Purpose:** where an installed licence, the installation id and the sync state are stored.
 - **Required:** no.
@@ -717,30 +717,30 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 
 ## Monitoring
 
-These ship with the next release, after 1.19.1. All of them are off until set; the [monitoring guide](/docs/deployment/monitoring) explains what each one sends.
+Available from 1.20. All of them are off until set; the [monitoring guide](/docs/deployment/monitoring) explains what each one sends.
 
-### `ERROR_REPORTING_DSN` _(next release)_
+### `ERROR_REPORTING_DSN` _(from 1.20)_
 
 - **Purpose:** the address (DSN) of a Sentry-protocol error tracker (Bugsink, GlitchTip, Sentry) for errors from browsers and from this server. Mail content is removed first.
 - **Required:** no.
 - **Default:** empty, which turns error reporting off. A value saved under **System > Monitoring** wins.
 - **See also:** [Error reporting](/docs/deployment/monitoring#error-reporting).
 
-### `ERROR_REPORTING_DSN_FILE` _(next release)_
+### `ERROR_REPORTING_DSN_FILE` _(from 1.20)_
 
 - **Purpose:** path to a file holding the DSN, for Docker or Kubernetes secrets. `ERROR_REPORTING_DSN` wins when both are set.
 
-### `ERROR_REPORTING_SAMPLE_RATE` _(next release)_
+### `ERROR_REPORTING_SAMPLE_RATE` _(from 1.20)_
 
 - **Purpose:** share of errors sent to the tracker, from `0` to `1`.
 - **Default:** `1` (every error, within the rate limits).
 
-### `ERROR_REPORTING_ENVIRONMENT` _(next release)_
+### `ERROR_REPORTING_ENVIRONMENT` _(from 1.20)_
 
 - **Purpose:** the environment name the tracker shows, such as `staging`.
 - **Default:** `production`.
 
-### `METRICS_TOKEN` _(next release)_
+### `METRICS_TOKEN` _(from 1.20)_
 
 - **Purpose:** turns on Prometheus metrics at `/api/metrics`; the scraper sends it as a bearer token.
 - **Required:** no.
@@ -748,11 +748,11 @@ These ship with the next release, after 1.19.1. All of them are off until set; t
 - **When to set it:** when Prometheus should scrape Bulwark. Scrape every replica. Read at startup.
 - **See also:** [Metrics](/docs/deployment/monitoring#metrics).
 
-### `METRICS_TOKEN_FILE` _(next release)_
+### `METRICS_TOKEN_FILE` _(from 1.20)_
 
 - **Purpose:** path to a file holding the metrics token. `METRICS_TOKEN` wins when both are set.
 
-### `OTEL_EXPORTER_OTLP_ENDPOINT` and the other `OTEL_*` variables _(next release)_
+### `OTEL_EXPORTER_OTLP_ENDPOINT` and the other `OTEL_*` variables _(from 1.20)_
 
 - **Purpose:** OpenTelemetry tracing over OTLP/HTTP. Tracing starts when `OTEL_EXPORTER_OTLP_ENDPOINT` or `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT` is set, unless `OTEL_SDK_DISABLED=true` or `OTEL_TRACES_EXPORTER` leaves out `otlp`. `OTEL_SERVICE_NAME` defaults to `bulwark-webmail`; the exporter and the SDK read the other standard variables (`OTEL_EXPORTER_OTLP_HEADERS`, `OTEL_RESOURCE_ATTRIBUTES`, `OTEL_TRACES_SAMPLER`, ...).
 - **Default:** unset; the OpenTelemetry SDK isn't loaded.
@@ -777,7 +777,7 @@ These ship with the next release, after 1.19.1. All of them are off until set; t
 - **Accepted values:** absolute URL or path relative to `public/`.
 - **Supported formats:** SVG (recommended for best quality) or PNG (≥512×512px recommended).
 
-### `NOTIFICATION_BADGE_URL` _(next release)_
+### `NOTIFICATION_BADGE_URL` _(from 1.22)_
 
 - **Purpose:** the small mark Android shows in the status bar for push notifications.
 - **Required:** no.
@@ -825,7 +825,7 @@ These ship with the next release, after 1.19.1. All of them are off until set; t
 
 ## Branding: fonts
 
-### `THEME_FONTS` _(next release)_
+### `THEME_FONTS` _(from 1.23)_
 
 - **Purpose:** font files on this site that themes can use. A theme names the family, for example in `--font-sans`. Same as Admin > Branding > Fonts.
 - **Required:** no.
@@ -1200,7 +1200,7 @@ TRUSTED_PROXY_DEPTH=2
 
 ## Using `*_FILE` variables with Docker secrets
 
-Several variables that hold secrets accept a corresponding `*_FILE` variant pointing at a file containing the value: `SESSION_SECRET_FILE`, `OAUTH_CLIENT_SECRET_FILE`, `LIBRETRANSLATE_API_KEY_FILE`, `BULWARK_JWT_AUTH_SECRET_FILE`, `BULWARK_STALWART_MASTER_USER_FILE` and `BULWARK_STALWART_MASTER_PASSWORD_FILE`, and from the next release `ERROR_REPORTING_DSN_FILE` and `METRICS_TOKEN_FILE`. `PLUGIN_SIGNING_KEY_FILE` works the same way for the plugin signing key, and from the next release `PLUGIN_SIGNING_PQ_KEY_FILE` for the hybrid one; neither has a plain variant. This is the recommended pattern when running under Docker Swarm, Kubernetes, or any orchestration platform that mounts secrets as files:
+Several variables that hold secrets accept a corresponding `*_FILE` variant pointing at a file containing the value: `SESSION_SECRET_FILE`, `OAUTH_CLIENT_SECRET_FILE`, `LIBRETRANSLATE_API_KEY_FILE`, `BULWARK_JWT_AUTH_SECRET_FILE`, `BULWARK_STALWART_MASTER_USER_FILE` and `BULWARK_STALWART_MASTER_PASSWORD_FILE`, `ERROR_REPORTING_DSN_FILE` and `METRICS_TOKEN_FILE` (from 1.20), and `LOGIN_GRANT_SECRET_FILE` (from 1.22). `PLUGIN_SIGNING_KEY_FILE` works the same way for the plugin signing key, and `PLUGIN_SIGNING_PQ_KEY_FILE` (from 1.23) for the hybrid one; neither has a plain variant. This is the recommended pattern when running under Docker Swarm, Kubernetes, or any orchestration platform that mounts secrets as files:
 
 ```yaml
 services:
@@ -1229,8 +1229,8 @@ These aren't configuration, but the code reads them:
 
 - `GIT_COMMIT` - Read at build time (a Docker build argument). The commit shown in the login footer and Settings > About; without it, the build asks `git`.
 - `BULWARK_BUILD` - Build label in the telemetry heartbeat. Default `release`.
-- `BULWARK_SOURCE_MAPS` _(next release)_ - Read at build time (a Docker build argument). `1` builds browser source maps with debug IDs for an error tracker; the build moves them out of what ships (the Docker `sourcemaps` stage, or `SOURCEMAPS_OUT` for the Lite build) and fails if one would ship. Default off. See [Readable stack traces](/docs/deployment/monitoring#readable-stack-traces).
-- `BULWARK_BASE_PATH` _(next release)_ - Set in the image from the `NEXT_PUBLIC_BASE_PATH` build argument, for the Docker health check. Don't set it.
+- `BULWARK_SOURCE_MAPS` _(from 1.20)_ - Read at build time (a Docker build argument). `1` builds browser source maps with debug IDs for an error tracker; the build moves them out of what ships (the Docker `sourcemaps` stage, or `SOURCEMAPS_OUT` for the Lite build) and fails if one would ship. Default off. See [Readable stack traces](/docs/deployment/monitoring#readable-stack-traces).
+- `BULWARK_BASE_PATH` _(from 1.20)_ - Set in the image from the `NEXT_PUBLIC_BASE_PATH` build argument, for the Docker health check. Don't set it.
 - `KUBERNETES_SERVICE_HOST` - Set by Kubernetes. The telemetry heartbeat reports the platform as `k8s` when it's present.
 - `NODE_ENV` - `production` in the image. Decides the `COOKIE_SECURE` default.
 - `NEXT_TURBOPACK_ROOT` - Overrides the Turbopack root folder for `next build` and `next dev`. Default: the project folder.

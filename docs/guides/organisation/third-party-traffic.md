@@ -44,7 +44,7 @@ Every outside host Bulwark knows about, and what happens to it:
 
 | Host | Used for | Without the switch, turn it off with | With the switch on |
 | --- | --- | --- | --- |
-| `telemetry.bulwarkmail.org` | Anonymous daily heartbeat, sent only after an admin turned telemetry on, and error counts within a minute if an admin chose that too (server) | Off by default; `BULWARK_TELEMETRY=off` or **Admin > System > Usage stats** | Never sent, whatever the telemetry setting says. The error counts that can ride on it (next release) are off too |
+| `telemetry.bulwarkmail.org` | Anonymous daily heartbeat, sent only after an admin turned telemetry on, and error counts within a minute if an admin chose that too (server) | Off by default; `BULWARK_TELEMETRY=off` or **Admin > System > Usage stats** | Never sent, whatever the telemetry setting says. The error counts that can ride on it (from 1.20) are off too |
 | `version.telemetry.bulwarkmail.org` | Hourly check for a newer release, shown to admins (server) | `BULWARK_UPDATE_CHECK=off` | Not checked; checks resume when you turn the switch off again |
 | `license.bulwarkmail.org` | Daily [licence sync](/docs/guides/licensing#daily-sync), activation codes and support requests, only with a licence installed (server) | `BULWARK_LICENSE_SYNC=off` or **Admin > System > Licence** | Not contacted; renew by uploading the licence file |
 | `notifications.relay.bulwarkmail.org` | Built-in Web Push relay that wakes the browser for new mail (browser) | Your own relays under **Features and settings > Push relays**, choice locked | Not offered; push needs a relay you run |
@@ -81,7 +81,7 @@ Everything you configured yourself stays reachable. **Admin > Users > Security**
 - branding images on other hosts
 - [company calendars](/docs/guides/organisation/company-calendars) of Everyone and of every domain and group, listed as "Company calendar" (your server fetches them)
 - servers you entered on a plugin's admin page for a plugin that runs in the mode, listed as "Plugin" and the plugin's name (your server's plugin proxy reaches them)
-- from the next release, the error tracker (`ERROR_REPORTING_DSN`, which browsers and the server send to) and the OpenTelemetry endpoint (`OTEL_EXPORTER_OTLP_ENDPOINT` or `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT`, which only the server sends to); see [Monitoring](/docs/deployment/monitoring)
+- from 1.20, the error tracker (`ERROR_REPORTING_DSN`, which browsers and the server send to) and the OpenTelemetry endpoint (`OTEL_EXPORTER_OTLP_ENDPOINT` or `OTEL_EXPORTER_OTLP_TRACES_ENDPOINT`, which only the server sends to); see [Monitoring](/docs/deployment/monitoring)
 
 The list also shows what users enter themselves, which stays allowed:
 
@@ -115,7 +115,7 @@ Lite reads the switch from `config.json` next to `index.html`:
 
 If `config.json` is missing or can't be read, Lite behaves as if the switch were on.
 
-An error tracker set in `policy.json` (`errorReporting`, next release) is your own host and stays allowed by the in-app switch. The per-page policy of a build made with `LITE_NO_THIRD_PARTY_TRAFFIC=true` allows only the JMAP server, though, so in such a build browsers can't reach the tracker.
+An error tracker set in `policy.json` (`errorReporting`, from 1.20) is your own host and stays allowed by the in-app switch. The per-page policy of a build made with `LITE_NO_THIRD_PARTY_TRAFFIC=true` allows only the JMAP server, though, so in such a build browsers can't reach the tracker.
 
 Lite has no server, so most of the table doesn't apply: there is no telemetry, version check, marketplace, sender icons, translation route or push. The switch turns off the map links in Lite. Plugins don't run in Lite at all.
 

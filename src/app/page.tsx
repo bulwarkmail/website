@@ -28,7 +28,7 @@ const GITHUB_API = "https://api.github.com/repos/bulwarkmail/webmail";
 
 // Fallbacks for when the live lookups below fail. Refresh them with each
 // release: `ls locales | wc -l` in the webmail checkout.
-const FALLBACK = { instances: 6457, langs: 29, version: "1.19.1" };
+const FALLBACK = { instances: 6457, langs: 34, version: "1.23.0" };
 
 // The latest published release, not main's VERSION file, so the JSON-LD
 // never names a version that hasn't shipped.

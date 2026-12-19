@@ -67,7 +67,7 @@ Account counts are reported as **buckets** (`0`, `1`, `2-5`, `6-10`, `11-50`, `5
 
 ## Error counts
 
-From the next release, after 1.19.1, you can also send anonymous error counts with the heartbeat. They tell us which errors a release causes across installs, so we can fix the ones that hit many people first. This is a **second, separate switch**, off by default:
+From 1.20, you can also send anonymous error counts with the heartbeat. They tell us which errors a release causes across installs, so we can fix the ones that hit many people first. This is a **second, separate switch**, off by default:
 
 - It only works while the heartbeat is on. Turning the heartbeat off turns error counts off as well, and turning the heartbeat on again doesn't bring them back by itself.
 - No third-party traffic turns it off, whatever else is set.
@@ -105,7 +105,7 @@ We forward each error, combined across installs, to an error tracker (Bugsink) t
 
 ### Sending error counts right away
 
-From the next release, after 1.19.1, a third switch, **Send error counts right away**, sends error counts within about a minute instead of only with the next day's heartbeat. It is off by default and needs error counts on; `BULWARK_TELEMETRY_ERRORS=instant` sets it from the environment.
+From 1.20, a third switch, **Send error counts right away**, sends error counts within about a minute instead of only with the next day's heartbeat. It is off by default and needs error counts on; `BULWARK_TELEMETRY_ERRORS=instant` sets it from the environment.
 
 With it on, your install checks its counts once a minute and posts the errors of the current UTC day to the collector's `/v1/errors` (the collector URL with `heartbeat` replaced by `errors`), but only the ones that are new or have reached a higher count bucket since the last post. A known error happening again sends nothing until it moves from `1` to `2-5`, `2-5` to `6-10` and so on. The entries are the same as above:
 
@@ -144,8 +144,8 @@ Telemetry is **off on a fresh install**. Consent starts at `off` and is written 
 In the admin console under **System → Usage stats** you can:
 
 - Turn the heartbeat on or off at any time with **Send anonymous heartbeats**, then press **Save**.
-- From the next release, turn **Also send anonymous error counts** on or off (it needs the heartbeat on). The payload preview switches to schema 2 as soon as you flip it, before you save.
-- From the next release, turn **Send error counts right away** on to also send the current day's counts within about a minute. The preview then also shows the batch that would go out now.
+- From 1.20, turn **Also send anonymous error counts** on or off (it needs the heartbeat on). The payload preview switches to schema 2 as soon as you flip it, before you save.
+- From 1.20, turn **Send error counts right away** on to also send the current day's counts within about a minute. The preview then also shows the batch that would go out now.
 - See the **Payload preview**: the exact JSON the next heartbeat would send, filled in with your install's current values.
 - **Send now** fires a heartbeat immediately, for testing or just to see it happen (only while heartbeats are on).
 - Change the **Collector URL** (default `https://telemetry.bulwarkmail.org/v1/heartbeat`) to point at your own collector. Clearing the field stops sending until you enter a URL again. Private and loopback addresses are refused unless `BULWARK_TELEMETRY_ALLOW_PRIVATE=1` is set, which is only useful while developing a collector.

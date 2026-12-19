@@ -78,7 +78,7 @@ A v1 theme package has its `theme.css` in the zip. For a v2 theme, upload it to 
 
 ### Error reporting
 
-From the next release, after 1.19.1, `policy.json` can also name an error tracker (Bugsink, GlitchTip, Sentry). Browsers then send their errors straight to it, with mail content removed first:
+From 1.20, `policy.json` can also name an error tracker (Bugsink, GlitchTip, Sentry). Browsers then send their errors straight to it, with mail content removed first:
 
 ```json
 {

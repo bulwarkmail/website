@@ -320,7 +320,7 @@ PLUGIN_PROXY_PRIVATE_ORIGINS=http://ollama:11434
 
 ### Webmail versions
 
-Version 2.6 needs Bulwark 1.24 or newer. Version 2.5 runs on Bulwark 1.17.0 and newer and shows only what the webmail offers. On 1.19.1 it has the composer and reader panels, quick actions, lookups, actions, chat tools, @ mentions, Catch me up in Mail, and of the more actions changing events, tags and contacts. These need the next release after 1.19.1 (1.20):
+Version 2.6 needs Bulwark 1.24 or newer. Version 2.5 runs on Bulwark 1.17.0 and newer and shows only what the webmail offers. On 1.19.1 it has the composer and reader panels, quick actions, lookups, actions, chat tools, @ mentions, Catch me up in Mail, and of the more actions changing events, tags and contacts. These need Bulwark 1.20 or newer:
 
 - reading attachments and pictures, whole conversations and the messages selected in the list
 - the panel in Calendar, Contacts, Files and Settings, Alt+A there, and Catch me up in that panel
@@ -329,7 +329,7 @@ Version 2.6 needs Bulwark 1.24 or newer. Version 2.5 runs on Bulwark 1.17.0 and 
 - everything in [Files](#files): finding, reading, attaching and saving files
 - several lines in the instructions field
 
-These need a webmail release after 1.22.2:
+These need Bulwark 1.23 or newer:
 
 - the mail search with totals, paging, counting and the filters by recipient, tag, read state, star and attachment, the search across all folders of a team or shared mailbox, and the message counts in the lookup of a person
 - the message list on screen as part of what you are looking at
