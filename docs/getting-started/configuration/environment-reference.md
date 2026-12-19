@@ -521,7 +521,7 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 
 ### `BULWARK_LICENSE_SYNC` _(from 1.23)_
 
-- **Purpose:** the daily exchange of an installed licence with the licence server: renewal, notices and the usage report.
+- **Purpose:** the daily exchange of an installed licence with the licence server: renewal, notices and news, and the usage report.
 - **Required:** no.
 - **Default:** on, and nothing is sent without a licence. It is also off whenever no third-party traffic is on.
 - **When to set it:** `off` (or `false`, `0`, `no`) on a server that must not contact the licence server. The switch on the Licence page is then locked, activation codes and support requests from the page are refused, and the licence is renewed by uploading the new file.
