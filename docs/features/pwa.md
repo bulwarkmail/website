@@ -9,6 +9,9 @@ edition: both
 
 Bulwark ships as a Progressive Web App (PWA). Users can install it to their home screen on Android, iOS, and desktop.
 
+<img class="theme-light-only" src="/screenshots/light-phone-inbox.webp" alt="Bulwark installed on a phone, showing the inbox" width="390" height="844" />
+<img class="theme-dark-only" src="/screenshots/dark-phone-inbox.webp" alt="Bulwark installed on a phone, showing the inbox" width="390" height="844" />
+
 ## What you get
 
 - **Installable:** browsers offer "Add to Home Screen" / "Install app" once the manifest is detected.

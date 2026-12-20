@@ -13,6 +13,9 @@ Both live on **Admin > Users > Notices**.
 
 An announcement is one message across the top of mail, calendar, contacts, files, settings and plugin pages: planned maintenance, an outage, a new rule. It shows for everyone in scope, from a start time to an end time, in the user's language.
 
+<img class="theme-light-only" src="/screenshots/light-announcement.webp" alt="A maintenance announcement across the top of mail" width="5120" height="2880" />
+<img class="theme-dark-only" src="/screenshots/dark-announcement.webp" alt="A maintenance announcement across the top of mail" width="5120" height="2880" />
+
 To write one:
 
 1. Open **Admin > Users > Notices**.
@@ -27,6 +30,9 @@ The preview on the admin page shows the strip as users will see it.
 ### Languages
 
 The text is per language. **Add a language** adds a text for another language, and **Fallback language** is the one users get when there is no text in theirs. A user whose interface is in Portuguese (`pt`) gets the `pt` text, then a text for another Portuguese variant, then the fallback language, then the first text there is.
+
+<img class="theme-light-only" src="/screenshots/light-admin-notices.webp" alt="Admin, Notices: the announcement with its severity, times and preview" width="5120" height="2880" />
+<img class="theme-dark-only" src="/screenshots/dark-admin-notices.webp" alt="Admin, Notices: the announcement with its severity, times and preview" width="5120" height="2880" />
 
 ### Closing it
 

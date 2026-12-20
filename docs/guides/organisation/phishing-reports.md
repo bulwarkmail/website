@@ -17,6 +17,9 @@ With a report address set, users get **Report phishing…** in the message menus
 4. Pick the **Report format** (see below). Leave it on **Forward as an attachment** unless your tool asks for ARF.
 5. Save. Users get the action the next time Bulwark loads.
 
+<img class="theme-light-only" src="/screenshots/light-admin-phishing.webp" alt="Admin, Phishing reports: the security desk's address and the report format" width="5120" height="2880" />
+<img class="theme-dark-only" src="/screenshots/dark-admin-phishing.webp" alt="Admin, Phishing reports: the security desk's address and the report format" width="5120" height="2880" />
+
 Empty the address to turn reporting off again.
 
 Don't use `postmaster@`. Stalwart analyses mail to that address as reports itself.
@@ -24,6 +27,9 @@ Don't use `postmaster@`. Stalwart analyses mail to that address as reports itsel
 ## What users see
 
 **Report phishing…** shows in the reader's **More actions** menu (the phone's More panel too), in a message's right-click menu, in the menu of a conversation, in Pro tabs, and in the selection bar and menu when several messages are selected (Mountain View's too). It isn't offered for the user's own mail (Sent, Drafts, Scheduled, also when search or All mail shows it), nor for a message reported already. It isn't a swipe, because it sends mail.
+
+<img class="theme-light-only" src="/screenshots/light-phishing-report.webp" alt="Report phishing? The message goes to the security desk and moves to Junk" width="5120" height="2880" />
+<img class="theme-dark-only" src="/screenshots/dark-phishing-report.webp" alt="Report phishing? The message goes to the security desk and moves to Junk" width="5120" height="2880" />
 
 Bulwark asks first, once for a whole selection, and names the address: "Report phishing? The message goes to security@example.com and moves to Junk." When the selected messages belong to accounts with different report addresses, it names each. After **Report**:
 

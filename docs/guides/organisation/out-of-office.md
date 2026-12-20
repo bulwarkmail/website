@@ -9,6 +9,9 @@ edition: both
 
 ## Reply templates
 
+<img class="theme-light-only" src="/screenshots/light-vacation.webp" alt="Out of office settings with a date range and the auto-reply text" width="5120" height="2880" />
+<img class="theme-dark-only" src="/screenshots/dark-vacation.webp" alt="Out of office settings with a date range and the auto-reply text" width="5120" height="2880" />
+
 Give users reply texts to start from, so out-of-office replies say the same things across the company: who to write to instead, when the person is back, the company name.
 
 1. Open **Admin > Users > Templates**.

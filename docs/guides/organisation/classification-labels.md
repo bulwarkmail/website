@@ -21,6 +21,9 @@ Classification labels mark how a message should be handled, such as Public, Inte
 4. Change the labels if you like (see below), pick the **Default label**, and turn on **Require a label** if every message needs one.
 5. Save. Users get the change the next time Bulwark loads.
 
+<img class="theme-light-only" src="/screenshots/light-admin-labels.webp" alt="Admin, Classification labels: three labels with colours, the default and the extra header" width="5120" height="2880" />
+<img class="theme-dark-only" src="/screenshots/dark-admin-labels.webp" alt="Admin, Classification labels: three labels with colours, the default and the extra header" width="5120" height="2880" />
+
 Remove every label to turn the feature off. With no labels, the composer shows no picker and nothing is written.
 
 ## The fields of a label
@@ -39,6 +42,9 @@ The **Extra header** setting names one header of your own that each label can se
 ## What users see
 
 The composer has a label chip at the end of the subject line; on a phone it sits under the subject. It opens a list of the labels with their descriptions. Arrow keys move the pick, Enter or Escape closes it. The composer's **Options** menu lists the labels too.
+
+<img class="theme-light-only" src="/screenshots/light-classification-label.webp" alt="The composer's label chip opened, listing Public, Internal and Confidential with their descriptions" width="5120" height="2880" />
+<img class="theme-dark-only" src="/screenshots/dark-classification-label.webp" alt="The composer's label chip opened, listing Public, Internal and Confidential with their descriptions" width="5120" height="2880" />
 
 - A new message starts with the default label.
 - A reply or forward starts with the original's label, else the default. The original's label only counts when it is one of yours, came from a sender inside the organisation, and isn't below the default: anyone outside can write these headers. "Below" follows the order of the list, from least to most protected.
