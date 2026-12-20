@@ -61,6 +61,12 @@ Every setting on the section can be set per domain or group. For example, to kee
 
 Open **Users > Security > Data loss prevention**. The rule list starts empty. Select a scope before adding a rule. A list saved for a domain or group replaces the inherited list. To return to the inherited rules, choose **Use Everyone**.
 
+<img class="theme-light-only" src="/screenshots/light-admin-send-checks.webp" alt="Admin, Data loss prevention: a rule that asks about bank details and one that blocks card numbers" width="5120" height="2880" />
+<img class="theme-dark-only" src="/screenshots/dark-admin-send-checks.webp" alt="Admin, Data loss prevention: a rule that asks about bank details and one that blocks card numbers" width="5120" height="2880" />
+
+<img class="theme-light-only" src="/screenshots/light-send-check.webp" alt="Send this message? The rule's text about bank details, with Cancel and Send" width="5120" height="2880" />
+<img class="theme-dark-only" src="/screenshots/dark-send-check.webp" alt="Send this message? The rule's text about bank details, with Cancel and Send" width="5120" height="2880" />
+
 1. Choose **Add a rule**. Select a phrase, a possible payment card number, a possible IBAN, an attachment, or any message.
 2. Choose whether to notify the sender, require confirmation or stop the send in Bulwark. Explain how to fix the message.
 3. Optionally select a classification, limit the rule to external recipients or exclude specific recipient domains. Exceptions match exact domains. A recipient on another domain can still trigger the rule.

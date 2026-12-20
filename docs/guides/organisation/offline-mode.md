@@ -8,7 +8,10 @@ editionNote: "Offline mode needs Bulwark's service worker, which Bulwark Lite do
 
 # Offline mode
 
-Users can turn on **Keep mail on this device** in **Settings > Backup & reset > Offline**. Bulwark then keeps their recent mail in the browser, so they can read it, flag it, move it and write new mail without a connection. What they write waits in an outbox and goes out when the device is online again.
+Users can turn on **Keep mail on this device** in **Settings > Offline**. Bulwark then keeps their recent mail in the browser, so they can read it, flag it, move it and write new mail without a connection. What they write waits in an outbox and goes out when the device is online again.
+
+<img class="theme-light-only" src="/screenshots/light-offline.webp" alt="Settings, Offline: Keep mail on this device, with what the device keeps" width="5120" height="2880" />
+<img class="theme-dark-only" src="/screenshots/dark-offline.webp" alt="Settings, Offline: Keep mail on this device, with what the device keeps" width="5120" height="2880" />
 
 It is off on every device until the user turns it on there. The switch belongs to the browser and the account: it isn't synced to other devices, and every sign-out turns it off again. You don't have to do anything for it to work. If people in your organisation must not keep mail on their devices, forbid it (below).
 

@@ -30,6 +30,9 @@ To turn a switch on:
 | **Push without sender and subject** | Browser notifications, on the desktop and from Bulwark installed on a phone's home screen, say only "New mail" or "3 unread messages". The Bulwark mobile app isn't covered yet: its notifications still show sender and subject. | The server |
 | **Watermark** | The user's address and the date, repeated faintly across the message, the conversation view, previews of attachments and files (pictures in the Files app too), and every printout: mail, calendar, contacts and plugin printouts. | The browser; in the office editor the server |
 
+<img class="theme-light-only" src="/screenshots/light-admin-devices.webp" alt="Admin, Devices: downloads, printing, notifications and offline limits" width="5120" height="2880" />
+<img class="theme-dark-only" src="/screenshots/dark-admin-devices.webp" alt="Admin, Devices: downloads, printing, notifications and offline limits" width="5120" height="2880" />
+
 ## What the server enforces
 
 Two things are checked on Bulwark's server, so they hold even for a user who blocks requests in the browser or runs an old Bulwark version:

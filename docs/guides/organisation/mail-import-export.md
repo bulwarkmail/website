@@ -9,6 +9,9 @@ edition: both
 
 Users can bring old mail into Bulwark themselves and save their mail as files. There is nothing to turn on in Bulwark. What an admin may want to change is Stalwart's upload limit, which a large import runs into.
 
+<img class="theme-light-only" src="/screenshots/light-backup.webp" alt="Settings, Backup & import: importing and exporting mail files" width="5120" height="2880" />
+<img class="theme-dark-only" src="/screenshots/dark-backup.webp" alt="Settings, Backup & import: importing and exporting mail files" width="5120" height="2880" />
+
 - **Import** reads `.eml` files, ZIP archives of `.eml` or `.mbox` files, mbox files (Thunderbird, Apple Mail, Google Takeout, mutt) and Outlook data files (`.pst`, `.ost`). Outlook folders and the folders inside a ZIP can be recreated under a folder the user picks.
 - **Export** saves one folder as an mbox file or a ZIP of `.eml` files, or the whole account as a ZIP with one mbox file per folder or with `.eml` files in the folder tree.
 

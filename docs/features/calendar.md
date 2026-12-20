@@ -206,8 +206,8 @@ To choose which of them show, turn on **Hide shared calendars you haven't subscr
 
 From the release after 1.22.1, if someone shared a calendar with you and gave you the right to share it, you can share it with others too: right-click it in the sidebar and choose **Share**, or open it in Settings > Calendar > Calendar management. You change the sharing of the owner's calendar.
 
-<img class="theme-light-only" src="/screenshots/light-calendar-shared.webp" alt="The week view with a colleague's shared calendar listed below your own calendars in the sidebar" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-calendar-shared.webp" alt="The week view with a colleague's shared calendar listed below your own calendars in the sidebar" width="5120" height="2880" />
+<img class="theme-light-only" src="/screenshots/light-calendar-shared.webp" alt="The week view with only a colleague's shared calendar shown, listed under Other calendars in the sidebar" width="5120" height="2880" />
+<img class="theme-dark-only" src="/screenshots/dark-calendar-shared.webp" alt="The week view with only a colleague's shared calendar shown, listed under Other calendars in the sidebar" width="5120" height="2880" />
 
 ## iCalendar import
 

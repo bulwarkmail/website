@@ -11,7 +11,10 @@ You can move old mail into Bulwark from files, and save your mail as files to ke
 
 ## Import
 
-Right-click the folder the mail should go into and choose **Import mail…**, or open **Settings > Backup & reset** and click **Import…** next to **Import mail** under **Mail files**. Then click **Choose files…** and pick one or more files:
+Right-click the folder the mail should go into and choose **Import mail…**, or open **Settings > Backup & import** and click **Import…** next to **Import mail** under **Mail files**. Then click **Choose files…** and pick one or more files:
+
+<img class="theme-light-only" src="/screenshots/light-backup.webp" alt="Settings, Backup & import: importing and exporting mail files" width="5120" height="2880" />
+<img class="theme-dark-only" src="/screenshots/dark-backup.webp" alt="Settings, Backup & import: importing and exporting mail files" width="5120" height="2880" />
 
 | File | Where it comes from | What is kept |
 | --- | --- | --- |
