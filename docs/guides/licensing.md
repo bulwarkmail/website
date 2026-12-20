@@ -27,8 +27,10 @@ The customer portal at [license.bulwarkmail.org](https://license.bulwarkmail.org
 ### First visit
 
 1. Open the portal and choose **Sign in**. You sign in with a Bulwark account.
-2. If you don't have one yet, create it on the next page with the address the licence was bought with. The licence mail names that address.
-3. Confirm the address with the mail you get. The portal then shows the licence.
+2. Enter the address the licence was bought with and choose **Email me a sign-in link**. The licence mail names that address.
+3. Open the link in the mail. If the address has no Bulwark account yet, the link creates it. The portal then shows the licence.
+
+An account made this way has no password. To set one, use the password reset on the sign-in page. Signing up with a password works as well; it sends a mail to confirm the address.
 
 Later visits only sign in. The first person who signs in with the buyer's address becomes the organisation's owner.
 
