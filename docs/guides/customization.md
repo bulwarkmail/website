@@ -183,7 +183,7 @@ For your own colours on the sign-in page, install a theme in the admin console a
 
 ## In-app settings
 
-Settings has its pages in three groups: Account, Security, Sharing, Notifications, General, Appearance and Accessibility; then Message list, Reading, Composing, Folders & tags, Filters, Out of office and Recover deleted items for mail; then Calendar, Contacts, Files and Add-ons. Backup & reset comes last. Some pages only show when the server supports the feature or the admin turned it on, and the search box at the top finds any option. The main preferences, by topic:
+Settings has its pages in three groups: Account, Password & sign-in, Privacy & security, Sharing, Notifications, General, Offline, Appearance and Accessibility; then Message list, Reading, Composing, Folders & tags, Filters, Out of office and Recover deleted items for mail; then Calendar, Contacts, Files and Add-ons. Backup & import and About come last. Some pages only show when the server supports the feature or the admin turned it on, and the search box at the top finds any option. The main preferences, by topic:
 
 ### Appearance and layout
 

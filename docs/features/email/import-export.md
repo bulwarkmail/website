@@ -33,7 +33,7 @@ Click **Import**. The dialog shows how far it got. **Run in background** hides i
 
 ## Export
 
-Right-click a folder and choose **Export folder…** to save that folder, or open **Settings > Backup & reset** and click **Export…** next to **Export all mail** under **Mail files** to save every folder of your account.
+Right-click a folder and choose **Export folder…** to save that folder, or open **Settings > Backup & import** and click **Export…** next to **Export all mail** under **Mail files** to save every folder of your account.
 
 Pick a format:
 
