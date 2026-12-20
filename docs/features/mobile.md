@@ -10,7 +10,7 @@ On a phone you have two choices. **Bulwark Mobile** is a separate app for Androi
 
 ## Bulwark Mobile
 
-<div class="bw-note bw-note-warning"><b>Beta.</b> Bulwark Mobile 0.1.86 is a pre-1.0 beta. Its own README says to expect bugs, missing features and breaking changes between releases, and not to rely on it for your primary email yet.</div>
+<div class="bw-note bw-note-warning"><b>Beta.</b> Bulwark Mobile is a pre-1.0 beta. Expect bugs, missing features and breaking changes between releases, and do not rely on it for your primary email yet.</div>
 
 Where to get it:
 
@@ -20,15 +20,23 @@ Where to get it:
 
 The source is at [github.com/bulwarkmail/native](https://github.com/bulwarkmail/native).
 
-The app signs in to any JMAP server, such as Stalwart, and handles several accounts with a unified inbox. It does mail with threads and composing, calendar, contacts and files, and server-side filters, out of office, templates and identities. On Android it also syncs contacts and calendars both ways with the phone's own apps (Settings → Contacts or Calendar → Sync to this device) and has home-screen widgets.
+The app signs in to any JMAP server, such as Stalwart, and handles several accounts with a unified inbox. It matches the webmail's standard light and dark themes and covers mail with threads, composing and a docked reply pane, calendar (with a phone week strip, agenda list, and event status, show-as and visibility fields), contacts (including address-only group members and reverse group listings), files (with live updates and an Actions menu), and server-side filters, out of office, templates and identities. Settings sync across Bulwark Webmail and Bulwark Mobile through the same metadata format. On Android it also syncs contacts and calendars both ways with the phone's own apps (Settings → Contacts or Calendar → Sync to this device) and has home-screen widgets, including a 1x1 Calendar shortcut and transparency options.
+
+Controls on `main` for the next release also include:
+
+- Screen unlock with device credentials (fingerprint, face unlock or PIN).
+- Independent mobile font scaling and message content zoom.
+- Choosing which tab opens at launch (Mail, Calendar, Contacts or Tasks), and hiding Calendar, Contacts or Files.
+- Marking replied or forwarded messages as read automatically (configurable under Reading settings).
+- A **Copy code** action on new-mail notifications that carry a sign-in code (FCM and UnifiedPush on Android, marked sensitive so the clipboard preview hides the code; implemented for iOS in the notification service extension as well).
 
 All inboxes and the other unified views have the compose button at the bottom right, like a folder. A new message is sent from the active account.
 
 What it doesn't do yet:
 
-- S/MIME, plugins and themes are only stubs in the interface, and there is no PGP.
-- Calendar editing is partial and contacts editing is basic.
-- There is no offline mode beyond queueing actions until the connection is back.
+- S/MIME, PGP and plugins are not implemented, and custom theme packages are managed in the webmail.
+- Team mailboxes, remote image proxying, room booking, booking pages and meeting polls, delegated organizers and event attachments are webmail-only for now.
+- Offline mode caches recent mail and queues actions until the connection is back.
 - On iPhone and iPad, client certificates and syncing with the phone's contacts and calendars are missing; they are Android only so far.
 
 ## Link the app from the webmail
