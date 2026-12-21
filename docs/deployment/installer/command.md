@@ -105,7 +105,7 @@ Every command takes `--json` and then prints one object on stdout, for scripts a
 | Command | `data` |
 | --- | --- |
 | `status`, `check` | The full status: `current`, `previous`, `available`, `nextRun`, `rebootPending`, `last`, `skipped`, `backups`, `settings` |
-| `update`, `rollback`, `restart`, `reboot`, `backup create`, `backup restore` | The finished run: `id`, `action`, `from`, `to`, `result`, `reason`, `startedAt`, `finishedAt` |
+| `update`, `rollback`, `restart`, `reboot`, `backup create`, `backup restore` | The finished run: `id`, `action`, `from`, `to`, `result`, `reason`, `startedAt`, `finishedAt`, and `dataRestored` (`backup`, `from`, `until`) when a failed update put the backup back |
 | `backup list` | `[{id, at, version, bytes}]`, newest first |
 | `backup prune` | `{"removed": [ids]}` |
 | `channel`, `window`, `set` | The settings in effect |

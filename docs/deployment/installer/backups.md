@@ -11,7 +11,7 @@ On a machine set up by the [installer](/docs/deployment/installer), the updater 
 
 ## What is backed up and where
 
-Each backup is a folder in `/var/lib/bulwark/backups/`, named after the run that made it, such as `20261220T020412Z-update`. It holds one gzipped tar per data volume (`0.tar.gz`, and more for an install [taken over from Compose](/docs/deployment/installer/from-compose) with seven volumes) and a `manifest.json` with the webmail version, the volumes and a SHA-256 of each file. Only root can read them.
+Each backup is a folder in `/var/lib/bulwark/backups/`, named after the run that made it, such as `20261220T020412Z-update`. It holds one gzipped tar per data volume (`0.tar.gz`, and more for an install [taken over from Compose](/docs/deployment/installer/from-compose) with seven volumes), a `manifest.json` with the webmail version, the volumes and a SHA-256 of each file, and a `fingerprint.json` with a hash of every file in the volumes, which tells the updater whether a [failed update](/docs/deployment/updates#when-it-goes-wrong) changed the data. Only root can read them.
 
 The updater makes a backup:
 

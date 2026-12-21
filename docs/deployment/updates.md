@@ -29,7 +29,16 @@ Nobody is signed out and no request is dropped: Caddy holds the connections, and
 
 ## When it goes wrong
 
-When the new version doesn't become ready, the updater removes it and the old one keeps running; nothing was switched. When the new version stops, restarts or isn't ready for 30 seconds during the 5 minutes after the switch, the updater writes the backup from before the update back into the data volume, starts the old version and switches Caddy back. The run then shows as **Rolled back** with the reason.
+When the new version doesn't become ready, the updater removes it, and the old one keeps running; nothing was switched. While it started, though, the new version ran on the same data volume and may have converted data into a format the old one can't read. So the updater compares the data volume with the backup from before the update, every file's content and metadata:
+
+- Nothing changed: the old version keeps running on the data as it is.
+- Something changed: the updater stops the old version, writes the backup back into the data volume and starts the old version again. The webmail is down for that moment.
+
+The updater can't tell the new version's changes from changes the old version saved in the meantime, such as a user's settings, so those go back to the backup too. The run says from when to when changes are lost, and its log lists the changed files.
+
+When the new version stops, restarts or isn't ready for 30 seconds during the 5 minutes after the switch, the updater stops it, writes the backup from before the update back into the data volume, starts the old version and switches Caddy back. Changes users saved since the backup are lost here as well, and the run says from when to when.
+
+The run then shows as **Rolled back** with the reason, and with the lost time span when the backup went back in.
 
 A version that failed this way is **skipped**: the updater doesn't install it again by itself, and **Update now** passes it over too. `bulwark status` lists skipped versions. To try one again, on the host:
 
