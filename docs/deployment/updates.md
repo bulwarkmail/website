@@ -96,7 +96,7 @@ Each check also tells the updater whether a newer `bulwark` binary exists. It th
 
 The **Updates** page under **System** shows the updater's state and settings. It needs no extra setup: the installer gives the webmail a small shared folder with the updater.
 
-<img src="/screenshots/light-admin-updates-available.webp" alt="The Updates page with version 1.24.1 available, the last run, the maintenance buttons and the Automatic updates settings" width="1520" height="1940" />
+<img src="/screenshots/light-admin-updates-available.webp" alt="The Updates page running 1.24.0 with 1.24.1 available, the last run, the maintenance buttons and the Automatic updates settings" width="1520" height="1944" />
 
 Under **Status**:
 
@@ -123,7 +123,7 @@ With [`ADMIN_CONFIG_READONLY`](/docs/getting-started/configuration/environment-r
 
 A failed run shows the reason and what to do in words. **Show log** opens what the updater did, step by step; the times in the log are in UTC.
 
-<img src="/screenshots/light-admin-updates-failed-log.webp" alt="The log of an update from 1.24.0 to 1.24.1 that was rolled back because the new version did not become ready" width="1343" height="707" />
+<img src="/screenshots/light-admin-updates-failed-log.webp" alt="The log of an update from 1.24.0 to 1.24.1 that was rolled back because the new version did not become ready; it wrote nothing, so the data stayed" width="1344" height="716" />
 
 The console asks the updater for changes through files; the updater checks them and refuses anything out of range. When the updater doesn't take a request up, the page says so; `sudo bulwark status` on the host then shows why. The updater accepts at most six updates, rollbacks, restarts or reboots from the console per hour.
 
