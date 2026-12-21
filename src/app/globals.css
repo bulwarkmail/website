@@ -2013,6 +2013,13 @@ a.bw-tile:hover {
 .prose-docs li > ol {
   margin: 6px 0 0;
 }
+/* JetBrains Mono joins -< and >- into arrows; code shows what people type. */
+code,
+pre,
+kbd,
+samp {
+  font-variant-ligatures: none;
+}
 .prose-docs code {
   font-family: var(--bw-mono);
   font-size: 0.875em;
