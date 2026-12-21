@@ -107,7 +107,7 @@ const SECTION_LABELS: Record<string, { label: string; order: number; intro: stri
     label: "Deployment",
     order: 3,
     intro:
-      "Ways to run Bulwark on your own servers: the installer with automatic updates, static files, Docker and Compose, Stalwart's application install, Kubernetes or a manual install, and how to update each one.",
+      "Ways to run Bulwark on your own servers: the installer with automatic updates, the VM image and Proxmox VE, static files, Docker and Compose, Stalwart's application install, Kubernetes or a manual install, and how to update each one.",
   },
   guides: {
     label: "Guides",

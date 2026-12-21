@@ -7,7 +7,7 @@ edition: full
 
 # Automatic updates
 
-An install made with the [installer](/docs/deployment/installer) keeps itself up to date. Its updater, the `bulwark-agent` service on the host, installs new releases in a nightly maintenance window, backs up the data first, keeps open sessions working and goes back to the previous version by itself when a new one doesn't come up. It also installs the operating system's security updates and updates itself. All of it is free, like the rest of Bulwark.
+An install made with the [installer](/docs/deployment/installer), or from the [VM image](/docs/deployment/installer/vm-image), keeps itself up to date. Its updater, the `bulwark-agent` service on the host, installs new releases in a nightly maintenance window, backs up the data first, keeps open sessions working and goes back to the previous version by itself when a new one doesn't come up. It also installs the operating system's security updates and updates itself. All of it is free, like the rest of Bulwark.
 
 Installs made another way (Docker Compose, Kubernetes, several instances, Node.js) have no updater. [Without the updater](#without-the-updater) says what they get instead.
 

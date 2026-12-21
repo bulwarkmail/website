@@ -18,6 +18,8 @@ curl -fsSL https://bulwarkmail.org/install.sh | sh
 
 If you are not root, put `sudo` in front of `sh`. The download page has the same command: [bulwarkmail.org/download](/download).
 
+To start from a ready machine instead, use the [VM image](/docs/deployment/installer/vm-image) for KVM, VirtualBox, VMware or Hyper-V, or the one command for [Proxmox VE](/docs/deployment/installer/proxmox). Both run this installer on their first start.
+
 ## What you need
 
 - Debian 12 or 13, or Ubuntu 22.04 or 24.04, on amd64 or arm64, with systemd. A full VM or a server; most containers and WSL lack systemd.
@@ -162,6 +164,7 @@ This stops the updater, removes the webmail containers, the `bulwark` binary, it
 ## Next steps
 
 - [Automatic updates](/docs/deployment/updates): how updates run and their settings
+- [The VM image](/docs/deployment/installer/vm-image) and [Proxmox VE](/docs/deployment/installer/proxmox)
 - [The bulwark command](/docs/deployment/installer/command)
 - [Backup and restore](/docs/deployment/installer/backups)
 - [Moving from a Compose install](/docs/deployment/installer/from-compose)
