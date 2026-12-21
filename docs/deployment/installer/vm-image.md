@@ -53,7 +53,6 @@ The first start runs once and takes a few minutes. Until it is through, the mach
 Bulwark Webmail 1.25.0: first start of this machine
 
 ok    new SSH host keys
-ok    grew the root disk to the full size
 This machine needs a few answers before it serves the webmail.
 ```
 
@@ -191,6 +190,8 @@ Leave `--cloud-init` out to answer on the console; `--graphics none` puts you on
 
 **File > Import Appliance**, pick the `.ova` and tick **Import hard drives as VDI**. Then grow the disk to 20 GB in **Tools > Media** and start the machine. Its window shows the console.
 
+The network adapter is a bridged adapter, so the machine gets an address on your network. On a host with several network interfaces, check under **Settings > Network** that it is bridged to the right one.
+
 ### VMware
 
 On ESXi, **Create / Register VM > Deploy a virtual machine from an OVF or OVA file**. In Workstation, **File > Open** the `.ova`. Before the first start, set **Hard disk 1** to 20 GB in the machine's settings.
@@ -204,11 +205,14 @@ Expand-Archive bulwark-webmail-1.25.0-amd64.vhdx.zip -DestinationPath C:\VMs
 Resize-VHD -Path C:\VMs\bulwark-webmail-1.25.0-amd64.vhdx -SizeBytes 20GB
 New-VM -Name bulwark -Generation 2 -MemoryStartupBytes 2GB -SwitchName "Default Switch" `
   -VHDPath C:\VMs\bulwark-webmail-1.25.0-amd64.vhdx
+Set-VMProcessor -VMName bulwark -Count 2
 Set-VMFirmware -VMName bulwark -SecureBootTemplate MicrosoftUEFICertificateAuthority
 Start-VM bulwark
 ```
 
-Put in the name of your own virtual switch where it isn't `Default Switch`. In Hyper-V Manager, the template is under **Settings > Security > Template**. Connect to the machine to answer on its console.
+`New-VM` gives the machine one CPU, so `Set-VMProcessor` sets two. `Default Switch` exists on Windows 10 and 11 only. On Windows Server, put in the name of an external virtual switch. In Hyper-V Manager, the template is under **Settings > Security > Template**. With the default Windows template the machine doesn't start, and its screen says "The signed image's hash is not allowed (DB)".
+
+Connect to the machine to answer on its console. Its IP address shows there and above the login prompt, not in Hyper-V Manager.
 
 ## Disk size
 
