@@ -37,6 +37,16 @@ Without a terminal, `--yes` answers yes.
 
 Before it stops the old container, the installer backs up its data, which shows up in `bulwark backup list`.
 
+## Moving to Caddy with a hostname later
+
+An install taken over this way stays behind your proxy until you move it. When Caddy should serve the webmail itself, with a Let's Encrypt certificate, point the hostname's DNS record at the machine and run:
+
+```bash
+sudo bulwark setup --caddy --hostname mail.example.com
+```
+
+The installer checks the DNS record and that ports 80 and 443 are free, then switches Caddy to the hostname, opens 80 and 443 in the firewall and restarts the webmail without dropping requests. Caddy keeps answering on `http://127.0.0.1:3000`, so your old proxy works until you turn it off; stop it before the move when it holds port 80 or 443. When a step fails, the install stays behind your proxy as before. `sudo bulwark setup --no-caddy` goes back.
+
 ## What it leaves in place
 
 - **The old container** stays, stopped, with its restart policy set to `no`, so it doesn't start again at the next boot.

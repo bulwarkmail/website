@@ -94,6 +94,7 @@ curl -fsSL https://bulwarkmail.org/install.sh | sh -s -- \
 | `--hostname NAME` | The name the webmail is served on. |
 | `--jmap-url URL` | Your mail server's JMAP URL. |
 | `--no-caddy` | This machine is behind your own proxy, see below. |
+| `--caddy` | Let Caddy serve the hostname with a certificate. Moves an install behind your own proxy over to Caddy, see [Running it again](#running-it-again). |
 | `--email ADDRESS` | Contact address for Let's Encrypt. Optional. |
 | `--channel stable\|beta\|off` | The [update channel](/docs/deployment/updates#channels). Stable is the default. |
 | `--version X` | Install webmail X instead of the installer's own version. |
@@ -124,7 +125,16 @@ A failed run prints `{"ok": false, "error": {"code": "setup-failed", "message": 
 
 Run the same command again to repair or upgrade an install. Every step can run again, and a second run never touches the data or existing secrets. It keeps the answers from the first run, so it asks nothing. On the stable channel, an installer newer than the running webmail updates it to its own version through the updater, the same way an [automatic update](/docs/deployment/updates) runs.
 
-Flags change what they name: `--hostname` moves the webmail to another name, and `--no-caddy` switches an install to your own proxy and closes ports 80 and 443 again.
+Flags change what they name: `--hostname` moves the webmail to another name, `--caddy` with `--hostname` moves an install from behind your own proxy to Caddy with a certificate, and `--no-caddy` switches an install to your own proxy and closes ports 80 and 443 again:
+
+```bash
+sudo bulwark setup --caddy --hostname mail.example.com
+sudo bulwark setup --no-caddy
+```
+
+A move between the two modes runs the same checks as a fresh install first: the hostname's DNS record, and ports 80 and 443 free for Caddy. It then rewrites the Caddyfile, reloads Caddy, opens or closes ports 80 and 443 in the firewall and restarts the webmail with the matching proxy setting, without dropping requests. `http://127.0.0.1:3000` answers in both modes, so a proxy pointed there keeps working during the move. When a step fails, the installer puts the old mode back and says so.
+
+When a run changes `webmail.env`, such as a new `--jmap-url`, the installer restarts the webmail the same way, so the change applies right away.
 
 ## Behind your own proxy
 
