@@ -212,7 +212,7 @@ Start-VM bulwark
 
 `New-VM` gives the machine one CPU, so `Set-VMProcessor` sets two. `Default Switch` exists on Windows 10 and 11 only. On Windows Server, put in the name of an external virtual switch. In Hyper-V Manager, the template is under **Settings > Security > Template**. With the default Windows template the machine doesn't start, and its screen says "The signed image's hash is not allowed (DB)".
 
-Connect to the machine to answer on its console. Its IP address shows there and above the login prompt, not in Hyper-V Manager.
+Connect to the machine to answer on its console. Its IP address shows there and above the login prompt. Hyper-V Manager shows it too, under **Networking**, once the machine is up.
 
 ## Disk size
 
