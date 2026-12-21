@@ -2236,6 +2236,11 @@ a.bw-tile:hover {
   border-bottom: 1px solid var(--bw-rule);
   vertical-align: top;
 }
+/* A flag or key in the first column stays on one line; "--" alone on a
+   line reads as noise. The table scrolls when that makes it too wide. */
+.prose-docs td:first-child code {
+  white-space: nowrap;
+}
 .prose-docs hr {
   border: 0;
   border-top: 1px solid var(--bw-rule);

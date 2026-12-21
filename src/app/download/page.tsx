@@ -57,10 +57,10 @@ const SYSTEMS: [React.ReactNode, React.ReactNode][] = [
 // The images' names carry the version, so the rows name the format and the
 // section links the latest release instead of a file.
 const IMAGES: [React.ReactNode, React.ReactNode][] = [
-  ["qcow2, amd64", "Proxmox VE, KVM with libvirt, OpenStack and other clouds that take qcow2"],
-  ["qcow2, arm64", "The same on arm64 hosts"],
-  ["OVA, amd64", "VirtualBox and VMware"],
-  ["VHDX, amd64", "Hyper-V generation 2, zipped"],
+  ["qcow2,\u00a0amd64", "Proxmox VE, KVM with libvirt, OpenStack and other clouds that take qcow2"],
+  ["qcow2,\u00a0arm64", "The same on arm64 hosts"],
+  ["OVA,\u00a0amd64", "VirtualBox and VMware"],
+  ["VHDX,\u00a0amd64", "Hyper-V generation 2, zipped"],
 ];
 
 const OTHER_WAYS: [React.ReactNode, React.ReactNode][] = [

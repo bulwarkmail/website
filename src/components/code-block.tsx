@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { Check, Copy } from "@/components/icons";
 import { ICON } from "@/lib/icon";
 
@@ -32,7 +32,13 @@ export function CodeBlock({ code, prompt = false, copyText, label = "Copy" }: Co
       <pre className="bw-code" tabIndex={0}>
         <code>
           {prompt ? <span className="bw-code-prompt">$ </span> : null}
-          {code}
+          {/* On phones code wraps; after a slash is where a URL should break. */}
+          {code.split(/(?<=\/)/).map((part, i) => (
+            <Fragment key={i}>
+              {i > 0 ? <wbr /> : null}
+              {part}
+            </Fragment>
+          ))}
         </code>
       </pre>
       <button
