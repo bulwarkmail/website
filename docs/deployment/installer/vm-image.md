@@ -40,7 +40,7 @@ sha256sum -c --ignore-missing SHA256SUMS
 Each image also has a build provenance attestation, which shows that the release workflow in `bulwarkmail/webmail` built it. Check it with the [GitHub CLI](https://cli.github.com/):
 
 ```bash
-gh attestation verify bulwark-webmail-1.25.0-amd64.qcow2 --repo bulwarkmail/webmail
+gh attestation verify bulwark-webmail-1.25.0-amd64.qcow2 --repo bulwarkmail/webmail --source-ref refs/tags/1.25.0
 ```
 
 For the Hyper-V file, verify the `.vhdx.zip` before you unzip it.

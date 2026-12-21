@@ -159,11 +159,15 @@ The updater checks every image and binary before it uses it, and you can run the
 
 ```bash
 gh attestation verify oci://ghcr.io/bulwarkmail/webmail:1.25.0 -R bulwarkmail/webmail \
-  --signer-workflow bulwarkmail/webmail/.github/workflows/docker-publish-releases.yml
+  --signer-workflow bulwarkmail/webmail/.github/workflows/docker-publish-releases.yml \
+  --source-ref refs/tags/1.25.0
 gh release download 1.25.0 -R bulwarkmail/webmail -p 'bulwark-linux-amd64' -p SHA256SUMS
 sha256sum -c --ignore-missing SHA256SUMS
 gh attestation verify bulwark-linux-amd64 -R bulwarkmail/webmail \
-  --signer-workflow bulwarkmail/webmail/.github/workflows/agent-release.yml
+  --signer-workflow bulwarkmail/webmail/.github/workflows/agent-release.yml \
+  --source-ref refs/tags/1.25.0
 ```
+
+`--source-ref` makes sure the file was built from the release's tag. Test builds that maintainers start by hand come from a branch and fail this check, just as they fail the updater's.
 
 [How the updater is secured](/docs/deployment/installer/security) says what the updater checks and why.
