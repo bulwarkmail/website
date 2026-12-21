@@ -1,11 +1,13 @@
 ---
 title: Updating
-description: Release channels, how to upgrade each install type, and how the update notice works.
+description: Release channels, how to upgrade a Docker, Compose or manual install, notes for particular releases, and how the update notice works.
 order: 10
 edition: both
 ---
 
 # Updating
+
+An install made with the [installer](/docs/deployment/installer) updates itself: [Automatic updates](/docs/deployment/updates) describes how, and the settings. This page covers every other install, and the notes for particular releases, which apply to both.
 
 ## Release channels
 

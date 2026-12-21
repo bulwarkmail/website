@@ -6,7 +6,7 @@ order: 9
 
 # Security fixes and updates
 
-Security fixes ship in the next Bulwark release, and only the latest release gets them. To stay safe, follow the releases and upgrade. This page says where fixes are announced, how Bulwark itself tells you about a new release, how to check that a download or image is the one the project built, and how to report a vulnerability.
+Security fixes ship in the next Bulwark release, and only the latest release gets them. To stay safe, follow the releases and upgrade. An install made with the [installer](/docs/deployment/installer) installs security releases by itself, see [Automatic updates](/docs/deployment/updates#security-releases). This page says where fixes are announced, how Bulwark itself tells you about a new release, how to check that a download or image is the one the project built, and how to report a vulnerability.
 
 ## What gets fixed
 

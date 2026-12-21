@@ -8,6 +8,14 @@ editionNote: "This page installs Bulwark (not Lite). For static files with no No
 
 # Installation
 
+On a Debian or Ubuntu server of its own, one command installs Bulwark with HTTPS and automatic updates:
+
+```bash
+curl -fsSL https://bulwarkmail.org/install.sh | sh
+```
+
+[Install with the installer](/docs/deployment/installer) says what it sets up and what it asks. The rest of this page is for running the container or the Node.js build yourself.
+
 You configure Bulwark with the **web setup wizard**, the right choice for a fresh install, or with environment variables, when the config has to be immutable or checked into a repository. This page gets you to the point where either one applies.
 
 If you want no server process at all, skip this page: [Bulwark Lite](/docs/getting-started/lite) is the same client as a folder of static files, and its own install is three steps on the [static hosting](/docs/deployment/static) page.
@@ -55,9 +63,9 @@ After that, users sign in on the login page with their Stalwart account.
 <img class="theme-light-only" src="/screenshots/light-login.webp" alt="The login page with the email and password fields" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-login.webp" alt="The login page with the email and password fields" width="5120" height="2880" />
 
-## Script install
+## Script install from source
 
-An interactive shell installer still ships in the repository. It installs with Node.js, Docker or Docker Compose, whichever you pick. It is no longer the recommended path, and the README no longer documents it, but it works:
+An older interactive script, `setup.sh`, still ships in the repository. It installs from a checkout with Node.js, Docker or Docker Compose, whichever you pick, and sets up no updates. For a server, use the [installer](/docs/deployment/installer) instead. The script still works:
 
 ```bash
 curl -fsSL https://bulwarkmail.org/install | bash
@@ -146,4 +154,4 @@ npm install
 npm run build
 ```
 
-Bulwark checks for a newer release at startup and shows an update notice in the app when one exists; a release that fixes a security advisory is flagged in red. Release channels, container upgrades, and which directories have to persist are on the [Updating](/docs/deployment/updating) page.
+Bulwark checks for a newer release at startup and shows an update notice in the app when one exists; a release that fixes a security advisory is flagged in red. Release channels, container upgrades, and which directories have to persist are on the [Updating](/docs/deployment/updating) page. An install made with the installer updates itself, see [Automatic updates](/docs/deployment/updates).

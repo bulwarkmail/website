@@ -1,0 +1,160 @@
+---
+title: Automatic updates
+description: "How the updater installs new releases without dropping sessions: channels, the maintenance window, security releases, OS updates, rollback and the settings in the admin console."
+order: 1.6
+edition: full
+---
+
+# Automatic updates
+
+An install made with the [installer](/docs/deployment/installer) keeps itself up to date. Its updater, the `bulwark-agent` service on the host, installs new releases in a nightly maintenance window, backs up the data first, keeps open sessions working and goes back to the previous version by itself when a new one doesn't come up. It also installs the operating system's security updates and updates itself. All of it is free, like the rest of Bulwark.
+
+Installs made another way (Docker Compose, Kubernetes, several instances, Node.js) have no updater. [Without the updater](#without-the-updater) says what they get instead.
+
+## How an update runs
+
+The updater asks the Bulwark version server about once an hour what is available for its channel. When a release is due, it:
+
+1. checks that the disk has room for a backup and the new image,
+2. resolves the release's image tag to a digest and verifies its [build provenance](#verifying-by-hand), then pulls the image by that digest,
+3. backs up the data volume,
+4. keeps a copy of the running build's static files, so browser tabs opened before the update still load their scripts,
+5. starts the new version in a second container next to the old one,
+6. waits until the new container has answered its readiness check for 10 seconds, at most 3 minutes,
+7. switches Caddy to the new container and checks that requests reach it,
+8. stops the old container, giving requests in progress 90 seconds to finish,
+9. watches the new container for 5 minutes.
+
+Nobody is signed out and no request is dropped: Caddy holds the connections, and the old container answers until the new one is ready. The old container's image stays on the machine as the target of a rollback.
+
+## When it goes wrong
+
+When the new version doesn't become ready, the updater removes it and the old one keeps running; nothing was switched. When the new version stops, restarts or isn't ready for 30 seconds during the 5 minutes after the switch, the updater writes the backup from before the update back into the data volume, starts the old version and switches Caddy back. The run then shows as **Rolled back** with the reason.
+
+A version that failed this way is **skipped**: the updater doesn't install it again by itself, and **Update now** passes it over too. `bulwark status` lists skipped versions. To try one again, on the host:
+
+```bash
+sudo bulwark update --version 1.25.1 --force
+```
+
+A version that installs once is taken off the list. A newer release isn't affected by a skipped one and installs as usual.
+
+When the machine reboots or the updater stops in the middle of a run, the updater finishes or undoes that run when it starts again.
+
+## Channels
+
+| Channel | Installs |
+| --- | --- |
+| Stable | Every release, in the maintenance window. The default. |
+| Beta | Every build of `main`, from the `webmail-beta` image. For test servers. |
+| Off | Nothing by itself. The console still shows what is available, and **Update now** and `bulwark update` still install it. |
+
+On stable the updater only moves forward: it installs a release newer than the running one. Moving from beta back to stable takes the next stable release that is newer than the beta build you run.
+
+## The maintenance window
+
+Stable releases install in a daily window, 03:00 to 05:00 by default. An update starts at the first moment inside the window once a release is due, so updates happen at night and never in the middle of the working day.
+
+- The window is 30 minutes to 23 hours long and may cross midnight, such as 23:00 to 01:00.
+- Its times are in the server's time zone (**Server time**), or in a zone you choose, such as Europe/Berlin.
+- On the day the clocks change, a start time that doesn't exist (02:30 when the clock jumps from 02:00 to 03:00) moves to the same minute an hour later.
+
+The window applies to stable and beta. Restarts, rollbacks and **Update now** run whenever you start them.
+
+## New releases wait 48 hours
+
+A new stable release waits 48 hours after it is published before installs take it by themselves. The few servers that update by hand in that time find problems first, and the project can hold the release back before it reaches everyone. **Update now** skips the wait.
+
+The maintainers can hold a release back on the version server. Installs then skip it: the console shows it as held back, it never installs by itself, and neither **Update now** nor `bulwark update --version` installs it. The next release that isn't held installs as usual.
+
+## Security releases
+
+A release that fixes a security problem doesn't wait 48 hours. With **Install security releases right away** on, which is the default, it installs at the next check, about an hour after it is published, without waiting for the window. Turn the setting off and it waits for the window like any other release.
+
+A release counts as a security release when it, or an older release it skips over, fixes a security problem. The console then shows it with a **Security** badge and names the advisory.
+
+## Operating system updates
+
+With **OS security updates** on, which is the default, the machine installs security updates every day through unattended-upgrades: from the Debian or Ubuntu security archive, and the updates of Docker and Caddy from their repositories. The updater writes this into `/etc/apt/apt.conf.d/52bulwark` and removes the file when you turn the setting off.
+
+Some updates, such as a new kernel, need a reboot. unattended-upgrades never reboots by itself. With **Reboot in the maintenance window when needed** on, which is the default, the updater reboots the machine in the next window; an update planned for the same window goes first. The console shows **Reboot pending** until then. Everything else on the machine is down for the minutes the reboot takes, so turn the setting off on a machine that runs more than Bulwark and reboot it yourself.
+
+## The updater updates itself
+
+Each check also tells the updater whether a newer `bulwark` binary exists. It then downloads it from the GitHub release, verifies its build provenance, runs the new binary's self-check, keeps the old one as `/usr/local/bin/bulwark.previous` and restarts the service. This happens at any time, because the webmail keeps running while the updater restarts. Two minutes later the old binary checks that the new one runs, and if it doesn't, puts itself back and skips that version.
+
+## In the admin console
+
+The **Updates** page under **System** shows the updater's state and settings. It needs no extra setup: the installer gives the webmail a small shared folder with the updater.
+
+<img src="/screenshots/light-admin-updates-available.webp" alt="The Updates page with version 1.24.1 available, the last run, the maintenance buttons and the Automatic updates settings" width="1520" height="1940" />
+
+Under **Status**:
+
+- **Running**: the version and build that serve users now.
+- **Available**: a newer release, and when it installs by itself. A security release has a badge and an **Advisory** row.
+- **Next run**: the next planned update or reboot.
+- **Last run** with **Show log**, and **Show history** for the runs before it.
+- **Maintenance**: **Roll back** to the previous version, **Restart** the webmail without dropping requests, and **Reboot now** for the whole machine.
+
+**Update now** at the top installs the available release right away, and **Check now** asks the version server.
+
+Under **Automatic updates**:
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| Channel | Stable | Stable, Beta or Off, see [Channels](#channels). |
+| Maintenance window | 03:00 to 05:00 | When releases and reboots happen. |
+| Time zone | Server time | The zone of the window. |
+| Install security releases right away | on | Security releases don't wait for the window. |
+| OS security updates | on | Daily security updates of the operating system, Docker and Caddy. |
+| Reboot in the maintenance window when needed | on | Reboots for those updates in the window. |
+
+With [`ADMIN_CONFIG_READONLY`](/docs/getting-started/configuration/environment-reference) the settings are shown but locked; change them with [`bulwark`](/docs/deployment/installer/command) on the host instead.
+
+A failed run shows the reason and what to do in words. **Show log** opens what the updater did, step by step; the times in the log are in UTC.
+
+<img src="/screenshots/light-admin-updates-failed-log.webp" alt="The log of an update from 1.24.0 to 1.24.1 that was rolled back because the new version did not become ready" width="1343" height="707" />
+
+The console asks the updater for changes through files; the updater checks them and refuses anything out of range. When the updater doesn't take a request up, the page says so; `sudo bulwark status` on the host then shows why. The updater accepts at most six updates, rollbacks, restarts or reboots from the console per hour.
+
+## Rolling back
+
+**Roll back** in the console, or on the host:
+
+```bash
+sudo bulwark rollback
+```
+
+goes back to the version that ran before the last update, without dropping requests. The data stays as it is. The version you left is skipped from then on, so it doesn't come back in the next window.
+
+To also put the data back as it was before the last update:
+
+```bash
+sudo bulwark rollback --restore-data
+```
+
+The webmail is down for the moment the restore takes. Changes users made since the update, such as settings, are lost. Mail is never affected: it stays on the mail server.
+
+## Without the updater
+
+The updater comes with the installer only. Without it, the console's Updates page shows the hourly update check and a row **Automatic updates** that links here, and you update the way your install works:
+
+- **Docker Compose or Docker**: pull and recreate the container, see [Updating](/docs/deployment/updating#upgrading). To get automatic updates, [move to the installer](/docs/deployment/installer/from-compose); it takes over the Compose install with its data.
+- **Kubernetes**: change the image tag and let a rolling update replace the pods, see [Kubernetes](/docs/deployment/kubernetes).
+- **Several instances** behind a load balancer: the updater manages one machine, so replace replicas one at a time, see [Running several instances](/docs/deployment/multi-instance).
+
+## Verifying by hand
+
+The updater checks every image and binary before it uses it, and you can run the same check with the [GitHub CLI](https://cli.github.com/) (after `gh auth login`):
+
+```bash
+gh attestation verify oci://ghcr.io/bulwarkmail/webmail:1.25.0 -R bulwarkmail/webmail \
+  --signer-workflow bulwarkmail/webmail/.github/workflows/docker-publish-releases.yml
+gh release download 1.25.0 -R bulwarkmail/webmail -p 'bulwark-linux-amd64' -p SHA256SUMS
+sha256sum -c --ignore-missing SHA256SUMS
+gh attestation verify bulwark-linux-amd64 -R bulwarkmail/webmail \
+  --signer-workflow bulwarkmail/webmail/.github/workflows/agent-release.yml
+```
+
+[How the updater is secured](/docs/deployment/installer/security) says what the updater checks and why.

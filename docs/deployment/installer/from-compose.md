@@ -1,0 +1,70 @@
+---
+title: Moving from a Compose install
+description: "Run the installer on a machine with a Docker Compose install of Bulwark: what it takes over, what it leaves in place, Watchtower, and how to go back."
+order: 3
+edition: full
+---
+
+# Moving from a Compose install
+
+Run the [installer](/docs/deployment/installer) on the machine where Bulwark already runs with Docker Compose or `docker run`, and it takes that install over with its data: no export, no copy, no new setup. From then on the updater keeps it up to date.
+
+```bash
+curl -fsSL https://bulwarkmail.org/install.sh | sh
+```
+
+The installer finds the webmail container, shows what it found and asks before it changes anything:
+
+```text
+Found bulwark (ghcr.io/bulwarkmail/webmail:latest, running)
+  compose project bulwark in /opt/bulwark
+  /app/data: volume bulwark_bulwark-data
+  published on 127.0.0.1:3000
+  environment: JMAP_SERVER_URL, SESSION_SECRET, OAUTH_ENABLED
+Setup takes over its data without copying it, stops bulwark (and keeps it, with restart policy "no") and starts webmail 1.25.0 from the same volumes.
+It published port 3000, so Caddy answers on http://127.0.0.1:3000 in its place and your proxy keeps working (--no-caddy).
+Take it over? (yes/no) [no]:
+```
+
+Without a terminal, `--yes` answers yes.
+
+## What it takes over
+
+- **The data**, where it is. Both layouts work: one volume on `/app/data`, or the seven volumes of the repository's `docker-compose.yml` (`settings`, `admin`, `admin-state`, `telemetry`, `plugin-secrets`, `version-check` and `license` under `/app/data`). Host directories mounted there work too. The new containers mount the same volumes and directories; nothing is copied.
+- **The environment**: every variable you set on the container goes into `/etc/bulwark/webmail.env`. The image's own defaults are left out, and so are the few variables the updater sets itself.
+- **The JMAP server** from `JMAP_SERVER_URL`, so the installer asks only for the hostname.
+- **Your proxy**, when the container published port 3000. The installer then works as with `--no-caddy` and asks for no hostname: Caddy answers on 127.0.0.1:3000 in the old container's place, and your proxy keeps working without a change. A container that published another port, or port 3000 on every address, needs the proxy pointed at `http://127.0.0.1:3000`; the installer says so.
+
+Before it stops the old container, the installer backs up its data, which shows up in `bulwark backup list`.
+
+## What it leaves in place
+
+- **The old container** stays, stopped, with its restart policy set to `no`, so it doesn't start again at the next boot.
+- **The Compose file** and its folder stay untouched. Don't run `docker compose up` in it any more: it would start the old container next to the new one on the same data.
+- **Watchtower** stays too. When Watchtower would update the old container, the installer prints a note with the command to remove it. Remove it, so it leaves Bulwark to the updater.
+
+## What stops it
+
+The installer stops before changing anything when the install can't be carried over safely:
+
+| Message | What to do |
+| --- | --- |
+| found several webmail containers | Keep the one to take over running and remove the others with `docker rm` (their volumes stay). |
+| keeps its data inside the container | The container has no volume on `/app/data`, so its data would be lost. Add the volumes from the current `docker-compose.yml`, run `docker compose up -d`, then the installer. |
+| has no volume on … | The seven-volume layout is missing one. Add it the same way. |
+| mounts /app/data and directories inside it | Use either one volume on `/app/data` or the seven, not both. |
+| has mounts outside /app/data | The updater carries over the data volumes only. Remove the other mounts; a custom CA certificate can go into the environment instead. |
+| runs webmail …, newer than … | Run the newest installer, or pass `--version` with the running version. |
+
+Only containers of the `ghcr.io/bulwarkmail/webmail` and `webmail-beta` images are taken over. Bulwark Lite and standalone Node.js installs are not.
+
+## Going back
+
+Uninstall keeps the data and the old container:
+
+```bash
+sudo bulwark uninstall
+docker update --restart unless-stopped bulwark && docker start bulwark
+```
+
+with your container's name in place of `bulwark`; the uninstall prints the exact command. The old container starts on the same volumes, now with the data the newer version wrote. When an update in between changed the data in a way the old version doesn't read, restore the backup taken at the takeover first: `bulwark backup restore <id>` before you uninstall.

@@ -19,7 +19,7 @@ Bulwark is a mail client, so it needs a Stalwart mail server to talk to and some
 
 Bulwark and Bulwark Lite share version numbers, so the Stalwart versions apply to both. [Supported versions](/docs/getting-started/stalwart-setup#supported-versions) lists which Stalwart release adds what. Before you move a running 0.16 server to Stalwart 1.0.3 or later, read [Upgrading to Stalwart 1.0](/docs/deployment/updating/stalwart-1-0).
 
-The ways to install are on [Docker deployment](/docs/deployment/docker), [Manual deployment](/docs/deployment/manual) (Node.js), [Static hosting](/docs/deployment/static) and [Install on Stalwart](/docs/deployment/stalwart-app) (both Lite).
+The ways to install are on [Install with the installer](/docs/deployment/installer) (a Debian or Ubuntu server, with automatic updates), [Docker deployment](/docs/deployment/docker), [Manual deployment](/docs/deployment/manual) (Node.js), [Static hosting](/docs/deployment/static) and [Install on Stalwart](/docs/deployment/stalwart-app) (both Lite).
 
 ## Architectures
 

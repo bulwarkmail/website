@@ -8,7 +8,7 @@ editionNote: "This page runs Bulwark (not Lite) in a container. Lite has its own
 
 # Docker deployment
 
-Docker is the shortest production path for the full edition. (Bulwark Lite needs no container at all; see [static hosting](/docs/deployment/static).) Pre-built images live on GitHub Container Registry at `ghcr.io/bulwarkmail/webmail`, and nowhere else. Both `linux/amd64` and `linux/arm64` come off native runners rather than QEMU emulation, which is why the ARM image isn't the slow one.
+Docker gives you the container and leaves the host, the proxy and updates to you. On a Debian or Ubuntu server of its own, the [installer](/docs/deployment/installer) does all of that in one command, with Docker underneath, and keeps Bulwark up to date by itself. (Bulwark Lite needs no container at all; see [static hosting](/docs/deployment/static).) Pre-built images live on GitHub Container Registry at `ghcr.io/bulwarkmail/webmail`, and nowhere else. Both `linux/amd64` and `linux/arm64` come off native runners rather than QEMU emulation, which is why the ARM image isn't the slow one.
 
 Two GHCR packages carry the images:
 
@@ -166,4 +166,4 @@ Terminate TLS in front of Bulwark, in Caddy, Nginx, or Traefik, and forward `X-F
 
 ## Updating
 
-`docker compose pull && docker compose up -d`. Release channels, what survives an upgrade, and the in-app update notice are covered under [Updating](/docs/deployment/updating).
+`docker compose pull && docker compose up -d`. Release channels, what survives an upgrade, and the in-app update notice are covered under [Updating](/docs/deployment/updating). For updates that install by themselves, with a backup and a rollback, [move the install to the installer](/docs/deployment/installer/from-compose); it takes over the container's volumes and environment.
