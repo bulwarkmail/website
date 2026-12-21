@@ -10,6 +10,10 @@ export const DISCORD_URL = "https://discord.com/invite/tYCujymGrT";
 export const CONTACT_EMAIL = "dev@bulwarkmail.org";
 /** The one-line installer (deploy/install.sh in the webmail repo, served through next.config.ts). */
 export const INSTALL_COMMAND = "curl -fsSL https://bulwarkmail.org/install.sh | sh";
+/** Creates a VM from the image on a Proxmox VE node (deploy/proxmox.sh, served through next.config.ts). */
+export const PROXMOX_COMMAND = 'bash -c "$(curl -fsSL https://bulwarkmail.org/proxmox.sh)"';
+/** The release with the VM images; their file names carry the version, so no file can be linked as latest. */
+export const LATEST_RELEASE = "https://github.com/bulwarkmail/webmail/releases/latest";
 /** The public iPhone beta. The same link is in docs/features/mobile.md. */
 export const TESTFLIGHT_URL = "https://testflight.apple.com/join/rumcjNSp";
 export const ANDROID_RELEASES = "https://github.com/bulwarkmail/native/releases";

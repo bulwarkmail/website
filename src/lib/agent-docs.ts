@@ -3,7 +3,7 @@ import { getAllDocs, getDocSections, getDocSource, getReadingOrder, type DocMeta
 import { BULWARK_VERSION } from "./version";
 import { docUpdated } from "./doc-dates";
 import { PLANS_PAGE } from "./licensing-plans";
-import { AUDIENCE_PAGES, DEMO_URL, DISCORD_URL, EXTENSIONS_URL, GITHUB_ORG, GITHUB_REPO, INSTALL_COMMAND, SITE_URL } from "./site";
+import { AUDIENCE_PAGES, DEMO_URL, DISCORD_URL, EXTENSIONS_URL, GITHUB_ORG, GITHUB_REPO, INSTALL_COMMAND, PROXMOX_COMMAND, SITE_URL } from "./site";
 
 // The docs as plain markdown for AI tools: llms.txt, llms-full.txt and a .md
 // copy of every docs page (src/proxy.ts routes /docs/<page>.md to them).
@@ -168,7 +168,7 @@ export function llmsTxt(): string {
 
   const start = [
     audience,
-    `- [Install Bulwark](${SITE_URL}/download): the one-line installer for a Debian or Ubuntu server (\`${INSTALL_COMMAND}\`), with HTTPS and automatic updates, and the other ways to install`,
+    `- [Install Bulwark](${SITE_URL}/download): the one-line installer for a Debian or Ubuntu server (\`${INSTALL_COMMAND}\`), with HTTPS and automatic updates, the VM images and the Proxmox VE command (\`${PROXMOX_COMMAND}\`), and the other ways to install`,
     `- [Which way to run it?](${SITE_URL}/choose): a short quiz that recommends Bulwark or Bulwark Lite`,
     `- [${PLANS_PAGE.title}](${SITE_URL}${PLANS_PAGE.path}): ${PLANS_PAGE.description}`,
     `- [Live demo](${DEMO_URL}): the client on sample data with no mail server behind it; nothing is saved or sent`,

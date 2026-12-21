@@ -102,7 +102,7 @@ export function FeatureRow({
   text: ReactNode;
   link?: LinkSpec;
   shot?: ShotSpec;
-  code?: { code: string; label?: string };
+  code?: { code: string; label?: string; prompt?: boolean };
   flip?: boolean;
   band?: boolean;
   id?: string;
@@ -123,7 +123,7 @@ export function FeatureRow({
           {shot ? (
             <Shot name={shot.name} alt={shot.alt} url={shot.url} window />
           ) : code ? (
-            <CodeBlock code={code.code} label={code.label ?? "Copy"} />
+            <CodeBlock code={code.code} prompt={code.prompt} label={code.label ?? "Copy"} />
           ) : null}
         </div>
       </div>

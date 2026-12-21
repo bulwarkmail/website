@@ -3,16 +3,15 @@ import Link from "next/link";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { CodeBlock } from "@/components/code-block";
-import { TableSection, TextSection } from "@/components/sections";
+import { FeatureRow, TableSection, TextSection } from "@/components/sections";
 import { pageMetadata } from "@/lib/og";
-import { INSTALL_COMMAND } from "@/lib/site";
+import { INSTALL_COMMAND, LATEST_RELEASE, PROXMOX_COMMAND } from "@/lib/site";
 
 // =============================================================================
 // /download: the installer line first, then what it does and where it runs,
 // then every other way to install. Each way is one section on the page, in
-// the order a reader should consider them. The VM images (qcow2, OVA, VHDX)
-// and the Proxmox host command go in as sections of their own between
-// "Supported systems" and "Other ways to install", see the marker below.
+// the order a reader should consider them. The VM images and the Proxmox
+// host command sit between "Supported systems" and the Compose move.
 // =============================================================================
 
 const TITLE = "Install Bulwark";
@@ -53,6 +52,15 @@ const SYSTEMS: [React.ReactNode, React.ReactNode][] = [
   ["Processors", "amd64 and arm64"],
   ["Machine", "A server or VM with systemd, 1 GB of memory and 4 GB of free disk"],
   ["Network", "A hostname pointing at the machine and ports 80 and 443 open, or a proxy of your own in front"],
+];
+
+// The images' names carry the version, so the rows name the format and the
+// section links the latest release instead of a file.
+const IMAGES: [React.ReactNode, React.ReactNode][] = [
+  ["qcow2, amd64", "Proxmox VE, KVM with libvirt, OpenStack and other clouds that take qcow2"],
+  ["qcow2, arm64", "The same on arm64 hosts"],
+  ["OVA, amd64", "VirtualBox and VMware"],
+  ["VHDX, amd64", "Hyper-V generation 2, zipped"],
 ];
 
 const OTHER_WAYS: [React.ReactNode, React.ReactNode][] = [
@@ -101,7 +109,27 @@ export default function DownloadPage() {
 
         <TableSection heading="Supported systems." columns={["System", "Supported"]} rows={SYSTEMS} />
 
-        {/* VM images and the Proxmox host command: add their sections here. */}
+        <TableSection
+          band
+          heading="Or start from a VM image."
+          text={
+            <>
+              Debian 13 with Bulwark set up by the same installer, from 1.25 on. The first start asks the two questions
+              on the console, or takes the answers from cloud-init. {link("/docs/deployment/installer/vm-image", "The VM image")}{" "}
+              says how to import and start it.
+            </>
+          }
+          columns={["File", "For"]}
+          rows={IMAGES}
+          link={{ label: "Download from the latest release", href: LATEST_RELEASE }}
+        />
+
+        <FeatureRow
+          heading="On Proxmox VE, one command."
+          text="Run it as root in the node's shell. It downloads the image for the node, checks it, and creates and starts the VM."
+          code={{ code: PROXMOX_COMMAND, label: "Copy the Proxmox command", prompt: true }}
+          link={{ label: "Flags and what it creates", href: "/docs/deployment/installer/proxmox" }}
+        />
 
         <TextSection
           band
