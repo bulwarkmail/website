@@ -43,7 +43,7 @@ Two questions, and nothing else:
 - **Caddy** from Caddy's apt repository, serving the hostname over HTTPS with a Let's Encrypt certificate.
 - **The updater**, the `bulwark-agent` service. It installs new releases in a nightly maintenance window without dropping open sessions, backs up the data first and rolls back by itself when a release doesn't come up. [Automatic updates](/docs/deployment/updates) describes it.
 - **Unattended security updates** for the operating system, Docker and Caddy, with a reboot in the maintenance window when one is needed.
-- **A firewall**: ufw, letting in the SSH port and 80 and 443, and nothing else. The installer reads the SSH port from sshd and from the session it runs in, so it never locks you out. When firewalld or other nftables rules are already active, it leaves the firewall alone and says which ports to open.
+- **A firewall**: ufw, letting in the SSH port and 80 and 443, and nothing else. The installer reads the SSH port from sshd and from the session it runs in, so it never locks you out. When firewalld, nftables rules from another tool or iptables rules on incoming traffic that ufw didn't make (also with the legacy iptables backend, as some hosters set them) are already active, it leaves the firewall alone and says which ports to open.
 
 At the end it prints the address of the webmail and a setup link:
 
