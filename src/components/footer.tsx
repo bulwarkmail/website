@@ -28,6 +28,8 @@ const COLUMNS: { h: string; links: { label: string; href: string }[] }[] = [
   {
     h: "Self-host",
     links: [
+      { label: "Install", href: "/download" },
+      { label: "Automatic updates", href: "/docs/deployment/updates" },
       { label: "Docker", href: "/docs/deployment/docker" },
       { label: "Compose with Stalwart", href: "/docs/deployment/docker/compose" },
       { label: "Reverse proxy", href: "/docs/deployment/docker/reverse-proxy" },

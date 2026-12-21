@@ -21,6 +21,18 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      // The one-line installer and the Proxmox host command are release assets
+      // of the webmail repository; curl -fsSL follows the redirect.
+      {
+        source: "/install.sh",
+        destination: "https://github.com/bulwarkmail/webmail/releases/latest/download/install.sh",
+        permanent: false,
+      },
+      {
+        source: "/proxmox.sh",
+        destination: "https://github.com/bulwarkmail/webmail/releases/latest/download/proxmox.sh",
+        permanent: false,
+      },
       // RFC 9116 puts security.txt under /.well-known; some scanners still try the root.
       { source: "/security.txt", destination: "/.well-known/security.txt", permanent: true },
       // The branding guidelines moved out of the docs into /brand.

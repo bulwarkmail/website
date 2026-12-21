@@ -1,7 +1,44 @@
 import Link from "next/link";
 import { CodeBlock } from "@/components/code-block";
+import { INSTALL_COMMAND } from "@/lib/site";
 
 const GITHUB = "https://github.com/bulwarkmail/webmail";
+
+/** The installer: run it, answer two questions, open the setup link. */
+export function InstallerSteps() {
+  return (
+    <ol className="bw-steps">
+      <li>
+        <span className="bw-steps-n">1</span>
+        <div>
+          Run the installer as root on a Debian or Ubuntu server.
+          <CodeBlock prompt code={INSTALL_COMMAND} label="Copy the install command" />
+        </div>
+      </li>
+      <li>
+        <span className="bw-steps-n">2</span>
+        <div>
+          Give it the hostname for the webmail and your Stalwart server&apos;s address. It sets up Docker, HTTPS with
+          Let&apos;s Encrypt, a firewall and{" "}
+          <Link href="/docs/deployment/updates" className="bw-link">
+            automatic updates
+          </Link>
+          .
+        </div>
+      </li>
+      <li>
+        <span className="bw-steps-n">3</span>
+        <div>
+          Open the setup link it prints and set the admin password. The{" "}
+          <Link href="/download" className="bw-link">
+            install page
+          </Link>{" "}
+          lists the supported systems.
+        </div>
+      </li>
+    </ol>
+  );
+}
 
 /** The three Docker steps: run, open the setup link from the log, put a proxy in front. */
 export function DockerSteps() {

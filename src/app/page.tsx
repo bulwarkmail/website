@@ -3,7 +3,7 @@ import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import Link from "next/link";
 import { InstallChoice } from "@/components/install-choice";
-import { DockerSteps, LiteSteps } from "@/components/install-steps";
+import { DockerSteps, InstallerSteps, LiteSteps } from "@/components/install-steps";
 import { Shot, Tile } from "@/components/ui";
 import { FeatureRow, TableSection, TileSection } from "@/components/sections";
 import { ICON } from "@/lib/icon";
@@ -352,11 +352,12 @@ function InstallSection() {
         <div className="bw-split bw-split-5-7">
           <div className="bw-stack">
             <h2 className="bw-h2">Install Bulwark in three steps.</h2>
-            <p>You need a Stalwart server, and Docker for the container or any web host for Lite.</p>
+            <p>You need a Stalwart server, and a Debian or Ubuntu server for the installer, Docker for the container or any web host for Lite.</p>
           </div>
           <InstallChoice
             label="How to install"
             choices={[
+              { id: "installer", label: "On a server", panel: <InstallerSteps /> },
               { id: "docker", label: "With Docker", panel: <DockerSteps /> },
               { id: "static", label: "As static files", panel: <LiteSteps /> },
             ]}
@@ -523,7 +524,7 @@ const FAQS: Faq[] = [
   },
   {
     q: "What does deployment look like?",
-    a: "One container next to Stalwart, behind the reverse proxy you already use, or Bulwark Lite as a folder on any web host. There are examples for Caddy, Traefik and nginx, a Compose file for Stalwart and Bulwark together, standalone builds on every release for installs without Docker, and the Lite zip.",
+    a: "A one-line installer for a Debian or Ubuntu server, which sets up HTTPS and automatic updates, one container next to Stalwart, behind the reverse proxy you already use, or Bulwark Lite as a folder on any web host. There are examples for Caddy, Traefik and nginx, a Compose file for Stalwart and Bulwark together, standalone builds on every release for installs without Docker, and the Lite zip.",
   },
   {
     q: "How do security fixes reach me?",

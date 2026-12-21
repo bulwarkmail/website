@@ -8,6 +8,8 @@ export const DEMO_URL = "https://demo.bulwarkmail.org";
 export const EXTENSIONS_URL = "https://extensions.bulwarkmail.org/";
 export const DISCORD_URL = "https://discord.com/invite/tYCujymGrT";
 export const CONTACT_EMAIL = "dev@bulwarkmail.org";
+/** The one-line installer (deploy/install.sh in the webmail repo, served through next.config.ts). */
+export const INSTALL_COMMAND = "curl -fsSL https://bulwarkmail.org/install.sh | sh";
 /** The public iPhone beta. The same link is in docs/features/mobile.md. */
 export const TESTFLIGHT_URL = "https://testflight.apple.com/join/rumcjNSp";
 export const ANDROID_RELEASES = "https://github.com/bulwarkmail/native/releases";
