@@ -300,7 +300,7 @@ Settings > Calendar has the default view (month, week, day or agenda), **Show ti
 
 From the release after 1.22.1, the calendar view syncs with your other settings: the last view you pick, in Settings > Calendar or in the calendar, is the one your other devices open in after their next sign-in or reload. A view you pick on a phone stays on that phone and doesn't change the synced one.
 
-First day of week (Monday, Saturday or Sunday), 12- or 24-hour time, time zone and date format are in Settings > General and apply to the whole app, including calendar grids, event cards, popovers and import previews.
+First day of week (Monday, Saturday or Sunday), 12- or 24-hour time, time zone and date format are in Settings > General and apply to the whole app, including calendar grids, date fields, event cards, popovers and import previews.
 
 ## Next step
 

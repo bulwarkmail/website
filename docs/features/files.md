@@ -24,6 +24,7 @@ Stalwart stores files as JMAP FileNodes, and Bulwark browses them. Documents and
 - **Upload** in the header, and **New** beside it for **Upload folder…**, **New folder…** and a new file
 - Select items with their checkboxes: the header says how many, and the details pane carries the selection (see below)
 - Right-click context menu, which also has **Refresh**
+- **Show hidden files**, the eye button in the toolbar, shows or hides files and folders whose name starts with a dot (from the release after 1.24.0). On a phone it is in the menu. The same switch is in Settings > Files with advanced settings on
 - In the grid view a sort button in the header; the list sorts by its column headings
 
 ### The details pane

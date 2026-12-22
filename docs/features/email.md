@@ -37,12 +37,14 @@ From the release after 1.21.3, turn on **Hide unsubscribed folders** in Settings
 
 Undo notices for archive, delete and move stack into one deck. Hover it, tap it on a phone, or press **Alt+Shift+N** and then **Shift+Tab** to fan it out and undo any of the last 10 actions, not just the newest. **Ctrl+Z** still undoes the newest first.
 
+A star shows the flag colour a message got in Apple Mail, and **Star color** in a starred message's right-click menu sets it: red, orange, yellow, green, blue, purple or gray (from the release after 1.24.0). Other apps that store flag colours the same way show it too. Red looks like the usual amber star, because a flag without a colour counts as red. Removing the star removes its colour.
+
 The rest is the ordinary furniture:
 
 - Archive into a single folder, into year folders, or into year/month folders
 - Empty Junk and Trash, with a confirmation first. When your organisation set it up, a line in Trash and Junk says how long mail stays there before the server deletes it ([retention notice](/docs/guides/organisation/announcements#how-long-trash-and-junk-keep-mail))
 - Right-click a folder you created and choose Empty folder… to move all its messages to the Trash, or to delete them if you turned on permanent deletion. Trash and Spam have Empty Trash and Empty Spam instead
-- Configurable hover quick-actions, and attachments shown next to the sender or below the message header
+- Hover buttons you can [choose and put in order](/docs/guides/customization#appearance-and-layout), and attachments shown next to the sender or below the message header
 - Answered and forwarded status icons in the list
 - Swipe a row left or right on a touch screen for the actions set under **Swipe left action (mobile)** and **Swipe right action (mobile)** in Settings > Message list. From the release after 1.21.3 this works on any touch screen, tablets in landscape included
 - Right-click a folder to manage it, to import mail into it or to export it; the context menu header elides a long path in the middle rather than truncating it
@@ -118,7 +120,9 @@ Your organisation can [turn some of this off](/docs/guides/organisation/device-p
 
 Around all of that: reply, reply-all and forward, a quick reply form under the message (Settings can turn it off), expandable headers with a contact sidebar, move-to-mailbox, one-click unsubscribe (RFC 2369), printing, and a bottom action bar on mobile. **Delete conversation**, in the reader's **More actions** menu, deletes every message of the open conversation shown in the list, as ticking its row and Delete do. It asks first in Trash, where it is called **Delete conversation forever**, and offers Undo otherwise. **Move conversation to…**, in the same menu, moves those messages to a folder you pick, as ticking the conversation's row and Move do. The reader shows when the mail arrived, as the message list does; the date the sender gave is under **Sent** in the details. Sender avatars show the contact's photo if you have one, otherwise the sender's BIMI logo or the website icon of the sender's domain, and initials when there is none of these.
 
-<div class="bw-note"><b>Note.</b> In Bulwark Lite, BIMI logos and website icons are off, since both are fetched by the Node.js server, which Lite doesn't have. Contact photos still show.</div>
+Your own address shows the photo from your identity provider when you signed in through SSO and the provider sends one (the `picture` claim, from the release after 1.24.0). A photo on your own contact card comes first. The browser loads the photo from the provider's address, so it doesn't show while [third-party traffic](/docs/guides/organisation/third-party-traffic) is off.
+
+<div class="bw-note"><b>Note.</b> In Bulwark Lite, BIMI logos and website icons are off, since both are fetched by the Node.js server, which Lite doesn't have. The photo from the identity provider needs that server too. Contact photos still show.</div>
 
 ## Search
 
@@ -161,9 +165,9 @@ The full write-up, including the algorithm table and what each banner means, is 
 
 Filtering happens on the server, as Sieve scripts over JMAP (RFC 9661), which means it keeps working while the browser is closed.
 
-Build rules visually (From, To, Cc, Delivered to, Subject, Size, Body, Attachment, and so on, most of them matching against several values) with actions to move, forward, mark read, star, tag, discard, or reject. The list shows each rule as one line: which mail, an arrow, and what happens, with a switch to turn the rule off. Click a rule to edit it, and drag it or use its arrows to change the order. A rule made in another app shows **Made in another app** or the app's name, and a rule that is written as a script says **Written as a script**; click it to see its script. Edits save themselves and roll back if the server rejects the script.
+Build rules visually (From, To, Cc, Delivered to, Subject, Size, Body, Attachment, and so on, most of them matching against several values) with actions to move, forward, mark read, star, tag, discard, or reject. The list shows each rule as one line: which mail, an arrow, and what happens, with a switch to turn the rule off. Click a rule to edit it, and drag it or use its arrows to change the order. On a computer, two more buttons move it to the top or the bottom of the list in one step (from the release after 1.24.0). A rule made in another app shows **Made in another app** or the app's name, and a rule that is written as a script says **Written as a script**; click it to see its script. Edits save themselves and roll back if the server rejects the script.
 
-**New rule** first asks what should happen: move mail into a folder, tag mail about a topic, star mail from someone important, mark mail as read, forward it, delete mail from a sender, or something else. Then it shows that action under **What happens** and asks **Which mail**. **Add an action** adds more actions, and **More options** holds **Continue to apply other rules**, **Only active during a period** and **Skip this rule**. While you type the conditions, the editor counts the mail the rule already matches. Click the count to see the messages.
+**New rule** first asks what should happen: move mail into a folder, tag mail about a topic, star mail from someone important, mark mail as read, forward it, delete mail from a sender, or something else. Then it shows that action under **What happens** and asks **Which mail**. **Add an action** adds more actions, and **More options** holds **Continue to apply other rules**, **Only active during a period** and **Skip this rule**. While you type the conditions, the editor counts the mail the rule already matches. Click the count to see the messages. A rule that moves or copies mail skips what the spam filter flagged, unless **Also move messages marked as spam** is on. The editor says so when flagged mail is among the matches (from the release after 1.24.0).
 
 To write Sieve directly, turn on **Show advanced settings**: the Filters page then has **Edit rules as code (Sieve)**, an editor for the whole script with syntax validation. When the whole script was written by hand, the page says **Your filters are a script** and opens it in that editor.
 
