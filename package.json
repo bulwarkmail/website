@@ -14,7 +14,7 @@
     "test": "node --test \"src/**/*.test.mjs\""
   },
   "dependencies": {
-    "@tabler/icons-react": "^3.47.0",
+    "@tabler/icons-react": "^3.59.0",
     "clsx": "^2.1.1",
     "gray-matter": "^4.0.3",
     "next": "16.5.3",
