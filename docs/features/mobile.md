@@ -27,6 +27,9 @@ Controls on `main` for the next release also include:
 - Screen unlock with device credentials (fingerprint, face unlock or PIN).
 - Independent mobile font scaling and message content zoom.
 - Choosing which tab opens at launch (Mail, Calendar, Contacts or Tasks), and hiding Calendar, Contacts or Files.
+- Printing a message: **Print** in the message's menu opens the phone's print dialog. It prints the subject, sender, recipients, date and the message on white, and pictures you didn't load stay out. The app follows your organisation's **No printing** switch.
+- Holding a link in a message: a menu shows its whole address with **Open link**, **Share link**, **Copy link** and **Copy text**. For a mail address or a phone number it offers a new message or a call, and copying it.
+- Calendar reminders at their exact time on Android. The APK from GitHub does this by itself. The Google Play build may need **Alarms & reminders** allowed for the app: while it isn't, **Reminders on time** in the app's notification settings has an **Allow** button.
 - Marking replied or forwarded messages as read automatically (configurable under Reading settings).
 - A **Copy code** action on new-mail notifications that carry a sign-in code (FCM and UnifiedPush on Android, marked sensitive so the clipboard preview hides the code; implemented for iOS in the notification service extension as well).
 
@@ -38,6 +41,16 @@ What it doesn't do yet:
 - Team mailboxes, remote image proxying, room booking, booking pages and meeting polls, delegated organizers and event attachments are webmail-only for now.
 - Offline mode caches recent mail and queues actions until the connection is back.
 - On iPhone and iPad, client certificates and syncing with the phone's contacts and calendars are missing; they are Android only so far.
+
+## Sign in through your identity provider
+
+When Stalwart leaves sign-in to an outside provider (an OpenID Connect directory such as authentik or Keycloak), the app can sign in there directly. Type your email address: the app asks Stalwart which provider signs that address in, and opens the provider's page. This is on `main` for the next release.
+
+- **For the admin:** add `bulwarkmobile://auth/callback` as a redirect URI to the client at the provider. The client has to be public, because the app sends no client secret.
+- **Client ID:** the app takes the one [Bulwark Lite](/docs/getting-started/lite) on that server names, and `bulwark-webmail` where there is none. To use another, tap **Use a specific OAuth client ID** before you continue and type it under **OAuth client ID**. The app doesn't remember it for the next sign-in.
+- The mail server and the provider both need HTTPS.
+
+When Stalwart signs users in itself, the app uses the `bulwark-mobile` client instead, see [OAuth auto-setup](/docs/guides/admin#oauth-auto-setup).
 
 ## Link the app from the webmail
 
