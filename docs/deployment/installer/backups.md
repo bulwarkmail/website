@@ -35,8 +35,8 @@ sudo bulwark backup prune
 ```
 
 ```text
-20261220T020412Z-update  1.24.2     46.0 MiB
-20261206T021133Z-update  1.24.1     45.1 MiB
+20261220T020412Z-update  1.25.1     46.0 MiB
+20261206T021133Z-update  1.25.0     45.1 MiB
 ```
 
 The version is the one that ran when the backup was taken.

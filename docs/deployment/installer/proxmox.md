@@ -85,7 +85,7 @@ The hostname reaches the VM as the VM's name: Proxmox's cloud-init passes the VM
 On a bridge without DHCP, give the address:
 
 ```bash
-bash -c "$(curl -fsSL https://bulwarkmail.org/proxmox.sh)" proxmox.sh   --hostname mail.example.com --ip 192.0.2.10/24 --gateway 192.0.2.1 --yes
+bash -c "$(curl -fsSL https://bulwarkmail.org/proxmox.sh)" proxmox.sh --hostname mail.example.com --ip 192.0.2.10/24 --gateway 192.0.2.1 --yes
 ```
 
 Without `--ip` the VM's console asks for the address on the first start.
