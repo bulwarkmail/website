@@ -180,7 +180,7 @@ Create and manage multiple calendars with different colors. Toggle visibility of
 
 ## Birthday calendar
 
-Bulwark auto-generates a read-only birthday calendar from your contacts. February 29 birthdays are clamped to a valid day in non-leap years. It is off by default; turn on **Contact birthday calendar** in Settings > Calendar.
+Bulwark auto-generates a read-only birthday calendar from your contacts. February 29 birthdays are clamped to a valid day in non-leap years. It is off by default; turn on **Contact birthday calendar** in Settings > Calendar. With more than one address book, **Birthday address books** below it picks which ones it takes the birthdays from (from the release after 1.24.0).
 
 ## Company calendars
 
