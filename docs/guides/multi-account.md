@@ -70,6 +70,10 @@ You can mark one account as the default. The default account loads on initial si
 
 Turn on **Unified mailbox** in Settings > Account > Multiple accounts to get one Inbox, Sent, Drafts and so on for the active account, its shared mailboxes and the folders shared with it. It is off by default. If your admin allows it (**Unified Mailbox: Cross-account** in the admin console, off on new installs), **Across all accounts** adds every signed-in account, and **All accounts** becomes the first choice in the account menu. Pick it to see the merged folders in place of the account's own folders, favourites, shared mailboxes and tags; pick an account, the open one included, to go back to its folders. Rows show the folder they come from, and **Tell accounts apart** marks each with its account's color. From the release after 1.22.1, each account gets a color none of your other accounts has, and red isn't used. Accounts added earlier whose colors were too close get a new one once. There's no color picker.
 
+The views across accounts (**All unread**, **All starred** and **All mail**, when you turn them on) come first, above the merged folders (from the release after 1.24.0).
+
+**Custom unified folders**, in the same settings section, merge folders that have different names in each account (from the release after 1.24.0). Choose **New view**, name it, tick folders of the open account and save. Then switch to the other account and make a view with the same name there; upper and lower case count. The view shows in the unified mailbox with the mail of all its folders, which stays where it is. Your admin must allow **All mail**, and views only span accounts with **Across all accounts** on. Folders of shared mailboxes can't be picked.
+
 To empty the Trash of every account the unified Trash shows, right-click it and choose **Empty trash (all accounts)**. That includes the shared and group accounts whose Trash you may delete from. The confirmation names those accounts, and the ones whose Trash stays as it is because you can't delete there.
 
 With **Include group inboxes** on and two or more shared mailboxes, untick a mailbox under **Shared mailboxes in the unified mailbox** to keep it out of the unified inbox, its counts and search (from the release after 1.21.3). It stays in the sidebar. The choice is per signed-in account.
@@ -85,7 +89,7 @@ When you reply from another account than the one the message came to, Bulwark as
 <img class="theme-light-only" src="/screenshots/light-shared-mailbox.webp" alt="A shared Support mailbox under its own heading in the sidebar" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-shared-mailbox.webp" alt="A shared Support mailbox under its own heading in the sidebar" width="5120" height="2880" />
 
-A [shared mailbox](/docs/features/email#shared-mailboxes), a Stalwart group with its own address, shows under **Shared** in the sidebar. A folder that another person shares with you shows under that person's account. Both mirror the layout of your own folders, so navigation stays the same.
+A [shared mailbox](/docs/features/email#shared-mailboxes), a Stalwart group with its own address, shows under **Shared** in the sidebar. A folder that another person shares with you shows under that person's account. Both mirror the layout of your own folders, so navigation stays the same. In the Mountain View layout, **Shared** is always in the sidebar, below the labels, and no longer behind **More** (from the release after 1.24.0).
 
 ## Connection status
 
