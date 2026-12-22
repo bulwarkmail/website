@@ -150,7 +150,7 @@ Every key is optional. An unknown key or a wrong value makes the console show wh
 | `proxy` | `caddy` | `local` puts the machine behind your own proxy, like the installer's `--no-caddy`: the webmail answers on `http://127.0.0.1:3000` and no hostname is needed. |
 | `email` | | Contact address for Let's Encrypt. |
 | `channel` | `stable` | The [update channel](/docs/deployment/updates#channels): `stable`, `beta` or `off`. |
-| `version` | the newest release | Install this webmail version, such as `1.25.0`, instead of the newest. Without internet, the image's version installs. |
+| `version` | the newest release | Install this webmail version, such as `1.25.0`, instead of the newest. Any version but the image's own needs internet: without it, the first start shows `FAIL` and tries again every minute. |
 | `skipDnsCheck` | `false` | Don't check that the hostname points at this machine. |
 | `updateWait` | `600` | Seconds to wait for the internet before starting without updates, 0 to 86400. |
 
