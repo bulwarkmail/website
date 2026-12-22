@@ -20,7 +20,7 @@ The files are on the [latest release](https://github.com/bulwarkmail/webmail/rel
 | --- | --- |
 | `bulwark-webmail-<version>-amd64.qcow2` | Proxmox VE, KVM with libvirt, OpenStack and other clouds that take qcow2 |
 | `bulwark-webmail-<version>-arm64.qcow2` | The same on arm64 hosts. It boots with UEFI only. |
-| `bulwark-webmail-<version>-amd64.ova` | VirtualBox and VMware: 2 CPUs, 2 GB of memory, a SATA disk, an e1000 network adapter, BIOS boot |
+| `bulwark-webmail-<version>-amd64.ova` | VirtualBox, and VMware ([untested](#vmware)): 2 CPUs, 2 GB of memory, a SATA disk, an e1000 network adapter, BIOS boot |
 | `bulwark-webmail-<version>-amd64.vhdx.zip` | Hyper-V generation 2. Unzip it first. |
 
 The machine needs 1 GB of memory or more (2 GB is the default everywhere) and a disk of 20 GB. The image's own disk is 6 GB, which is too small for Bulwark's updates and backups: grow it before the first start, see [Disk size](#disk-size).
@@ -193,6 +193,8 @@ Leave `--cloud-init` out to answer on the console; `--graphics none` puts you on
 The network adapter is a bridged adapter, so the machine gets an address on your network. On a host with several network interfaces, check under **Settings > Network** that it is bridged to the right one.
 
 ### VMware
+
+The `.ova` is tested in VirtualBox. It is untested in VMware: please report whether it works in [issue #2270](https://github.com/bulwarkmail/webmail/issues/2270), with your VMware product and version.
 
 On ESXi, **Create / Register VM > Deploy a virtual machine from an OVF or OVA file**. In Workstation, **File > Open** the `.ova`. Before the first start, set **Hard disk 1** to 20 GB in the machine's settings.
 
