@@ -38,9 +38,11 @@ The updater can't tell the new version's changes from changes the old version sa
 
 When the new version stops, restarts or isn't ready for 30 seconds during the 5 minutes after the switch, the updater stops it, writes the backup from before the update back into the data volume, starts the old version and switches Caddy back. Changes users saved since the backup are lost here as well, and the run says from when to when.
 
+A new version that can't read the admin configuration (`config.json`, `policy.json` or `admin.json` in the data volume) says so in its readiness check instead of starting with the setup wizard. The updater removes it right away, without waiting the 3 minutes, and the old version keeps running with its settings. The run's log names the file and what is wrong with it, such as a permission or broken JSON.
+
 The run then shows as **Rolled back** with the reason, and with the lost time span when the backup went back in.
 
-A version that failed this way is **skipped**: the updater doesn't install it again by itself, and **Update now** passes it over too. `bulwark status` lists skipped versions. To try one again, on the host:
+A version that failed this way is **skipped**: the updater doesn't install it again by itself, and **Update now** passes it over too. `bulwark status` says why the last run failed and lists skipped versions. To try one again, on the host:
 
 ```bash
 sudo bulwark update --version 1.25.1 --force

@@ -982,7 +982,7 @@ See [Running several instances](/docs/deployment/multi-instance) for the setup.
 
 ### Readiness check
 
-`GET /api/ready` answers 200 when the instance can serve and 503 while it starts or can't reach the shared store. Use it as the Kubernetes readiness probe and keep `/api/health` as the liveness probe.
+`GET /api/ready` answers 200 when the instance can serve and 503 while it starts, can't read the admin configuration or can't reach the shared store. Use it as the Kubernetes readiness probe and keep `/api/health` as the liveness probe.
 
 ## Internationalization
 

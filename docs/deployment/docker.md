@@ -164,6 +164,8 @@ Terminate TLS in front of Bulwark, in Caddy, Nginx, or Traefik, and forward `X-F
 
 `/api/ready` is the readiness check: 200 once the instance can serve, 503 while it is still starting or, with [several instances](/docs/deployment/multi-instance), while it can't reach the shared store. A single instance answers 200 as soon as it is up.
 
+When `config.json`, `policy.json` or `admin.json` in the admin config directory exists but can't be read, because of its permissions or because it isn't valid JSON, `/api/ready` answers 503 with the state `config-unreadable` and every page answers 503, so nobody is sent to the setup wizard of an install that is set up. The container's log names the file and the reason. Once the file can be read, Bulwark starts serving within a few seconds, without a restart.
+
 ## Updating
 
 `docker compose pull && docker compose up -d`. Release channels, what survives an upgrade, and the in-app update notice are covered under [Updating](/docs/deployment/updating). For updates that install by themselves, with a backup and a rollback, [move the install to the installer](/docs/deployment/installer/from-compose); it takes over the container's volumes and environment.

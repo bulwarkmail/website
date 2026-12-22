@@ -14,19 +14,26 @@ sudo bulwark status
 ```
 
 ```text
-Running 1.25.0 since 2026-12-20 03:04 CET (channel stable)
-Rollback goes to 1.24.2
-Update 1.25.1 available, installs 2026-12-23 03:00 CET
+Running 1.25.1 since 2026-12-20 03:04 CET (channel stable)
+Rollback goes to 1.25.0
+Update 1.25.2 available, installs 2026-12-23 03:00 CET
 Window 03:00-05:00 local, security updates right away
 OS security updates on, reboot in the window on
-Last run: 20261220T020412Z-update  update 1.24.2 to 1.25.0: ok
+Last run: 20261220T020412Z-update  update 1.25.0 to 1.25.1: ok
+```
+
+After a run that failed, a line below it says why:
+
+```text
+Last run: 20261223T020114Z-update  update 1.25.1 to 1.25.2: rolled-back (config-unreadable)
+Why: the new version could not read the admin configuration in the data volumes (bulwark logs --run 20261223T020114Z-update)
 ```
 
 ## Commands
 
 | Command | What it does |
 | --- | --- |
-| `status` | What runs, what is available and when it installs, the last run, skipped versions |
+| `status` | What runs, what is available and when it installs, the last run and why it failed, skipped versions |
 | `check` | Asks the version server now, then shows the status |
 | `update` | Installs the newest release now, without waiting for the window or the 48 hours |
 | `update --version X` | Installs version X; `--force` retries a [skipped](/docs/deployment/updates#when-it-goes-wrong) version |
@@ -78,6 +85,7 @@ The first word is the reason code. The console shows the same codes as sentences
 | Code | Meaning |
 | --- | --- |
 | `not-ready` | The new version did not stay ready for 10 seconds within 3 minutes; the previous one runs |
+| `config-unreadable` | The new version could not read the admin configuration in the data volume; the previous one runs, and the log names the file |
 | `died-after-switch` | The new version stopped within 5 minutes after the switch; the previous one runs again with the data from before |
 | `attestation-failed` | The image's build provenance doesn't verify; it was not installed |
 | `attestation-unavailable` | The provenance or the Sigstore trust root could not be fetched; the next run tries again |
