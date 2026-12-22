@@ -10,6 +10,8 @@ editionNote: "The admin console is part of Bulwark (not Lite). Lite reads its se
 
 The admin console runs inside the same process as the user-facing app. It holds the server and sign-in settings, branding, the features and settings users get, the Organisation pages, plugins, themes, the marketplace, updates, usage stats and the audit log. Each page has its own address under `/admin`.
 
+The console is in the language of the webmail in the same browser, and in the browser's language where none was picked (from the release after 1.24.0). Error messages from the admin API stay in English.
+
 API keys and app passwords are not here. Each user manages their own under **Settings > Security**; see [Account security](/docs/guides/account-security).
 
 <div class="bw-note"><b>Note.</b> Bulwark Lite has no admin console and no setup wizard. Its configuration is a <code>config.json</code> file next to <code>index.html</code>, and an optional <code>policy.json</code> for the settings policy. See <a href="/docs/deployment/static">static hosting</a>.</div>
@@ -227,6 +229,7 @@ Override runtime config without redeploying. These pages write to `ADMIN_CONFIG_
 - Demo mode
 - `allowCustomJmapEndpoint`
 - `autoSsoEnabled`
+- `stalwartSpamHeaders`, **Show Stalwart's spam score** under **Sender check**, [off by default](/docs/getting-started/configuration/environment-reference#stalwart_spam_headers)
 - `searchEngineIndexing` - allow search engines to index the webmail. Off by default (emits `noindex`/`nofollow` in the page head); recommended off for private deployments. Env override: `SEARCH_ENGINE_INDEXING`.
 
 Order of precedence: **admin config > env var > legacy build-time fallback > built-in default**. A value saved here wins over the same key in `.env.local`; the admin console shows where each value currently comes from (admin, environment, or default). Changes from the admin console take effect on the next user session without a restart.

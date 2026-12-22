@@ -36,23 +36,27 @@ For 26 settings the admin can lock the value users get or hide the option, and e
 
 Many more settings can be preset: users start with the admin's value and can change it. The accessibility reading aids, such as text size, contrast and motion, are among them. They can be preset but never locked or hidden.
 
+`policy.json` takes more than the console shows. Under `restrictions`, use the setting's key with `"locked": true` and a `value`, or with `"hidden": true`. From the release after 1.24.0, the setting's row in Settings always follows this: it shows **Set by your organisation**, or is left out.
+
 The tags new users start with are preset the same way, under **Tags** in the **Defaults** section, or as `defaults.emailKeywords` in `policy.json`: a list of `{ "id", "label", "color" }`, at most 50 entries, with colours from the tag palette. It replaces the seven colour tags for users who haven't changed their tags; an empty list gives new users none. Users who had tags before this version keep theirs. The tag list can't be locked.
 
-From the release after 1.21.3, two more lists can be preset in `policy.json` under `defaults`, at the top level or in a domain or group entry. The admin console has no field for them yet.
+Some more settings can be preset in `policy.json` under `defaults`, at the top level or in a domain or group entry. The admin console has no field for them yet.
 
 ```json
 {
   "defaults": {
     "attachmentReminderKeywords": ["attached", "attachment", "anbei", "im anhang", "beigefügt"],
-    "calendarWorkingDays": [1, 2, 3, 4, 5]
+    "calendarWorkingDays": [1, 2, 3, 4, 5],
+    "startApp": "calendar"
   }
 }
 ```
 
-- `attachmentReminderKeywords`: the words and phrases that make the composer warn about a missing attachment. Up to 50, each at most 40 characters, in any case. Your list replaces the built-in one, it doesn't add to it. A list that names the same word twice is ignored, as is one that breaks the limits; users then keep the built-in list.
-- `calendarWorkingDays`: the working days, as numbers from 0 (Sunday) to 6 (Saturday), each once and at least one. They are the days **Hide non-working days** keeps and the days **Find a time** looks in.
+- `attachmentReminderKeywords` (from the release after 1.21.3): the words and phrases that make the composer warn about a missing attachment. Up to 50, each at most 40 characters, in any case. Your list replaces the built-in one, it doesn't add to it. A list that names the same word twice is ignored, as is one that breaks the limits; users then keep the built-in list.
+- `calendarWorkingDays` (from the release after 1.21.3): the working days, as numbers from 0 (Sunday) to 6 (Saturday), each once and at least one. They are the days **Hide non-working days** keeps and the days **Find a time** looks in.
+- `startApp` (from the release after 1.24.0): the app that opens at start, `mail`, `calendar`, `contacts` or `tasks`. See [Open at start](/docs/guides/customization#mail-behavior).
 
-Both reach every user who never changed the setting, also users who signed in before you set the default. A user who saved their own list keeps it.
+The two lists reach every user who never changed the setting, also users who signed in before you set the default. A user who saved their own list keeps it.
 
 ## Everything is one file
 

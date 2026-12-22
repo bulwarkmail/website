@@ -205,6 +205,7 @@ A value saved by the setup wizard or the admin console (in `ADMIN_CONFIG_DIR/con
 - **Required:** no.
 - **Default:** none. The provider shows its own signed-out page.
 - **When to set it:** to bring users back to Bulwark, for example `https://mail.example.com/en/login`. Register the same URI with the provider as a post-logout redirect URI first, or the provider refuses the logout.
+- **With several web addresses:** a host that signs in to a server of its own (`loginServerId` in [`DOMAIN_BRANDING`](#domain_branding)) sends it only when the URI is on that host. On the others the provider shows its own signed-out page.
 
 ### `OAUTH_SCOPES`
 
@@ -592,6 +593,14 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 - **Default:** unset. Bulwark makes the key in the admin config dir (or the shared store) when it is first needed: at the first plugin install, or at the first start with plugins installed.
 - **When to set it:** with `ADMIN_CONFIG_READONLY`, or plugins are signed with Ed25519 alone. With this or `PLUGIN_SIGNING_KEY_FILE` set, Bulwark signs no installed plugin on its own; use **Sign as installed** on the Plugins page. Give every instance the same file and keep a backup.
 
+### `PLUGIN_FRAME_SUBDOMAIN`
+
+- **Purpose:** loads [privileged plugins](/docs/guides/plugins#privileged-tier) from a subdomain of the webmail instead of its own address, so scripts on the webmail's address can't reach what such a plugin keeps, for example private keys. With `plugins`, a webmail at `mail.example.com` loads them from `plugins.mail.example.com`.
+- **Required:** no.
+- **Default:** empty. Privileged plugins then load from the webmail's own address.
+- **Format:** one DNS label: letters, digits and hyphens. Anything else counts as unset, and it has no effect on a webmail opened by IP address.
+- **When to set it:** with any privileged plugin, above all one that may use the microphone, the camera or the screen. Point the name at Bulwark and add it to the certificate first, for every host name the webmail is opened on. That address serves plugin frames only.
+
 ### `PLUGIN_SECRETS_DIR`
 
 - **Purpose:** where the credentials users connect for plugins are kept: one file per mail account, encrypted with the session secret.
@@ -698,6 +707,15 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
   - A filtering gateway in front of Stalwart: list the gateway's name. Stalwart must not add its own results to what the gateway relays, or those come first. In Stalwart, under SMTP DATA Stage, Add Headers, make Authentication-Results false for the gateway's addresses (`remote_ip`). Keep it on for everyone else, or let only the gateway reach port 25, or a sender can write the gateway's header themselves.
 - **How it's checked:** a listed server's results count only when they are the newest Authentication-Results in the message and every server that handled the message after them is your Stalwart or in the list. A server that took the message in from another one counts by the name after `by` in its Received line, so a hop such as `by localhost` has to be listed too. When no Received line sits above the results, they count only when the Received line right below them is a listed server taking the message in. Mail from an imported file never gets a verdict.
 - **Lite:** reads the same list from `trustedAuthservIds` in `config.json`, as a list or a comma-separated string.
+
+### `STALWART_SPAM_HEADERS`
+
+- **Purpose:** shows the spam score and the AI verdict in the message details, read from the headers Stalwart adds to a message it receives (from the release after 1.24.0). Same as **Show Stalwart's spam score** in the admin console under Server > Sender check.
+- **Required:** no.
+- **Default:** `false`, because someone with an account on the same server can forge these headers.
+- **How it's checked:** only the headers directly below Stalwart's own Received line count, so a sender outside your server can't add them.
+- **When to set it:** set to `true` when you trust the people with an account on your server and want to see why mail was filed as spam.
+- **Lite:** reads `stalwartSpamHeaders` in `config.json`.
 
 ## Logging
 
@@ -952,6 +970,7 @@ Available from 1.20. All of them are off until set; the [monitoring guide](/docs
 
 - **Purpose:** per-hostname overrides for the branding fields above when one deployment serves several hostnames. Matched on the request `Host` (or `X-Forwarded-Host`); `*.example.com` matches any subdomain. Exact matches win over wildcards.
 - **Format:** a JSON array of objects, each with `host` and any subset of `appName`, `appShortName`, `appDescription`, `faviconUrl`, `pwaIconUrl`, `pwaThemeColor`, `pwaBackgroundColor`, `appLogoLightUrl`, `appLogoDarkUrl`, `loginLogoLightUrl`, `loginLogoDarkUrl`, `loginCompanyName`, `loginImprintUrl`, `loginPrivacyPolicyUrl`, `loginWebsiteUrl`, `loginUsernamePlaceholder`, `loginForgotPasswordUrl`, `pwaScreenshotMobileUrl`, `pwaScreenshotDesktopUrl`, `accessibilityStatementUrl`, `accessibilityFeedbackUrl`, `helpUrl`, `easyReadUrl`, `signLanguageUrl`, and `palette` for the [button colours](/docs/deployment/hosting-providers#branding-per-web-address).
+- **Sign-in server:** `loginServerId` (from the release after 1.24.0) is the `id` of a `JMAP_SERVERS` entry. The login page on that host offers this server only, for example `{"host":"mail.org1.com","loginServerId":"org1"}`. An id that isn't in the list, or that belongs to an `extraAccountOnly` server, is ignored with a line in the log. It decides what the host offers and is no access rule. See [One sign-in provider per web address](/docs/deployment/hosting-providers#one-sign-in-provider-per-web-address).
 - **When to set it:** stateless deployments; the admin console manages the same list.
 
 ## Several instances
@@ -1070,7 +1089,8 @@ See [Running several instances](/docs/deployment/multi-instance) for the setup.
 - **Required:** no.
 - **Default:** `false`
 - **Dependency:** requires `OAUTH_ENABLED=true` and `OAUTH_ONLY=true`.
-- **When to set it:** set to `true` when embedding Bulwark in an iframe with automatic SSO managed by a parent portal.
+- **With several servers:** it only starts on a host bound to one of them with `loginServerId` in [`DOMAIN_BRANDING`](#domain_branding).
+- **When to set it:** set to `true` when embedding Bulwark in an iframe with automatic SSO managed by a parent portal, or to send users straight to the identity provider.
 
 ### `ALLOWED_FRAME_ANCESTORS`
 

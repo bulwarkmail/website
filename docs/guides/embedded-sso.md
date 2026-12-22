@@ -88,7 +88,9 @@ The usual OAuth PKCE flow keeps the `code_verifier` in `sessionStorage`, and tha
 
 ### Auto-SSO
 
-When `AUTO_SSO_ENABLED=true` and `OAUTH_ONLY=true`, the login page automatically starts the server-side SSO flow without user interaction. A 30-second loop guard prevents infinite redirect loops if the OAuth flow fails. It doesn't start when more than one JMAP server is configured, right after a user signed out on purpose, or after an idle timeout, so an unattended screen stays on the sign-in page. After the organisation's maximum session length (`organisation.session.maxHours`) it does start, and the user is signed straight back in.
+When `AUTO_SSO_ENABLED=true` and `OAUTH_ONLY=true`, the login page automatically starts the server-side SSO flow without user interaction. A 30-second loop guard prevents infinite redirect loops if the OAuth flow fails. It doesn't start when the login page offers more than one JMAP server, right after a user signed out on purpose, or after an idle timeout, so an unattended screen stays on the sign-in page. After the organisation's maximum session length (`organisation.session.maxHours`) it does start, and the user is signed straight back in.
+
+With several servers in `JMAP_SERVERS`, bind each web address to its server with `loginServerId`; Auto-SSO then starts that server's provider. See [One sign-in provider per web address](/docs/deployment/hosting-providers#one-sign-in-provider-per-web-address).
 
 With Auto-SSO and a provider session the portal already started, users see no login screen. If the provider has no session, it shows its own login page. There is no separate non-interactive mode.
 

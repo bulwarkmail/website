@@ -29,7 +29,7 @@ JMAP_SERVER_AUTO_PICK_BY_DOMAIN=true
 <img class="theme-light-only" src="/screenshots/light-login-servers.webp" alt="The login page with a server menu listing the Stalwart servers from JMAP_SERVERS" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-login-servers.webp" alt="The login page with a server menu listing the Stalwart servers from JMAP_SERVERS" width="5120" height="2880" />
 
-<div class="bw-note bw-note-warning"><b>Warning.</b> The server list is public. The login page reads it from <code>/api/config</code> before anyone signs in, so anyone can see each server's label, URL, OAuth client id and issuer. With auto-pick on, the response also carries every entry's <code>domains</code>, which names every customer domain you listed. Client secrets and logout URLs are never sent.</div>
+<div class="bw-note bw-note-warning"><b>Warning.</b> The server list is public. The login page reads it from <code>/api/config</code> before anyone signs in, so anyone can see each server's label, URL, OAuth client id and issuer. A web address bound to one server lists only that one. With auto-pick on, the response also carries every entry's <code>domains</code>, which names every customer domain you listed. Client secrets and logout URLs are never sent.</div>
 
 ## Branding per web address
 
@@ -43,7 +43,7 @@ The match is on the hostname in the browser's address bar, **not on the user's m
 
 - An exact host wins over a wildcard. `*.example.net` matches any subdomain, and among wildcards the longest one wins.
 - Bulwark reads the host from `X-Forwarded-Host`, or from `Host`. Your reverse proxy has to pass the original host on.
-- The server list doesn't follow the web address. Which server a user gets still depends on the address they type.
+- The server list doesn't follow the web address unless you bind it to a server (see [below](#one-sign-in-provider-per-web-address)). Otherwise the server a user gets depends on the address they type.
 - In the admin console, branding per address is on the **Branding** page: add the host under **Scope**, then set the fields for it.
 - Button colours: on the **Branding** page, pick the host under **Scope** and set **Button colour**, **Button text**, **Highlight colour** and **Highlight text** under **Button colours**, each for light and dark mode, as hex values like `#0b3d91`. The button colour fills the main buttons (Sign in, Compose, Save), links and selected items. The highlight colour is the background of selected and hovered entries in lists and menus. Empty fields keep the built-in colours. A theme the user picked, or one set as the default, still wins. In `DOMAIN_BRANDING` these are the entry's `palette`, with the keys `primary`, `primary-foreground`, `accent` and `accent-foreground`: `{"light":{"primary":"#0b3d91","primary-foreground":"#ffffff"},"dark":{"primary":"#7cc4ff"}}`.
 
@@ -52,6 +52,26 @@ The match is on the hostname in the browser's address bar, **not on the user's m
 
 <img class="theme-light-only" src="/screenshots/light-admin-branding.webp" alt="The admin console's Branding page with an entry for one customer's web address" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-admin-branding.webp" alt="The admin console's Branding page with an entry for one customer's web address" width="5120" height="2880" />
+
+## One sign-in provider per web address
+
+When every customer has an identity provider of their own, bind each web address to its server (from the release after 1.24.0). List the servers with an `oauth` block each, and name the server's `id` as `loginServerId` in the address's `DOMAIN_BRANDING` entry:
+
+```env
+JMAP_SERVERS=[{"id":"org1","label":"Org 1","url":"https://jmap.org1.com","oauth":{"clientId":"webmail","issuerUrl":"https://login.org1.com"}},{"id":"org2","label":"Org 2","url":"https://jmap.org2.com","oauth":{"clientId":"webmail","issuerUrl":"https://login.org2.com"}}]
+DOMAIN_BRANDING=[{"host":"mail.org1.com","loginServerId":"org1"},{"host":"mail.org2.com","loginServerId":"org2"}]
+OAUTH_ENABLED=true
+OAUTH_ONLY=true
+AUTO_SSO_ENABLED=true
+```
+
+`mail.org1.com` then goes straight to Org 1's provider and comes back to `mail.org1.com`. Without `AUTO_SSO_ENABLED` its login page shows that server only.
+
+- Register `https://<host>/<locale>/auth/callback` at each provider, for each language your users have.
+- In the admin console, pick the host under **Scope** on the **Branding** page and set **Sign-in server** under **Login page**. The console refuses to remove a server from the list while a host is bound to it.
+- The other servers don't show on that host, not in `/api/config` and not when a user adds an account.
+- The binding decides what a host offers. It doesn't lock the other servers: the password sign-in still accepts any configured server by its address. Run separate instances where one customer must not reach another's server.
+- `OAUTH_POST_LOGOUT_REDIRECT_URI` is one address for the whole instance, so a bound host only sends it when it is on that host. On the others the provider shows its own signed-out page after signing out.
 
 ## Opening a customer's mailbox from your panel
 
