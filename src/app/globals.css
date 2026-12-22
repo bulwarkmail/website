@@ -1308,23 +1308,34 @@ a.bw-tile:hover {
   }
 }
 
+/* A note is plain text. One with a meaning carries it as a small coloured square. */
 .bw-note {
   margin: 0 0 24px;
-  padding: 14px 18px;
+  padding: 4px 0;
   font-size: var(--bw-small);
-  background: var(--bw-surface);
-  border-left: 3px solid var(--bw-control);
 }
 .bw-note b,
 .bw-note strong {
   font-weight: 600;
 }
-/* "Not in Lite." and "Bulwark Lite." notes: the brand edge. */
-.bw-note-brand {
-  border-left-color: var(--bw-brand);
-}
+.bw-note-brand,
 .bw-note-warning {
-  border-left-color: var(--bw-warning);
+  position: relative;
+  padding-inline-start: 18px;
+}
+.bw-note-brand::before,
+.bw-note-warning::before {
+  content: "";
+  position: absolute;
+  inset-inline-start: 0;
+  top: calc(4px + (1lh - 8px) / 2);
+  width: 8px;
+  height: 8px;
+  background: var(--bw-warning);
+}
+/* "Not in Lite." and "Bulwark Lite." notes. */
+.bw-note-brand::before {
+  background: var(--bw-brand);
 }
 .bw-note button {
   color: var(--bw-link);

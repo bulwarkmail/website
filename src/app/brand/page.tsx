@@ -645,7 +645,7 @@ export default function BrandPage() {
 
             <Guide
               title="Notes"
-              text="One shape, three kinds, told apart by their first words and the colour of the edge."
+              text="Plain text, told apart by the first words. Edition notes and warnings add a small coloured square."
             >
               <div>
                 <div className="bw-note bw-note-brand">
