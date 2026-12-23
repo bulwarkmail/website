@@ -17,6 +17,21 @@ Described on other pages:
 - `api.config.onChange` and `api.admin.onConfigChange`: [Settings and configuration](/docs/extensions/plugins/settings#reading-the-admins-configuration)
 - the hooks `onUninstall` and `onDisconnect`: [Lifecycle](/docs/extensions/plugins/lifecycle)
 
+## Limits on writing calls
+
+From the release after 1.25.0, each plugin has a limit on the calls that write. A call over the limit rejects with "too many calls".
+
+| Calls | Limit |
+| --- | --- |
+| Calendar events, tasks, contacts and address books | 1,000 in 10 minutes, counted for each of the three |
+| Templates | 500 in 10 minutes |
+| Message keywords | 6,000 a minute |
+| Blob uploads | 300 a minute |
+| Tag definitions, Sieve scripts | 120 a minute each |
+| Identities, new filters | 60 a minute each |
+| Settings | 30 a minute |
+| Out of office, answers to invitations | 10 a minute each |
+
 ## Translation
 
 `api.translate` translates through the translation service the administrator set up on the server, their own LibreTranslate. The plugin never names the route, the service or its address. It needs the `translate` permission, which the consent dialog shows as high risk because message text leaves the browser. Declare it in `optionalPermissions`: a webmail that doesn't know it would refuse the install if it were in `permissions`.
