@@ -14,7 +14,7 @@ Bulwark is a mail client, so it needs a Stalwart mail server to talk to and some
 | --- | --- | --- |
 | Mail server | Stalwart 1.0.3 or later | the same |
 | Older Stalwart | Bulwark 1.22 is the last release for Stalwart 0.16 (0.16.6 or later) and 1.0.0 to 1.0.2 | the same |
-| Where it runs | Docker on `linux/amd64` or `linux/arm64`, or Node.js 20.9 or later for the standalone build | any web server that serves static files, the Lite container image, or Stalwart itself |
+| Where it runs | Docker on `linux/amd64` or `linux/arm64`, or Node.js 22.23.4, 24.22.1, 26.15.1 or a later release of one of these lines for the standalone build | any web server that serves static files, the Lite container image, or Stalwart itself |
 | A server process | yes, one Node.js process | none |
 
 Bulwark and Bulwark Lite share version numbers, so the Stalwart versions apply to both. [Supported versions](/docs/getting-started/stalwart-setup#supported-versions) lists which Stalwart release adds what. Before you move a running 0.16 server to Stalwart 1.0.3 or later, read [Upgrading to Stalwart 1.0](/docs/deployment/updating/stalwart-1-0).

@@ -23,7 +23,7 @@ If you want no server process at all, skip this page: [Bulwark Lite](/docs/getti
 ## Prerequisites
 
 - A running **Stalwart Mail Server** with JMAP enabled, or the built-in demo backend if you're only poking at the UI. Bulwark needs Stalwart 1.0.3 or newer; Bulwark 1.22 is the last release for older servers ([supported versions](/docs/getting-started/stalwart-setup#supported-versions)). If you don't run Stalwart yet, follow the [official installation guide](https://stalw.art/docs/install/), then [Stalwart setup](/docs/getting-started/stalwart-setup) for the Bulwark-specific parts.
-- **Node.js 20.9 or later**, for a manual install only. The Docker image ships its own Node 24 runtime, so ignore this if you're using the container.
+- **Node.js 22.23.4, 24.22.1 or 26.15.1**, or a later release of one of these lines, for a manual install only. The Docker image ships its own Node.js, so ignore this if you're using the container.
 
 ## Quickest path: Docker + setup wizard
 
@@ -65,7 +65,7 @@ After that, users sign in on the login page with their Stalwart account.
 
 ## Script install from source
 
-An older interactive script, `setup.sh`, still ships in the repository. It installs from a checkout with Node.js, Docker or Docker Compose, whichever you pick, and sets up no updates. From the release after 1.25.0, it refuses Node.js 26.0.0 to 26.15.0, and with Docker or Docker Compose it publishes the port on `127.0.0.1` only, for a reverse proxy on the same machine. For a server, use the [installer](/docs/deployment/installer) instead. The script still works:
+An older interactive script, `setup.sh`, still ships in the repository. It installs from a checkout with Node.js, Docker or Docker Compose, whichever you pick, and sets up no updates. From the release after 1.25.1, it refuses Node.js 26.0.0 to 26.15.0, and with Docker or Docker Compose it publishes the port on `127.0.0.1` only, for a reverse proxy on the same machine. For a server, use the [installer](/docs/deployment/installer) instead. The script still works:
 
 ```bash
 curl -fsSL https://bulwarkmail.org/install | bash

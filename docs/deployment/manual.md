@@ -21,7 +21,7 @@ With the tarball, skip step 1 and use `ExecStart=/usr/bin/node /opt/bulwark/serv
 
 ## Prerequisites
 
-- Node.js 20.9 or later (the Docker image uses Node 24, the release tarballs are built with Node 22)
+- Node.js 22.23.4, 24.22.1 or 26.15.1, or a later release of one of these lines. Older ones have security holes that reach Bulwark, and Node.js 20 gets no fix. The Docker image brings its own Node.js
 - A process manager, PM2 or systemd
 - A reverse proxy: Nginx, Caddy, or whatever you already run
 
