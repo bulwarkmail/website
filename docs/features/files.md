@@ -73,7 +73,7 @@ Word-processor, spreadsheet and presentation files open for editing in place whe
 
 ## Sharing
 
-Files and folders can be shared with other users or groups on the server (JMAP sharing, RFC 9670). Pick the person or group, grant **Read only**, **Read & write** or **Manager** (an administrator can limit this to read only), and the item shows a shared indicator. Anything shared with you appears under **Shared with me**.
+Files and folders can be shared with other users or groups on the server (JMAP sharing, RFC 9670). Pick the person or group, grant **Read only**, **Read & write** or **Manager** (an administrator can limit this to read only), and the item shows a shared indicator. Anything shared with you appears under **Shared with me**. **Read only** lets people open and download. **Read & write** also lets them add, change, rename and delete, including the shared folder or file itself. **Manager** also lets them share it with others.
 
 On Stalwart 1.0, picking a principal from the server's directory needs directory queries, which are off by default. An administrator turns them on with **Allow Directory Queries** under **Settings > Files & Sharing > Sharing**; without them the list only offers your groups and the people who have shared something with you.
 
@@ -90,7 +90,7 @@ On Stalwart 1.0, picking a principal from the server's directory needs directory
 ## Integration
 
 - Files use the same sign-in and permissions as the rest of Bulwark
-- With several accounts connected, each account's files stay separate
+- With several accounts connected, each account's files stay separate. From the release after 1.25.0, so do its starred folders and recent files, and files you cut or copy can't be pasted into another account
 - Attachments and stored files are one click apart
 
 ## Next step

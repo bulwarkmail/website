@@ -109,7 +109,7 @@ The service worker keeps the files of each Bulwark version apart. A tab that is 
 
 ## What isn't possible
 
-- **No protection against the unlocked profile:** see above. Bulwark doesn't ask for a password to open the mail kept offline.
+- **No protection against the unlocked profile:** see above. Bulwark asks for nothing to open the mail kept offline unless the user turns on **App lock** under **Settings > Privacy & security**, which asks for a PIN after a time without use. A forgotten PIN can't be recovered. Removing the local data to get back in deletes the mail kept on the device, and also the templates and plugin data that are only there, and signs out every account.
 - **Not everything:** older mail, folders the user never opened, search, calendar, contacts and files need the server.
 - **Browser storage can be cleared:** a browser that runs low on space, or a user who clears site data, deletes the cache and an unsent outbox. Bulwark asks the browser to keep it, but browsers decide.
 - **Other mail apps:** this only concerns the Bulwark web app. The Bulwark mobile app and other mail clients have their own storage.

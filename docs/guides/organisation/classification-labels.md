@@ -30,7 +30,7 @@ Remove every label to turn the feature off. With no labels, the composer shows n
 
 | Field | What it does |
 | --- | --- |
-| Name and colour | What users see in the picker and on received mail. |
+| Name and colour | What users see in the picker and on received mail. The colour on received mail is for your organisation's own mail. |
 | Description | Shown under the label in the picker. |
 | Marking | The text in the `SIO-Label` header. Empty uses the name. Received mail is matched by it. |
 | Sensitivity | The `Sensitivity` header (RFC 2156) Outlook shows above the message: none, Personal, Private or Company-Confidential (Outlook calls it Confidential). |
@@ -55,7 +55,7 @@ A quick reply has no picker. It sends with the original's label (by the same rul
 
 A message from a plugin's forward (`api.email.forward`, used by the e-invoice plugin) gets the original's label or the default the same way. If a label is required and there is neither, the forward isn't sent and the user is told to forward it from the composer.
 
-Received mail with a known label shows a coloured chip next to the sender, in the reader and in conversations, for example "Classification: Confidential". The message list doesn't show it. Anyone can write these headers, so the chip is information only: Bulwark never relaxes anything because of a received label.
+Received mail with a known label shows a chip next to the sender, in the reader and in conversations. The message list doesn't show it. From the release after 1.25.0, the chip has the label's colour, for example "Classification: Confidential", only on mail that someone in your organisation handed in on your own mail server. Other mail shows a plain chip that says "Sender's label: Confidential". Anyone can write these headers, so the chip is information only: Bulwark never relaxes anything because of a received label.
 
 ## What goes into the message
 

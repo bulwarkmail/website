@@ -29,6 +29,8 @@ Click **Import**. The dialog shows how far it got. **Run in background** hides i
 
 <div class="bw-note"><b>Note.</b> Mail servers take only so much at once. With the usual settings that is about 1000 messages or 50 MB an hour. A larger import pauses, says until when, and goes on by itself. Ask your administrator to raise the limit if you are moving a large mailbox.</div>
 
+A file in a ZIP that unpacks to more than the ZIP says it holds is left out, and the summary names it.
+
 **Cancel import** stops it. What was imported stays. To go on later, even after closing the browser, import the same file into the same folder again: Bulwark offers to continue where the last import stopped. Messages already imported are skipped, and messages that failed are tried again.
 
 ## Export

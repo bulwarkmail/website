@@ -78,7 +78,7 @@ Good to know:
 - **Anyone who can write to the team mailbox through IMAP can forge or delete notes there.** Stalwart doesn't check who a note is from. Team notes are for working together, not an audit log.
 - **Notes count against the group mailbox's quota**, about 1 KB each. When the mailbox is full, Bulwark says so and keeps the note in the field.
 - A folder that someone created by hand with the exact name **Team notes** at the top of a shared mailbox is hidden in Bulwark too.
-- If you share the team mailbox's Inbox with someone later, open the team mailbox once as a member: Bulwark brings the notes folder's sharing in line with the Inbox.
+- The notes follow the Inbox's sharing. If you share the team mailbox's Inbox with someone later, open the team mailbox once as a member: Bulwark brings the notes folder's sharing in line with the Inbox. Someone who loses the Inbox loses the notes too. When another app made that change, this happens the next time someone who may share the mailbox opens it in Bulwark.
 
 ## Read-only members
 

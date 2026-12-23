@@ -57,7 +57,7 @@ Organize contacts across multiple address books:
 - Drag contacts between address books, shared ones included
 - **Save to** next to Save in the contact editor, when you have more than one address book
 - The sidebar lists each address book separately
-- Share address books via JMAP
+- Share address books via JMAP, as **Read only** (see contacts), **Read & write** (also add, change and delete contacts) or **Manager** (also delete and share the address book)
 
 <div class="bw-note"><b>Note.</b> On Stalwart, the list of people you can share an address book with depends on directory queries, which an administrator turns on with <b>Allow Directory Queries</b> under <b>Settings &gt; Files &amp; Sharing &gt; Sharing</b>. Address books shared as "Read &amp; write" before the server moved from 0.16 show as read-only until the owner saves the share again.</div>
 
@@ -102,7 +102,7 @@ Turn on **Collect addresses you write to** in Settings > Composing to keep them 
 
 ## Import and export
 
-- **Import:** vCard (.vcf) files (RFC 6350) with duplicate detection, accessible from Settings
+- **Import:** vCard (.vcf) files (RFC 6350) with duplicate detection, accessible from Settings. An imported contact keeps at most 500 values of one kind, such as email addresses or phone numbers
 - **Export:** download contacts as vCard, accessible from Settings
 - **Sync:** contacts sync via JMAP with Stalwart, with local fallback when the server doesn't support contacts
 
