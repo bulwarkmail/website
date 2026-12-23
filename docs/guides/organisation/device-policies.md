@@ -44,6 +44,12 @@ For both, the server works out the user's domain and groups from their own JMAP 
 
 Everything else is checked in the browser only. Bulwark hides the buttons, and the code that hands out a file refuses as well, but someone who knows the browser's tools can fetch the mail from Stalwart themselves.
 
+## While the policy can't be loaded
+
+From the release after 1.25.1, a browser that has never got your policy holds to the strict rules until it does: no downloads, export, printing or new offline copies, remote pictures stay blocked, and the watermark is on. A line at the top says that the organisation's settings couldn't be loaded. Reading and sending go on, and nothing on the device is deleted. Bulwark asks again by itself, and the line and the rules go once the policy arrives.
+
+This happens after an error, or when no answer came for 10 seconds. A browser that got the policy before keeps to its copy. The desktop app doesn't do this.
+
 ## With several accounts
 
 Each message follows the policy of the account it belongs to. In a unified inbox with a restricted work account and an unrestricted second account, attachments of the work account's mail can't be downloaded and those of the other account can.

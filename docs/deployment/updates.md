@@ -50,7 +50,7 @@ sudo bulwark update --version 1.25.1 --force
 
 A version that installs once is taken off the list. A newer release isn't affected by a skipped one and installs as usual.
 
-From the release after 1.25.0, an automatic update that failed is tried again after ten minutes at the earliest.
+From the release after 1.25.1, an automatic update that failed is tried again after ten minutes at the earliest.
 
 When the machine reboots or the updater stops in the middle of a run, the updater finishes or undoes that run when it starts again.
 
@@ -62,7 +62,7 @@ When the machine reboots or the updater stops in the middle of a run, the update
 | Beta | Every build of `main`, from the `webmail-beta` image. For test servers. |
 | Off | Nothing by itself. The console still shows what is available, and **Update now** and `bulwark update` still install it. |
 
-From the release after 1.25.0, beta doesn't install a build that was signed before the running one. The run fails with `older-build`, and `sudo bulwark update --version X --force` installs it anyway.
+From the release after 1.25.1, beta doesn't install a build that was signed before the running one. The run fails with `older-build`, and `sudo bulwark update --version X --force` installs it anyway.
 
 On stable the updater only moves forward: it installs a release newer than the running one. Moving from beta back to stable takes the next stable release that is newer than the beta build you run.
 

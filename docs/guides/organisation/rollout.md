@@ -74,6 +74,10 @@ This is the order to work in when you give Bulwark to a whole organisation. Stal
 1. **Test accounts per group:** create a test account in Stalwart for each domain and group entry, sign in with each, and check what it gets: its shared mailboxes under **Shared**, **Set by your organisation** next to the locked settings, the signature in a new message, the External label on outside mail, and the countdown before a sign-out. Compare what you see with **Effective policy** for the same address.
 2. **Someone who watches releases:** only the latest Bulwark release gets security fixes. Name the person who follows the releases and upgrades. Bulwark shows Stalwart administrators a dot on the Admin entry when a new release is out, and the admin console's **Updates** page shows the running version. See [Security fixes and updates](/docs/deployment/security-updates) and [Updating](/docs/deployment/updating).
 
+## When users see that the settings couldn't be loaded
+
+From the release after 1.25.1, a line at the top of the page says so, and downloads, export and printing are off until the policy loads. See [Device policies](/docs/guides/organisation/device-policies#while-the-policy-cant-be-loaded). Check that `/api/admin/policy` or `/api/policy` answers from the user's network. A reverse proxy that [restricts the admin console](/docs/guides/admin#restricting-access) has to leave one of them open.
+
 ## Bulwark Lite
 
 Bulwark Lite has no admin console and no setup wizard. Write `config.json` and `policy.json` by hand, or export the policy from a Bulwark (not Lite) instance, and put both next to `index.html`. The Organisation settings, including domain and group entries, work the same, but every visitor can read `policy.json`. Branding per web address, linking the phone app, plugins such as the team inbox, and the server-side check of the maximum session length need Bulwark (not Lite). The Stalwart steps are the same.

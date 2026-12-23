@@ -67,7 +67,7 @@ What a Stalwart administrator account is worth here is configurable, under **Aut
 
 **Additional admin accounts**, under **Authentication > Admin access**, lists mail accounts that get the same access as Stalwart admin accounts without an admin role in Stalwart, and follow the setting above. Each entry is tied to one configured mail server. The account has to match the name the mail server reports for the signed-in user; upper and lower case of ASCII letters count as the same. The list can only be set in the admin console, not in the environment.
 
-Taking admin access away also ends a session that is already open. From the release after 1.25.0, a change to these settings counts at once, and a change at the mail server or identity provider within about a minute. When neither of those answers, nobody is signed out.
+Taking admin access away also ends a session that is already open. From the release after 1.25.1, a change to these settings counts at once, and a change at the mail server or identity provider within about a minute. When neither of those answers, nobody is signed out.
 
 ### Signing in with SSO
 
@@ -77,7 +77,7 @@ The admin session is tied to that webmail sign-in: signing the account out of th
 
 ### Admin groups
 
-**Admin groups**, under **Authentication > Admin access**, lists groups at your identity provider whose members get the same access as Stalwart admin accounts. Admins are then kept where you keep your users: from the release after 1.25.0, someone you take out of the group loses the console within about a minute, an open session included.
+**Admin groups**, under **Authentication > Admin access**, lists groups at your identity provider whose members get the same access as Stalwart admin accounts. Admins are then kept where you keep your users: from the release after 1.25.1, someone you take out of the group loses the console within about a minute, an open session included.
 
 - Membership is read from the provider's userinfo endpoint, asked with the token of the user's own webmail sign-in. It applies to accounts that sign in with SSO; a password sign-in has no provider token to ask with.
 - The provider has to put the groups into its userinfo answer. Most need a scope for that, often `groups`: add it under **Extra scopes** (`OAUTH_EXTRA_SCOPES`), then sign in again.
@@ -313,7 +313,7 @@ Filter by action, account, outcome and UTC date range. Search for a request's co
 
 **Export CSV** and **Export JSON** download all matching rows across pages. Narrow the date range if the result exceeds 5,000 entries or 8 MiB. Bulwark records the export format and which filters were used, leaving the search terms out of the audit entry. The download requires a working audit store. Keep exports private because they can contain account names and client IP addresses.
 
-Every admin action (sign-in, config and policy changes, plugin and theme changes) is recorded. From the release after 1.25.0, that includes a change to a plugin's settings (`plugin.config`, which names the setting and not its value) and a refused password change (`admin.change-password_failed`). A sign-out Bulwark makes itself gives its reason: `no_longer_admin` when the account lost its admin access, `support_session` when a support session took over the browser's sign-in. **Audit log** shows the time, the action, the admin, its details (old and new values for config changes) and the client IP (after `TRUSTED_PROXY_DEPTH` resolution).
+Every admin action (sign-in, config and policy changes, plugin and theme changes) is recorded. From the release after 1.25.1, that includes a change to a plugin's settings (`plugin.config`, which names the setting and not its value) and a refused password change (`admin.change-password_failed`). A sign-out Bulwark makes itself gives its reason: `no_longer_admin` when the account lost its admin access, `support_session` when a support session took over the browser's sign-in. **Audit log** shows the time, the action, the admin, its details (old and new values for config changes) and the client IP (after `TRUSTED_PROXY_DEPTH` resolution).
 
 The admin is the mail account that opened the session, as its mail server names it. A session opened with the shared admin password shows as "Admin password", since it names no one; [turn the password off](#turning-the-admin-password-off) to have a name on every entry. Entries written in no admin session, such as a refused sign-in, have none.
 
@@ -344,7 +344,8 @@ TRUSTED_PROXY_DEPTH=2   # CDN -> ingress -> app
 
 The admin console is part of the running Bulwark process, so it cannot be turned off. Restrict it instead:
 
-- Block `/admin` and `/api/admin` at your reverse proxy and only allow your management network.
+- Block `/admin` and `/api/admin` at your reverse proxy and only allow your management network. Leave `GET` requests to `/api/admin/branding/`, `/api/admin/plugins/` and `/api/admin/themes/` open: users' browsers load your logos, plugins and themes from there.
+- Users' browsers also need your policy. From the release after 1.25.1, they ask at `/api/policy` when `/api/admin` doesn't answer, so leave that address open. In earlier releases the policy comes only from `/api/admin/policy`: leave `GET` requests to it open too, or the rules you set don't reach your users.
 - Use a strong admin password and change it from time to time with **Change password** in the console. Changing `ADMIN_PASSWORD` later has no effect once `admin.json` exists.
 - Keep it off the public internet in production. A VPN or an IP allowlist is the right gate.
 

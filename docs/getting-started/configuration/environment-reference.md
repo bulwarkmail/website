@@ -281,7 +281,7 @@ Stalwart's own scopes (`urn:stalwart:oauth:scope:security`, `urn:stalwart:oauth:
 - **Default:** `false`
 - **When to set it:** set to `true` when you want settings to follow users across browsers, devices, and accounts.
 - **Mobile app:** with it on, the settings the webmail and the Bulwark mobile app share are also kept in the account's private Inbox metadata on servers that offer it (Stalwart 1.0 and later), so they sync with the app. A user who switches settings sync off in the webmail stops both.
-- **Limits:** from the release after 1.25.0, one account keeps up to 2 MB of synced settings, with at most 500 templates and 200 calendar subscriptions. A save that would go over is refused, so saves stop until the user deletes something.
+- **Limits:** from the release after 1.25.1, one account keeps up to 2 MB of synced settings, with at most 500 templates and 200 calendar subscriptions. A save that would go over is refused, so saves stop until the user deletes something.
 
 ### `SETTINGS_DATA_DIR`
 
@@ -690,7 +690,7 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 
 ### `BIMI_REQUIRE_CERTIFICATE`
 
-- **Purpose:** senders that publish a BIMI record and enforce DMARC get their logo as the sender icon, looked up by this server.
+- **Purpose:** senders that publish a BIMI record and enforce DMARC get their logo as the sender icon, looked up by this server. From the release after 1.25.1, it looks up the sender's main domain, and a subdomain only when the message's remote pictures may load.
 - **Default:** `false` (a logo shows when only the DNS record backs it, as Yahoo does).
 - **When to set it:** set to `true` to show only logos backed by a Verified Mark or Common Mark Certificate, as Gmail and Apple Mail do.
 
@@ -778,7 +778,7 @@ Available from 1.20. All of them are off until set; the [monitoring guide](/docs
 
 ### `METRICS_TOKEN_FILE` _(from 1.20)_
 
-- **Purpose:** path to a file holding the metrics token. `METRICS_TOKEN` wins when both are set. From the release after 1.25.0, a changed file counts after 30 seconds at most.
+- **Purpose:** path to a file holding the metrics token. `METRICS_TOKEN` wins when both are set. From the release after 1.25.1, a changed file counts after 30 seconds at most.
 
 ### `OTEL_EXPORTER_OTLP_ENDPOINT` and the other `OTEL_*` variables _(from 1.20)_
 

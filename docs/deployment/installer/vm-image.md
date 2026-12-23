@@ -110,7 +110,7 @@ Finish the setup in your browser (the link works for one hour):
   https://mail.example.com/setup#token=…
 ```
 
-Open the link to set the admin password in the [setup wizard](/docs/getting-started/installation#quickest-path-docker--setup-wizard). The address stays above the console's login prompt after every start, with the machine's IP address, and so does the setup link while the wizard is still open. It is refreshed every 10 minutes, so a new link shows there when the old one ran out. From the release after 1.25.0, only root can read the file behind that text.
+Open the link to set the admin password in the [setup wizard](/docs/getting-started/installation#quickest-path-docker--setup-wizard). The address stays above the console's login prompt after every start, with the machine's IP address, and so does the setup link while the wizard is still open. It is refreshed every 10 minutes, so a new link shows there when the old one ran out. From the release after 1.25.1, only root can read the file behind that text.
 
 Point the hostname's A (and AAAA) record at the machine before the first start, or answer `s` when the DNS check fails:
 

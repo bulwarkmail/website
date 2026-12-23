@@ -78,7 +78,7 @@ The installer checks the machine first and reports every problem at once. When a
 
 A machine with less than 1 GB of memory gets a note, not an error.
 
-The installer script checks the downloaded `bulwark` binary against the release's `SHA256SUMS` before it runs anything, and stops with "the download is broken or was changed. Nothing was installed" when it doesn't match. From the release after 1.25.0, it also checks the binary's signature when the [GitHub CLI](https://cli.github.com/) (`gh`) is installed. Without it, one line says that only the checksum was checked.
+The installer script checks the downloaded `bulwark` binary against the release's `SHA256SUMS` before it runs anything, and stops with "the download is broken or was changed. Nothing was installed" when it doesn't match. From the release after 1.25.1, it also checks the binary's signature when the [GitHub CLI](https://cli.github.com/) (`gh`) is installed. Without it, one line says that only the checksum was checked.
 
 ## Unattended installs
 
