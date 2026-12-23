@@ -101,7 +101,7 @@ In `policy.json` the calendars are `organisation.calendars.feeds`. Each has an `
 
 Members of `sales@example.com` see both calendars; everyone else sees the holidays.
 
-Company calendars need Bulwark's session secret (`SESSION_SECRET`, or the one it writes on first start): the server fetches a feed for the signed-in user it reads from their session. Without a secret, users get the feeds without addresses and can't load them; only the admin console sees the addresses.
+Company calendars need Bulwark's session secret (`SESSION_SECRET`, or the one it writes on first start): the server fetches a feed for the signed-in user it reads from their session. Without a secret, users get the feeds without addresses and can't load them; only the admin console sees the addresses. From the release after 1.25.0, the webmail's server also has to reach the mail server, which confirms the sign-in before a feed goes out.
 
 ## Bulwark Lite
 

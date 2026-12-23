@@ -143,6 +143,7 @@ The banner takes its colours from the theme, and **Back to platform** signs out.
 - **Lifetime ceiling:** `exp - iat` may not exceed 300 seconds regardless of what the signer asks for.
 - **Injection-safe mailbox parsing:** any `%` or `:` in the mailbox claim causes the token to be rejected, since either character would otherwise corrupt the master-user auth string.
 - **Session-only cookies:** the impersonated session does not survive a browser quit, and it ends after 8 hours at the latest.
+- **No admin rights:** from the release after 1.25.0, a support session can't open the admin dashboard with the mailbox's rights, even when the mailbox is an admin's. The admin password still works there.
 - **Server log line** per accepted handoff (`impersonation_granted`), with `jti`, `mailbox`, `tenant_id`, `actor_user_id`, `iss`, the expiry, client IP, referer, user agent and whether a way back was kept (`restorable`). Returning is logged as `impersonation_returned`. Neither appears in the admin console's audit log.
 - **Return handle:** the kept session never reaches the browser. The handle in `jmap_impersonation_restore` only opens it together with the same impersonation's `jmap_impersonation` cookie, works once, and expires with the impersonation. A copy tried in another browser is refused and leaves the way back intact.
 

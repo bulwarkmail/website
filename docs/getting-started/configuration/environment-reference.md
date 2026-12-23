@@ -281,6 +281,7 @@ Stalwart's own scopes (`urn:stalwart:oauth:scope:security`, `urn:stalwart:oauth:
 - **Default:** `false`
 - **When to set it:** set to `true` when you want settings to follow users across browsers, devices, and accounts.
 - **Mobile app:** with it on, the settings the webmail and the Bulwark mobile app share are also kept in the account's private Inbox metadata on servers that offer it (Stalwart 1.0 and later), so they sync with the app. A user who switches settings sync off in the webmail stops both.
+- **Limits:** from the release after 1.25.0, one account keeps up to 2 MB of synced settings, with at most 500 templates and 200 calendar subscriptions. A save that would go over is refused, so saves stop until the user deletes something.
 
 ### `SETTINGS_DATA_DIR`
 
@@ -717,6 +718,15 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 - **When to set it:** set to `true` when you trust the people with an account on your server and want to see why mail was filed as spam.
 - **Lite:** reads `stalwartSpamHeaders` in `config.json`.
 
+## Remote pictures
+
+### `REMOTE_CONTENT_PROXY_URL`
+
+- **Purpose:** a proxy of your own that fetches the pictures for [Remote pictures through this server](/docs/guides/admin#features-and-settings), so senders see the proxy. Set `REMOTE_CONTENT_PROXY_KEY` or `REMOTE_CONTENT_PROXY_KEY_FILE` too, which Bulwark sends as a bearer token.
+- **Required:** no.
+- **Default:** unset, and Bulwark fetches the pictures itself.
+- **When to set it:** when you run such a proxy. Use https unless it is on your own network. The proxy connects to addresses that mail senders chose, so it has to refuse private addresses itself, after its DNS lookup and on every redirect.
+
 ## Logging
 
 ### `LOG_FORMAT`
@@ -768,7 +778,7 @@ Available from 1.20. All of them are off until set; the [monitoring guide](/docs
 
 ### `METRICS_TOKEN_FILE` _(from 1.20)_
 
-- **Purpose:** path to a file holding the metrics token. `METRICS_TOKEN` wins when both are set.
+- **Purpose:** path to a file holding the metrics token. `METRICS_TOKEN` wins when both are set. From the release after 1.25.0, a changed file counts after 30 seconds at most.
 
 ### `OTEL_EXPORTER_OTLP_ENDPOINT` and the other `OTEL_*` variables _(from 1.20)_
 

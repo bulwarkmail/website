@@ -65,7 +65,9 @@ What a Stalwart administrator account is worth here is configurable, under **Aut
 
 `password` and `off` need an admin password to exist, from the wizard or `ADMIN_PASSWORD`, or the admin console would have no way in.
 
-**Additional admin accounts**, under **Authentication > Admin access**, lists mail accounts that get the same access as Stalwart admin accounts without an admin role in Stalwart, and follow the setting above. Each entry is tied to one configured mail server. The account has to match the name the mail server reports for the signed-in user; upper and lower case of ASCII letters count as the same. The list can only be set in the admin console, not in the environment. Removing an entry doesn't end an admin session that is already open.
+**Additional admin accounts**, under **Authentication > Admin access**, lists mail accounts that get the same access as Stalwart admin accounts without an admin role in Stalwart, and follow the setting above. Each entry is tied to one configured mail server. The account has to match the name the mail server reports for the signed-in user; upper and lower case of ASCII letters count as the same. The list can only be set in the admin console, not in the environment.
+
+Taking admin access away also ends a session that is already open. From the release after 1.25.0, a change to these settings counts at once, and a change at the mail server or identity provider within about a minute. When neither of those answers, nobody is signed out.
 
 ### Signing in with SSO
 
@@ -75,7 +77,7 @@ The admin session is tied to that webmail sign-in: signing the account out of th
 
 ### Admin groups
 
-**Admin groups**, under **Authentication > Admin access**, lists groups at your identity provider whose members get the same access as Stalwart admin accounts. Admins are then kept where you keep your users: someone you take out of the group loses the console at their next sign-in to it, an hour later at most with the default session lifetime.
+**Admin groups**, under **Authentication > Admin access**, lists groups at your identity provider whose members get the same access as Stalwart admin accounts. Admins are then kept where you keep your users: from the release after 1.25.0, someone you take out of the group loses the console within about a minute, an open session included.
 
 - Membership is read from the provider's userinfo endpoint, asked with the token of the user's own webmail sign-in. It applies to accounts that sign in with SSO; a password sign-in has no provider token to ask with.
 - The provider has to put the groups into its userinfo answer. Most need a scope for that, often `groups`: add it under **Extra scopes** (`OAUTH_EXTRA_SCOPES`), then sign in again.
@@ -166,7 +168,7 @@ The full administrator can read `GET /api/admin/v1/delegation` and submit the re
 
 ### Administration API
 
-The [OpenAPI document](/admin-v1.openapi.json) describes the delegation, audit and session endpoints. The server uses the same permissions as the dashboard. These examples run in a signed-in administrator's browser on the Bulwark origin. Keep the cookie in the browser.
+The [OpenAPI document](/admin-v1.openapi.json) describes the delegation, audit and session endpoints. The server uses the same permissions as the dashboard. A script that sends a `POST` with an `Origin` header has to send `Content-Type: application/json` too. Node's own `fetch` needs the type set. These examples run in a signed-in administrator's browser on the Bulwark origin. Keep the cookie in the browser.
 
 ```js
 const base = '/api/admin/v1'
@@ -252,7 +254,7 @@ Which features users get, the push relays they may pick (from your list, rather 
 
 In `policy.json` they are `directorySameDomainOnly` and `directoryHiddenLocalparts`. Both change what Bulwark shows, not what Stalwart answers. With directory queries on, any signed-in user can still list all accounts through Stalwart's API.
 
-**Remote pictures through this server**, under the features on the same page (from the release after 1.21.3, off by default): when a user loads remote content, Bulwark fetches the pictures on the server and serves them from its own address, so senders see the server instead of the reader's IP address and browser, and not when each reader opens the mail. Users still decide whether remote content loads. Only pictures come through (PNG, JPEG, GIF, WebP, AVIF, BMP, ICO, up to 10 MB each). Remote fonts, video, audio and SVG pictures stay off, and so do pictures in attached messages and HTML files. It needs `SESSION_SECRET`, fetches nothing while [third-party traffic](/docs/guides/organisation/third-party-traffic) is off, and isn't in Bulwark Lite. In `policy.json` it is `remoteContentProxyEnabled` under `features`.
+**Remote pictures through this server**, under the features on the same page (from the release after 1.21.3, off by default): when a user loads remote content, Bulwark fetches the pictures on the server and serves them from its own address, so senders see the server instead of the reader's IP address and browser. They still see that a mail was opened, and when. Users still decide whether remote content loads. Only pictures come through (PNG, JPEG, GIF, WebP, AVIF, BMP, ICO, up to 10 MB each). Remote fonts, video, audio and SVG pictures stay off, and so do pictures in attached messages and HTML files. It needs `SESSION_SECRET`, fetches nothing while [third-party traffic](/docs/guides/organisation/third-party-traffic) is off, and isn't in Bulwark Lite. In `policy.json` it is `remoteContentProxyEnabled` under `features`. To have a proxy of your own fetch the pictures, set [`REMOTE_CONTENT_PROXY_URL`](/docs/getting-started/configuration/environment-reference#remote_content_proxy_url).
 
 **Default sidebar apps**, on the same page, can be set per domain or group. Pick the scope under **Applies to** and click **Set apps for this scope**. The scope starts with a copy of Everyone's apps, which you can change. A scope's list replaces Everyone's for its users; scopes without their own list get Everyone's. With several accounts signed in, the rail follows the active account. **Use Everyone's apps** removes the scope's list.
 
@@ -311,7 +313,7 @@ Filter by action, account, outcome and UTC date range. Search for a request's co
 
 **Export CSV** and **Export JSON** download all matching rows across pages. Narrow the date range if the result exceeds 5,000 entries or 8 MiB. Bulwark records the export format and which filters were used, leaving the search terms out of the audit entry. The download requires a working audit store. Keep exports private because they can contain account names and client IP addresses.
 
-Every admin action (sign-in, config and policy changes, plugin and theme changes) is recorded. **Audit log** shows the time, the action, the admin, its details (old and new values for config changes) and the client IP (after `TRUSTED_PROXY_DEPTH` resolution).
+Every admin action (sign-in, config and policy changes, plugin and theme changes) is recorded. From the release after 1.25.0, that includes a change to a plugin's settings (`plugin.config`, which names the setting and not its value) and a refused password change (`admin.change-password_failed`). A sign-out Bulwark makes itself gives its reason: `no_longer_admin` when the account lost its admin access, `support_session` when a support session took over the browser's sign-in. **Audit log** shows the time, the action, the admin, its details (old and new values for config changes) and the client IP (after `TRUSTED_PROXY_DEPTH` resolution).
 
 The admin is the mail account that opened the session, as its mail server names it. A session opened with the shared admin password shows as "Admin password", since it names no one; [turn the password off](#turning-the-admin-password-off) to have a name on every entry. Entries written in no admin session, such as a refused sign-in, have none.
 
