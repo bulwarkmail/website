@@ -36,7 +36,7 @@ Why: the new version could not read the admin configuration in the data volumes 
 | `status` | What runs, what is available and when it installs, the last run and why it failed, skipped versions |
 | `check` | Asks the version server now, then shows the status |
 | `update` | Installs the newest release now, without waiting for the window or the 48 hours |
-| `update --version X` | Installs version X; `--force` retries a [skipped](/docs/deployment/updates#when-it-goes-wrong) version |
+| `update --version X` | Installs version X; `--force` retries a [skipped](/docs/deployment/updates#when-it-goes-wrong) version or installs an older beta build |
 | `rollback` | Goes back to the previous version; `--restore-data` also puts the data back as it was before the last update |
 | `restart` | Starts the webmail again without dropping requests, for example after editing `/etc/bulwark/webmail.env` |
 | `reboot` | Reboots the machine now |
@@ -94,6 +94,7 @@ The first word is the reason code. The console shows the same codes as sentences
 | `proxy-failed` | Caddy did not switch to the new container; the previous one runs |
 | `held` | The maintainers hold this version back |
 | `skipped` | The version failed before; retry it with `--force` |
+| `older-build` | The beta build was signed before the running one; `--force` installs it anyway |
 | `no-update`, `unknown-version`, `no-previous`, `no-backup` | Nothing to do, or nothing of that name |
 | `version-server-unreachable` | Check the machine's internet connection and DNS |
 | `busy`, `rate-limited` | Another run is in progress, or too many requests |

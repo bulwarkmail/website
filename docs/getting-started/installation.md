@@ -65,7 +65,7 @@ After that, users sign in on the login page with their Stalwart account.
 
 ## Script install from source
 
-An older interactive script, `setup.sh`, still ships in the repository. It installs from a checkout with Node.js, Docker or Docker Compose, whichever you pick, and sets up no updates. For a server, use the [installer](/docs/deployment/installer) instead. The script still works:
+An older interactive script, `setup.sh`, still ships in the repository. It installs from a checkout with Node.js, Docker or Docker Compose, whichever you pick, and sets up no updates. From the release after 1.25.0, it refuses Node.js 26.0.0 to 26.15.0, and with Docker or Docker Compose it publishes the port on `127.0.0.1` only, for a reverse proxy on the same machine. For a server, use the [installer](/docs/deployment/installer) instead. The script still works:
 
 ```bash
 curl -fsSL https://bulwarkmail.org/install | bash
