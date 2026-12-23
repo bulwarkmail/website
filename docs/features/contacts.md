@@ -26,7 +26,7 @@ Contacts are stored as JMAP ContactCards (RFC 9553 and 9610), which means they l
 - Sort by first name or by last name
 - A-Z grouping with sticky section headers (toggleable in settings)
 - Right-click context menu for contact actions
-- **Copy to new contact** in that menu, and in the ⋮ menu of an open contact, opens a new contact filled in from it (from the release after 1.24.0). Nothing is saved until you save it. The copy joins the same groups; the photo isn't copied
+- **Copy to new contact** in that menu, and in the ⋮ menu of an open contact, opens a new contact filled in from it (from 1.25). Nothing is saved until you save it. The copy joins the same groups; the photo isn't copied
 - One checkbox per row to select contacts, and a box at the top of the list to select all
 - Resizable sidebar for browsing contacts alongside details
 - Large address books load in full: Bulwark fetches them in batches as large as the server allows

@@ -710,7 +710,7 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 
 ### `STALWART_SPAM_HEADERS`
 
-- **Purpose:** shows the spam score and the AI verdict in the message details, read from the headers Stalwart adds to a message it receives (from the release after 1.24.0). Same as **Show Stalwart's spam score** in the admin console under Server > Sender check.
+- **Purpose:** shows the spam score and the AI verdict in the message details, read from the headers Stalwart adds to a message it receives (from 1.25). Same as **Show Stalwart's spam score** in the admin console under Server > Sender check.
 - **Required:** no.
 - **Default:** `false`, because someone with an account on the same server can forge these headers.
 - **How it's checked:** only the headers directly below Stalwart's own Received line count, so a sender outside your server can't add them.
@@ -970,7 +970,7 @@ Available from 1.20. All of them are off until set; the [monitoring guide](/docs
 
 - **Purpose:** per-hostname overrides for the branding fields above when one deployment serves several hostnames. Matched on the request `Host` (or `X-Forwarded-Host`); `*.example.com` matches any subdomain. Exact matches win over wildcards.
 - **Format:** a JSON array of objects, each with `host` and any subset of `appName`, `appShortName`, `appDescription`, `faviconUrl`, `pwaIconUrl`, `pwaThemeColor`, `pwaBackgroundColor`, `appLogoLightUrl`, `appLogoDarkUrl`, `loginLogoLightUrl`, `loginLogoDarkUrl`, `loginCompanyName`, `loginImprintUrl`, `loginPrivacyPolicyUrl`, `loginWebsiteUrl`, `loginUsernamePlaceholder`, `loginForgotPasswordUrl`, `pwaScreenshotMobileUrl`, `pwaScreenshotDesktopUrl`, `accessibilityStatementUrl`, `accessibilityFeedbackUrl`, `helpUrl`, `easyReadUrl`, `signLanguageUrl`, and `palette` for the [button colours](/docs/deployment/hosting-providers#branding-per-web-address).
-- **Sign-in server:** `loginServerId` (from the release after 1.24.0) is the `id` of a `JMAP_SERVERS` entry. The login page on that host offers this server only, for example `{"host":"mail.org1.com","loginServerId":"org1"}`. An id that isn't in the list, or that belongs to an `extraAccountOnly` server, is ignored with a line in the log. It decides what the host offers and is no access rule. See [One sign-in provider per web address](/docs/deployment/hosting-providers#one-sign-in-provider-per-web-address).
+- **Sign-in server:** `loginServerId` (from 1.25) is the `id` of a `JMAP_SERVERS` entry. The login page on that host offers this server only, for example `{"host":"mail.org1.com","loginServerId":"org1"}`. An id that isn't in the list, or that belongs to an `extraAccountOnly` server, is ignored with a line in the log. It decides what the host offers and is no access rule. See [One sign-in provider per web address](/docs/deployment/hosting-providers#one-sign-in-provider-per-web-address).
 - **When to set it:** stateless deployments; the admin console manages the same list.
 
 ## Several instances

@@ -77,7 +77,7 @@ Replying to or forwarding a message marks it read, unless you turn off **Mark as
 
 **Archive after replying** in Settings > Composing archives a message in your Inbox once your reply to it, or your forward of it, is sent (from the release after 1.21.3, off by default). Nothing is archived if you undo the send, and a reply that waits in the offline outbox leaves the original in the Inbox. Replies from other folders leave the original where it is. The setting is hidden when the admin turns off Archive.
 
-**Reply with attachments** and **Reply all with attachments** start a reply that already has the message's files attached (from the release after 1.24.0). They are in the message's ⋮ menu, and under **More actions** when you right-click it in the list, on messages that have attachments. **Reply all with attachments** shows only when it reaches more people than a reply. Pictures inside the quoted text aren't attached, and the reply stays in its conversation. If the message has a saved reply draft, this starts a new reply and the draft stays in Drafts.
+**Reply with attachments** and **Reply all with attachments** start a reply that already has the message's files attached (from 1.25). They are in the message's ⋮ menu, and under **More actions** when you right-click it in the list, on messages that have attachments. **Reply all with attachments** shows only when it reaches more people than a reply. Pictures inside the quoted text aren't attached, and the reply stays in its conversation. If the message has a saved reply draft, this starts a new reply and the draft stays in Drafts.
 
 **Quoted text in replies** in Settings > Composing > Replying decides how the earlier messages quoted in a reply start out. Collapsed hides them behind •••. Expanded shows them in full when you open a reply. Either way, you can still fold and unfold them with •••. Admins can preset it for everyone in `policy.json`:
 
@@ -163,7 +163,7 @@ Next to "Request read receipt", the composer's Options menu has "Delivery notifi
 
 **Request delivery notifications by default**, under **Settings > Privacy > Read receipts**, turns on Delivery notification for every message you write, where your mail server offers it. You can still turn it off for one message in the composer's Options menu.
 
-**Require secure delivery by default**, under **Settings > Composing > Sending** with **Advanced** on, turns on "Only deliver over a secure connection" for every message you write, quick replies included (from the release after 1.24.0). It shows only when your mail server supports it, and you can turn it off for one message in the Options menu. Admins can set or lock it for everyone (`requireTlsDefault`).
+**Require secure delivery by default**, under **Settings > Composing > Sending** with **Advanced** on, turns on "Only deliver over a secure connection" for every message you write, quick replies included (from 1.25). It shows only when your mail server supports it, and you can turn it off for one message in the Options menu. Admins can set or lock it for everyone (`requireTlsDefault`).
 
 ## Classification labels
 

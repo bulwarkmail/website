@@ -195,7 +195,7 @@ Settings has its pages in three groups: Account, Password & sign-in, Privacy & s
 - **Interface layout:** default, or Mountain View, which arranges search, navigation and toolbars the way Gmail does
 - **Inbox type:** in Mountain View, **Unread first** shows your 25 newest unread messages in an Unread section above Everything else. If you have more unread mail than fits, use the arrows next to the section's counter to see older unread messages
 - **Mail layout:** choose between split (three-pane), focused list, and reading pane at bottom
-- **Quick hover actions** (Message list) - choose which buttons a row shows when you point at it and where they sit (with avatar in Focused list for compact density and above). Under **Order**, drag a button or use its arrows to move it, the buttons of plugins and team mailboxes included (from the release after 1.24.0). A row shows the first two plugin buttons; the others are in its menu
+- **Quick hover actions** (Message list) - choose which buttons a row shows when you point at it and where they sit (with avatar in Focused list for compact density and above). Under **Order**, drag a button or use its arrows to move it, the buttons of plugins and team mailboxes included (from 1.25). A row shows the first two plugin buttons; the others are in its menu
 - **Sidebar apps** (Add-ons) - Add your own apps and links to the navigation rail, reorder them and choose which show on phones
 - **Account switcher visibility:** hide or show the account switcher in the sidebar
 - **Account avatars:** show account avatars on the navigation rail
@@ -206,7 +206,7 @@ Settings has its pages in three groups: Account, Password & sign-in, Privacy & s
 ### Date and time
 
 - **Date format:** smart, Relative or Always full date
-- **Date format region:** automatic, ISO 8601, Day/Month/Year or Month/Day/Year. Date fields you type into follow it too, and their calendar starts on your first day of the week (from the release after 1.24.0)
+- **Date format region:** automatic, ISO 8601, Day/Month/Year or Month/Day/Year. Date fields you type into follow it too, and their calendar starts on your first day of the week (from 1.25)
 - **Time format:** 12-hour or 24-hour, applied consistently across calendar and email
 - **Time zone:** follow the browser, or pick a zone explicitly
 - **First day of week:** Sunday or Monday
@@ -217,7 +217,7 @@ Settings has its pages in three groups: Account, Password & sign-in, Privacy & s
 
 ### Mail behavior
 
-- **Open at start** (General) - the app Bulwark opens with: Mail, Calendar, Contacts or Tasks (from the release after 1.24.0). A link to a message still opens that message, and an app the admin turned off falls back to Mail. The Pro interface doesn't have it. Admins can set a default or lock it in `policy.json` (`startApp`)
+- **Open at start** (General) - the app Bulwark opens with: Mail, Calendar, Contacts or Tasks (from 1.25). A link to a message still opens that message, and an app the admin turned off falls back to Mail. The Pro interface doesn't have it. Admins can set a default or lock it in `policy.json` (`startApp`)
 - **Conversation threading:** enable or disable
 - **Show the whole conversation** (Reading) - a message opens with the other messages of its conversation around it. When off, the reader shows only the message you open, in the default layout and in Mountain View, and a click on a conversation in the list unfolds it into its messages. On a phone the conversation opens as a list with its newest message open. Admins can set a default or lock it (from the release after 1.22.2)
 - **Mark as read delay:** instant, delayed (configurable), or never

@@ -86,6 +86,14 @@ Bulwark 1.24 no longer sends message text to the public MyMemory service. Plugin
 - A device wipe now removes every plugin from that browser. Plugins you installed come back at the next sign-in.
 - The official plugins need Bulwark 1.24 in their new versions. Update Bulwark first, then the plugins from the marketplace.
 
+## Update to 1.25
+
+Docker, Kubernetes and Node.js installs update to 1.25 the way they did before. To get updates that install by themselves from then on, [move a Compose install to the installer](/docs/deployment/installer/from-compose).
+
+- Settings that `policy.json` locks or hides are now locked or hidden on every row in Settings. Before, some rows stayed editable until the next policy load put the value back.
+- When `config.json`, `policy.json` or `admin.json` exists but can't be read, Bulwark answers 503 and names the file in the container's log. Before, it started with the defaults and showed the setup wizard.
+- The message details show Stalwart's spam score only when you turn on **Show Stalwart's spam score** in the admin console or set [`STALWART_SPAM_HEADERS=true`](/docs/getting-started/configuration/environment-reference#stalwart_spam_headers).
+
 ## What survives an upgrade
 
 Only what you mounted. Everything Bulwark writes lives under `/app/data`, split into directories so they can be given different treatment. Mounting `/app/data` as one volume (`-v bulwark-data:/app/data`) keeps all of them. Docker fills a new named volume from the image, owned by the app's user (uid 1001); a bind-mounted host directory has to be writable by uid 1001.

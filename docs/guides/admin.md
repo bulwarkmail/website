@@ -10,7 +10,7 @@ editionNote: "The admin console is part of Bulwark (not Lite). Lite reads its se
 
 The admin console runs inside the same process as the user-facing app. It holds the server and sign-in settings, branding, the features and settings users get, the Organisation pages, plugins, themes, the marketplace, updates, usage stats and the audit log. Each page has its own address under `/admin`.
 
-The console is in the language of the webmail in the same browser, and in the browser's language where none was picked (from the release after 1.24.0). Error messages from the admin API stay in English.
+The console is in the language of the webmail in the same browser, and in the browser's language where none was picked (from 1.25). Error messages from the admin API stay in English.
 
 API keys and app passwords are not here. Each user manages their own under **Settings > Security**; see [Account security](/docs/guides/account-security).
 

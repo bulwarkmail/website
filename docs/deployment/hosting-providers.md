@@ -55,7 +55,7 @@ The match is on the hostname in the browser's address bar, **not on the user's m
 
 ## One sign-in provider per web address
 
-When every customer has an identity provider of their own, bind each web address to its server (from the release after 1.24.0). List the servers with an `oauth` block each, and name the server's `id` as `loginServerId` in the address's `DOMAIN_BRANDING` entry:
+When every customer has an identity provider of their own, bind each web address to its server (from 1.25). List the servers with an `oauth` block each, and name the server's `id` as `loginServerId` in the address's `DOMAIN_BRANDING` entry:
 
 ```env
 JMAP_SERVERS=[{"id":"org1","label":"Org 1","url":"https://jmap.org1.com","oauth":{"clientId":"webmail","issuerUrl":"https://login.org1.com"}},{"id":"org2","label":"Org 2","url":"https://jmap.org2.com","oauth":{"clientId":"webmail","issuerUrl":"https://login.org2.com"}}]
