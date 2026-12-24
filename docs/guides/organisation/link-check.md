@@ -34,7 +34,7 @@ Each check gets 3 seconds. Answers are kept in the browser's memory for as long 
 
 ## Where links are checked
 
-Every link Bulwark opens goes through the check: a click or middle-click in a message (reader, conversation view, Pro tabs, booking and parcel cards), the reader view, links in calendar events (description, location, meeting link), web addresses on contact cards, links in notifications, the unsubscribe page of a newsletter, and links other plugins open.
+Every link Bulwark opens goes through the check: a click or middle-click in a message (reader, conversation view, tabs, booking and parcel cards), the reader view, links in calendar events (description, location, meeting link), web addresses on contact cards, links in notifications, the unsubscribe page of a newsletter, and links other plugins open.
 
 ## What each service receives
 

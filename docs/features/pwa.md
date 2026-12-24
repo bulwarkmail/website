@@ -25,6 +25,18 @@ Bulwark ships as a Progressive Web App (PWA). Users can install it to their home
 - **Unread badge:** where the Badging API exists, the installed app's icon shows the unread count.
 - **Update notice:** the server checks for new Bulwark releases shortly after start and then hourly. When one is out, admins see a dot on the admin button, and the version in the settings About card and on the sign-in page is marked, so admins know to upgrade.
 
+## Desktop app
+
+Bulwark also has a [desktop app](https://github.com/bulwarkmail/desktop/releases) for Windows, macOS and Linux. It is a program of its own, not the installed web app. On its first start it asks one thing per page:
+
+1. **How do you want to use Bulwark?** **Connect to a Bulwark server**, your organisation's or your own, or **Use the app on its own** and sign in directly with an email account, such as one at Fastmail or on a Stalwart server. Gmail, Outlook.com and iCloud don't work that way yet.
+2. For a server, its **Web address**, the one you open Bulwark with in the browser. On its own, your **Email address**.
+3. **Help improve Bulwark?** **Send usage info** and **Send crash reports** are both off unless you tick them.
+4. After the first sign-in, **Light or dark**: **Light**, **Dark** or **System**.
+5. Then **Choose a layout**: **Default**, **Full width** or [**Tabs**](/docs/features/tabs).
+
+A page is left out when there is nothing to ask, for instance when your organisation has set the server. An account that has used Bulwark before isn't asked for light or dark. The last two can be changed later in Settings → Appearance. **Change connection…** in the **File** menu changes the server.
+
 ## Configuration
 
 Bulwark builds the whole manifest at request time from configuration, so you can rebrand the installed app without rebuilding the image. Set the values below as environment variables or in the admin console under Branding → Progressive web app; the admin console wins over environment variables, and per-domain branding wins over both.

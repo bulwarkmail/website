@@ -134,7 +134,7 @@ APP_LOGO_LIGHT_URL=/branding/my-logo-color.svg
 APP_LOGO_DARK_URL=/branding/my-logo-white.svg
 ```
 
-The logo shows at 32×32 at the top of the navigation rail, and in the top bar of the Mountain View layout.
+The logo shows at 32×32 at the top of the navigation rail, and in the top bar of the **Full width** layout.
 
 If only one variant is provided, it is used for both light and dark modes. If neither is set, no logo appears in the sidebar.
 
@@ -194,8 +194,8 @@ Settings has its pages in three groups: Account, Password & sign-in, Privacy & s
 - **Theme:** light, dark, or system
 - **Always show emails in light mode:** avoid dark-mode color transformation for problematic HTML mail. From the release after 1.21.3, in a dark theme the composer's writing area is a light page too, so you see the message as most recipients will. The fields and toolbar stay dark
 - **Toolbar position:** top or below subject
-- **Interface layout:** default, or Mountain View, which arranges search, navigation and toolbars the way Gmail does
-- **Inbox type:** in Mountain View, **Unread first** shows your 25 newest unread messages in an Unread section above Everything else. If you have more unread mail than fits, use the arrows next to the section's counter to see older unread messages
+- **Interface layout** (Appearance): **Default** has apps and folders on the left and search above the list. In **Full width** (called Search bar on top before) the list fills the window, a message opens in its place and search is at the top. [**Tabs**](/docs/features/tabs) keep messages, folders and apps open side by side
+- **Inbox type:** in the **Full width** layout, **Unread first** shows your 25 newest unread messages in an Unread section above Everything else. If you have more unread mail than fits, use the arrows next to the section's counter to see older unread messages
 - **Mail layout:** choose between split (three-pane), focused list, and reading pane at bottom
 - **Quick hover actions** (Message list) - choose which buttons a row shows when you point at it and where they sit (with avatar in Focused list for compact density and above). Under **Order**, drag a button or use its arrows to move it, the buttons of plugins and team mailboxes included (from 1.25). A row shows the first two plugin buttons; the others are in its menu
 - **Sidebar apps** (Add-ons) - Add your own apps and links to the navigation rail, reorder them and choose which show on phones
@@ -221,7 +221,7 @@ Settings has its pages in three groups: Account, Password & sign-in, Privacy & s
 
 - **Open at start** (General) - the app Bulwark opens with: Mail, Calendar, Contacts or Tasks (from 1.25). A link to a message still opens that message, and an app the admin turned off falls back to Mail. With [tabs](/docs/features/tabs) it has no effect: they open on the ones you had. Admins can set a default or lock it in `policy.json` (`startApp`)
 - **Conversation threading:** enable or disable
-- **Show the whole conversation** (Reading) - a message opens with the other messages of its conversation around it. When off, the reader shows only the message you open, in the default layout and in Mountain View, and a click on a conversation in the list unfolds it into its messages. On a phone the conversation opens as a list with its newest message open. Admins can set a default or lock it (from the release after 1.22.2)
+- **Show the whole conversation** (Reading) - a message opens with the other messages of its conversation around it. When off, the reader shows only the message you open, in the **Default** and **Full width** layouts, and a click on a conversation in the list unfolds it into its messages. On a phone the conversation opens as a list with its newest message open. Admins can set a default or lock it (from the release after 1.22.2)
 - **Mark as read delay:** instant, delayed (configurable), or never
 - **Delete action:** move to trash or permanent delete
 - **Archive mode:** direct, by year, or by year/month

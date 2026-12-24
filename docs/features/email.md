@@ -112,6 +112,8 @@ A message you replied to or forwarded says so above its body: "You replied to th
 
 In the desktop app, right-clicking a link shows its address as the first line of the menu, so you see where it goes before you open it.
 
+**View source**, in a message's menu in the reader or in the list, shows the message as the server holds it, in the message's place. **Copy to clipboard** and **Export as .eml** are above the text, and the close button or `Esc` brings the message back. A very large message is cut off on screen; the copy and the export have all of it. An unread message whose source you open from the list's menu stays unread while you look at the source.
+
 Booking, shipping and order mail that carries schema.org markup gets a card above the message: route and times for flights and trains, check-in and check-out for hotels, tracking for parcels, status for orders, with an Add to calendar button where it fits. See [Booking and parcel cards](/docs/features/email/booking-cards).
 
 Attachments can be downloaded, previewed inline, or dragged straight out to the desktop, or into a message you are writing in another Bulwark window, which attaches the file from the server without downloading it first. Images preview as thumbnails, PDFs open in the browser's PDF viewer on desktop and are drawn page by page on phones, and `.eml` attachments open like mail. Images, text, Markdown, HTML files and attached messages can be printed from the preview's Print button.

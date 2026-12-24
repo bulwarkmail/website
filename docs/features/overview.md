@@ -37,7 +37,7 @@ Related pages: [Email](/docs/features/email), [Composing](/docs/features/email/c
 - **Stars and read state**: star or unstar, and a mark-as-read delay you can set
 - **List order**: presets (unread, starred or tagged first) or up to three sort levels, sorted on the server, for the Inbox or every folder
 - **Large mailboxes**: the list scrolls virtually, and the first page of mail loads at sign-in
-- **Refresh**: from the list's ⋮ menu or right-click menu, F5, Ctrl+R or pull-to-refresh; Mountain View has a toolbar button
+- **Refresh**: from the list's ⋮ menu or right-click menu, F5, Ctrl+R or pull-to-refresh; the **Full width** layout has a toolbar button
 - **Quick actions**: quick reply, hover actions and recipient popovers
 - **Sender pictures**: contact photos, BIMI logos or the sender's website icon (logos and icons not in Lite)
 - **Sender address**: override the From header; with "Reply from the address it was sent to" on, a reply to an alias on your domain uses that alias, even without an identity for it
@@ -125,12 +125,13 @@ Related pages: [Account security](/docs/guides/account-security), [S/MIME](/docs
 Related pages: [Customization](/docs/guides/customization), [Keyboard shortcuts](/docs/guides/keyboard-shortcuts).
 
 - **Layouts**: split three-pane, focused list, or reading pane at the bottom, with resizable columns; for desktop, tablet and phone
+- **Interface layout**: **Default**, **Full width** with the list over the whole window and search at the top, or **Tabs** ([tabs](/docs/features/tabs))
 - **Dark mode**: email colours are remapped by luminance, so dark-on-white mail stays readable
 - **Themes**: Flat fields, Qui, Nord, Catppuccin, Solarized, Roundcube Elastic, Aurora Glass and Onyx, each previewed as a small mailbox in its own colours
 - **Keyboard**: full keyboard navigation
 - **Drag and drop**: to file mail and assign tags
 - **Guided tour**: for first-time users
-- **Menus and undo**: right-click menus, and toasts that offer an undo
+- **Menus and undo**: a right-click in Mail, Calendar, Tasks, Contacts and Files opens Bulwark's own menu (hold Shift for the browser's), and toasts offer an undo
 - **Links to every screen**: messages, threads, folders, calendar days, events, contacts, file folders and settings pages each have a URL, and "Copy link" is in the message, conversation and event menus
 - **Branding**: toolbar position, favicon and login page
 - **Sidebar apps**: add your own and reorder them in Settings → Add-ons; admins can pin apps for everyone (not in Lite)

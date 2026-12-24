@@ -43,7 +43,7 @@ Set the same `LOGIN_GRANT_SECRET` (at least 32 characters, `openssl rand -base64
 <img class="theme-light-only" src="/screenshots/light-account-switcher.webp" alt="The account switcher with two signed-in accounts" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-account-switcher.webp" alt="The account switcher with two signed-in accounts" width="5120" height="2880" />
 
-Click any account in the account switcher to switch to it, or press `Alt+1` to `Alt+9` (`Option` on a Mac) for the account in that place of the menu, the default first. The shortcut does nothing in a text field, while a message is being written, or in a pop-out window. In the Mountain View layout, the top bar shows the active account's address in place of the app name while more than one account is signed in. Per-account state (mailboxes, contacts, calendar, filters, identities) is cached in memory, so the switch is immediate. If a per-account store is empty (first switch in a session), it's lazy-loaded on demand.
+Click any account in the account switcher to switch to it, or press `Alt+1` to `Alt+9` (`Option` on a Mac) for the account in that place of the menu, the default first. The shortcut does nothing in a text field, while a message is being written, or in a pop-out window. In the **Full width** layout, the top bar shows the active account's address in place of the app name while more than one account is signed in. Per-account state (mailboxes, contacts, calendar, filters, identities) is cached in memory, so the switch is immediate. If a per-account store is empty (first switch in a session), it's lazy-loaded on demand.
 
 ## Per-account state
 
@@ -89,7 +89,7 @@ When you reply from another account than the one the message came to, Bulwark as
 <img class="theme-light-only" src="/screenshots/light-shared-mailbox.webp" alt="A shared Support mailbox under its own heading in the sidebar" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-shared-mailbox.webp" alt="A shared Support mailbox under its own heading in the sidebar" width="5120" height="2880" />
 
-A [shared mailbox](/docs/features/email#shared-mailboxes), a Stalwart group with its own address, shows under **Shared** in the sidebar. A folder that another person shares with you shows under that person's account. Both mirror the layout of your own folders, so navigation stays the same. In the Mountain View layout, **Shared** is always in the sidebar, below the labels, and no longer behind **More** (from 1.25).
+A [shared mailbox](/docs/features/email#shared-mailboxes), a Stalwart group with its own address, shows under **Shared** in the sidebar. A folder that another person shares with you shows under that person's account. Both mirror the layout of your own folders, so navigation stays the same. In the **Full width** layout, **Shared** is always in the sidebar, below the labels, and no longer behind **More** (from 1.25).
 
 ## Connection status
 

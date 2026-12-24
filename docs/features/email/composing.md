@@ -71,7 +71,7 @@ Turn on "Plain text only" in Settings > Composing to always write plain text, or
 
 ## Replying
 
-On desktop, a reply or forward opens in the reading pane under its message, which folds to one line above it with the sender, its first words and the time. Click that line to read the message again; the reply folds to a **Back to your reply** bar at the foot and keeps its text. Sending or discarding the reply brings the message back as it was. Turn off **Replies under the message** in Settings > Composing > Replying to have it take the whole reading pane instead, like a new message. A reply that is already open stays where it is when you change the setting. The setting doesn't apply on phones, and Mountain View doesn't show it. Your organisation can set it for everyone, or lock it.
+On desktop, a reply or forward opens in the reading pane under its message, which folds to one line above it with the sender, its first words and the time. Click that line to read the message again; the reply folds to a **Back to your reply** bar at the foot and keeps its text. Sending or discarding the reply brings the message back as it was. Turn off **Replies under the message** in Settings > Composing > Replying to have it take the whole reading pane instead, like a new message. A reply that is already open stays where it is when you change the setting. The setting doesn't apply on phones, and the **Full width** layout doesn't show it. Your organisation can set it for everyone, or lock it.
 
 Replying to or forwarding a message marks it read, unless you turn off **Mark as read after replying or forwarding**. The unread messages of the same conversation that came before it are marked read with it; newer ones, and those in Trash or Spam, stay unread.
 
@@ -180,7 +180,7 @@ Drafts save themselves two seconds after you stop typing. They sync across devic
 
 Click a draft in the Drafts folder to resume it: content, recipients, attachments, and the identity you had selected all come back.
 
-From the release after 1.22.1, a reply you saved as a draft shows on the message it answers, marked **Draft**, with **Edit draft** and **Discard**. **Reply** and **Reply all** open that draft instead of starting a second one. In Mountain View it sits above the Reply buttons. A draft moved to Trash no longer counts.
+From the release after 1.22.1, a reply you saved as a draft shows on the message it answers, marked **Draft**, with **Edit draft** and **Discard**. **Reply** and **Reply all** open that draft instead of starting a second one. In the **Full width** layout it sits above the Reply buttons. A draft moved to Trash no longer counts.
 
 ## Keyboard shortcuts
 

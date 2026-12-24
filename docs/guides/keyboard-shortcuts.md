@@ -53,7 +53,7 @@ Single-key shortcuts can be turned off under Settings > Accessibility, see [Acce
 | `Esc`         | Close the email / deselect |
 | `n`           | Next unread email |
 
-In the Mountain View layout, `g` then `i`, `s`, `t`, `d` or `a` jumps to Inbox, Starred, Sent, Drafts or All mail.
+In the **Full width** layout, `g` then `i`, `s`, `t`, `d` or `a` jumps to Inbox, Starred, Sent, Drafts or All mail.
 
 ## Email actions
 
@@ -75,7 +75,7 @@ In the Mountain View layout, `g` then `i`, `s`, `t`, `d` or `a` jumps to Inbox, 
 | -------- | ---------------------- |
 | `x`      | Expand/collapse thread |
 
-In Mountain View, `x` selects the conversation instead.
+In the **Full width** layout, `x` selects the conversation instead.
 
 ## Composer
 

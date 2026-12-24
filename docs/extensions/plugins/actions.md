@@ -56,7 +56,7 @@ A surface takes up to 8 actions per plugin. Calling `setActions` again replaces 
 
 Plugin buttons stand in a toolbar while it has room for them, after the app's own. Those that don't fit go into that toolbar's own menu, as a section named after the plugin at its end:
 
-- the top bar: its ⋮ (in Mountain View a ⋮ after the buttons), on a phone the phone header's ⋮
+- the top bar: its ⋮ (in the **Full width** layout a ⋮ after the buttons), on a phone the phone header's ⋮
 - the reader: its More menu, on a phone the More panel and each conversation message's ⋮
 - the selection bar: its ⋮
 - a message row: the first two on hover, all of them in the row's right-click menu, on a phone the row's menu

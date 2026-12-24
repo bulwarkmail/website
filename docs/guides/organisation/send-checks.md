@@ -70,7 +70,7 @@ Bulwark decides which recipients are outside, with the same domains as the [exte
 
 ## Which sends are checked
 
-- The composer: new mail, replies, forwards, re-opened drafts, scheduled sends and sends with undo, inline, in a new window and in Pro tabs.
+- The composer: new mail, replies, forwards, re-opened drafts, scheduled sends and sends with undo, inline, in a new window and in tabs.
 - Quick replies under a message.
 - Forwards a plugin makes (`api.email.forward`).
 - S/MIME and PGP mail: the composer checks it before the crypto plugin signs or encrypts it.

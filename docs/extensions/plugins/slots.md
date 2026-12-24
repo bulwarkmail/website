@@ -62,7 +62,7 @@ Slots marked deprecated still work; [Deprecations](/docs/extensions/plugins/depr
 | `reader-above-quote` | frame | `ui:email-banner` | Between the new text and the quoted text | As `reader-header` | As on a desktop |
 | `reader-notices` | data | `ui:email-banner` | Notices from `onReaderNotices` or `api.ui.setReaderNotices`, above the attachments | In every unfolded message, the actions under the text | As on a desktop |
 | `email-footer` | frame | `ui:email-footer` | Below the message body | As `reader-header` | As on a desktop |
-| `thread-summary` | frame | `ui:email-banner` | Above the messages of an open conversation | Above the messages of the conversation | Above Mountain View's conversation; the default layout has none |
+| `thread-summary` | frame | `ui:email-banner` | Above the messages of an open conversation | Above the messages of the conversation | Above the conversation in the **Full width** layout; the **Default** layout has none |
 | `reader-actions` | action | `ui:toolbar` | Buttons in the message toolbar; those that don't fit at the end of its More menu | Folded: rows in the reader's More panel and entries in each conversation message's ⋮ | In the toolbar, giving way to More first |
 | `email-detail-sidebar` | frame | `ui:email-details` | A side panel next to the open message | Folded: an entry per plugin in the More panel and each conversation message's ⋮, opening a full-screen view | Beside the message while it keeps 480 px, else folded and opened over it |
 | `email-details-section` | frame | `ui:email-details` | A section in the message details | Moved: in the details of each conversation message (⋮, Show details) | As on a desktop |

@@ -26,7 +26,7 @@ Don't use `postmaster@`. Stalwart analyses mail to that address as reports itsel
 
 ## What users see
 
-**Report phishing…** shows in the reader's **More actions** menu (the phone's More panel too), in a message's right-click menu, in the menu of a conversation, in Pro tabs, and in the selection bar and menu when several messages are selected (Mountain View's too). It isn't offered for the user's own mail (Sent, Drafts, Scheduled, also when search or All mail shows it), nor for a message reported already. It isn't a swipe, because it sends mail.
+**Report phishing…** shows in the reader's **More actions** menu (the phone's More panel too), in a message's right-click menu, in the menu of a conversation, in a message's [tab](/docs/features/tabs), and in the selection bar and menu when several messages are selected (also in the **Full width** layout). It isn't offered for the user's own mail (Sent, Drafts, Scheduled, also when search or All mail shows it), nor for a message reported already. It isn't a swipe, because it sends mail.
 
 <img class="theme-light-only" src="/screenshots/light-phishing-report.webp" alt="Report phishing? The message goes to the security desk and moves to Junk" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-phishing-report.webp" alt="Report phishing? The message goes to the security desk and moves to Junk" width="5120" height="2880" />
@@ -38,7 +38,7 @@ Bulwark asks first, once for a whole selection, and names the address: "Report p
 - The message moves to Junk with the keywords `$junk` and `$phishing` and is marked read. On Stalwart, `$junk` also trains the spam filter.
 - A toast says "Reported to security@example.com and moved to Junk." with **Undo**. Undo moves the messages back and clears the marks. The reports were already sent, and the toast says so.
 
-A message with `$phishing` shows a banner, "You reported this message as phishing. Its links are turned off.", and its links can't be clicked or opened. Booking and parcel cards and the unsubscribe banner don't show for it, and links are off in its attachment previews too. That holds in the reader, in conversations and in Pro tabs, from the moment it is reported. IMAP clients see the keyword as `$Phishing` (RFC 9051).
+A message with `$phishing` shows a banner, "You reported this message as phishing. Its links are turned off.", and its links can't be clicked or opened. Booking and parcel cards and the unsubscribe banner don't show for it, and links are off in its attachment previews too. That holds in the reader, in conversations and in [tabs](/docs/features/tabs), from the moment it is reported. IMAP clients see the keyword as `$Phishing` (RFC 9051).
 
 ## The two formats
 
