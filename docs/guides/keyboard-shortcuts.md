@@ -21,7 +21,7 @@ Single-letter shortcuts only fire when focus isn't in a text field, so typing a 
 | `c`       | Compose new email        |
 | `/`       | Focus search             |
 | `?`       | Show keyboard shortcuts  |
-| `Ctrl/Cmd+K` | Open the command palette (in the Pro interface: search everything) |
+| `Ctrl/Cmd+K` | Open the command palette (with [tabs](/docs/features/tabs): search everything and run commands) |
 | `Shift+G` | Refresh emails           |
 | `Ctrl+A`  | Select all               |
 | `Shift+↓` / `Shift+↑` | Extend the selection down / up |
@@ -144,6 +144,49 @@ In To, Cc and Bcc, Tab moves to the message text when the subject is already fil
 | `Del` / `Backspace`     | Delete                         |
 | `Ctrl/Cmd+C` / `X` / `V` | Copy, cut, paste              |
 | `/` / `Ctrl/Cmd+F`      | Search                         |
+
+## Tabs
+
+With [tabs](/docs/features/tabs) on, on a desktop:
+
+| Browser | Desktop app | Action |
+| --- | --- | --- |
+| `Alt+Page Down` / `Alt+Page Up` | also `Ctrl+Tab` / `Ctrl+Shift+Tab` | Next / previous tab |
+| `Alt+Shift+Page Down` / `Alt+Shift+Page Up` | the same | Move the tab |
+| `Alt+Shift+W` | `Ctrl/Cmd+W` | Close the tab |
+| `Alt+Shift+Z` | `Ctrl/Cmd+Shift+T` | Open the last closed tab again |
+| `Alt+Shift+M` | the same | Move the tab to the other side |
+| `Alt+Shift+O` | the same | Go to the other side |
+
+## Thunderbird's keys
+
+A theme can bring Thunderbird's keys, as Bolt does. The dialog that `?` opens then shows them and has a link back to Bulwark's. In a browser some keep another combination, because the browser has theirs.
+
+| Shortcut | In a browser | Action |
+| --- | --- | --- |
+| `f` / `b` | the same | Next / previous email |
+| `n` / `p` | the same | Next / previous unread email |
+| `t` | the same | Next unread conversation |
+| `Ctrl/Cmd+R` | the same | Reply |
+| `Ctrl/Cmd+Shift+R` | the same | Reply to all |
+| `Ctrl/Cmd+L` | `Alt+L` | Forward |
+| `Ctrl/Cmd+N`, `Ctrl+M` | `Alt+N` | New email |
+| `Ctrl/Cmd+E` | the same | Edit as new |
+| `a` | the same | Archive |
+| `Del` / `Shift+Del` | the same | Delete / delete for good |
+| `j` / `Shift+J` | the same | Mark as spam / not spam |
+| `m` | the same | Mark as read or unread |
+| `r` | the same | Mark the conversation as read |
+| `s` | the same | Star |
+| `1` … `9`, `0` | the same | Set or remove a tag, remove all tags |
+| `Space` / `Shift+Space` | the same | Scroll, then go to the next / previous unread email |
+| `F8` | the same | Show or hide the reading pane |
+| `F11` | the same | Show or hide the Today view |
+| `Ctrl/Cmd+Shift+K` | the same | Quick filter |
+| `Ctrl/Cmd+Shift+F` | the same | Search with filters |
+| `Ctrl/Cmd+1` … `9` | not there | Go to tab 1 to 8, or the last one |
+
+Closing a tab goes back to the one you were on before, not to the one beside it as in Thunderbird.
 
 ## Next step
 

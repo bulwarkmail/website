@@ -82,7 +82,7 @@ These don't carry a label: calendar invitations and replies to them, read receip
 
 The labels of a domain or group scope replace Everyone's as a whole: list, default, requirement and extra header together. In a scope, click **Set labels for this scope** to start from Everyone's labels and change them, or **Use Everyone's labels** to go back.
 
-The labels come from the account and address the message goes out from. A user who sends from a group mailbox whose group has its own scope gets the group's labels; in the Pro interface, a message from another account's identity gets that account's labels.
+The labels come from the account and address the message goes out from. A user who sends from a group mailbox whose group has its own scope gets the group's labels; with [tabs](/docs/features/tabs), a message from another account's identity gets that account's labels.
 
 ## The policy file
 

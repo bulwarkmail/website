@@ -42,7 +42,7 @@ With **Users can close it** on (the default), the strip has a close button. Clos
 
 Open tabs fetch the policy again every 15 minutes and when the user comes back to the tab, so a new or changed announcement shows up without a reload. An announcement with an end time disappears at that time in open tabs, and one with a start time appears then.
 
-Screen readers read the announcement out once per page load: critical ones interrupt, information and warnings wait for a pause. The Pro interface shows it once above all its tabs. Links open through the same link check as links in mail, if your organisation set one up.
+Screen readers read the announcement out once per page load: critical ones interrupt, information and warnings wait for a pause. With [tabs](/docs/features/tabs) it shows once above all of them. Links open through the same link check as links in mail, if your organisation set one up.
 
 ### Per domain or group
 
@@ -70,7 +70,7 @@ Bulwark only shows the number. It can't read Stalwart's value: that needs admin 
 
 Give Junk a smaller number only when something else deletes it sooner, such as a filter or a clean-up job.
 
-The line shows in every Trash and Junk folder of the user, shared and group mailboxes included, and in the Pro interface's folder tabs.
+The line shows in every Trash and Junk folder of the user, shared and group mailboxes included, and in folders opened in a tab.
 
 ## The policy file
 

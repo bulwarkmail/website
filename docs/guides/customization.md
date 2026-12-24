@@ -76,6 +76,8 @@ Three modes: light, dark, and system, which follows the OS preference. The choic
 
 Eight color themes ship with Bulwark alongside the default, among them Aurora Glass, Roundcube Elastic and Onyx, a neutral black and graphite theme without a brand color. In Appearance settings each one renders as a card: a miniature mailbox drawn in that theme's own colors, with light and dark variant chips, so you see both modes before you commit. Clicking the theme that's already active does nothing. Admins can add more themes as ZIP bundles in the admin console or from the marketplace, set the default and force one theme on for everybody.
 
+From 1.26 a theme can also arrange the window, such as **Bolt**, which works and looks much like Thunderbird. Its card says what it changes besides the colours. Such a theme lies over your settings without changing them: what you change while it is on stays with the theme, and your own settings are back when you pick another one. A setting your admin locked stays locked.
+
 ## App name
 
 Change the application name displayed in the UI:
@@ -217,7 +219,7 @@ Settings has its pages in three groups: Account, Password & sign-in, Privacy & s
 
 ### Mail behavior
 
-- **Open at start** (General) - the app Bulwark opens with: Mail, Calendar, Contacts or Tasks (from 1.25). A link to a message still opens that message, and an app the admin turned off falls back to Mail. The Pro interface doesn't have it. Admins can set a default or lock it in `policy.json` (`startApp`)
+- **Open at start** (General) - the app Bulwark opens with: Mail, Calendar, Contacts or Tasks (from 1.25). A link to a message still opens that message, and an app the admin turned off falls back to Mail. With [tabs](/docs/features/tabs) it has no effect: they open on the ones you had. Admins can set a default or lock it in `policy.json` (`startApp`)
 - **Conversation threading:** enable or disable
 - **Show the whole conversation** (Reading) - a message opens with the other messages of its conversation around it. When off, the reader shows only the message you open, in the default layout and in Mountain View, and a click on a conversation in the list unfolds it into its messages. On a phone the conversation opens as a list with its newest message open. Admins can set a default or lock it (from the release after 1.22.2)
 - **Mark as read delay:** instant, delayed (configurable), or never

@@ -72,11 +72,179 @@ Themes can go beyond raw CSS by declaring `"apiVersion": 2` and using structured
 | `extends`    | Inherit tokens and CSS from another installed (or built-in) theme by id.                             |
 | `tokens`     | Structured colour tokens, with optional `common`, `light`, and `dark` maps. Compiled into `--color-*` variables. |
 | `derive`     | When `true`, missing standard tokens are derived automatically (for example `*-foreground` from contrast). |
-| `density`    | Default UI density preset: `compact`, `normal`, or `touch`.                                          |
+| `density`    | Default UI density preset: `compact`, `normal`, or `touch`. With a `layout` block, set `layout.density` instead. |
 | `radii`      | Border-radius scale, emitted as `--radius-*` variables.                                              |
 | `typography` | Font stacks and base size, emitted as `--font-*` variables.                                          |
+| `layout`     | How the window, the list and the keys are arranged while the theme is on ([below](#layout), from 1.26). |
 
 A v2 theme may also ship a `skin.css` with component-level overrides on top of the compiled tokens.
+
+### Layout
+
+From 1.26 a theme can arrange the window as well as colour it. `layout` holds values for settings the user has anyway, by the names below. Bulwark lays them over the user's own settings while the theme is on and never writes them: they aren't stored, exported or synced, and picking another theme or removing this one brings back exactly what was there.
+
+```json
+"layout": {
+  "proInterface": true,
+  "cardLines": 3,
+  "density": "compact",
+  "toolbarPosition": "header"
+}
+```
+
+What counts, first to last: a setting the admin locked, what the user changed while the theme is on, the theme, the user's own setting. On phones and in simple mode only the colours count, and large touch targets keep the user's own spacing. A name or a value Bulwark doesn't know is left out with a warning, and older versions ignore the whole block, so the same package works there as a colour theme.
+
+| Name | Values | What it sets |
+| --- | --- | --- |
+| `proInterface` | `true`, `false` | Tabs |
+| `hideSingleTab` | `true`, `false` | No strip while Mail is the only tab |
+| `topBar` | `true`, `false` | A bar with the search and the app menu above the tabs |
+| `statusBar` | `true`, `false` | A bar at the foot of the window |
+| `folderHeader` | `true`, `false` | Get messages and New message above the folders, and each account as a row over its folders |
+| `folderModes` | a list of `all`, `unified`, `unread`, `favorites`, `recent`, `tags` | The sections of the folder pane |
+| `railFolded` | `true`, `false` | Starts without the rail of the apps |
+| `sidebarAccountSwitcher` | `true`, `false` | The account above the folders |
+| `showFolderTotalCount` | `true`, `false` | Total counts beside the folders |
+| `showTasksApp` | `true`, `false` | Tasks as an app of its own |
+| `mailLayout` | `split`, `horizontal`, `wide`, `focus` | Where the reading pane is: right, below the list, below everything, or none |
+| `emptyPane` | `true`, `false` | Keeps the reading pane below the list while nothing is open |
+| `paneSizes` | `{ "folders": 240, "list": 434, "listHeight": 349 }`, 100 to 800 each | Sizes in pixels |
+| `density` | `extra-compact`, `compact`, `regular`, `regular-no-avatars`, `comfortable` | Spacing |
+| `listHeader` | `true`, `false` | The bar above the list with the folder's name, the count and the quick filter |
+| `quickFilter` | `true`, `false` | Starts with the quick filter open |
+| `listColumns` | `true`, `false` | The list as a table |
+| `tableColumns` | a list of `{ "id": "subject", "width": 320 }` | The table's columns, in order |
+| `cardLines` | `0`, `2`, `3` | The list as cards of two or three lines |
+| `desktopClicks` | `true`, `false` | A click on a message ends a selection, as in desktop programs |
+| `hoverActions` | a list of actions, or `[]` | The buttons that show when the pointer is on a row |
+| `showPreview` | `true`, `false` | The first lines of a message in the list |
+| `dateFormat` | `smart`, `relative`, `full` | Dates in the list |
+| `groupListByDate` | `true`, `false` | Groups in the list |
+| `disableThreading` | `true`, `false` | Single messages instead of conversations |
+| `messageListOrder` | a list of up to five sort levels, or `[]` | The order of the list |
+| `messageListOrderScope` | `inbox`, `all` | Where that order counts |
+| `toolbarPosition` | `top`, `below-subject`, `header` | The message's buttons; `header` puts them in its head |
+| `showToolbarLabels` | `true`, `false` | Words beside the icons |
+| `attachmentsBelow` | `true`, `false` | Attachments in a bar below the message |
+| `showConversationInReader` | `true`, `false` | The whole conversation around the open message |
+| `quickReplyEnabled` | `true`, `false` | The reply field under a message |
+| `selectionSummary` | `true`, `false` | Lists the selected messages in the reading pane |
+| `messageMenuIcons` | `true`, `false` | The main actions as icons on top of a message's menu |
+| `markAsReadDelay` | milliseconds, `0` at once, `-1` never | When an open message counts as read |
+| `composeInWindow` | `true`, `false` | New messages in a window of their own |
+| `keySet` | `bulwark`, `thunderbird` | The keys in Mail |
+
+The theme's card in the settings says which of these areas it changes. Nothing about privacy, security, the network or sync can be set.
+
+### Hooks for `skin.css`
+
+Hang your rules on these attributes. They stay the same from version to version, while class names don't. `body[data-theme-skin="<your id>"]` in front of every rule makes sure yours win.
+
+**Window and bars**
+
+| Attribute | On |
+| --- | --- |
+| `data-theme-skin` | On <body>: the id of the theme whose stylesheet is loaded |
+| `data-density` | On <html>: extra-compact, compact, regular or comfortable |
+| `data-top-bar` | The bar above the tabs |
+| `data-top-bar-search` | Its search field |
+| `data-app-menu-button` | Its app menu button |
+| `data-status-bar` | The bar at the bottom of the window |
+| `data-status-part` | A part of it: connection, activity or quota |
+| `data-side-panel` | The panel at the end: today, calendar, tasks, contacts or plugin |
+| `data-side-panel-head` | Its first line |
+| `data-side-rail` | The strip of panel icons beside it |
+
+**Tabs**
+
+| Attribute | On |
+| --- | --- |
+| `data-tab-strips` | The row of the tab strips |
+| `data-pane-strip` | One pane's strip |
+| `data-pro-tab` | A tab |
+| `data-active` | On the tab in front |
+| `data-tab-line` | The line that marks the tab in front |
+
+**The rail of the apps**
+
+| Attribute | On |
+| --- | --- |
+| `data-pro-rail` | The rail of the apps |
+| `data-rail-list` | Top: the apps, foot: what stands below them |
+| `data-rail-entry` | An app: app:mail, app:calendar, app:tasks, app:contacts, app:files, page:…, sidebar-app:… or separator |
+| `data-rail-fixed` | An entry that never moves into the More menu |
+| `data-rail-button` | A button below the apps |
+| `data-rail-line` | A line between them |
+| `data-rail-accounts` | The accounts below the apps |
+| `data-rail-fold` | The button that folds the rail away |
+
+**Folders**
+
+| Attribute | On |
+| --- | --- |
+| `data-folder-header` | The bar above the folders |
+| `data-folder-header-get` | Get messages |
+| `data-folder-header-accounts` | The arrow beside it |
+| `data-folder-header-new` | New message |
+| `data-folder-header-options` | The options menu |
+| `data-folder-section` | The head of a section of folders |
+| `data-folder-row` | A folder |
+| `data-folder-account` | On an account's row, above its folders |
+| `data-folder-role` | Its role, such as inbox or drafts |
+| `data-depth` | How deep it sits in the tree, 0 at the top |
+| `data-selected` | True on the open folder |
+| `data-has-unread` | On a folder with unread mail |
+| `data-folder-unread` | The number of unread messages |
+
+**The list**
+
+| Attribute | On |
+| --- | --- |
+| `data-list-header` | The bar above the list |
+| `data-list-header-name` | The folder's name |
+| `data-list-header-count` | The number of messages |
+| `data-list-header-options` | The display options |
+| `data-quick-filter-button` | The Quick Filter button |
+| `data-quick-filter-bar` | The quick filter's bar |
+| `data-quick-filter` | A button in it: pin, unread, starred, contact, tags, attachment |
+| `data-quick-filter-text` | Its text field |
+| `data-list-date-group` | The head of a group |
+| `data-unread` | True on the row of an unread message |
+| `data-checked` | On a selected row |
+| `data-card` | A message as a card: 2 or 3 lines |
+| `data-card-line` | A line of it: sender, subject or info |
+| `data-card-name` | The sender |
+| `data-card-subject` | The subject |
+| `data-card-date` | The date |
+| `data-card-replies` | The number of replies |
+| `data-card-star` | The star's button |
+| `data-card-unread` | The unread dot |
+| `data-thread-line` | The line beside the replies |
+| `data-table-header` | The head of the table |
+| `data-column` | A column's head, by its name |
+| `data-table-row` | A message in the table |
+| `data-cell` | A cell, by its column's name |
+| `data-mark` | A mark that is on or off: star, unread or spam |
+| `data-on` | On a mark that is on |
+
+**The message**
+
+| Attribute | On |
+| --- | --- |
+| `data-reader-subject` | The head of the open message, or its subject's line while the buttons are in a toolbar |
+| `data-reader-subject-text` | The subject |
+| `data-reader-header` | The sender, the recipients and the date |
+| `data-reader-sender` | The sender's name and address |
+| `data-avatar` | A sender's picture |
+| `data-reader-header-actions` | The buttons in the header |
+| `data-reader-action` | A button: reply, reply_all, forward, archive, spam, delete, more … |
+| `data-reader-star` | The star in the header |
+| `data-message-recipients` | The recipients |
+| `data-conversation-date` | The date |
+| `data-attachment-bar` | The attachments below the message: folded or open |
+| `data-selection-summary-list` | The list shown for several selected messages |
+| `data-selection-summary-line` | A message in it |
+| `data-menu-icon-row` | The row of icons at the top of a message's menu |
 
 ## Optional metadata
 

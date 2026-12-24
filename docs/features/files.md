@@ -69,6 +69,8 @@ Word-processor, spreadsheet and presentation files open for editing in place whe
 <img class="theme-light-only" src="/screenshots/light-files-office.webp" alt="A spreadsheet from Files open for editing in the office editor inside Bulwark" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-files-office.webp" alt="A spreadsheet from Files open for editing in the office editor inside Bulwark" width="5120" height="2880" />
 
+**Open documents in** (Settings → Files, from 1.26) picks where a document, PDF or image opens: over the page, in a tab of Bulwark (with [tabs](/docs/features/tabs) on), in a new browser tab or in a new window. Its menu offers the other places. The same document opens once: opening it again brings up the window that has it. Before a tab, a window or your session closes, Bulwark waits until the editor has saved. Ten minutes before the editor's access ends it says so and offers **Save and reopen**.
+
 <div class="bw-note bw-note-brand"><b>Not in Lite.</b> Office editing relies on the Node.js server to broker the WOPI session, so the edit action is hidden and documents download instead.</div>
 
 ## Sharing

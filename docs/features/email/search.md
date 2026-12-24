@@ -59,14 +59,14 @@ Installed [plugins](/docs/guides/plugins) can add their own results to a search,
 
 ## Global search
 
-<img class="theme-light-only" src="/screenshots/light-search-palette.webp" alt="The global search palette in the Pro interface" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-search-palette.webp" alt="The global search palette in the Pro interface" width="5120" height="2880" />
+<img class="theme-light-only" src="/screenshots/light-search-palette.webp" alt="The search palette over the mail app" width="5120" height="2880" />
+<img class="theme-dark-only" src="/screenshots/dark-search-palette.webp" alt="The search palette over the mail app" width="5120" height="2880" />
 
-Open "Search everything" from the command palette (`Ctrl/Cmd+K`), where it is among the first actions in Mail. In the Pro interface (Settings → Appearance → Experimental → Pro interface (experimental), shown with "Show advanced settings"), `Ctrl/Cmd+K` and the search entry at the top of the navigation rail open it directly. The palette queries mail, contacts, calendar events and files at once, across every account you are signed in to. Results are ranked and grouped by kind, each row carries an avatar or a tinted icon and a structured preview, and opening a hit goes through the login that owns it, so a message in a shared or secondary account opens in the right context. The same server object reached through several logins shows once.
+Press `Ctrl/Cmd+K` and type. With [tabs](/docs/features/tabs) the search entry at the top of the navigation rail opens it as well. The palette queries mail, contacts, calendar events and files at once, across every account you are signed in to. Results are ranked and grouped by kind, each row carries an avatar or a tinted icon and a structured preview, and opening a hit goes through the login that owns it, so a message in a shared or secondary account opens in the right context. The same server object reached through several logins shows once.
 
 To find mail without a tag here, type `is:untagged` (or `has:notag`).
 
-In the Pro interface the palette has a sibling: "Show all results" opens a search tab with facets and scope chips that stays open next to your other Pro tabs, for the searches you keep coming back to.
+With tabs, "Show all results" opens a search tab with facets and scope chips that stays open next to your other tabs, for the searches you keep coming back to.
 
 ## Next step
 
