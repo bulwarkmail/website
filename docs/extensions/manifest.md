@@ -162,6 +162,7 @@ Hang your rules on these attributes. They stay the same from version to version,
 | --- | --- |
 | `data-tab-strips` | The row of the tab strips |
 | `data-pane-strip` | One pane's strip |
+| `data-tab-scroller` | The tabs in it, which scroll when there are many |
 | `data-pro-tab` | A tab |
 | `data-active` | On the tab in front |
 | `data-tab-close` | A tab's close button |
