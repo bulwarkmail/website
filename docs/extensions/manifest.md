@@ -164,7 +164,7 @@ Hang your rules on these attributes. They stay the same from version to version,
 | `data-person-actions` | The buttons for them |
 | `data-person-note` | The line for somebody who is not in the contacts |
 | `data-side-rail` | The strip of panel icons beside it |
-| `data-side-panel-toggle` | The button that opens and closes it |
+| `data-side-panel-toggle` | The button that shows and hides it, with its strip |
 
 **Controls**
 
