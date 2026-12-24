@@ -170,7 +170,7 @@ A theme can bring Thunderbird's keys, as Bolt does. The dialog that `?` opens th
 | `Ctrl/Cmd+R` | the same | Reply |
 | `Ctrl/Cmd+Shift+R` | the same | Reply to all |
 | `Ctrl/Cmd+L` | `Alt+L` | Forward |
-| `Ctrl/Cmd+N`, `Ctrl+M` | `Alt+N` | New email |
+| `Ctrl/Cmd+N`, `Ctrl+M` (on a Mac `Cmd+Shift+M`) | `Alt+N` | New email |
 | `Ctrl/Cmd+E` | the same | Edit as new |
 | `a` | the same | Archive |
 | `Del` / `Shift+Del` | the same | Delete / delete for good |
@@ -181,10 +181,10 @@ A theme can bring Thunderbird's keys, as Bolt does. The dialog that `?` opens th
 | `1` … `9`, `0` | the same | Set or remove a tag, remove all tags |
 | `Space` / `Shift+Space` | the same | Scroll, then go to the next / previous unread email |
 | `F8` | the same | Show or hide the reading pane |
-| `F11` | the same | Show or hide the Today view |
+| `F11` | the same | Show or hide the side panel |
 | `Ctrl/Cmd+Shift+K` | the same | Quick filter |
 | `Ctrl/Cmd+Shift+F` | the same | Search with filters |
-| `Ctrl/Cmd+1` … `9` | not there | Go to tab 1 to 8, or the last one |
+| `Ctrl/Cmd+1` … `9` | only in the desktop app on Windows and macOS | Go to tab 1 to 8, or the last one |
 
 Closing a tab goes back to the one you were on before, not to the one beside it as in Thunderbird.
 

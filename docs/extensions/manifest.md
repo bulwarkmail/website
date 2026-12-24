@@ -114,7 +114,7 @@ What counts, first to last: a setting the admin locked, what the user changed wh
 | `quickFilter` | `true`, `false` | Starts with the quick filter open |
 | `listColumns` | `true`, `false` | The list as a table |
 | `tableColumns` | a list of `{ "id": "subject", "width": 320 }` | The table's columns, in order |
-| `cardLines` | `0`, `2`, `3` | The list as cards of two or three lines |
+| `cardLines` | `0`, `2`, `3` | The list as cards of two or three lines; `0` keeps Bulwark's own rows. Counts while `listColumns` is off |
 | `desktopClicks` | `true`, `false` | A click on a message ends a selection, as in desktop programs |
 | `hoverActions` | a list of actions, or `[]` | The buttons that show when the pointer is on a row |
 | `showPreview` | `true`, `false` | The first lines of a message in the list |
@@ -154,6 +154,7 @@ Hang your rules on these attributes. They stay the same from version to version,
 | `data-side-panel` | The panel at the end: today, calendar, tasks, contacts or plugin |
 | `data-side-panel-head` | Its first line |
 | `data-side-rail` | The strip of panel icons beside it |
+| `data-side-panel-toggle` | The button that opens and closes it |
 
 **Tabs**
 
@@ -163,6 +164,7 @@ Hang your rules on these attributes. They stay the same from version to version,
 | `data-pane-strip` | One pane's strip |
 | `data-pro-tab` | A tab |
 | `data-active` | On the tab in front |
+| `data-tab-close` | A tab's close button |
 | `data-tab-line` | The line that marks the tab in front |
 
 **The rail of the apps**
@@ -174,6 +176,7 @@ Hang your rules on these attributes. They stay the same from version to version,
 | `data-rail-entry` | An app: app:mail, app:calendar, app:tasks, app:contacts, app:files, page:…, sidebar-app:… or separator |
 | `data-rail-fixed` | An entry that never moves into the More menu |
 | `data-rail-button` | A button below the apps |
+| `data-rail-badge` | The number of unread messages on an app |
 | `data-rail-line` | A line between them |
 | `data-rail-accounts` | The accounts below the apps |
 | `data-rail-fold` | The button that folds the rail away |
@@ -203,6 +206,7 @@ Hang your rules on these attributes. They stay the same from version to version,
 | `data-list-header` | The bar above the list |
 | `data-list-header-name` | The folder's name |
 | `data-list-header-count` | The number of messages |
+| `data-list-header-selected` | How many are selected |
 | `data-list-header-options` | The display options |
 | `data-quick-filter-button` | The Quick Filter button |
 | `data-quick-filter-bar` | The quick filter's bar |
@@ -242,6 +246,7 @@ Hang your rules on these attributes. They stay the same from version to version,
 | `data-message-recipients` | The recipients |
 | `data-conversation-date` | The date |
 | `data-attachment-bar` | The attachments below the message: folded or open |
+| `data-selection-summary` | The reading pane while several messages are selected |
 | `data-selection-summary-list` | The list shown for several selected messages |
 | `data-selection-summary-line` | A message in it |
 | `data-menu-icon-row` | The row of icons at the top of a message's menu |

@@ -19,13 +19,13 @@ Choose **Tabs** in Settings → Appearance → Layout → **Interface layout**. 
 - **A message:** double-click it, or press `Enter` on it. A single click still reads it in the reading pane. A middle click opens it behind the tab in front.
 - **A folder:** **Open in new tab** in its menu. A folder of another account opens the same way, and its tab has the account's colour.
 - **An app:** pick it in the rail at the left. Sidebar apps and plugin pages open as tabs too.
-- **A draft or a new message:** it has a tab of its own. A reply stays under its message until you pick **Open in tab**.
+- **A draft or a new message:** it has a tab of its own. A reply stays under its message until you pick **Open in new tab**.
 
 A message's tab has the arrows to the next and the previous message of the list you opened it from.
 
 ## Two at once
 
-Drag a tab to the left or right half of the window, or pick **Open to the side** or **Move to the other side** in a menu. Two tabs then stand side by side, each half with a strip of its own. Drag the line between them to divide the space, or focus it and use the arrow keys. A double click on it gives both the same width.
+Drag a tab to the left or right edge of the window, or pick **Open to the side** or **Move to the other side** in a menu. Two tabs then stand side by side, each half with a strip of its own. Drag the line between them to divide the space, or focus it and use the arrow keys. A double click on it gives both the same width.
 
 What you were doing goes along when a tab moves: the text you typed, the place you had scrolled to, the cell you were in.
 
@@ -56,7 +56,7 @@ The button at the end of the tab strip opens a panel at the right of the window:
 
 ## Look and work like a desktop program
 
-The theme **Bolt** arranges the window like Thunderbird: a bar with the search above the tabs, the list as cards or as a table, the buttons in the message's header, and Thunderbird's keys. Your own settings come back when you pick another theme. Where its keys differ is listed under [Keyboard shortcuts](/docs/guides/keyboard-shortcuts#thunderbirds-keys).
+The theme **Bolt** arranges the window like Thunderbird: a bar with the search above the tabs, the list as cards or as a table, the buttons in the message's header, and Thunderbird's keys. The Today button is at the right of the status bar then. Your own settings return when you pick another theme. Where its keys differ is listed under [Keyboard shortcuts](/docs/guides/keyboard-shortcuts#thunderbirds-keys).
 
 ## For admins
 
