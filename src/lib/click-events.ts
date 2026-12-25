@@ -32,6 +32,7 @@ const INSTALL_PAGES = new Set([
   "/download",
   "/docs/getting-started/installation",
   "/docs/getting-started/lite",
+  "/docs/imap-proxy",
 ]);
 
 const inDocs = (url: URL) => url.hostname === DOCS_HOST || /^\/docs(\/|$)/.test(url.pathname);

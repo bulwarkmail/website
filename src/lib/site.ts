@@ -44,6 +44,11 @@ export const CONTACT_EMAIL = "dev@bulwarkmail.org";
 export const INSTALL_COMMAND = "curl -fsSL https://bulwarkmail.org/install.sh | sh";
 /** Creates a VM from the image on a Proxmox VE node (deploy/proxmox.sh, served through next.config.ts). */
 export const PROXMOX_COMMAND = 'bash -c "$(curl -fsSL https://bulwarkmail.org/proxmox.sh)"';
+/** Bulwark and the Legacy Proxy for an IMAP server, as in docs/imap-proxy.md; Compose reads DOMAIN from .env. */
+export const IMAP_COMMANDS = `mkdir bulwark && cd bulwark
+curl -fsSL -o compose.yml https://raw.githubusercontent.com/bulwarkmail/legacy-proxy/main/compose.bulwark.yml
+echo "DOMAIN=webmail.example.com" > .env
+docker compose up -d`;
 /** The release with the VM images; their file names carry the version, so no file can be linked as latest. */
 export const LATEST_RELEASE = "https://github.com/bulwarkmail/webmail/releases/latest";
 /** The public iPhone beta. The same link is in docs/features/mobile.md. */

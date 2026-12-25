@@ -51,7 +51,7 @@ export const QUESTIONS: Question[] = [
   {
     id: "server",
     title: "Which mail server do you use?",
-    help: "Bulwark is the part you see in the browser. It works with the Stalwart mail server.",
+    help: "Bulwark is the part you see in the browser. It is made for the Stalwart mail server and works with others too.",
     choices: [
       { id: "own", label: "Stalwart, and I run it", hint: "Or I'm about to set it up" },
       {
@@ -64,7 +64,7 @@ export const QUESTIONS: Question[] = [
         tag: "Someone else runs your mail server",
       },
       { id: "none", label: "I don't have one yet" },
-      { id: "other", label: "A different mail server", hint: "Dovecot, Postfix, or a mailbox from my hosting company" },
+      { id: "other", label: "Another one, with IMAP", hint: "Dovecot, mailcow, or a mailbox from my hosting company" },
     ],
   },
   {
@@ -233,7 +233,8 @@ const LINKS = {
   stalwartApp: { label: "Install on Stalwart", href: "/docs/deployment/stalwart-app" },
   stalwart: { label: "Setting up Stalwart", href: "/docs/getting-started/stalwart-setup" },
   stalwartUpgrade: { label: "How to update", href: STALWART_UPGRADE_PATH },
-  proxy: { label: "Legacy Proxy", href: "https://github.com/bulwarkmail/legacy-proxy" },
+  proxy: { label: "Set it up", href: "/docs/imap-proxy" },
+  proxyFeatures: { label: "What works", href: "/docs/imap-proxy/reference" },
   roundcube: { label: "Roundcube", href: "https://roundcube.net" },
   snappymail: { label: "SnappyMail", href: "https://snappymail.eu" },
   liteSetting: { label: "The one setting", href: "/docs/getting-started/lite#the-one-server-side-requirement" },
@@ -340,14 +341,14 @@ function evaluateEdition(answers: Answers): Verdict {
       lead: "Possible, with an extra piece.",
       title: "Bulwark + Legacy Proxy",
       pitch:
-        "Bulwark is built for Stalwart, and most other mail servers can't talk to it directly. Legacy Proxy sits between it and your mail server, so you run two apps instead of one. Lite doesn't help here, because the proxy needs a server anyway.",
-      primary: LINKS.installFull,
-      secondary: LINKS.proxy,
+        "Bulwark is built for Stalwart, and most other mail servers can't talk to it directly. Legacy Proxy sits between it and your mail server. One file starts both, and you connect your mail server in the browser. Lite doesn't help here, because the proxy needs a server anyway.",
+      primary: LINKS.proxy,
+      secondary: LINKS.proxyFeatures,
       reasons: [why, ...needs],
       options: [CLASSIC],
       caveats: [
         {
-          text: "Legacy Proxy has had no outside security audit. It gives you mail and, if your mail server has them, filters, out-of-office replies, contacts and calendars, but no files. Try it with your mail server before you move everyone over.",
+          text: "Legacy Proxy has had no outside security audit. It gives you mail and, if your mail server has them, filters, out-of-office replies, contacts and calendars, but no files. It is tested with Dovecot, but not with mailcow or a hosting provider, so try it with one mailbox first.",
         },
         ...(answers.login?.includes("sso")
           ? [{ text: "Single sign-on doesn't work through Legacy Proxy. People sign in with their mail server password." }]

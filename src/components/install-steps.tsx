@@ -1,6 +1,6 @@
 import Link from "@/components/site-link";
 import { CodeBlock } from "@/components/code-block";
-import { INSTALL_COMMAND } from "@/lib/site";
+import { IMAP_COMMANDS, INSTALL_COMMAND } from "@/lib/site";
 
 const GITHUB = "https://github.com/bulwarkmail/webmail";
 
@@ -70,6 +70,38 @@ export function DockerSteps() {
             reverse proxy
           </Link>{" "}
           in front for HTTPS. The docs have examples for Caddy, nginx and Traefik.
+        </div>
+      </li>
+    </ol>
+  );
+}
+
+/** For Dovecot, mailcow and other IMAP servers: Bulwark with the Legacy Proxy. The page it links has every step. */
+export function ImapSteps() {
+  return (
+    <ol className="bw-steps">
+      <li>
+        <span className="bw-steps-n">1</span>
+        <div>
+          Start Bulwark and its IMAP proxy on a server with Docker. Put in your own name for webmail.example.com.
+          <CodeBlock code={IMAP_COMMANDS} label="Copy the commands" />
+        </div>
+      </li>
+      <li>
+        <span className="bw-steps-n">2</span>
+        <div>
+          Open <code className="bw-icode">/proxy/</code> at that name and enter an email address. The page finds your mail
+          server and tests it.
+        </div>
+      </li>
+      <li>
+        <span className="bw-steps-n">3</span>
+        <div>
+          Set up Bulwark at <code className="bw-icode">/setup</code> and sign in with your mail password.{" "}
+          <Link href="/docs/imap-proxy" className="bw-link">
+            Use Bulwark with an IMAP server
+          </Link>{" "}
+          has each step, and what doesn&apos;t work this way.
         </div>
       </li>
     </ol>

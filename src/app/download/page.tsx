@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "@/components/site-link";
+import { ArrowRight } from "@/components/icons";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { CodeBlock } from "@/components/code-block";
 import { FeatureRow, TableSection, TextSection } from "@/components/sections";
+import { ICON } from "@/lib/icon";
 import { pageMetadata } from "@/lib/og";
 import { INSTALL_COMMAND, LATEST_RELEASE, PROXMOX_COMMAND } from "@/lib/site";
 
@@ -66,6 +68,7 @@ const IMAGES: [React.ReactNode, React.ReactNode][] = [
 const OTHER_WAYS: [React.ReactNode, React.ReactNode][] = [
   [link("/docs/deployment/docker", "Docker"), "The container on any Docker host, behind a proxy you run"],
   [link("/docs/deployment/docker/compose", "Docker Compose"), "Bulwark next to Stalwart in one Compose file"],
+  [link("/docs/imap-proxy", "With an IMAP server"), "Bulwark for Dovecot, mailcow or a hosting provider, in one Compose file"],
   [link("/docs/deployment/kubernetes", "Kubernetes"), "The project's manifests with several replicas, or a community Helm chart"],
   [link("/docs/deployment/manual", "Manual"), "The standalone Node.js build, without Docker"],
   [link("/docs/getting-started/lite", "Bulwark Lite"), "Static files on any web server or in Stalwart, with no server process"],
@@ -82,7 +85,7 @@ export default function DownloadPage() {
               <h1 className="bw-h1">{TITLE}</h1>
               <p className="bw-lead">
                 One command installs Bulwark on a Debian or Ubuntu server, with HTTPS and automatic updates. It installs
-                the webmail; you point it at the mail server you already run, such as Stalwart.
+                the webmail for the Stalwart server you already run.
               </p>
               <div style={{ maxWidth: 720, width: "100%" }}>
                 <CodeBlock prompt code={INSTALL_COMMAND} label="Copy the install command" />
@@ -93,6 +96,9 @@ export default function DownloadPage() {
                 has the flags for unattended installs and what each check means. An AI agent can follow the{" "}
                 {link("/docs/getting-started/ai-agents", "install guide for AI agents")}.
               </p>
+              <Link href="/docs/imap-proxy" className="bw-tlink">
+                I have an IMAP server <ArrowRight size={16} {...ICON} />
+              </Link>
             </div>
           </div>
         </section>

@@ -54,7 +54,7 @@ const SHORT_ANSWER: [React.ReactNode, React.ReactNode][] = [
     "Your mail server isn't Stalwart",
     <>
       Bulwark through the{" "}
-      <a href="https://github.com/bulwarkmail/legacy-proxy" className="bw-link">Legacy Proxy</a>, or a
+      <Link href="/docs/imap-proxy" className="bw-link">Legacy Proxy</Link>, or a
       classic webmail such as{" "}
       <a href="https://roundcube.net" className="bw-link">Roundcube</a>
     </>,

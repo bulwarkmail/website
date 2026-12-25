@@ -3,7 +3,7 @@ import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import Link from "@/components/site-link";
 import { InstallChoice } from "@/components/install-choice";
-import { DockerSteps, InstallerSteps, LiteSteps } from "@/components/install-steps";
+import { DockerSteps, ImapSteps, InstallerSteps, LiteSteps } from "@/components/install-steps";
 import { Shot, Tile } from "@/components/ui";
 import { FeatureRow, TableSection, TileSection } from "@/components/sections";
 import { ICON } from "@/lib/icon";
@@ -114,6 +114,9 @@ function HeroSection() {
                 Try the demo <ArrowUpRight size={16} {...ICON} />
               </a>
             </div>
+            <Link href="/docs/imap-proxy" className="bw-tlink">
+              I have an IMAP server <ArrowRight size={16} {...ICON} />
+            </Link>
           </div>
           <Shot
             name="inbox"
@@ -352,14 +355,26 @@ function InstallSection() {
         <div className="bw-split bw-split-5-7">
           <div className="bw-stack">
             <h2 className="bw-h2">Install Bulwark in three steps.</h2>
-            <p>You need a Stalwart server, and a Debian or Ubuntu server for the installer, Docker for the container or any web host for Lite.</p>
+            <p>You need a mail server: Stalwart, or another one with IMAP. It keeps your mail, and Bulwark reads it there.</p>
           </div>
           <InstallChoice
-            label="How to install"
+            label="Your mail server"
             choices={[
-              { id: "installer", label: "On a server", panel: <InstallerSteps /> },
-              { id: "docker", label: "With Docker", panel: <DockerSteps /> },
-              { id: "static", label: "As static files", panel: <LiteSteps /> },
+              {
+                id: "stalwart",
+                label: "I have Stalwart",
+                panel: (
+                  <InstallChoice
+                    label="How to install"
+                    choices={[
+                      { id: "installer", label: "On a server", panel: <InstallerSteps /> },
+                      { id: "docker", label: "With Docker", panel: <DockerSteps /> },
+                      { id: "static", label: "As static files", panel: <LiteSteps /> },
+                    ]}
+                  />
+                ),
+              },
+              { id: "imap", label: "I have an IMAP server", panel: <ImapSteps /> },
             ]}
           />
         </div>
@@ -385,9 +400,9 @@ function ProjectsSection() {
             text="Mail, calendar, contacts and files on Android and iOS, as a beta."
           />
           <Tile
-            href="https://github.com/bulwarkmail/legacy-proxy"
+            href="/docs/imap-proxy"
             title="Legacy Proxy"
-            text="Lets Bulwark use an existing IMAP account: mail, filters, out-of-office replies, contacts and calendars."
+            text="Connects Bulwark to IMAP servers such as Dovecot: mail, filters, out-of-office replies, contacts and calendars."
           />
           <Tile
             href="https://github.com/bulwarkmail/homeassistant-jmap"
@@ -456,13 +471,13 @@ type Faq = { q: string; a: React.ReactNode };
 const FAQS: Faq[] = [
   {
     q: "Is Bulwark the mail server?",
-    a: "Bulwark is the client. Stalwart is the mail server: it holds the messages, speaks SMTP, and owns the accounts and the spam filtering. Install Stalwart first, then point Bulwark at it.",
+    a: "Bulwark is the client. Stalwart is the mail server: it holds the messages, speaks SMTP, and owns the accounts and the spam filtering. Install Stalwart first, then point Bulwark at it. If you already have another mail server, Bulwark can use it over IMAP.",
   },
   {
     q: "Who is Bulwark for?",
     a: (
       <>
-        Anyone who runs Stalwart: one person or a family at home, a small business with a shared mailbox, an IT
+        Anyone who runs a mail server, Stalwart above all: one person or a family at home, a small business with a shared mailbox, an IT
         department with an identity provider and many domains, or a hoster or email provider with many customers. The pages
         for{" "}
         <Link href="/hosting-providers" className="bw-link">
@@ -501,6 +516,21 @@ const FAQS: Faq[] = [
         {BULWARK_FOR_OLDER_STALWART} until the server runs {STALWART_MIN} or newer. The{" "}
         <Link href={STALWART_UPGRADE_PATH} className="bw-link">
           upgrade guide
+        </Link>{" "}
+        has the steps.
+      </>
+    ),
+  },
+  {
+    q: "Does it work with Dovecot, mailcow or my hosting provider?",
+    a: (
+      <>
+        With an extra piece, yes. Bulwark&apos;s Legacy Proxy runs next to it and translates to IMAP and SMTP; one Compose
+        file starts both. Mail, folders and search work with any IMAP server. Filters, contacts and calendars need
+        ManageSieve, CardDAV and CalDAV on it. There are no files and no single sign-on. It is tested with Dovecot, not
+        with a real mailcow or a real provider yet.{" "}
+        <Link href="/docs/imap-proxy" className="bw-link">
+          Use Bulwark with an IMAP server
         </Link>{" "}
         has the steps.
       </>
