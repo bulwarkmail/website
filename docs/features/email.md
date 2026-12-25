@@ -86,6 +86,8 @@ On Stalwart, Bulwark offers send times up to 7 days ahead, Stalwart's default li
 
 Replying to someone adds them to your trusted senders, so their images load next time without asking. From the release after 1.25.1, they load by themselves only while no check speaks against the sender's address: DMARC failed, SPF or the signature failed and nothing else passed, or nothing passed and either the mail was sent from another domain or the domain's DMARC policy says to quarantine or reject it. The message then offers **Load images** for itself, also with external content set to **Always block**.
 
+From the release after 1.25.1, **Always trust @example.com** next to **Load images** trusts everyone at the sender's domain and its subdomains. It isn't offered for mailbox providers such as gmail.com. You can also type `@example.com` under Settings > Privacy & security > Trusted senders, where the entry can be removed again. A trusted domain is kept in your settings, not in the trusted senders address book.
+
 When your organisation uses [classification labels](/docs/guides/organisation/classification-labels), the subject line has a label chip, such as Internal or Confidential. A reply or forward starts with the original's label. If a label is required, Send asks for one first. The label goes into the message's headers, and its prefix in front of the subject.
 
 Press `c` in Mail to open the composer. [Composing emails](/docs/features/email/composing) goes through all of it.

@@ -715,7 +715,7 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 - **Default:** `false`, because someone with an account on the same server can forge these headers.
 - **How it's checked:** only the headers directly below Stalwart's own Received line count, so a sender outside your server can't add them.
 - **When to set it:** set to `true` when you trust the people with an account on your server and want to see why mail was filed as spam.
-- **Lite:** reads `stalwartSpamHeaders` in `config.json`.
+- **Lite:** reads `stalwartSpamHeaders` in `config.json`. From the release after 1.25.1, each user can also turn it on or off in Settings > Reading, for the browser they are using.
 
 ## Remote pictures
 

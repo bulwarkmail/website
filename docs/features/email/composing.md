@@ -29,7 +29,9 @@ While a long message scrolls, the open toolbar stays pinned to the top of the ed
 - Inline images you can resize (sent as inline images, so a dropped image doesn't also become an attachment)
 - A format painter
 
-The **Format painter** copies formatting from one piece of text to another, from the release after 1.21.3. Select the text whose look you want, click the format painter button in the toolbar, then select the text to change. It copies bold, italic, underline, strikethrough, text and background colour, font size and a heading's level, and formatting the first text doesn't have comes off the second. Double-click the button to paint one selection after another, and press Escape or click the button again to stop. In a narrow window the button is under **More formatting**, which stays highlighted while the painter is on.
+From the release after 1.25.1, the font menu next to the font size offers eight fonts most mail programs have, and **Default** takes the font off again. Settings > Accessibility offers the same fonts for new messages.
+
+The **Format painter** copies formatting from one piece of text to another, from the release after 1.21.3. Select the text whose look you want, click the format painter button in the toolbar, then select the text to change. It copies bold, italic, underline, strikethrough, text and background colour, font, font size and a heading's level, and formatting the first text doesn't have comes off the second. Double-click the button to paint one selection after another, and press Escape or click the button again to stop. In a narrow window the button is under **More formatting**, which stays highlighted while the painter is on.
 
 ## Identity selection
 
@@ -84,6 +86,8 @@ Replying to or forwarding a message marks it read, unless you turn off **Mark as
 ## Edit as new
 
 To send a message again with changes, open it in Sent and choose Edit as new from the ⋮ menu or the right-click menu. A new message opens with the same sender, recipients, subject, text and attachments. It is a new message, not a reply, and the original stays in Sent.
+
+From the release after 1.25.1, Edit as new is there for received messages too. A message someone else sent opens with its subject, text and attachments, and without recipients.
 
 ## Attachments
 

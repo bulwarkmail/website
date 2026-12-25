@@ -85,6 +85,7 @@ The installer checks the machine first and reports every problem at once. When a
 | TLS error at …: the certificate is signed by an unknown authority, is for another name, is not valid, names no host in its subject alternative names | The webmail would refuse that certificate too. Give the mail server a certificate from a public CA such as Let's Encrypt, for the name in the URL. |
 | … answered HTTP 404 instead of a JMAP session | The URL is not the JMAP server, or it doesn't serve `/.well-known/jmap`. |
 | /etc/caddy/Caddyfile serves sites that setup did not write | Bulwark needs this machine's Caddy for itself. Move those sites to another proxy or machine. If another proxy holds ports 80 and 443, `--no-caddy` keeps it in front of Bulwark. |
+| Caddy 2.6.2 is installed, and --no-caddy needs Caddy 2.6.3 or newer | Ubuntu 24.04 and Debian 12 package an older Caddy. Add [Caddy's own package source](https://caddyserver.com/docs/install#debian-ubuntu-raspbian), run `sudo apt install caddy` and run the installer again. |
 | … GB free on /var/lib/docker; Bulwark needs about 4 GB | Free some space or grow the disk. |
 | … runs webmail …, newer than …, which this installer installs | You are taking over a newer install. Run the newest installer, or pass `--version` with that version. |
 

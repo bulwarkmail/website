@@ -127,6 +127,8 @@ Settings > Calendar > Calendar management has **Copy CalDAV URL** for each calen
 
 Create and manage multiple calendars with different colors. Toggle visibility of individual calendars using the mini-calendar sidebar. Hidden calendars are synced with your settings, so from the release after 1.21.3 they stay hidden after signing out and in your other browsers.
 
+From the release after 1.25.1, **Count in my availability** in a calendar's menu, and in Settings > Calendar > Calendar management, sets which of its events make you busy for others: all events, only the ones you attend, or none. For a calendar shared with you it changes only your own availability.
+
 ## Birthday calendar
 
 Bulwark auto-generates a read-only birthday calendar from your contacts. February 29 birthdays are clamped to a valid day in non-leap years. It is off by default; turn on **Contact birthday calendar** in Settings > Calendar. With more than one address book, **Birthday address books** below it picks which ones it takes the birthdays from (from 1.25).
