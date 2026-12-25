@@ -8,7 +8,8 @@ import { SITE_URL } from "@/lib/site";
 export const dynamic = "force-static";
 
 const ROBOTS = `# A summary of this site for language models: ${SITE_URL}/llms.txt
-# Every docs page is also markdown: add .md to its URL.
+# Every docs page is also markdown: add .md to its URL. All in one file: ${SITE_URL}/llms-full.txt
+# To search the docs, connect an MCP client to ${SITE_URL}/mcp
 
 User-agent: *
 Content-Signal: search=yes, ai-input=yes, ai-train=yes
