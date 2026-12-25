@@ -6,9 +6,9 @@ edition: both
 
 # Stalwart setup
 
-Bulwark is a client for the Stalwart mail server. This page has what Stalwart needs before people can sign in to Bulwark: one setting, an account and a check. The rest of the page is detail to look up.
+Before people can sign in to Bulwark, Stalwart needs one setting and an account. Everything after step 4 is detail to look up.
 
-You need an administrator of your Stalwart. If you don't run Stalwart yet, [Docker Compose](/docs/deployment/docker/compose) sets up both together, or follow [Stalwart's installation guide](https://stalw.art/docs/install/) and come back.
+You need an administrator account on your Stalwart. If you don't run Stalwart yet, [Docker Compose](/docs/deployment/docker/compose) sets up both together, or follow [Stalwart's installation guide](https://stalw.art/docs/install/) and come back.
 
 The examples use `https://mail.example.com` for Stalwart and `https://webmail.example.com` for Bulwark.
 
@@ -38,17 +38,17 @@ Take an existing account, or [create one](#creating-users), and ask Stalwart for
 curl -sL -u 'anna@example.com:password' https://mail.example.com/.well-known/jmap
 ```
 
-A long JSON answer with `capabilities` in it means that the address, the certificate and the account work. A 401 means the password is wrong. A certificate error has to be fixed first: browsers refuse such a server too.
+A long JSON answer with `capabilities` in it means the address, the certificate and the account work. A 401 means the password is wrong. A certificate error has to be fixed first: browsers refuse such a server too.
 
 Now [install Bulwark](/docs/getting-started/installation), or [Bulwark Lite](/docs/getting-started/lite) if you want static files.
 
 ## 4. Register Bulwark with Stalwart
 
-Do this once Bulwark runs: open its admin console, go to **Authentication** and click **Set up with Stalwart** under **OAuth / OpenID Connect**. People who use two-factor authentication need it to change their password and app passwords in Bulwark, and single sign-on needs it at all. [Register Bulwark with Stalwart](/docs/deployment/updating/stalwart-1-0#register-bulwark-with-stalwart) says what it does.
+Do this once Bulwark runs: open its admin console, go to **Authentication** and click **Set up with Stalwart** under **OAuth / OpenID Connect**. People who use two-factor authentication need it to change their password and app passwords in Bulwark, and single sign-on doesn't work without it. [Register Bulwark with Stalwart](/docs/deployment/updating/stalwart-1-0#register-bulwark-with-stalwart) says what it does.
 
 ## Supported versions
 
-Bulwark Lite has the same version numbers, so the same applies to it.
+This applies to Bulwark Lite too. It has the same version numbers.
 
 | Stalwart | What it means for Bulwark |
 | --- | --- |
@@ -80,19 +80,17 @@ Or over JMAP as an administrator:
 }
 ```
 
-The change applies once the settings are reloaded or Stalwart restarts.
-
-If CORS is wrong, Bulwark says so on the login screen and names the missing header rather than failing with a generic network error.
+If CORS is wrong, Bulwark says so on the login screen and names the missing header.
 
 ## JMAP
 
-JMAP is enabled by default in Stalwart. A fresh install serves it on its HTTPS listener (port 443), so there is nothing to add; point Bulwark at that address, such as `https://mail.example.com`. Listeners are `NetworkListener` objects, under **Settings > Network > Listeners** in the web admin, if you need another port.
+Stalwart serves JMAP by default, on its HTTPS listener (port 443). Point Bulwark at that address, such as `https://mail.example.com`. For another port, change the listeners (`NetworkListener` objects) under **Settings > Network > Listeners** in the web admin.
 
 Stalwart stores every setting as a JMAP object in its data store and reads no TOML configuration, so `[server.listener.*]` or `permissive-cors` lines from older guides have no effect.
 
 ## Client address
 
-Sign-in checks and a few other calls go from Bulwark's server to Stalwart, so Stalwart sees Bulwark's address on them. Stalwart counts failed logins per address and bans an address once its allowance is spent. If it bans Bulwark's address, nobody can sign in through the webmail. Bulwark therefore sends the browser's address in an `X-Forwarded-For` header on these calls, but Stalwart ignores that header until you tell it to read it.
+Sign-in checks and a few other calls go from Bulwark's server to Stalwart, so Stalwart sees Bulwark's address on them. Stalwart counts failed logins per address and bans an address after too many. If it bans Bulwark's address, nobody can sign in through the webmail. Bulwark therefore sends the browser's address in an `X-Forwarded-For` header on these calls, but Stalwart ignores that header until you tell it to read it.
 
 Set `clientIpSource` to `xForwardedFor` and `forwardedHops` to the number of `X-Forwarded-For` entries Stalwart should count from the right (**Client IP source** and **Trusted proxy hops** under Settings > Network > HTTP > General, section Proxy). That is 1 when Bulwark talks to Stalwart directly, plus one for every proxy between them that appends its own entry. Both settings are on Stalwart's `Http` object. With `stalwart-cli`:
 
@@ -121,7 +119,7 @@ That creates `anna@example.com`. `stalwart-cli` reads the server URL and an admi
 
 ## Stalwart-specific features
 
-On Stalwart, Bulwark enables additional features that depend on Stalwart's JMAP `x:` methods. They are on **Password & sign-in** in Settings, apart from deleted-mail recovery:
+These features need Stalwart, because they use its JMAP `x:` methods. They are on **Password & sign-in** in Settings, apart from deleted-mail recovery:
 
 - **Password change:** users can change their password from account settings
 - **TOTP 2FA:** enable and disable two-factor authentication
@@ -149,10 +147,10 @@ Bulwark only talks to the JMAP endpoint. The old `STALWART_API_URL` variable has
 
 ## How the setup wizard finds the server
 
-With no `JMAP_SERVER_URL` set in the environment, the first-launch web setup wizard probes the JMAP server for you. Paste the URL, and the wizard requests `/.well-known/jmap`, `/jmap/session` and `/jmap` without credentials and looks for a JMAP session in the answer. When it finds none, it asks for explicit confirmation.
+Enter the server's URL, and the wizard requests `/.well-known/jmap`, `/jmap/session` and `/jmap` without credentials and looks for a JMAP session in the answer. When it finds none, it asks you to confirm the URL.
 
-For env-driven deployments, set `JMAP_SERVER_URL` and the wizard is skipped.
+With `JMAP_SERVER_URL` set in the environment, Bulwark skips the wizard.
 
 ## Multi-server deployments
 
-One deployment can point at several JMAP servers, which is what you want if you shard accounts by domain. Add servers from the **Mail server** step of the setup wizard or the admin console, or set `JMAP_SERVERS` to a JSON list for stateless deployments. With `JMAP_SERVER_AUTO_PICK_BY_DOMAIN=true` the login form picks the server from the domain of the address the user types; users can still pick manually. Bulwark Lite reads the same list from `jmapServers` in `config.json`. Hosters running one Bulwark for many customers will find more in [Running Bulwark for customers](/docs/deployment/hosting-providers).
+One Bulwark can use several JMAP servers, for example when your domains are on different ones. Add servers from the **Mail server** step of the setup wizard or the admin console, or set `JMAP_SERVERS` to a JSON list for stateless deployments. With `JMAP_SERVER_AUTO_PICK_BY_DOMAIN=true` the login form picks the server from the domain of the address the user types; users can still pick manually. Bulwark Lite reads the same list from `jmapServers` in `config.json`. For one Bulwark with many customers, see [Running Bulwark for customers](/docs/deployment/hosting-providers).

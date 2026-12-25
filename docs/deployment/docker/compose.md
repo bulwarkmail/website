@@ -7,7 +7,7 @@ editionNote: "This Compose file runs Bulwark (not Lite) next to Stalwart. Lite h
 
 # Docker Compose
 
-One Compose file brings up a new mail server (Stalwart), the webmail (Bulwark) and Caddy, which gives both of them HTTPS. This page goes from an empty server to the first inbox. If you already run Stalwart, use [Docker](/docs/deployment/docker) instead.
+One Compose file brings up a new mail server (Stalwart), the webmail (Bulwark) and Caddy, which gives both of them HTTPS. If you already run Stalwart, use [Docker](/docs/deployment/docker) instead.
 
 You need:
 
@@ -113,7 +113,7 @@ ssh -L 8080:127.0.0.1:8080 root@mail.example.com
 
 1. Open `http://localhost:8080/admin` and sign in as `admin` with the password from the log.
 2. Enter `mail.example.com` as the server hostname and `example.com` as the default email domain.
-3. Turn **Automatically Obtain TLS Certificate** off. Port 443 belongs to Caddy here, so Stalwart can't get a certificate that way; the next section says how it gets one for the mail ports.
+3. Turn **Automatically Obtain TLS Certificate** off. Port 443 belongs to Caddy here, so Stalwart can't get a certificate that way. How it gets one for the mail ports is described below.
 4. Go on with **Next**. At **Logging**, choose **Console** in place of **Log file**, or `docker compose logs stalwart` stays empty from here on.
 5. Keep the other steps as they are and click **Finish setup**.
 6. Write down the administrator's address and password from the last page. Stalwart shows them only once.
@@ -144,7 +144,7 @@ Open `https://webmail.example.com/setup` and paste the token. It is valid for an
 
 Open `https://webmail.example.com` and sign in as `anna@example.com`. The inbox opens. Send a mail to the address: it shows up without reloading.
 
-Then open Bulwark's admin console, go to **Authentication** and click **Set up with Stalwart** under **OAuth / OpenID Connect**. That registers Bulwark with Stalwart, which people with two-factor authentication need to change their password or app passwords in Bulwark, and which single sign-on needs at all. [Register Bulwark with Stalwart](/docs/deployment/updating/stalwart-1-0#register-bulwark-with-stalwart) has the details.
+Then open Bulwark's admin console, go to **Authentication** and click **Set up with Stalwart** under **OAuth / OpenID Connect**. That registers Bulwark with Stalwart. People with two-factor authentication need it to change their password or app passwords in Bulwark, and single sign-on doesn't work without it. [Register Bulwark with Stalwart](/docs/deployment/updating/stalwart-1-0#register-bulwark-with-stalwart) has the details.
 
 ## When Bulwark can't reach the mail server
 
@@ -175,7 +175,7 @@ For an install without the wizard, put the settings in an environment file. Down
 
 ## Persistent volumes
 
-Everything Bulwark writes lives under `/app/data`, so the one volume there keeps all of it: the admin config, its runtime state, synced user settings, the credentials users save for plugins, the telemetry id and the update-check state.
+One volume at `/app/data` keeps everything Bulwark writes: the admin config, its runtime state, synced user settings, the credentials users save for plugins, the telemetry id and the update-check state.
 
 - `SESSION_SECRET` must be at least 32 characters; generate one with `openssl rand -hex 32`. Leave it out and Bulwark generates one in the state directory.
 - Docker fills a new named volume from the image, owned by the app's user (uid 1001). If you bind-mount a host directory instead, make it writable by uid 1001.
@@ -183,7 +183,7 @@ Everything Bulwark writes lives under `/app/data`, so the one volume there keeps
 - `ADMIN_CONFIG_DIR` defaults to `./data/admin` → `/app/data/admin`. After the setup wizard runs you may remount this `:ro` and set `ADMIN_CONFIG_READONLY=true`; that needs a volume of its own, `bulwark-config:/app/data/admin`, next to the other one.
 - `ADMIN_STATE_DIR` defaults to `./data/admin-state` → `/app/data/admin-state`. Always read-write.
 - `PLUGIN_SECRETS_DIR` defaults to `/app/data/plugin-secrets` and `VERSION_CHECK_DATA_DIR` to `/app/data/version-check`, both inside the one volume.
-- Legacy single-volume installs (`ADMIN_DATA_DIR`) are still honoured when neither split variable is set.
+- `ADMIN_DATA_DIR` from older single-volume installs still works when neither split variable is set.
 
 ## Logs
 
@@ -199,7 +199,7 @@ docker compose pull
 docker compose up -d
 ```
 
-This moves Bulwark to the newest 1.x and Stalwart to the newest 1.3.x. See [Updating](/docs/deployment/updating) for release channels and what needs a mounted volume to survive.
+This moves Bulwark to the newest 1.x and Stalwart to the newest 1.3.x. See [Updating](/docs/deployment/updating) for release channels and what survives an update.
 
 ## Building from source
 

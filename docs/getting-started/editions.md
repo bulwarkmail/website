@@ -6,7 +6,7 @@ edition: both
 
 # Editions
 
-There is one webmail and two ways to run it. **Bulwark** is a service, usually one container. Its server does what a browser can't do alone. **Bulwark Lite** is the same client as static files on any web host, and the browser talks to Stalwart directly.
+There is one webmail and two ways to run it. **Bulwark** is a service, usually one container. **Bulwark Lite** is the same client as static files on any web host, and the browser talks to Stalwart directly.
 
 ## How to choose
 

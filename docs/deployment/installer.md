@@ -25,7 +25,7 @@ One command turns a Debian or Ubuntu server into a running Bulwark with HTTPS, a
    curl -fsSL https://bulwarkmail.org/install.sh | sudo sh
    ```
 
-   As root, without `sudo` on the machine, leave `sudo` out.
+   If you are root and the machine has no `sudo`, leave `sudo` out.
 
 2. Answer the two questions:
 
@@ -67,11 +67,11 @@ To start from a ready machine instead, use the [VM image](/docs/deployment/insta
 - **Caddy** from Caddy's apt repository, serving the hostname over HTTPS with a Let's Encrypt certificate.
 - **The updater**, the `bulwark-agent` service. It installs new releases in a nightly maintenance window without dropping open sessions, backs up the data first and rolls back by itself when a release doesn't come up. [Automatic updates](/docs/deployment/updates) describes it.
 - **Unattended security updates** for the operating system, Docker and Caddy, with a reboot in the maintenance window when one is needed.
-- **A firewall**: ufw, letting in the SSH port and 80 and 443, and nothing else. The installer reads the SSH port from sshd and from the session it runs in, so it never locks you out. When firewalld, nftables rules from another tool or iptables rules on incoming traffic that ufw didn't make (also with the legacy iptables backend, as some hosters set them) are already active, it leaves the firewall alone and says which ports to open.
+- **A firewall**: ufw, letting in only the SSH port, 80 and 443. The installer reads the SSH port from sshd and from the session it runs in, so it never locks you out. If another firewall is already active, it leaves that alone and says which ports to open: firewalld, nftables rules from another tool, or iptables rules on incoming traffic that ufw didn't make (also with the legacy iptables backend, as some hosters set them).
 
 ## Before it changes anything
 
-The installer checks the machine first and reports every problem at once. When a check fails, it has only put its own command at `/usr/local/bin/bulwark`; nothing else on the machine was changed. Fix the problem and run the installer again.
+The installer checks the machine first and reports every problem at once. When a check fails, the only change so far is its own command at `/usr/local/bin/bulwark`. Fix the problem and run the installer again.
 
 | Message | What to do |
 | --- | --- |
@@ -135,7 +135,7 @@ A failed run prints `{"ok": false, "error": {"code": "setup-failed", "message": 
 
 ## Running it again
 
-Run the same command again to repair or upgrade an install. Every step can run again, and a second run never touches the data or existing secrets. It keeps the answers from the first run, so it asks nothing. On the stable channel, an installer newer than the running webmail updates it to its own version through the updater, the same way an [automatic update](/docs/deployment/updates) runs.
+Run the same command again to repair or upgrade an install. A second run never touches the data or existing secrets. It keeps the answers from the first run and asks no questions. On the stable channel, an installer newer than the running webmail updates it to its own version through the updater, the same way an [automatic update](/docs/deployment/updates) runs.
 
 Flags change what they name: `--hostname` moves the webmail to another name, `--caddy` with `--hostname` moves an install from behind your own proxy to Caddy with a certificate, and `--no-caddy` switches an install to your own proxy and closes ports 80 and 443 again:
 

@@ -6,7 +6,7 @@ edition: both
 
 # Install guide for AI agents
 
-This page is written for an AI agent that installs Bulwark for a person. Follow the steps in order and don't skip the checks. If you are a person, [Installation](/docs/getting-started/installation) says the same for you.
+Follow the steps in order and don't skip the checks. If you are a person, read [Installation](/docs/getting-started/installation) instead.
 
 The steps for Stalwart were run on Ubuntu 24.04 with Bulwark 1.25.1 and Stalwart 1.0.3 on 25 December 2026.
 
@@ -14,7 +14,7 @@ The steps for Stalwart were run on Ubuntu 24.04 with Bulwark 1.25.1 and Stalwart
 
 - Never delete mail, a data volume, a database or a configuration file. Bulwark's data is in the Docker volume `bulwark-data`. Don't run `docker volume rm`, `docker compose down -v`, `docker system prune --volumes` or `bulwark uninstall --purge-data`.
 - Never ask for a password, token or private key in the chat, and never print one. The person types passwords into Bulwark's own pages. When a command needs a secret, let the person run it, or read it from a file only they can read.
-- The setup link holds a one-time secret. Give it to the person who asked for the install and nobody else. Don't put it into a ticket, a log or a commit.
+- The setup link holds a one-time secret. Give it only to the person who asked for the install. Don't put it into a ticket, a log or a commit.
 - Never open a port on the firewall besides 80 and 443, and never publish port 3000 or 8080 to the internet. In `docker run` and Compose, write `127.0.0.1:3000:3000`.
 - Don't turn off certificate checks, the firewall or SELinux to get past an error.
 - Ask before you change the mail server, DNS records, an existing web server or an existing Bulwark. Say what will change and how to undo it.
@@ -242,7 +242,7 @@ If not:
 
 ### Hand over the setup
 
-Tell the person to do this, in this order. Don't open the pages yourself, and don't copy the codes into the chat. The person reads them on the server with `docker compose logs legacy-proxy webmail`. If only you can reach the server, give them the codes once and nobody else. They stop working when the setup is done.
+Tell the person to do this, in this order. Don't open the pages yourself, and don't copy the codes into the chat. The person reads them on the server with `docker compose logs legacy-proxy webmail`. If only you can reach the server, give the codes once, only to that person. They stop working when the setup is done.
 
 1. Open `https://webmail.example.com/proxy/`, enter the **Setup code** and choose an admin password.
 2. Enter their email address and click **Find**, then **Next**. Enter the mailbox's password and click **Test**. When every line says **Works**, click **Save** and enter the admin password once more.
@@ -267,5 +267,5 @@ Then [report](#6-report) as above, with these differences:
 
 - The mail server's settings are at `https://webmail.example.com/proxy/`, with a password of their own.
 - Updates are by hand, in the folder `bulwark`: `docker compose pull && docker compose up -d`.
-- The data is in the Docker volumes `bulwark_bulwark-data` and `bulwark_proxy-data`. The second one holds the key to the stored mail passwords, so its backup has to be kept as safe as the passwords.
+- The data is in the Docker volumes `bulwark_bulwark-data` and `bulwark_proxy-data`. The second one holds the key to the stored mail passwords, so keep its backup as safe as the passwords.
 - `docker compose down` stops everything and keeps the data. Never add `-v`: that deletes it.

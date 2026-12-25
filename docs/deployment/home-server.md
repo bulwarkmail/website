@@ -8,10 +8,10 @@ description: "Stalwart and Bulwark on a home server, NAS or ARM board: Compose, 
 For a home server, a NAS, a Proxmox VM or an ARM board that runs mail for you, your family or a club. Stalwart is the mail server and Bulwark the webmail next to it.
 
 1. Check [Requirements and sizing](/docs/deployment/requirements) for the memory and the architectures.
-2. Follow [Docker Compose](/docs/deployment/docker/compose). It sets up Stalwart, Bulwark and HTTPS with one file and ends at an open inbox.
+2. Follow [Docker Compose](/docs/deployment/docker/compose). It sets up Stalwart, Bulwark and HTTPS with one file.
 3. Come back here for what is different at home: names that only exist on your network, folders on a NAS, ARM boards and which ports to open.
 
-Already running Stalwart? Then [Docker](/docs/deployment/docker) adds only Bulwark, and on a Debian or Ubuntu machine of its own the [installer](/docs/deployment/installer) does it with one command. This page has no step-by-step guide per NAS or platform; the [packages other people maintain](#packages-other-people-maintain) come closest to that.
+If you already run Stalwart, [Docker](/docs/deployment/docker) adds only Bulwark. On a Debian or Ubuntu machine of its own, the [installer](/docs/deployment/installer) does it with one command. There is no step-by-step guide per NAS or platform; the [packages other people maintain](#packages-other-people-maintain) come closest to that.
 
 ## The layout
 
@@ -31,7 +31,7 @@ internet or LAN
   stalwart                                         SMTP and IMAP, its own TLS
 ```
 
-Bulwark's port 3000 and Stalwart's HTTP port don't need to be published at all. The proxy reaches both over the Compose network.
+You don't need to publish Bulwark's port 3000 or Stalwart's HTTP port. The proxy reaches both over the Compose network.
 
 ## Things to know at home
 
@@ -52,7 +52,7 @@ The full [Reverse proxy](/docs/deployment/docker/reverse-proxy) page has the sam
 
 ## Bind mounts and uid 1001
 
-On a NAS you usually want Bulwark's data in a folder on a share, not in a Docker volume. Bulwark runs as uid 1001, so that folder has to be writable by uid 1001:
+On a NAS you usually want Bulwark's data in a folder on a share, not in a Docker volume. Bulwark runs as uid 1001, which has to be able to write there:
 
 ```bash
 sudo mkdir -p /srv/bulwark/data
@@ -86,13 +86,11 @@ The images are built for `linux/arm64` as well as `linux/amd64`, and Docker pull
 | 993 | Stalwart, IMAP | mail apps read from outside your network |
 | 80, 443 | the reverse proxy | you use the webmail from outside, or Let's Encrypt has to reach Caddy |
 
-Whether a home connection can take mail on port 25 at all depends on your provider; that is a question for Stalwart's docs, not Bulwark's.
+Whether a home connection can take mail on port 25 at all depends on your provider.
 
-Reading mail away from home needs more than Bulwark's address. The browser loads the mail straight from Stalwart's JMAP address, so both `webmail.example.com` and `mail.example.com` have to answer over HTTPS from wherever you are. If you'd rather keep them on the LAN, use a VPN such as WireGuard to get back into your network.
+To read mail away from home, both `webmail.example.com` and `mail.example.com` have to answer over HTTPS from wherever you are, because the browser loads the mail straight from Stalwart. If you'd rather keep them on the LAN, use a VPN such as WireGuard to get back into your network.
 
-Push needs nothing coming in. Stalwart sends changes out to the push relay over HTTPS, so it needs outbound access to `notifications.relay.bulwarkmail.org`, or to your own relay at a public HTTPS name. A relay on a LAN address doesn't work. [What has to reach what](/docs/deployment/requirements#what-has-to-reach-what) has the whole list.
-
-Bulwark's port 3000 and Stalwart's HTTP port stay inside the Compose network in this layout; nothing outside it needs them.
+Push needs no incoming connection. Stalwart sends changes out to the push relay over HTTPS, so it needs outbound access to `notifications.relay.bulwarkmail.org`, or to your own relay at a public HTTPS name. A relay on a LAN address doesn't work. [What has to reach what](/docs/deployment/requirements#what-has-to-reach-what) has the whole list.
 
 ## Packages other people maintain
 

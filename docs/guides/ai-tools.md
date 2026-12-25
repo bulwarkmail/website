@@ -11,7 +11,7 @@ These docs have an MCP server, so an AI tool can look things up in them while it
 https://bulwarkmail.org/mcp
 ```
 
-It is public and read-only. There is nothing to sign in to and no key. It answers from the pages you see here and knows nothing about your own Bulwark or your mail. For an assistant that works with your mail, see the [AI assistant](/docs/features/ai-assistant) plugin.
+It is public and read-only, and needs no sign-in or key. It answers from the pages you see here and knows nothing about your own Bulwark or your mail. For an assistant that works with your mail, see the [AI assistant](/docs/features/ai-assistant) plugin.
 
 The steps below were checked against each tool's own instructions on 25 December 2026.
 
@@ -21,7 +21,7 @@ In the app and on claude.ai, custom connectors are on every plan. The Free plan 
 
 1. Open [Connectors](https://claude.ai/customize/connectors).
 2. Select **Add**, then **Add custom connector**.
-3. Enter `https://bulwarkmail.org/mcp` and finish the dialog. The server needs no sign-in.
+3. Enter `https://bulwarkmail.org/mcp` and finish the dialog.
 
 On a Team or Enterprise plan, an owner adds it for the organisation first, under **Organization settings > Connectors**. ([Claude's instructions](https://claude.com/docs/connectors/custom/add-unlisted))
 
@@ -100,9 +100,9 @@ curl -s https://bulwarkmail.org/mcp \
   -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_version","arguments":{}}}'
 ```
 
-A request may hold up to 32 KB and one tool call. One address may send 180 requests a minute. After that the server answers `429`, and `Retry-After` says when to go on.
+A request may hold up to 32 KB and one tool call. One address may send 180 requests a minute. After that the server answers `429`, and `Retry-After` says when to try again.
 
-The server doesn't keep what is asked. The web server's access log holds the same as for any page: address, time, path and the tool's name, but not the question.
+The server doesn't store your questions. The web server's access log holds the address, time, path and the tool's name.
 
 ## Without MCP
 

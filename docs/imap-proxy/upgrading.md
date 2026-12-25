@@ -16,8 +16,8 @@ An install with `VAULT_KEY`, `SESSION_HMAC_KEY` and a `providers.json` keeps wor
 - `docker-compose.yml`, which builds from source, still passes `VAULT_KEY`, `SESSION_HMAC_KEY`, `DEFAULT_PROVIDER` and `PUBLIC_URL` from the shell or `.env`. `compose.prod.yml` reads `.env` only: if you export variables in the shell instead, write them into that file.
 - If `VAULT_KEY` no longer reaches the proxy, it doesn't start. If `SESSION_HMAC_KEY` doesn't, it makes a new key and says so in the log; people who are signed in with a token sign in again.
 - With [discovery](/docs/imap-proxy/configuration#discovery) on, people sign in again when their domain names other mail servers than before, and keep their identities and signatures. Until now their stored logins went to the new ones.
-- Accounts whose mail server is no longer in `providers.json` are deleted from the proxy after 30 days, with their identities and signatures. That is also so when you rename a server in the file: whoever signs in again within the 30 days keeps theirs, [if the domain or the mails match](/docs/imap-proxy/configuration#mail-servers-by-file), and everyone else's are deleted. The log warns about them at each start. A start never deletes any, and the 30 days begin again when the proxy was off for more than two days. Mail isn't touched.
-- `npm run setup` is gone, since there is nothing left for it to do.
+- Accounts whose mail server is no longer in `providers.json` are deleted from the proxy after 30 days, with their identities and signatures. Renaming a server in the file counts too: people who sign in again within the 30 days keep theirs, [if the domain or the mails match](/docs/imap-proxy/configuration#mail-servers-by-file), and everyone else's are deleted. The log warns about them at each start. A start never deletes any, and the 30 days begin again when the proxy was off for more than two days. Mail isn't touched.
+- `npm run setup` is gone.
 - Rolling back to 1.1.0 works as long as the keys come from the environment. Servers saved on the page are not read by 1.1.0. With discovery on, people who signed in while 1.1.0 ran again sign in once more after you come back to 1.2.0.
 - Node.js 22.12 or later is needed when you run it without Docker.
 
@@ -31,7 +31,7 @@ An install with `VAULT_KEY`, `SESSION_HMAC_KEY` and a `providers.json` keeps wor
   [What works](/docs/imap-proxy/reference#what-works)).
 - The first start of 1.0.0 rewrites what earlier versions sealed and keys
   the hashes of bridge passwords and sign-in tokens (see
-  [Data at rest](/docs/imap-proxy/security#data-at-rest)); nothing else to do.
+  [Data at rest](/docs/imap-proxy/security#data-at-rest)).
 - Gmail bridge sign-ins made before the upgrade are dated at the upgrade, so all
   of them end in the same minute one year after it; those users then sign in
   again.
@@ -39,9 +39,8 @@ An install with `VAULT_KEY`, `SESSION_HMAC_KEY` and a `providers.json` keeps wor
   IMAP users sign in again, Gmail accounts reconnect, the cache refills, and
   uploads from the last day are attached again. It doesn't find 1.0.0's
   keyed hashes either: bridge passwords must be issued again and bridge
-  sign-ins sign in again. (The retired refresh tokens 1.0.0 keeps, up to
-  180 days so that a copy can be recognised, are among them: 0.2.0
-  doesn't rotate refresh tokens and would accept them again if it could find
-  them.) Coming back to 1.0.0 after that: what 0.2.0 sealed
-  or issued in the meantime doesn't open (sign in, reconnect, issue a bridge
-  password, attach again).
+  sign-ins sign in again. Nor does it find the retired refresh tokens that 1.0.0
+  keeps for up to 180 days to recognise a copy, so it doesn't accept them again.
+  If you come back to 1.0.0 after that, what 0.2.0 sealed or issued in the
+  meantime doesn't open: sign in, reconnect, issue a bridge password and attach
+  again.

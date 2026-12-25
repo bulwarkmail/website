@@ -7,7 +7,7 @@ editionNote: "This page runs Bulwark (not Lite) in a container. Lite has its own
 
 # Docker
 
-Run Bulwark as one container next to a Stalwart you already have. This page goes from an empty Docker host to an open inbox, with HTTPS through Caddy on the same machine.
+Run Bulwark as one container next to a Stalwart you already have, with HTTPS through Caddy on the same machine.
 
 On a Debian or Ubuntu server of its own, the [installer](/docs/deployment/installer) does all of this with one command and keeps Bulwark up to date. For a new mail server and Bulwark together, use [Docker Compose](/docs/deployment/docker/compose).
 
@@ -62,7 +62,7 @@ Caddy gets the certificate by itself, which can take a minute. Open `https://web
 
 ## 4. Allow the webmail in Stalwart
 
-The browser loads mail straight from `mail.example.com`, so Stalwart has to allow another address to do that. In Stalwart's web admin, open **Settings > Network > HTTP > Security** and turn on **Permissive CORS policy**. Then check it:
+The browser loads mail straight from `mail.example.com`, so Stalwart has to allow the webmail's address. In Stalwart's web admin, open **Settings > Network > HTTP > Security** and turn on **Permissive CORS policy**. Then check it:
 
 ```bash
 curl -sI -H 'Origin: https://webmail.example.com' https://mail.example.com/.well-known/jmap | grep -i access-control-allow-origin
@@ -79,7 +79,7 @@ docker logs bulwark
 Look for **SETUP REQUIRED**. Open `https://webmail.example.com/setup` and paste the token from there, or use the printed link with `https://webmail.example.com` in place of `http://<host>:3000`. The token is valid for an hour; `docker restart bulwark` makes a new one.
 
 1. **Mail server:** enter `https://mail.example.com` and click **Test**. It has to say **Connected: this looks like a JMAP server.**
-2. **Sign-in:** click **Next**. Single sign-on can wait.
+2. **Sign-in:** click **Next**. You can add single sign-on later.
 3. **Admin password:** choose the password for `https://webmail.example.com/admin`, then **Apply and finish**.
 
 ## 6. Sign in
@@ -105,7 +105,7 @@ Every release tag also has an `-always` variant (for example `1.25.1-always` or 
 
 - `:1` takes every 1.x release, fixes and features, and never a 2.0 with breaking changes. The examples use it.
 - `:latest` moves to every release, a 2.0 included.
-- `:1.25` stays on 1.25 until you move it on yourself.
+- `:1.25` stays on 1.25 until you change the tag.
 - `:1.25.1` never changes, for deploys that have to be reproducible. You then upgrade by hand, so watch the [releases](/changelog) for security fixes.
 
 Bulwark (not Lite) shows a notice in the admin console when a newer release is out, whatever tag you run.
@@ -141,7 +141,7 @@ Building the image needs about 6 GB of free memory; an 8 GB machine is enough. T
 
 ## Persistent volumes
 
-Bulwark writes everything under `/app/data`, in the directories below. Mount `/app/data` as one volume and all of them survive when the container is recreated. Docker fills a new named volume from the image, owned by the app's user (uid 1001). A bind mount to a host directory has to be writable by uid 1001.
+Bulwark writes everything under `/app/data`, in the directories below. Mount `/app/data` as one volume to keep all of them when you recreate the container. Docker fills a new named volume from the image, owned by the app's user (uid 1001). A bind mount to a host directory has to be writable by uid 1001.
 
 ### Settings sync (`SETTINGS_DATA_DIR`)
 
@@ -149,13 +149,13 @@ Encrypted per-account user preferences. Required only when `SETTINGS_SYNC_ENABLE
 
 ### Admin config (`ADMIN_CONFIG_DIR`)
 
-Operator-authored state written by the setup wizard and the admin console: `config.json`, `policy.json`, `admin.json` (passwordHash only), `plugin-config/`, `plugins/`, `themes/`, and uploaded branding assets. Default: `./data/admin` → `/app/data/admin` in the container.
+What the setup wizard and the admin console write: `config.json`, `policy.json`, `admin.json` (passwordHash only), `plugin-config/`, `plugins/`, `themes/`, and uploaded branding assets. Default: `./data/admin` → `/app/data/admin` in the container.
 
-After the setup wizard completes, you can mount this directory **read-only** for immutable deployments. For that it needs a volume of its own on top of the `/app/data` one (see the example below). Pair with `ADMIN_CONFIG_READONLY=true` so the app produces a clean error instead of an EROFS halfway through a write.
+After the setup wizard you can mount this directory **read-only**. It then needs a volume of its own on top of the `/app/data` one (see the example below). Set `ADMIN_CONFIG_READONLY=true` as well.
 
 ### Admin runtime state (`ADMIN_STATE_DIR`)
 
-Runtime mutations that must always stay writable: `admin-state.json` (login timestamps), `audit.log`, the bootstrap setup token, and the session secret Bulwark generates when `SESSION_SECRET` isn't set. Default: `./data/admin-state` → `/app/data/admin-state` in the container.
+Files that must always stay writable: `admin-state.json` (login timestamps), `audit.log`, the bootstrap setup token, and the session secret Bulwark generates when `SESSION_SECRET` isn't set. Default: `./data/admin-state` → `/app/data/admin-state` in the container.
 
 ### Plugin credentials (`PLUGIN_SECRETS_DIR`)
 
@@ -175,7 +175,7 @@ Random `instance_id`, admin consent choice, HMAC'd login fingerprints. Default: 
 
 ### Legacy single-volume installs (`ADMIN_DATA_DIR`)
 
-Pre-1.6.4 installs used a single `ADMIN_DATA_DIR` volume containing both config and state. That variable is still honoured when neither split variable is set, so existing installs keep working without migration.
+Installs from before 1.6.4 used one `ADMIN_DATA_DIR` volume for both config and state. Bulwark still uses that variable when neither split variable is set, so existing installs keep working.
 
 ### Example
 
@@ -203,11 +203,11 @@ Any proxy works that forwards `Host`, `X-Forwarded-For` and `X-Forwarded-Proto`.
 
 ## Health check
 
-`/api/health` answers liveness probes for Docker and orchestrators with `{"status":"healthy"}`. Signed-in users and admins can add `?detailed=true` to get uptime, version and heap usage measured against V8's own limit; the status turns `degraded` from 85 % of that limit. If the handler itself fails, it answers `unhealthy` with a 503. The heap figure is the first thing to look at when a container is being OOM-killed rather than crashing.
+`/api/health` answers liveness probes for Docker and orchestrators with `{"status":"healthy"}`. Signed-in users and admins can add `?detailed=true` to get uptime, version and heap usage measured against V8's own limit; the status turns `degraded` from 85 % of that limit. If the handler itself fails, it answers `unhealthy` with a 503. Look at the heap figure first when a container is OOM-killed.
 
 `/api/ready` is the readiness check: 200 once the instance can serve, 503 while it is still starting or, with [several instances](/docs/deployment/multi-instance), while it can't reach the shared store. A single instance answers 200 as soon as it is up.
 
-When `config.json`, `policy.json` or `admin.json` in the admin config directory exists but can't be read, because of its permissions or because it isn't valid JSON, `/api/ready` answers 503 with the state `config-unreadable` and every page answers 503, so nobody is sent to the setup wizard of an install that is set up. The container's log names the file and the reason. Once the file can be read, Bulwark starts serving within a few seconds, without a restart.
+When `config.json`, `policy.json` or `admin.json` in the admin config directory exists but can't be read, because of its permissions or because it isn't valid JSON, `/api/ready` answers 503 with the state `config-unreadable`, and every page answers 503 too. The container's log names the file and the reason. Once the file can be read, Bulwark starts serving within a few seconds, without a restart.
 
 ## Updating
 

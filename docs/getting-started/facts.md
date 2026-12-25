@@ -7,7 +7,7 @@ faq: true
 
 # Questions and answers about Bulwark
 
-Checked on 25 December 2026 for Bulwark 1.25.1. Each answer links to the page with the details.
+Checked on 25 December 2026 for Bulwark 1.25.1.
 
 ## What is Bulwark?
 
@@ -19,7 +19,7 @@ Stalwart Mail Server 1.0.3 or newer, directly. For an older one (0.16.6 or newer
 
 ## Does it work with Dovecot or Postfix?
 
-Yes, through the Legacy Proxy. It uses IMAP for the mail and SMTP for sending. Filters and out-of-office replies need ManageSieve (Dovecot with Pigeonhole has it), contacts need a CardDAV server and calendars a CalDAV server. There are no files, because those protocols have none. One Compose file starts Bulwark and the proxy together, and you connect the mail server in the browser: [Use Bulwark with an IMAP server](/docs/imap-proxy). Checked with Legacy Proxy 1.2.0, Dovecot 2.3, Postfix and Radicale.
+Yes, through the Legacy Proxy. It uses IMAP for the mail and SMTP for sending. Filters and out-of-office replies need ManageSieve (Dovecot with Pigeonhole has it), contacts need a CardDAV server and calendars a CalDAV server. There are no files. One Compose file starts Bulwark and the proxy together, and you connect the mail server in the browser: [Use Bulwark with an IMAP server](/docs/imap-proxy). Checked with Legacy Proxy 1.2.0, Dovecot 2.3, Postfix and Radicale.
 
 ## Does it work with mailcow?
 
@@ -71,7 +71,7 @@ Your browser talks to your own mail server, and Bulwark keeps no copy of the mai
 
 ## What about security?
 
-Reports and fixes are public: the project lists its [security advisories](https://github.com/bulwarkmail/webmail/security/advisories) on GitHub. Fixes come with the newest release; 1.22.3 was a one-time exception for older Stalwart servers. An install made with the installer updates itself. The Legacy Proxy says of itself that no third party has audited it. [Security fixes and updates](/docs/deployment/security-updates) has the rest.
+Reports and fixes are public: the project lists its [security advisories](https://github.com/bulwarkmail/webmail/security/advisories) on GitHub. Fixes come with the newest release; 1.22.3 was a one-time exception for older Stalwart servers. An install made with the installer updates itself. No third party has audited the Legacy Proxy. [Security fixes and updates](/docs/deployment/security-updates) has the rest.
 
 ## What can't it do?
 

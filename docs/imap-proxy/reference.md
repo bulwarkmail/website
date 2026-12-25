@@ -50,7 +50,7 @@ Transport:
   GETSCRIPT; a script's blobId stands for one body, and is not found once the
   script has another).
 - `POST /jmap/upload/{accountId}` with a 24h retention sweep.
-- `GET /jmap/eventsource` (RFC 8620 §7.3). Real `state` events on every counter
+- `GET /jmap/eventsource` (RFC 8620 §7.3). `state` events on every counter
   bump, with `types`, `closeafter`, and `ping` query params.
 - `PushSubscription/set` runs a one-shot `PushVerification` POST against the
   subscriber URL; once verified, every state change is forwarded as a
@@ -178,8 +178,8 @@ Auth and storage:
   `Authorization: Basic ...` (probed against IMAP, then cached for 5 min).
 - Credentials sealed with AES-256-GCM and stored in SQLite.
 - State, mailboxes, identities, vacation cache, Sieve script ids, push
-  subscriptions, and the upload table all live in a single better-sqlite3
-  database under `DATA_DIR`.
+  subscriptions, and the upload table are in one better-sqlite3 database under
+  `DATA_DIR`.
 
 Sort and filter:
 
@@ -189,7 +189,7 @@ Sort and filter:
   `subject`, `sentAt`, and `hasKeyword` (those pay a per-match FETCH).
 - `hasAttachment` filter is rejected: IMAP without a server-side flag for it
   cannot answer cheaply.
-- `*/changes` and `Email/queryChanges` use a real change log seeded by
+- `*/changes` and `Email/queryChanges` use a change log seeded by
   IDLE / `Email/set` / `Mailbox/set`, so a client with a recent `sinceState`
   gets a precise diff. When the log has rotated past the requested state, the
   proxy returns `cannotCalculateChanges`.

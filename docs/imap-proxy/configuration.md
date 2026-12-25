@@ -5,9 +5,9 @@ description: Environment variables, mail servers by file, discovery and the reve
 
 # Configure the proxy
 
-The [setup page](/docs/imap-proxy) covers the usual case. This page is for everything else: environment variables, and mail servers in a file for people who deploy from a repository.
+The [setup page](/docs/imap-proxy) covers the usual case. Environment variables set everything else, and you can keep the mail servers in a file if you deploy from a repository.
 
-With the Compose file for the proxy alone, a `.env` file next to it is read when there is one.
+The Compose file for the proxy alone also reads a `.env` file next to it, if there is one.
 
 ## Environment variables
 
@@ -49,7 +49,7 @@ With the Compose file for the proxy alone, a `.env` file next to it is read when
 
 The proxy only speaks plain HTTP. Put Caddy, Traefik, or nginx in front of it.
 
-The Session resource names the address the client asked at: the `Host` header, with `https` when the reverse
+The Session resource uses the address the client called: the `Host` header, with `https` when the reverse
 proxy sends `X-Forwarded-Proto: https`. If your reverse proxy changes the `Host` header, set `PUBLIC_URL` to the
 URL clients see. A wrong value breaks every client.
 
@@ -122,11 +122,10 @@ sign-in that goes through it, for every user.
 Private, loopback and link-local ranges may be given whole (`10.0.0.0/8`,
 `172.16.0.0/12`, `192.168.0.0/16`, `100.64.0.0/10`, `127.0.0.0/8`,
 `169.254.0.0/16`, `fc00::/7`, `fe80::/10`, `::1`). Ranges in public space may be
-at most a `/8` for IPv4 and a `/32` for IPv6; no reverse proxy's network is
-larger. Anything else stops the proxy at start with one line that says what to
-write instead: a hop count such as `1` (the proxy couldn't tell the reverse
-proxy from a caller that reaches port 8080 directly and writes its own header),
-`true` or `yes`, a wider public range, an IPv6 range that covers
+at most a `/8` for IPv4 and a `/32` for IPv6. Anything else stops the proxy at
+start with one line that says what to write instead: a hop count such as `1` (a
+caller that reaches port 8080 directly could write its own header), `true` or
+`yes`, a wider public range, an IPv6 range that covers
 IPv4-mapped addresses (`::ffff:0:0/96`; write the IPv4 address or range
 itself), entries that together cover every address, a host name, or an empty
 entry. If you set `TRUST_PROXY=1` or `TRUST_PROXY=true` before, replace it with
@@ -134,9 +133,9 @@ the reverse proxy's address or network when you upgrade.
 
 ## Mail servers by file
 
-Mount a `providers.json` and the proxy uses it instead of what is saved on the page. The page then shows the servers, says which file they come from and can't change them. Restart the proxy after a change.
+Mount a `providers.json` and the proxy uses it instead of the servers saved on the page. The page then shows the servers but can't change them. Restart the proxy after a change.
 
-Accounts belong to the key a server has in the file. When you rename a key, or move from the file to the page, people sign in again with their email address. They go on with their old account, with identities and signatures, in two cases: the new server has their domain in its list, or the proxy finds the same mails there as before. Otherwise they start with a new account, because a server for every address may give the same name to somebody else. So enter your domains at the server before people sign in. That works for 30 days: accounts without a server are deleted after that, with everything the proxy keeps for them. The log warns about them at each start. Accounts that sign in with a bare name instead of an address don't move over.
+An account belongs to its server's key in the file. When you rename a key, or move from the file to the page, people sign in again with their email address. They keep their old account, with identities and signatures, if the new server lists their domain or the proxy finds the same mails there as before. Otherwise they start with a new account, because a server for every address may give the same name to somebody else. So enter your domains for the server before people sign in. After 30 days the proxy deletes accounts without a server, with everything it keeps for them. The log warns about them at each start. Accounts that sign in with a bare name instead of an address don't move over.
 
 ```yaml
     volumes:
@@ -146,12 +145,11 @@ Accounts belong to the key a server has in the file. When you rename a key, or m
 
 `providers.example.json` ships entries for Gmail and a generic
 `$IMAP_HOST` / `$SMTP_HOST` / `$SIEVE_HOST` / `$CARDDAV_HOST` / `$CALDAV_HOST`
-template. A `null` for any of `sieve`, `carddav` or `caldav` is allowed; the
-corresponding JMAP methods will then either return empty results or, for
-vacation and Sieve scripts, answer `forbidden`. An optional `domains`
-array on a provider opts it into domain-based
-[provider selection](#provider-selection);
-`providers.two-servers.example.json` shows two providers wired up that way.
+template. `sieve`, `carddav` and `caldav` can be `null`: their JMAP methods
+then return empty results or, for vacation and Sieve scripts, answer
+`forbidden`. An optional `domains` array on a provider turns on
+[provider selection](#provider-selection) by domain;
+`providers.two-servers.example.json` shows two providers set up that way.
 CardDAV logs in with the user's mail credentials. When the DAV server wants
 a different login (mailbox.org app passwords, for example, are scoped to one
 service), set `username`, `password` and `forUser` on the `carddav` / `caldav`
@@ -178,12 +176,11 @@ so set it on every entry whose server needs it. A separate DAV login set with
 
 ## Provider selection
 
-Every login resolves to exactly one provider, in this order:
+The proxy picks one provider for each login, in this order:
 
 1. an explicit `provider` in the `/api/login` body, if present;
 2. the provider in `providers.json` whose `domains` list contains the
-   username's email domain (case-insensitive). This mirrors RFC 8620 §2.2,
-   which uses the email domain as the routing key for service autodiscovery;
+   username's email domain (case-insensitive), as in RFC 8620 §2.2;
 3. with [discovery](#discovery) turned on, the mail servers the domain
    publishes itself;
 4. otherwise the server for every address on the page, or `DEFAULT_PROVIDER` with a file.
@@ -201,9 +198,8 @@ Give each provider a `domains` array to enable step 2:
 }
 ```
 
-See `providers.two-servers.example.json` for a full two-provider catalogue.
-If two backends share one email domain, that domain can only map to a single
-provider. Use the explicit `/api/login` `provider` field for the exception.
+A domain can only belong to one provider. If two backends share a domain, use
+the `provider` field of `/api/login` for the exception.
 
 ## Discovery
 
@@ -218,8 +214,8 @@ DISCOVERY=autoconfig,srv
 DISCOVERY_ALLOWED_HOSTS=hoster.net,mail.example.org
 ```
 
-The sources are tried in this order, whatever order `DISCOVERY` lists them in.
-The first one that gives both an IMAP and an SMTP server wins:
+The proxy tries the sources in this order, whatever order `DISCOVERY` lists them
+in. The first one that gives both an IMAP and an SMTP server wins:
 
 1. `autoconfig`: the Mozilla autoconfig file at
    `https://autoconfig.<domain>/mail/config-v1.1.xml`, then at
@@ -229,25 +225,23 @@ The first one that gives both an IMAP and an SMTP server wins:
    and `_submissions._tcp` and `_submission._tcp` for SMTP, by priority and
    weight.
 
-Discovery runs before `DEFAULT_PROVIDER`, because `DEFAULT_PROVIDER` is
-`generic` unless set, so a default nearly always exists. A domain that is
-listed in `providers.json` never runs discovery. If the server behind
-`DEFAULT_PROVIDER` hosts domains of its own, list them in its `domains` when
-you turn discovery on, or their users may be sent to the servers their domain
-publishes. Users who type a name without `@` always get `DEFAULT_PROVIDER`.
+Discovery runs before `DEFAULT_PROVIDER` is used, and never for a domain listed
+in `providers.json`. If the server behind `DEFAULT_PROVIDER` hosts domains of
+its own, list them in its `domains` when you turn discovery on, or their users
+may be sent to the servers their domain publishes. Users who type a name without
+`@` always get `DEFAULT_PROVIDER`.
 
-A discovered provider is used like an entry in `providers.json`, with IMAP and
+A discovered provider works like an entry in `providers.json`, with IMAP and
 SMTP only: no ManageSieve (vacation replies, Sieve filters) and no CardDAV.
 Accounts on it are stored under the key `discovered:<domain>`. Once the mail
-server accepts a login, the provider is kept in the database, so the domain's
-accounts keep
-working after a restart and while discovery has no answer. A later discovery
-that finds other servers replaces it after the next successful login. The stored
-logins of the domain's other accounts are not sent to the new servers: those people
-sign in again and keep their identities and signatures. With
-`DISCOVERY` unset, kept providers are not used. If you later add the domain to
-`providers.json`, its users get new accounts under that provider's key, as
-with any provider change.
+server accepts a login, the proxy keeps the provider in the database, so the
+domain's accounts keep working after a restart and while discovery has no
+answer. If a later discovery finds other servers, they replace it after the next
+successful login. The stored logins of the domain's other accounts are not sent
+to the new servers: those people sign in again and keep their identities and
+signatures. With `DISCOVERY` unset, kept providers are not used. If you later add
+the domain to `providers.json`, its users get new accounts under that provider's
+key, as with any provider change.
 
 The proxy is public, so what a domain publishes is not trusted:
 
@@ -357,10 +351,8 @@ for one login of that address at this proxy (`PUBLIC_URL`), for one minute
 Bulwark account each new address was added from.
 
 Addresses that already have an account here sign in as before, over
-`/api/login` and HTTP Basic, without a grant: the browser keeps talking to
-the proxy directly, and a user who signs in again days later needs no new
-grant. Accounts from before you set the secret stay; delete the ones you
-don't want from the database. The Gmail API connection has its own allowlist,
-`GMAIL_ALLOWED_EMAILS`.
+`/api/login` and HTTP Basic, without a grant. Accounts from before you set the
+secret stay; delete the ones you don't want from the database. The Gmail API
+connection has its own allowlist, `GMAIL_ALLOWED_EMAILS`.
 
 For this, set `PUBLIC_URL` to the URL that Bulwark has for the proxy: a grant names it.

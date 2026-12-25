@@ -13,16 +13,15 @@ Turn on 2-step verification in the Google account, create an [app password](http
 
 ## Gmail API connection (experimental)
 
-This opt-in backend exposes Gmail labels, messages, threads and downloads over
-JMAP using the Gmail API, with read-only consent by default. The existing `gmail` IMAP
-provider remains available separately. This is an experimental compatibility
-backend, not a complete RFC 8621 implementation.
+This opt-in backend offers Gmail labels, messages, threads and downloads over
+JMAP through the Gmail API, with read-only consent by default. The `gmail` IMAP
+provider stays available next to it. The backend is experimental and doesn't
+implement all of RFC 8621.
 
 ## Google Cloud setup (done once per deployment)
 
-Nothing in the proxy is tied to a particular Google project: every operator
-brings their own OAuth client, and Google's rules for that client decide who can
-connect and for how long. In the [Google Cloud console](https://console.cloud.google.com/):
+You bring your own OAuth client, and Google's rules for it decide who can connect
+and for how long. In the [Google Cloud console](https://console.cloud.google.com/):
 
 1. Create a project and enable the **Gmail API** (and **Pub/Sub** if you want push,
    see below).
@@ -30,7 +29,7 @@ connect and for how long. In the [Google Cloud console](https://console.cloud.go
    `https://www.googleapis.com/auth/gmail.readonly` for read-only, or
    `https://www.googleapis.com/auth/gmail.modify` for management and composition.
    Both are *restricted* scopes in Google's classification.
-3. Choose the **user type** and **publishing status** deliberately:
+3. Choose the **user type** and **publishing status**:
    - **Internal** (Google Workspace organisations only): anyone in the organisation
      can connect, no verification, tokens do not expire. The best option when the
      proxy serves one company.
@@ -40,10 +39,9 @@ connect and for how long. In the [Google Cloud console](https://console.cloud.go
    - **External, In production** (press *Publish app*; no verification request
      needed): refresh tokens no longer expire, users see Google's "unverified app"
      warning once and continue via *Advanced*, and the app is capped at 100 users.
-     This is the practical setting for personal and small self-hosted deployments.
+     Use this for personal and small self-hosted deployments.
    - Google's **app verification** (security assessment for restricted scopes) is
-     only required to remove the warning or exceed 100 users, i.e. to run a public
-     service.
+     only required to remove the warning or exceed 100 users.
 4. Create an OAuth client of type **Web application** and register this exact
    redirect URI, replacing the origin with the proxy's `PUBLIC_URL`:
 
@@ -67,21 +65,18 @@ returned by Google determines whether the account is allowed; form values and
 login hints are not trusted. Visit `/auth/google/start` and click **Connect Gmail**.
 The flow uses PKCE, a browser-bound HttpOnly cookie, and single-use state expiring
 after ten minutes. Callback logs are suppressed and no tokens are returned to
-the browser. Restarting the service invalidates pending authorization flows;
-start again if this happens during consent.
+the browser. If the service restarts during consent, start again.
 
-Self-service onboarding: the first successful consent for an account issues a bridge
-password, and the result page shows server, username and password exactly once,
-bound to that browser and expiring after two minutes. Reconnecting later (for example
-after a revoked grant or Testing's seven-day expiry) keeps the existing password
-unless "Issue a new bridge password" is ticked, which replaces it and signs every
-device out: the previous password stops working, and in the same step every sign-in
-token and every push subscription of the account are deleted and its open event
-streams end. That is what to do after losing a device; each device then signs in again
-and sets push up again. A pending consent
-lives in an encrypted, browser-bound cookie rather than in server memory, so abandoned
-or scripted starts cannot block other users. `npm run gmail:password` remains
-available for operators.
+The first successful consent for an account creates a bridge password. The result page
+shows server, username and password once, only in that browser and for two minutes.
+Reconnecting later (for example after a revoked grant or Testing's seven-day expiry)
+keeps the existing password unless you tick "Issue a new bridge password". That
+replaces it and signs every device out: the previous password stops working, every
+sign-in token and push subscription of the account is deleted, and its open event
+streams end. Do this after losing a device; each device then signs in again and sets
+push up again. A pending consent lives in an encrypted, browser-bound cookie, so
+abandoned or scripted starts cannot block other users. Operators can also use
+`npm run gmail:password`.
 
 ## Sign in with Google from a mail client (no bridge password)
 
@@ -101,13 +96,13 @@ other account is sent to Google's consent once, and its grant is stored as by
 **Connect Gmail**. The client then gets a single-use code, valid for a minute, and
 exchanges it at `/oauth/token` for a bridge access token (`gmat_…`, one hour, Bearer
 only) and a refresh token (`gmrt_…`). Every refresh answers with a new refresh token,
-which the client stores in place of the old one. The token that was used still answers
-for 60 seconds after its first use, so two tabs refreshing together both carry on and a
-lost answer can be asked for again, but at most three times in all. A fourth try inside
-the minute, or any try after it, is refused and every token of that sign-in stops
-working (a copy of it is in use); the account's other sign-ins carry on. A refresh
-token unused for 180 days lapses, and a sign-in ends 365 days after it was made,
-however often it was refreshed: the user then signs in again. `/oauth/revoke` with a
+which the client stores in place of the old one. A used token still works for 60
+seconds after its first use, at most three times in all, so two tabs can refresh
+together and a lost answer can be requested again. A fourth try within the minute, or
+any try after it, is refused and ends every token of that sign-in, because a copy of
+it is in use; the account's other sign-ins keep working. A refresh token unused for
+180 days expires, and a sign-in ends 365 days after it was made, however often it was
+refreshed: the user then signs in again. `/oauth/revoke` with a
 refresh token ends its sign-in. Only keyed hashes of these tokens are stored (see [Data at rest](/docs/imap-proxy/security#data-at-rest)). They are separate
 from the bridge password: every signed-in client has its own and signing in again
 revokes nothing. Issuing a new bridge password and disconnecting the account delete
@@ -121,8 +116,7 @@ The Google grant, cached mail (metadata, message bodies, attachment bytes) and
 uploads are sealed with `VAULT_KEY` in `DATA_DIR/gmail.sqlite3`; see
 [Data at rest](/docs/imap-proxy/security#data-at-rest) for what stays in clear. Cached values expire and are
 bounded to 256 MiB of logical data per account (SQLite may retain free pages).
-Google Testing refresh tokens with Gmail scopes expire after seven days; reconnect
-when consent expires or is revoked.
+Reconnect when consent expires or is revoked.
 
 To remove an account, revoke its Google grant and delete everything the bridge stored
 for it (tokens, bridge password, cache, draft mappings, signatures, send ledger and
@@ -157,9 +151,8 @@ npm run gmail:password -- tester@gmail.com /private/path/jmap-login.json
 The file contains `serverUrl`, `username` and `password` for the client's custom
 JMAP account. Only a keyed hash of this randomly generated password is stored.
 Reissuing it immediately revokes the previous bridge password and signs every device
-out the same way as the page does: sign-in tokens and push subscriptions of the account
-are deleted. Event streams the running server holds open for the account end within
-five minutes. Basic auth with
+out, as on the page. Event streams the running server holds open for the account end
+within five minutes. Basic auth with
 that username/password or Bearer auth with the bridge password is supported;
 Google tokens stay on the server. Only passwords starting with `gmap_` select the
 Gmail API backend; any other password for the same address, such as an IMAP App
@@ -172,9 +165,7 @@ allowlist and restarting also blocks access, including to cached data.
 Expose `/jmap`, `/jmap/*` and `/.well-known/jmap` alongside the OAuth routes at
 the HTTPS reverse proxy. Account and mailbox rights stay read-only unless both
 the operator enables writes and the account grants modify consent. Uploads and
-submission remain unavailable until composition is enabled. Changes are synced
-incrementally (see below); with push configured, clients also get EventSource
-notifications instead of polling.
+submission remain unavailable until composition is enabled.
 
 To enable mail management, add `https://www.googleapis.com/auth/gmail.modify`
 to the Google consent configuration and set `GMAIL_WRITE_ENABLED=true`. Restart,
@@ -202,8 +193,7 @@ patch is validated before sending one Gmail modify request per message. Set
 responses report partial failures by ID. Ambiguous writes are not automatically
 retried (including label creation); refresh before manually retrying. Successful
 and uncertain writes invalidate caches and advance a persistent local revision;
-reads started before invalidation cannot repopulate those cache entries. Changes
-made in Gmail itself are picked up by the incremental sync described below.
+reads started before invalidation cannot repopulate those cache entries.
 
 Set `GMAIL_COMPOSE_ENABLED=true` together with `GMAIL_WRITE_ENABLED=true` to enable
 composition. The existing verified `gmail.modify` grant is sufficient; reload the
@@ -254,8 +244,8 @@ and 5xx answers count as uncertain: a send Google provably never received (expir
 revoked authorization, rate limiting, a full request queue) or refused with a 4xx
 answer releases the intent, so the draft can be sent again once the cause is fixed.
 Check Sent before composing a new copy if the outcome is unknown; a draft whose send
-is uncertain can still be discarded. This is per-draft deduplication, not
-deduplication of separately created messages. Successfully sent drafts keep a stable JMAP email ID
+is uncertain can still be discarded. Separately created messages are not
+deduplicated. Successfully sent drafts keep a stable JMAP email ID
 through a persisted mapping to Gmail's new message ID. Existing drafts edited
 outside the bridge are checked before sending/discarding to avoid acting on a
 replacement the client has not seen.
@@ -344,7 +334,7 @@ per 500 messages, about 45 seconds for 100,000 messages), keeps it current from 
 history each sync already reads, and lists it again once a week (the index in use
 keeps answering meanwhile) or when Gmail's history can no longer be replayed. Until
 the first listing is complete, and for any thread the index does not know,
-conversations are read from Gmail as before. `GMAIL_THREAD_INDEX=false`
+conversations are read from Gmail. `GMAIL_THREAD_INDEX=false`
 turns it off.
 
 ## Push notifications (Cloud Pub/Sub)
@@ -375,8 +365,8 @@ the engine always starts from the persisted history cursor. With push configured
 the session advertises `eventSourceUrl`; `GET /jmap/eventsource` streams RFC 8620
 `StateChange` events (Email/Thread/Mailbox states) after a sync actually changed
 something, so open clients update without polling. Accounts with open streams are
-also re-synced every 5 minutes as a safety net for notifications Google delays or
-drops. `/healthz` reports watches, renewal failures, notification counts and open
+also re-synced every 5 minutes, because Google can delay or drop notifications.
+`/healthz` reports watches, renewal failures, notification counts and open
 streams; addresses and message contents are never logged.
 
 
@@ -395,9 +385,8 @@ history record omits labels the bridge asks Gmail rather than guess. Endpoints
 answering 404/410, or failing eight times in a row, are dropped.
 
 `Mailbox/query` accepts the standard filters (`role`, `hasAnyRole`, `name`,
-`parentId`, `isSubscribed`) so a client can resolve the Inbox by role. Webmails
-do this when building a notification preview; rejecting the filter reads to them
-as "this account has no Inbox" and silences notifications.
+`parentId`, `isSubscribed`), so a client can find the Inbox by role, for example
+for a notification preview.
 Ordinary newest-first folder pages list by label id, use exact label/profile counts
 and fetch only the required ID pages. Searches, oldest-first ordering, anchors and
 collapsed thread queries enumerate matching IDs before slicing, which can be slow on
@@ -425,8 +414,8 @@ Gmail's lighter metadata format, and Thread/get fetches up to four threads at on
 The gateway limits each account to four concurrent Google requests and budgets
 4,800 quota units/minute using the [current method costs](https://developers.google.com/workspace/gmail/api/reference/quota).
 
-For a proxy behind a reverse proxy on the same host, `LISTEN_HOST=127.0.0.1`
-restricts the HTTP listener to loopback (the default remains `0.0.0.0`).
+With a reverse proxy on the same host, `LISTEN_HOST=127.0.0.1` restricts the HTTP
+listener to loopback (the default is `0.0.0.0`).
 
 Google setup references: [OAuth web flow](https://developers.google.com/identity/protocols/oauth2/web-server),
 [Gmail scopes](https://developers.google.com/workspace/gmail/api/auth/scopes).

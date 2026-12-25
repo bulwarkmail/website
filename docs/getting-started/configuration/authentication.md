@@ -7,7 +7,7 @@ editionNote: "This page covers sign-in for Bulwark (not Lite). Lite signs in wit
 
 # Authentication
 
-People sign in to Bulwark with their Stalwart account. That works without any setting. This page is for what comes on top: single sign-on through Stalwart, or through a provider such as Keycloak or authentik.
+People sign in to Bulwark with their Stalwart account, without any setting. You can add single sign-on through Stalwart, or through a provider such as Keycloak or authentik.
 
 | You want | Do this |
 | --- | --- |
@@ -41,9 +41,9 @@ For JMAP servers that take API tokens instead of passwords, such as Fastmail, th
 
 ### App passwords
 
-Plenty of clients never learned OAuth. IMAP and SMTP clients want a username and a password, and so does most CalDAV software. Users generate a separate credential for each of them from Settings → Password & sign-in → App passwords.
+Many clients don't support OAuth: IMAP and SMTP clients want a username and a password, and so does most CalDAV software. Users create a separate password for each of them under Settings → Password & sign-in → App passwords.
 
-Each app password can carry an optional IP allowlist, so a credential handed to a backup box only works from that box. App passwords go through Stalwart's JMAP `x:` methods.
+An optional IP allowlist limits the addresses an app password works from. App passwords go through Stalwart's JMAP `x:` methods.
 
 ## Single sign-on with Stalwart
 
@@ -64,7 +64,7 @@ width: 728
 
 ### Stalwart 1.0 as the provider
 
-What the button takes care of, and what to know when you do it by hand (see also the [admin guide](/docs/guides/admin#oauth-auto-setup)):
+What the button does, and what to know when you do it by hand (see also the [admin guide](/docs/guides/admin#oauth-auto-setup)):
 
 - Stalwart only accepts a client id it knows, so Bulwark's client id has to be registered before anyone signs in.
 - Not every client reaches the account's Stalwart settings (password, two-factor, app passwords). The client has to allow Stalwart's `security` and `settings` scopes (or `full`), and Bulwark has to ask for them. The setup does both. A client with only the scopes `mail`, `contacts`, `calendars` and `files` works for mail, contacts, calendars and files, but the account security settings stay unavailable.
@@ -206,7 +206,7 @@ width: 514
 
 ### Only single sign-on
 
-When the private window opened the inbox, turn **OAuth only** on in the admin console, or set `OAUTH_ONLY=true`. The password form is gone then. Do this last: with a mistake in the steps above and no password form, nobody gets in. The way back is `/admin` with the admin password.
+When the test in step 4 works, turn **OAuth only** on in the admin console, or set `OAUTH_ONLY=true`. That hides the password form. Do this last: with a mistake in the steps above and no password form, nobody gets in. The way back is `/admin` with the admin password.
 
 ### External identity providers
 
@@ -241,7 +241,7 @@ What is saved in the admin console wins over the environment. The setup wizard s
 
 ### Endpoint discovery
 
-Bulwark discovers the endpoints from `/.well-known/oauth-authorization-server` or `/.well-known/openid-configuration`, so you don't configure them by hand.
+Bulwark reads the provider's endpoints from `/.well-known/oauth-authorization-server` or `/.well-known/openid-configuration`.
 
 ### Installed apps on Apple devices
 
@@ -249,7 +249,7 @@ From the release after 1.22.1, on an iPhone or iPad Home Screen app, or a Safari
 
 ### Signing out
 
-When a user who signed in through the identity provider signs out, Bulwark revokes the refresh token, clears its cookies, and then sends the browser to the provider's `end_session_endpoint` (OpenID Connect RP-initiated logout). That ends the provider's own login session, so the next "Sign in with SSO" asks for credentials instead of signing the same person straight back in. The request carries `client_id` and, when the provider issued one at sign-in, `id_token_hint`. With the hint, Keycloak and most other providers sign the user out without asking to confirm.
+When a user who signed in through the identity provider signs out, Bulwark revokes the refresh token, clears its cookies, and then sends the browser to the provider's `end_session_endpoint` (OpenID Connect RP-initiated logout). That ends the provider's own login session, so the next "Sign in with SSO" asks for credentials. The request carries `client_id` and, when the provider issued one at sign-in, `id_token_hint`. With the hint, Keycloak and most other providers sign the user out without asking to confirm.
 
 - **Coming back to Bulwark:** by default the provider shows its own signed-out page. To send users back, register a post-logout redirect URI with the provider (in Keycloak, the client's "Valid post logout redirect URIs") and set the same value in `OAUTH_POST_LOGOUT_REDIRECT_URI`. A URI the provider doesn't have on file makes it refuse the logout. A host with [a sign-in provider of its own](/docs/deployment/hosting-providers#one-sign-in-provider-per-web-address) only sends it when the URI is on that host.
 - **Shared providers:** if signing out of Bulwark should not sign users out of other apps on the same provider, set `OAUTH_END_SESSION=false`. Bulwark then only revokes its own tokens.
@@ -288,7 +288,7 @@ SESSION_SECRET=your-secret-key-here
 # Or: SESSION_SECRET_FILE=/run/secrets/session_secret
 ```
 
-Each account maintains its own JMAP session, and per-account state (emails, contacts, calendar, filters, identities) is cached in memory for instant restoration when switching. Accounts can mix authentication methods, for example one OAuth account and one Basic Auth account.
+Each account has its own JMAP session. Bulwark keeps the emails, contacts, calendar, filters and identities of each in memory, so switching is instant. Accounts can use different sign-in methods, for example one OAuth and one Basic Auth.
 
 For full details, see [Multi-account Support](/docs/guides/multi-account).
 
@@ -302,6 +302,6 @@ Users can enable or disable TOTP from Settings → Password & sign-in within Bul
 
 - Sessions use secure, httpOnly cookies
 - Session tokens follow Stalwart's JMAP session configuration
-- CORS misconfiguration is automatically detected with detailed error messages
+- Bulwark detects a wrong CORS setup and shows a detailed error message
 - External content is blocked by default to protect privacy
 - CSP, X-Content-Type-Options, X-Frame-Options, and Referrer-Policy headers are set

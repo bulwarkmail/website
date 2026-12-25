@@ -6,7 +6,7 @@ edition: both
 
 # Bulwark and other webmail
 
-Each entry was checked on 25 December 2026 on the project's own site or repository, for the newest stable version at that time. The sources are at the end. If something here is wrong or out of date, please [open an issue](https://github.com/bulwarkmail/website/issues).
+Each entry was checked on 25 December 2026 on the project's own site or repository, for the newest stable version at that time. If something here is wrong or out of date, please [open an issue](https://github.com/bulwarkmail/website/issues).
 
 | | Bulwark 1.25.1 | Roundcube 1.7.7 | SOGo 5.12.14 | SnappyMail 3.3.3 | Nextcloud Mail 5.13.8 |
 | --- | --- | --- | --- | --- | --- |
@@ -24,7 +24,7 @@ Each entry was checked on 25 December 2026 on the project's own site or reposito
 
 Roundcube is the better choice when:
 
-- you have an IMAP server and want to connect the webmail to it directly, with nothing in between
+- you have an IMAP server and want to connect the webmail to it directly
 - you have ordinary web hosting with PHP and a database, and can't run a container
 - you want software that has been in use for many years, with packages for most systems and many plugins
 - your users need one of its languages that Bulwark doesn't have. It has over 80, Bulwark has 34
@@ -41,7 +41,7 @@ SOGo is the better choice when:
 - you run mailcow, which includes SOGo and sets it up for you
 - your accounts live in LDAP, Active Directory or an SQL database and stay there
 
-Bulwark is only the client. The calendars and contacts have to be on a server, which is Stalwart. SOGo's stable packages need a support contract with Alinto, the company behind it; its nightly packages and the source are free.
+Bulwark is only the client: calendars and contacts have to be in Stalwart. SOGo's stable packages need a support contract with Alinto, the company behind it; its nightly packages and the source are free.
 
 Bulwark fits better when your mail server is Stalwart, which serves [CalDAV, CardDAV and ActiveSync](https://stalw.art/llms.txt) itself.
 
@@ -73,7 +73,7 @@ Moving over: [Moving from Nextcloud Mail](/docs/guides/migration/nextcloud-mail)
 - You have an IMAP server and want one program, not two. Bulwark needs the [Legacy Proxy](/docs/imap-proxy) for it, and the other four connect directly.
 - You want the longest track record. Bulwark's first release came out in 2026, and it changes quickly. In December 2026 alone it published 17 security advisories for problems it had fixed.
 - You can only use web hosting with PHP and your mail server isn't Stalwart. Bulwark Lite runs on such hosting, but it needs Stalwart.
-- You need fixes for an older version. They come with the newest release. The one exception so far is 1.22.3, a security release for servers that still run an older Stalwart.
+- You need fixes for an older version. They come only with the newest release. The one exception so far is 1.22.3, a security release for servers that still run an older Stalwart.
 - You need finished phone apps from an app store today.
 
 ## Sources

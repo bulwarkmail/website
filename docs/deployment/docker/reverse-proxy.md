@@ -7,7 +7,7 @@ editionNote: "These examples put a proxy in front of Bulwark (not Lite). The ser
 
 # Reverse proxy
 
-A reverse proxy gives Bulwark HTTPS and its own name. Browsers need HTTPS for notifications and for installing the webmail, and passwords must not travel without it. This page has the example for your proxy, then what every proxy has to do.
+A reverse proxy gives Bulwark HTTPS and its own name. Browsers need HTTPS for notifications and for installing the webmail, and passwords must not travel without it.
 
 The examples serve `webmail.example.com`. Stalwart keeps its own name, `mail.example.com`, and the browser talks to it directly, so it needs HTTPS too.
 
@@ -112,7 +112,7 @@ The first line shows a 200 or a redirect, not a 502, and the second command answ
 
 ### Required headers
 
-Whatever reverse proxy you use, make sure to forward these headers:
+Every reverse proxy has to forward these headers:
 
 - `X-Forwarded-For` - Client IP address
 - `X-Forwarded-Proto` - Original protocol (http/https)
@@ -120,11 +120,11 @@ Whatever reverse proxy you use, make sure to forward these headers:
 
 ### EventSource support
 
-Push notifications ride on a JMAP EventSource that the browser opens to Stalwart directly, not through the proxy in front of Bulwark. If Stalwart sits behind nginx, that proxy must keep long connections open and not buffer them: add `proxy_buffering off;` and a long `proxy_read_timeout` to its JMAP location.
+Push notifications use a JMAP EventSource that the browser opens to Stalwart directly, not through the proxy in front of Bulwark. If Stalwart sits behind nginx, that proxy must keep long connections open and not buffer them: add `proxy_buffering off;` and a long `proxy_read_timeout` to its JMAP location.
 
 ### Firewalls that inspect responses
 
-Bulwark reads a 4xx answer to a whole JMAP request as a request Stalwart never ran. A web application firewall such as ModSecurity that blocks a response answers 403 after Stalwart has already run the request, so a message that went out can show as not sent, and sending it again delivers it twice. Turn response inspection off for Stalwart's `/jmap` paths.
+Turn response inspection off for Stalwart's `/jmap` paths. A web application firewall such as ModSecurity that blocks a response answers 403 after Stalwart has already run the request. Bulwark takes any 4xx answer to a whole JMAP request to mean that Stalwart never ran it. A message that went out can then show as not sent, and sending it again delivers it twice.
 
 ### Post-quantum key exchange
 
@@ -143,7 +143,7 @@ To mount Bulwark under a URL prefix (e.g. `https://example.com/webmail`):
    docker build --build-arg NEXT_PUBLIC_BASE_PATH=/webmail --build-arg NEXT_PUBLIC_LOCALE_PREFIX=always -t bulwark-webmail .
    ```
    The published `-always` images (for example `ghcr.io/bulwarkmail/webmail:1.25.1-always`) are built with the locale prefix mode but without a base path, so they don't replace this build for a subpath.
-2. Point your reverse proxy at the container **without stripping the prefix**. The app expects to receive requests under `/webmail/...` and serves all routes (`/webmail/api/...`, `/webmail/_next/static/...`, `/webmail/sw.js`, etc.) accordingly.
+2. Point your reverse proxy at the container **without stripping the prefix**. The app expects to receive requests under `/webmail/...` and serves all routes there (`/webmail/api/...`, `/webmail/_next/static/...`, `/webmail/sw.js`, etc.).
 
 ```caddy
 example.com {
@@ -164,7 +164,7 @@ location /webmail/ {
 
 ## PWA paths
 
-If Bulwark serves a PWA, make sure these paths are forwarded as-is and not aggressively cached at the proxy:
+If Bulwark serves a PWA, forward these paths unchanged and don't cache them aggressively at the proxy:
 
 - `/manifest.webmanifest` - dynamic manifest
 - `/sw.js` - service worker (scope is automatically adjusted under a subpath)

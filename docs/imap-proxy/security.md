@@ -10,9 +10,9 @@ There is no third-party security audit of the proxy.
 ## The setup and admin page
 
 - Until an admin password is set, the page needs the setup code. The code is new at every start and is in the log, or you give one with `SETUP_CODE` or `SETUP_CODE_FILE`. It stops working once the password is set.
-- Nothing behind the page can be used without the code or the password, also not the connection test, because it makes the server open connections.
+- Everything behind the page needs the code or the password. That includes the connection test, because it makes the server open connections.
 - Ten wrong passwords from one address within 15 minutes hold that address until the oldest is 15 minutes old. Behind a reverse proxy that `TRUST_PROXY` doesn't name, everyone shares one address; the log and the sign-in page say so when it happens.
-- Others can't lock you out with wrong tries. A browser that signed in before has a count of its own, for a year or until the password changes. For any other browser, the log gets a code as soon as an address is held: enter it together with the password and you are in. The setup code from the log always works, however many wrong ones were tried.
+- Others can't lock you out with wrong tries. A browser that signed in before has a count of its own, for a year or until the password changes. For any other browser, the log gets a code as soon as an address is held: enter it together with the password. The setup code from the log always works, however many wrong ones were tried.
 
 ```picture
 name: imap-proxy-held
@@ -23,7 +23,7 @@ width: 600
 ```
 
 - The password has at least 10 characters and is stored as an scrypt hash.
-- A session ends after 30 minutes without use and after 12 hours. A restart ends all sessions, and so does changing or resetting the password. Adding, changing or removing a mail server needs a password typed within the last 15 minutes. When Bulwark runs at the same address (the admin API has a token), every single change needs it, because a script on the webmail's pages could use the session of someone who is signed in. Finding and testing servers needs a password typed within the last 15 minutes in both cases. So next to Bulwark, a script on the webmail's pages could make the proxy look for mail servers in your network during those 15 minutes, within the limit on tests. It can't change anything or get a password that way.
+- A session ends after 30 minutes without use and after 12 hours. A restart ends all sessions, and so does changing or resetting the password. Finding, testing, adding, changing or removing a mail server needs a password typed within the last 15 minutes. When Bulwark runs at the same address (the admin API has a token), every single change asks for the password, because a script on the webmail's pages could use the session of someone who is signed in. During those 15 minutes, such a script could still make the proxy look for mail servers in your network, within the limit on tests. It can't change anything or get a password that way.
 - The session cookie is `HttpOnly` and `SameSite=Strict`. Each change also needs a second token that other sites can't read. The page loads nothing from other hosts and can't be framed.
 - For a server entered on the page or through the admin API, the proxy never connects to link-local addresses and the other addresses where cloud providers keep their metadata service. This is checked when you save and for every connection, for the address the connection goes to. Private addresses are allowed. A `providers.json` is not checked. At most 100 services are tested in 10 minutes. The login for the test isn't stored or logged.
 - `ADMIN_PAGE=off` removes the page.
@@ -43,9 +43,9 @@ curl -s http://localhost:8080/api/login \
 ```
 
 The response carries `{ token, accountId, apiUrl }`. Use the token as
-`Authorization: Bearer <token>` on subsequent JMAP requests. The login endpoint
-opens a probe IMAP session with the supplied credentials, seals them into the
-vault, and only mints a token if IMAP accepts.
+`Authorization: Bearer <token>` on the JMAP requests that follow. The login
+endpoint tries the credentials at the IMAP server, seals them into the vault, and
+only issues a token if IMAP accepts.
 
 A token is valid for 7 days. It ends earlier when the password behind it is
 replaced. When a sign-in (through `/api/login` or HTTP Basic) succeeds with a
@@ -97,8 +97,8 @@ attempts) counts as refused: the new password stays, and every device that
 signed in with the old password is signed out (`401`) and loses its push
 subscriptions. Its owner signs in again; if the old password still works at
 the mail server, that sign-in checks the new one in the same way. The check is
-kept in the database, so a restart holds the same sessions and goes on with the
-attempts, and with the 24 hours, where it left off.
+kept in the database, so after a restart the same sessions are held, and the
+attempts and the 24 hours continue where they were.
 
 Signing in again with the same password ends nothing. Tokens issued by versions
 before this check carry no generation and keep working until the account's
@@ -113,7 +113,7 @@ subscriptions end, so its push IDLE worker stops. After a refusal the
 stored password is tried again only two and a half minutes later, so the three
 refusals span at least five minutes and a server that refuses logins for a
 moment marks nobody. After the first refusal, one request made after it may
-try once right away, so a moment's hiccup does not fail new connections for
+try once right away, so a short fault does not block new connections for
 minutes; if that try is refused too, requests that need a new connection fail
 without a login until the five minutes are up. The IDLE worker keeps the
 spacing. The mark is kept in the database across restarts and cleared
@@ -163,9 +163,9 @@ password prompt for the proxy; a web client that sends Basic credentials in the
 
 Basic auth carries no explicit provider, so the proxy selects one from the
 email domain of the username (see [Provider selection](/docs/imap-proxy/configuration#provider-selection)).
-This is what lets a JMAP client like the Bulwark webmail front several IMAP
-backends through one proxy without any client-side change: the user just types
-their email, and the domain routes them to the right provider.
+So a JMAP client like the Bulwark webmail can use several IMAP servers through one
+proxy without a change in the client: the domain of the email address picks the
+provider.
 
 ## Login limits
 
@@ -267,8 +267,8 @@ nor any stored credential of a database that holds sealed data stops the start
 with one line, `legacy-proxy: VAULT_KEY does not open the sealed values in
 <file>: ...`, and no file is changed; `npm run gmail:password` stops the same
 way. A database that holds nothing sealed takes whatever key it is started with,
-so a mistyped key on a fresh or empty database is simply replaced by the right
-one at the next start.
+so a mistyped key on a fresh or empty database is replaced by the right one at
+the next start.
 
 A `VAULT_KEY` in the environment wins over `vault.key`. The proxy makes `vault.key`
 only when there is no database yet. When a database exists and its key is missing, it

@@ -7,7 +7,7 @@ editionNote: "The updater belongs to a Bulwark installed with the installer or t
 
 # Automatic updates (installer)
 
-An install made with the [installer](/docs/deployment/installer), or from the [VM image](/docs/deployment/installer/vm-image), keeps itself up to date. Its updater, the `bulwark-agent` service on the host, installs new releases in a nightly maintenance window, backs up the data first, keeps open sessions working and goes back to the previous version by itself when a new one doesn't come up. It also installs the operating system's security updates and updates itself. All of it is free, like the rest of Bulwark.
+An install made with the [installer](/docs/deployment/installer), or from the [VM image](/docs/deployment/installer/vm-image), keeps itself up to date. Its updater, the `bulwark-agent` service on the host, installs new releases in a nightly maintenance window, backs up the data first, keeps open sessions working and goes back to the previous version by itself when a new one doesn't come up. It also installs the operating system's security updates and updates itself.
 
 Installs made another way (Docker Compose, Kubernetes, several instances, Node.js) have no updater. [Without the updater](#without-the-updater) says what they get instead.
 
@@ -29,7 +29,7 @@ Nobody is signed out and no request is dropped: Caddy holds the connections, and
 
 ## When it goes wrong
 
-When the new version doesn't become ready, the updater removes it, and the old one keeps running; nothing was switched. While it started, though, the new version ran on the same data volume and may have converted data into a format the old one can't read. So the updater compares the data volume with the backup from before the update, every file's content and metadata:
+When the new version doesn't become ready, the updater removes it, and the old one keeps running. The new version ran on the same data volume while it started and may have converted data into a format the old one can't read. So the updater compares every file's content and metadata in the data volume with the backup from before the update:
 
 ```picture
 name: update-rolled-back
@@ -56,7 +56,7 @@ A version that failed this way is **skipped**: the updater doesn't install it ag
 sudo bulwark update --version 1.25.1 --force
 ```
 
-A version that installs once is taken off the list. A newer release isn't affected by a skipped one and installs as usual.
+A version that installs once is taken off the list. Newer releases install as usual.
 
 From the release after 1.25.1, an automatic update that failed is tried again after ten minutes at the earliest.
 
@@ -76,7 +76,7 @@ On stable the updater only moves forward: it installs a release newer than the r
 
 ## The maintenance window
 
-Stable releases install in a daily window, 03:00 to 05:00 by default. An update starts at the first moment inside the window once a release is due, so updates happen at night and never in the middle of the working day.
+Stable releases install in a daily window, 03:00 to 05:00 by default. An update starts as soon as a release is due and the window is open.
 
 - The window is 30 minutes to 23 hours long and may cross midnight, such as 23:00 to 01:00.
 - Its times are in the server's time zone (**Server time**), or in a zone you choose, such as Europe/Berlin.
@@ -88,7 +88,7 @@ The window applies to stable and beta. Restarts, rollbacks and **Update now** ru
 
 A new stable release waits 48 hours after it is published before installs take it by themselves. The few servers that update by hand in that time find problems first, and the project can hold the release back before it reaches everyone. **Update now** skips the wait.
 
-The maintainers can hold a release back on the version server. Installs then skip it: the console shows it as held back, it never installs by itself, and neither **Update now** nor `bulwark update --version` installs it. The next release that isn't held installs as usual.
+The maintainers can hold a release back on the version server. The console then shows it as held back, it never installs by itself, and neither **Update now** nor `bulwark update --version` installs it. The next release that isn't held installs as usual.
 
 ## Security releases
 
@@ -108,7 +108,7 @@ Each check also tells the updater whether a newer `bulwark` binary exists. It th
 
 ## In the admin console
 
-The **Updates** page under **System** shows the updater's state and settings. It needs no extra setup: the installer gives the webmail a small shared folder with the updater.
+The **Updates** page under **System** shows the updater's state and settings.
 
 ```picture
 name: updates-available
@@ -142,19 +142,19 @@ Under **Automatic updates**:
 
 With [`ADMIN_CONFIG_READONLY`](/docs/getting-started/configuration/environment-reference) the settings are shown but locked; change them with [`bulwark`](/docs/deployment/installer/command) on the host instead.
 
-A failed run shows the reason and what to do in words. **Show log** opens what the updater did, step by step; the times in the log are in UTC.
+A failed run shows the reason and what to do. **Show log** opens what the updater did, step by step; the times in the log are in UTC.
 
-The console asks the updater for changes through files; the updater checks them and refuses anything out of range. When the updater doesn't take a request up, the page says so; `sudo bulwark status` on the host then shows why. The updater accepts at most six updates, rollbacks, restarts or reboots from the console per hour.
+When the updater doesn't act on a request from the console, the page says so, and `sudo bulwark status` on the host shows why. The updater accepts at most six updates, rollbacks, restarts or reboots from the console per hour.
 
 ## Rolling back
 
-**Roll back** in the console, or on the host:
+**Roll back** in the console goes back to the version that ran before the last update, without dropping requests. The same on the host:
 
 ```bash
 sudo bulwark rollback
 ```
 
-goes back to the version that ran before the last update, without dropping requests. The data stays as it is. The version you left is skipped from then on, so it doesn't come back in the next window.
+The data stays as it is. The version you left is skipped from then on, so it doesn't come back in the next window.
 
 To also put the data back as it was before the last update:
 

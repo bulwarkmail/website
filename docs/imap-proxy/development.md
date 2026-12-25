@@ -12,9 +12,9 @@ docker compose up -d --build      # in Docker, or:
 npm install && npm run dev        # Node.js 22.12 or later, on http://localhost:8080
 ```
 
-The setup code is in the output. Data goes to `./data`. A `providers.json` in the folder is used when there is one, and `.env` too.
+The setup code is in the output, and the data goes to `./data`. The proxy reads `providers.json` and `.env` from the folder if they exist.
 
-Texts of the page and the admin API are in `web/messages`, one file per language. For a new language, copy `en.json` to the language's code and translate it; nothing else has to change.
+Texts of the page and the admin API are in `web/messages`, one file per language. For a new language, copy `en.json` to the language's code and translate it.
 
 ## Tests
 
@@ -70,5 +70,5 @@ importing a mail transport or the account store.
 
 This is a method-dispatch boundary only. Login, session capabilities, blob
 routes, and IDLE are still wired to the legacy backend in `server.ts`. Adding
-another backend also requires adapting those entry points; a new method table
-alone does not enable a provider. The existing `gmail` provider still uses IMAP.
+another backend also requires adapting those entry points. The existing `gmail`
+provider still uses IMAP.

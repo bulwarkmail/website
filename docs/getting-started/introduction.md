@@ -6,7 +6,7 @@ edition: both
 
 # Introduction
 
-Bulwark is a webmail you run yourself: mail, calendar, contacts and files in the browser, behind one sign-in. It is a client, not a mail server. The mail stays on your mail server, [Stalwart](https://stalw.art), and Bulwark is what people open to read and write it. It is free and open source under the AGPL v3.
+Bulwark is a webmail you run yourself: mail, calendar, contacts and files in the browser, behind one sign-in. It is a client, not a mail server: the mail stays on your mail server, [Stalwart](https://stalw.art). It is free and open source under the AGPL v3.
 
 - **To see it:** open the [demo](https://demo.bulwarkmail.org). It runs on sample data, and nothing you do there is saved or sent.
 - **To install it:** [pick the way that fits your server](/docs/getting-started/installation). On Debian or Ubuntu it is one command.
@@ -39,7 +39,7 @@ Every feature, with what it needs, is in [All features](/docs/features/overview)
 - **For Bulwark:** Docker, or Node.js for a manual install.
 - **For Bulwark Lite:** a web host for static files, or Stalwart itself.
 
-[Requirements and sizing](/docs/deployment/requirements) has the details, including memory and the architectures the images are built for.
+[Requirements and sizing](/docs/deployment/requirements) has the details.
 
 ## How it works
 

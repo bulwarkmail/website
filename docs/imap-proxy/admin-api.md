@@ -5,10 +5,10 @@ description: Set up the Legacy Proxy from another program, as the Bulwark instal
 
 # Admin API
 
-The admin API does what the [setup page](/docs/imap-proxy) does, for programs. It is called from a server, never from a browser, and is off until the proxy has a token for it:
+The admin API lets a program do what the [setup page](/docs/imap-proxy) does. Call it from a server, never from a browser. It is off until you set one of these:
 
 - `ADMIN_API_TOKEN`: the token itself, at least 32 characters.
-- `ADMIN_API_TOKEN_FILE`: a file with the token. When the file is missing, the proxy makes it with a new token at the start. It is readable for other users (mode 0644), so another container can read it from a shared volume that nothing else mounts.
+- `ADMIN_API_TOKEN_FILE`: a file with the token. If the file is missing, the proxy creates it with a new token when it starts. Other users can read it (mode 0644), so another container can get the token from a shared volume. Mount that volume in these two containers only.
 
 The token is worth as much as the admin password: see [who can read it](/docs/imap-proxy/security#the-setup-and-admin-page). Keep `/api/admin` away from the internet. In the Compose file with Bulwark it isn't reachable from outside.
 
@@ -63,7 +63,7 @@ Every error answer has this shape:
 }
 ```
 
-- `id`: given by the proxy on create. Never changes. Accounts belong to it.
+- `id`: the proxy sets it when you create the server, and it never changes. Accounts belong to it.
 - `domains`: the mail domains this server is for. An empty list means every address, also login names without
   an `@`. At most one server can have an empty list.
 - `imap` and `smtp` are required. `sieve` (filters and vacation replies), `carddav` (contacts) and `caldav`
@@ -96,8 +96,8 @@ Every error answer has this shape:
 - `servers.source`: `app` (saved here, changeable) or `file` (`path` names the file inside the container,
   `editable` is false, and saving answers 409 `read_only`).
 - `servers.problem`: `null`, or why the settings file can't be used while the proxy runs: `missing` (it is gone; the
-  next change writes it again) or `broken` (empty or unreadable; changes answer 500 `failed`). The proxy goes on
-  with the servers and the password it had. Tell the admin to look at the volume before the next restart.
+  next change writes it again) or `broken` (empty or unreadable; changes answer 500 `failed`). The proxy keeps
+  using the servers and the password it had. Tell the admin to look at the volume before the next restart.
 - `publicUrl`: `environment` when `PUBLIC_URL` is set. Otherwise `request`: the proxy answers with the address
   it was asked at, and nothing has to be set.
 
@@ -222,7 +222,7 @@ Limits: 100 tested services and 30 suggestions in 10 minutes for the whole proxy
 ## POST /servers
 
 Saves a new server. The body is a server object without `id`. Answers 201 with the saved object including its
-`id`. The server is in use at once, no restart.
+`id`. The proxy uses the server at once, without a restart.
 
 ```
 409 { "error": { "code": "everyone_taken", "serverId": "example-com", "message": "..." } }
@@ -246,9 +246,9 @@ server it was accepted at, so the proxy erases the logins of all accounts of thi
 Their sessions and event streams end with it. The accounts stay: with the next sign-in people find their
 identities, signatures and folder order as they were, under the same JMAP account id. When only sending or another
 service moved, or the proxy finds the same mails at the new IMAP server, push subscriptions, uploads, mail ids and
-folder ids stay too. Otherwise subscriptions and uploads are deleted, the ids are new and the states move, so
+folder ids stay too. Otherwise subscriptions and uploads are deleted and the ids and states change, so
 clients register and load the lists again. With other changes
-(domains, `login`, a service set to `null`, better encryption) it is 0 and people stay signed in.
+(domains, `login`, a service set to `null`, better encryption) `signedOut` is 0 and people stay signed in.
 
 ## POST /servers/{id}/preview
 
@@ -259,7 +259,7 @@ What `PUT` with the same body would do, without saving. Same checks and errors, 
 { "signedOut": 3 }
 ```
 
-Ask it before saving a changed server. When the number isn't 0, say that saving signs these people out and that
+Call it before you save a changed server. When the number isn't 0, say that saving signs these people out and that
 they keep what they set up.
 
 ## DELETE /servers/{id}

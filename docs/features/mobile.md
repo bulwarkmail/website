@@ -8,7 +8,7 @@ description: Bulwark on Android and iPhone, as an app or from the home screen, s
 There are two ways to use Bulwark on a phone, and both show notifications for new mail.
 
 - **The app**, for Android and iPhone. It is a beta: expect bugs, and don't make it the only way to your mail yet.
-- **The webmail on your home screen.** It is the same webmail as on the computer, without a store and without a beta.
+- **The webmail on your home screen.** It is the same webmail as on the computer. It needs no app store and isn't a beta.
 
 ## Android app
 
@@ -33,7 +33,7 @@ The app isn't in the App Store yet.
 1. Open your webmail's address in Safari and sign in.
 2. Tap **Share**, then **Add to Home Screen**, then **Add**.
 3. Close Safari and open the webmail from its new icon. Sign in once more.
-4. Go on with the notifications below.
+4. Turn on notifications as described below.
 
 In Safari itself, before it is on the home screen, the switch for notifications can't be used:
 
@@ -79,14 +79,16 @@ This needs Bulwark (not Lite) and HTTPS.
 
 ## Link the app from the webmail
 
-Instead of typing a password on the phone, you can sign the app in from the webmail with a QR code. In the webmail, open **Settings > Password & sign-in**. Under **Other apps and devices**, **Link the mobile app** has a **Show QR code** button. Bulwark asks for your password first, and your two-factor code if you use one. Where single sign-on is set up, **Use single sign-on instead** confirms it through the identity provider. Where single sign-on is the only way to sign in, linking a phone goes through the provider. In the app, tap **Scan a sign-in code** on the sign-in screen, or **Add account** → **Scan a sign-in code** if you're already signed in, and point the camera at the code. Without a camera, **Copy sign-in link** and paste it in the app with **Paste sign-in link**.
+A QR code from the webmail signs the app in, so you don't type a password on the phone. In the webmail, open **Settings > Password & sign-in** and click **Show QR code** at **Link the mobile app**, under **Other apps and devices**. Bulwark asks for your password first, and your two-factor code if you use one. Where single sign-on is set up, **Use single sign-on instead** confirms it through the identity provider. Where it is the only way to sign in, linking a phone goes through the provider.
+
+In the app, tap **Scan a sign-in code** on the sign-in screen, or **Add account** → **Scan a sign-in code** if you're already signed in, and point the camera at the code. Without a camera, use **Copy sign-in link** and **Paste sign-in link** in the app.
 
 ```picture
 name: link-phone-qr
 alt: Link the mobile app in Settings with the QR code shown and the sign-in link below it
 width: 728
-1 | 28.2 | 39.2 | Scan it in the app with Scan a sign-in code
-2 | 28.8 | 83.4 | Without a camera, copy the link and paste it in the app
+1 | 28.2 | 39.2 | Scan this in the app
+2 | 28.8 | 83.4 | For a phone without a camera
 ```
 
 The code works once and expires after a short time; **Show a new code** makes another. The phone gets its own sign-in, so signing out in the browser doesn't sign the phone out.
@@ -109,9 +111,9 @@ What it needs:
 
 ## What the app can do
 
-The app signs in to any JMAP server, such as Stalwart, and handles several accounts with a unified inbox. It matches the webmail's standard light and dark themes and covers mail with threads, composing and a docked reply pane, calendar (with a phone week strip, agenda list, and event status, show-as and visibility fields), contacts (including address-only group members and reverse group listings), files (with live updates and an Actions menu), and server-side filters, out of office, templates and identities. Settings sync across Bulwark Webmail and Bulwark Mobile through the same metadata format. On Android it also syncs contacts and calendars both ways with the phone's own apps (Settings → Contacts or Calendar → Sync to this device) and has home-screen widgets, including a 1x1 Calendar shortcut and transparency options.
+The app signs in to any JMAP server, such as Stalwart, and handles several accounts with a unified inbox. It has mail with threads, composing and a docked reply pane, calendar (with a phone week strip, agenda list, and event status, show-as and visibility fields), contacts (including address-only group members and reverse group listings), files (with live updates and an Actions menu), and server-side filters, out of office, templates and identities. Its light and dark themes match the webmail's standard ones, and settings sync between the webmail and the app. On Android it also syncs contacts and calendars both ways with the phone's own apps (Settings → Contacts or Calendar → Sync to this device) and has home-screen widgets, including a 1x1 Calendar shortcut and transparency options.
 
-All inboxes and the other unified views have the compose button at the bottom right, like a folder. A new message is sent from the active account.
+In All inboxes and the other unified views, a new message is sent from the active account.
 
 What it doesn't do yet:
 
@@ -133,7 +135,7 @@ These are on `main` and not in a release yet:
 - Holding a link in a message: a menu shows its whole address with **Open link**, **Share link**, **Copy link** and **Copy text**. For a mail address or a phone number it offers a new message or a call, and copying it.
 - Calendar reminders at their exact time on Android. The APK from GitHub does this by itself. The Google Play build may need **Alarms & reminders** allowed for the app: while it isn't, **Reminders on time** in the app's notification settings has an **Allow** button.
 - Marking replied or forwarded messages as read automatically (configurable under Reading settings).
-- A **Copy code** action on new-mail notifications that carry a sign-in code (FCM and UnifiedPush on Android, marked sensitive so the clipboard preview hides the code; implemented for iOS in the notification service extension as well).
+- A **Copy code** action on new-mail notifications that carry a sign-in code, on Android (FCM and UnifiedPush) and iOS. On Android the clipboard preview hides the code.
 
 ## Sign in through your identity provider
 
@@ -147,9 +149,7 @@ When Stalwart signs users in itself, the app uses the `bulwark-mobile` client in
 
 ## How push works
 
-A phone can't keep a connection to the mail server open all day without draining the battery, so the platform push services wake it instead: Firebase Cloud Messaging on Android, Apple's push service on iOS, Web Push in browsers, or UnifiedPush on Android without Google services. Talking to those services needs keys that a self-hoster doesn't have, so Bulwark uses a relay in between.
-
-It works like this:
+A phone can't keep a connection to the mail server open all day without draining the battery, so the platform push services wake it instead: Firebase Cloud Messaging on Android, Apple's push service on iOS, Web Push in browsers, or UnifiedPush on Android without Google services. Those services need keys that a self-hoster doesn't have, so Bulwark uses a relay in between:
 
 1. The app or the browser registers a JMAP push subscription on Stalwart that points at the relay.
 2. When mail arrives, Stalwart posts the change to the relay.
@@ -160,24 +160,22 @@ The relay holds a push address for each device (an FCM token, a Web Push subscri
 
 ### The hosted relay
 
-By default the webmail and the app use the relay the project runs at `https://notifications.relay.bulwarkmail.org`. There is nothing to set up. Push to the iOS app goes through this relay's Apple push connection.
+By default the webmail and the app use the relay the project runs at `https://notifications.relay.bulwarkmail.org`. Push to the iOS app goes through this relay's Apple push connection.
 
 Turning on [No third-party traffic](/docs/guides/organisation/third-party-traffic) drops the hosted relay. Push then only works through a relay you added yourself.
 
 ### What Stalwart has to reach
 
-Stalwart posts to the relay, so it needs outbound HTTPS to the relay's public name. For push you don't open any port on your side: nothing connects in to Stalwart or Bulwark.
+Stalwart posts to the relay, so it needs outbound HTTPS to the relay's public name. Push needs no open port on your side.
 
 Stalwart checks the relay's address:
 
 - It must be `https`, without a user name or password in the URL.
 - Stalwart 1.0 also refuses names without a public suffix, such as `.lan`, `.local` or `home.arpa`, and doesn't deliver to a name that resolves to a private address.
 
-So a relay on your LAN at a private address doesn't work. That matters only for a relay you run; the hosted one is public.
+So a relay you run on your LAN at a private address doesn't work.
 
-Fetching the mail is a different connection: the phone talks to Stalwart's JMAP directly. To read mail away from home, the phone has to reach Stalwart over HTTPS, or through a VPN.
-
-Mail that Stalwart files as spam doesn't trigger a notification.
+The phone fetches the mail from Stalwart directly. To read mail away from home, it has to reach Stalwart over HTTPS, or through a VPN.
 
 ### A relay you run
 
@@ -194,7 +192,7 @@ FCM_SERVICE_ACCOUNT_JSON=/data/fcm-service-account.json
 
 <div class="bw-note"><b>Note.</b> The published app is tied to the project's Firebase project and to the hosted relay's Apple push connection. A relay you run can't push to the published app through Google or Apple. From your own relay, Android phones get push through UnifiedPush only, and iPhones not at all. Web push in the browser works with your own VAPID keys.</div>
 
-To offer your relay in the webmail, add it in the admin console under **Features and settings > Push relays**, and make it the default or lock users to it; no rebuild is needed. Users pick a relay under **Settings > Notifications > Notification service**, which shows with advanced settings on. In the app, set the relay in its notification settings. `NEXT_PUBLIC_PUSH_RELAY_URL` changes the built-in entry, but only at build time.
+To offer your relay in the webmail, add it in the admin console under **Features and settings > Push relays**, and make it the default or lock users to it. Users pick a relay under **Settings > Notifications > Notification service**, which shows with advanced settings on. In the app, set the relay in its notification settings. `NEXT_PUBLIC_PUSH_RELAY_URL` changes the built-in entry, but only at build time.
 
 ### UnifiedPush on Android
 
@@ -203,7 +201,5 @@ For phones without Google Play services, the Android app can push through Unifie
 ## The installed webmail
 
 Installed to the home screen, the webmail opens without browser chrome and shows the unread count on its icon where the browser supports it. With [offline mode](/docs/features/email/offline) turned on, it keeps your recent mail on the phone, so you can read and write without a connection; without it, every page and all mail come from the server. On a phone the mail list has a search-first header, and swiping a row left or right runs a quick action (archive, delete, read, star or spam, set per direction).
-
-With advanced settings on, **Notification service** in the notification settings offers a choice when your admin set up more than one.
 
 [Progressive Web App](/docs/features/pwa) covers the install, the branding of the installed app and the reverse-proxy paths push needs.
