@@ -151,6 +151,10 @@ Settings > Calendar > Calendar management lists your calendars to rename, recolo
 
 Import `.ics` files with a preview dialog. Events are created in bulk, and large `.ics` files with many events are imported in batches.
 
+## iCalendar export
+
+Right-click an event and choose **Export as .ics** to save it as a file for another calendar app. A recurring event is saved as a whole series, with its repeat rule and changed occurrences. From 1.26, the series also keeps its last day and the dates its rule leaves out, and an event whose visibility is **Hidden** is marked confidential for the other app.
+
 ## iCal and webcal subscriptions
 
 Subscribe to external calendars via iCal or webcal URLs. Subscribed calendars appear alongside your own and refresh automatically. Subscription settings can be edited after creation, including URL, refresh interval, and display options.
