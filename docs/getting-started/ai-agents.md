@@ -245,7 +245,7 @@ If not:
 Tell the person to do this, in this order. Don't open the pages yourself, and don't copy the codes into the chat. The person reads them on the server with `docker compose logs legacy-proxy webmail`. If only you can reach the server, give them the codes once and nobody else. They stop working when the setup is done.
 
 1. Open `https://webmail.example.com/proxy/`, enter the **Setup code** and choose an admin password.
-2. Enter their email address and click **Find**, then **Next**. Enter the mailbox's password and click **Test**. When every line says **Works**, click **Save**.
+2. Enter their email address and click **Find**, then **Next**. Enter the mailbox's password and click **Test**. When every line says **Works**, click **Save** and enter the admin password once more.
 3. Open `https://webmail.example.com/setup` and enter the **Token**. It works for an hour; `docker compose restart webmail` makes a new one.
 4. As **JMAP server URL**, enter `https://webmail.example.com` and click **Test**. Bulwark 1.25 answers that it "doesn't look like a JMAP endpoint". That is expected with the proxy: tick **I'm sure this is the right URL, continue anyway**.
 5. Turn off **Enable Stalwart-specific features**, go on to the last step, choose a password for Bulwark's admin page and click **Apply and finish**.

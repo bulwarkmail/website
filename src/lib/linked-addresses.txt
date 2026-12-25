@@ -83,6 +83,13 @@ https://bulwarkmail.org/docs/guides/organisation/team-mailboxes  webmail
 https://bulwarkmail.org/docs/guides/plugins  webmail
 https://bulwarkmail.org/docs/guides/smime  webmail
 https://bulwarkmail.org/docs/guides/troubleshooting  webmail
+https://bulwarkmail.org/docs/imap-proxy  legacy-proxy
+https://bulwarkmail.org/docs/imap-proxy/configuration  legacy-proxy
+https://bulwarkmail.org/docs/imap-proxy/development  legacy-proxy
+https://bulwarkmail.org/docs/imap-proxy/gmail  legacy-proxy
+https://bulwarkmail.org/docs/imap-proxy/reference  legacy-proxy
+https://bulwarkmail.org/docs/imap-proxy/security  legacy-proxy
+https://bulwarkmail.org/docs/imap-proxy/upgrading  legacy-proxy
 https://bulwarkmail.org/docs/legal/accessibility  webmail
 https://bulwarkmail.org/docs/legal/privacy  webmail
 https://bulwarkmail.org/docs/legal/privacy/telemetry  dashboard webmail

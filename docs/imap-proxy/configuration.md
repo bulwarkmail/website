@@ -20,7 +20,7 @@ With the Compose file for the proxy alone, a `.env` file next to it is read when
 | `VAULT_KEY`                | made once, kept in `DATA_DIR/vault.key` | base64 of 32 bytes; AES-256-GCM credential vault |
 | `SESSION_HMAC_KEY`         | made once, kept in `DATA_DIR/session.key` | base64 of 32 bytes; HMAC-SHA-256 over session tokens |
 | `ADMIN_PAGE`               | `on`                               | `off` removes the page at `/proxy/`                  |
-| `SETUP_CODE`, `SETUP_CODE_FILE` | a new code at each start, in the log | your own setup code, at least 12 characters |
+| `SETUP_CODE`, `SETUP_CODE_FILE` | a new code at each start, in the log | your own setup code, at least 12 characters, until a password is set |
 | `ADMIN_API_TOKEN`, `ADMIN_API_TOKEN_FILE` | unset (off)         | turns on the [admin API](/docs/imap-proxy/admin-api); a missing file is made with a new token |
 | `NODE_EXTRA_CA_CERTS`      | unset                              | file with the certificate of your own authority      |
 | `LOGIN_GRANT_SECRET`       | unset (off)                        | 32+ characters, same value as in Bulwark; new addresses need a grant, see [Only for users of your webmail](#only-for-users-of-your-webmail) |
@@ -240,7 +240,9 @@ Accounts on it are stored under the key `discovered:<domain>`. Once the mail
 server accepts a login, the provider is kept in the database, so the domain's
 accounts keep
 working after a restart and while discovery has no answer. A later discovery
-that finds other servers replaces it after the next successful login. With
+that finds other servers replaces it after the next successful login. The stored
+logins of the domain's other accounts are not sent to the new servers: those people
+sign in again. With
 `DISCOVERY` unset, kept providers are not used. If you later add the domain to
 `providers.json`, its users get new accounts under that provider's key, as
 with any provider change.

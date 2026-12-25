@@ -31,7 +31,11 @@ docker compose up -d
 
 The certificate comes from Let's Encrypt.
 
-To try it on your own computer first, leave out the `echo` line and use `http://bulwark.localhost` below. Without `DOMAIN` everything runs over plain HTTP and answers on that computer only (`127.0.0.1`). `BIND=0.0.0.0` in the `.env` file opens it to your network. Others there can then read the passwords on their way, so use it for a test with a test mailbox only.
+To try it on your own computer first, leave out the `echo` line and use `http://bulwark.localhost` below. Without `DOMAIN` only that computer can reach it.
+
+To try it in your home network, write `BIND=0.0.0.0` into `.env` in place of `DOMAIN`, and use `http://<address of the server>` below. Without HTTPS, anyone in that network can read the passwords and mail on their way.
+
+`BIND` can also be a single address of the server, with or without `DOMAIN`. With `DOMAIN` alone, the ports are open on every IPv4 address; for a server with IPv6 only, set `BIND=[::]`.
 
 ## 2. Connect your mail server
 
@@ -64,7 +68,7 @@ width: 600
 3 | 79.2 | 95 | Saves the server
 ```
 
-5. Click **Save**. The page shows the address Bulwark needs.
+5. Click **Save** and enter the admin password once more. The page shows the address Bulwark needs.
 
 ## 3. Set up Bulwark
 
@@ -156,10 +160,30 @@ alt: The proxy's page with one mail server that serves every address and is reac
 width: 600
 1 | 73.8 | 17.9 | Adds another mail server
 2 | 24.2 | 67.6 | Whether the server answers now
-3 | 31.7 | 82.6 | Tests it with a mailbox, changes it or removes it
+3 | 40 | 82.6 | Tests it with a mailbox, changes it or removes it
 ```
 
-Removing a server signs out everyone who used it and deletes their stored logins from the proxy. Their mail isn't touched.
+When the page runs at the same address as Bulwark, as with the Compose file above, every change of a server asks for the admin password.
+
+The proxy keeps the logins of the people who use it, so that new mail reaches them. A stored login only goes to the server it was made for. When a change would send logins somewhere else, the proxy deletes the stored logins of that server, and people sign in again. That is the case when:
+
+- the host, the port or the path of a service changes,
+- its encryption gets weaker, or
+- you turn on a service that was off.
+
+The page says so before you save, with the number of accounts:
+
+```picture
+name: imap-server-moved
+alt: The proxy's test page for a changed server, with the notice that saving deletes the stored logins of two accounts
+width: 600
+1 | 87 | 76 | How many people have to sign in again
+2 | 40 | 89 | Saves without a test
+```
+
+Other domains, a service turned off or better encryption sign nobody out.
+
+Removing a server signs out everyone who used it and deletes their stored logins from the proxy. Their mail isn't touched. If another server serves every address, the people of the removed one sign in there from then on; the page says that too.
 
 If you forget the admin password, run this. The log then has a new setup code, and the mail servers stay as they are:
 
@@ -169,6 +193,16 @@ docker compose restart legacy-proxy
 ```
 
 Some things are set by file or environment variable instead, see [Configure the proxy](/docs/imap-proxy/configuration): [finding the servers of other domains](/docs/imap-proxy/configuration#discovery), a contacts or calendar login that differs from the mail login, a certificate of your own authority, and the [Gmail API](/docs/imap-proxy/gmail).
+
+## Backups and stored logins
+
+The mail stays on your mail server. What the proxy keeps is in the Docker volume `proxy-data`: the mail servers, and the mail passwords of the people who sign in, encrypted.
+
+- **The key to those passwords is in the same volume.** Anyone who gets a copy of it (a backup, a snapshot, an old disk) can open them. Encrypt your backups, or [keep the key apart](/docs/imap-proxy/security#data-at-rest) in `VAULT_KEY`.
+- **Without the key the stored logins can't be opened.** Bring it along when you move to another server. If it is lost, people sign in again.
+- **Accounts whose mail server you no longer have in the proxy are deleted after 30 days**, with their stored logins. The log warns about them at each start. Their mail isn't touched.
+
+Bulwark's own data is in the volume `bulwark-data`, see [What survives an upgrade](/docs/deployment/updating#what-survives-an-upgrade).
 
 ## Update
 

@@ -11,12 +11,24 @@ There is no third-party security audit of the proxy.
 
 - Until an admin password is set, the page needs the setup code. The code is new at every start and is in the log, or you give one with `SETUP_CODE` or `SETUP_CODE_FILE`. It stops working once the password is set.
 - Nothing behind the page can be used without the code or the password, also not the connection test, because it makes the server open connections.
-- Ten wrong codes or passwords from one address within 15 minutes lock out that address until the oldest is 15 minutes old. Behind a reverse proxy this needs `TRUST_PROXY`, or everyone shares one address.
+- Ten wrong passwords from one address within 15 minutes hold that address until the oldest is 15 minutes old. Behind a reverse proxy that `TRUST_PROXY` doesn't name, everyone shares one address; the log and the sign-in page say so when it happens.
+- Others can't lock you out with wrong tries. A browser that signed in before has a count of its own, for a year or until the password changes. For any other browser, the log gets a code as soon as an address is held: enter it together with the password and you are in. The setup code from the log always works, however many wrong ones were tried.
+
+```picture
+name: imap-proxy-held
+alt: The proxy's sign-in page after too many wrong passwords, with a second field for the code from the log
+width: 600
+1 | 31 | 24.7 | Shows when `TRUST_PROXY` doesn't name your reverse proxy
+2 | 92 | 57 | The code from the log lets you in at once
+```
+
 - The password has at least 10 characters and is stored as an scrypt hash.
-- A session ends after 30 minutes without use and after 12 hours. A restart ends all sessions, and so does changing the password. Adding, changing or removing a mail server needs a password typed within the last 15 minutes.
+- A session ends after 30 minutes without use and after 12 hours. A restart ends all sessions, and so does changing or resetting the password. Adding, changing or removing a mail server needs a password typed within the last 15 minutes. When Bulwark runs at the same address (the admin API has a token), every single change needs it, because a script on the webmail's pages could use the session of someone who is signed in. Finding and testing servers needs a password typed within the last 15 minutes in both cases.
 - The session cookie is `HttpOnly` and `SameSite=Strict`. Each change also needs a second token that other sites can't read. The page loads nothing from other hosts and can't be framed.
-- The connection test never contacts link-local addresses, where cloud providers keep their metadata service. At most 100 services are tested in 10 minutes. The login for the test isn't stored or logged.
+- For a server entered on the page or through the admin API, the proxy never connects to link-local addresses and the other addresses where cloud providers keep their metadata service. This is checked when you save and for every connection, for the address the connection goes to. Private addresses are allowed. A `providers.json` is not checked. At most 100 services are tested in 10 minutes. The login for the test isn't stored or logged.
 - `ADMIN_PAGE=off` removes the page.
+
+A stored login only goes to the server it was made for (see [Change it later](/docs/imap-proxy#change-it-later)). But whoever can change the mail servers decides where people sign in from then on, and a mail program that is open signs in again by itself. So protect the admin password and the token of the admin API like the mail server itself.
 
 ## Signing in
 
@@ -260,9 +272,19 @@ A `VAULT_KEY` in the environment wins over `vault.key`. The proxy makes `vault.k
 only when there is no database yet. When a database exists and its key is missing, it
 refuses to start and changes nothing.
 
-A backup that holds the key gives whoever takes it everything the proxy sealed. With
-`vault.key` in `DATA_DIR`, that is every full backup of the volume: encrypt it, or move the
-key out by setting `VAULT_KEY` to the content of `vault.key` and deleting the file. Without
+Without `VAULT_KEY` in the environment, the key lies next to the database it protects.
+Then every copy of the volume (a backup, a snapshot, a disk you give away) holds
+everyone's mail password in a form that can be opened. Encrypt such copies, or keep
+the key apart:
+
+1. Print it: `docker compose exec legacy-proxy cat /data/vault.key`.
+2. Write it into the `.env` file next to your Compose file as `VAULT_KEY=...`, and keep a copy where the backups of the volume don't go.
+3. Start again with `docker compose up -d`. Once people have signed in, the proxy starts only with the right key.
+4. Delete the file: `docker compose exec legacy-proxy rm /data/vault.key`.
+
+Copies made before that still hold the key.
+
+Without
 the key nothing sealed can be restored: every IMAP user signs in again, every
 Gmail account reconnects at `/auth/google/start` and gets a new bridge password,
 every bridge sign-in signs in again, the Gmail cache is fetched again and

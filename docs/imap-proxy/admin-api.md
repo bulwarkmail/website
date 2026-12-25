@@ -101,8 +101,11 @@ Every error answer has this shape:
 ## GET /servers
 
 ```json
-{ "servers": [ { "id": "example-com", "domains": [], "imap": {}, "smtp": {}, "sieve": null, "carddav": null, "caldav": null } ] }
+{ "servers": [ { "id": "example-com", "accounts": 3, "domains": [], "imap": {}, "smtp": {}, "sieve": null, "carddav": null, "caldav": null } ] }
 ```
+
+`accounts` is the number of people the proxy keeps a login for on this server. The API ignores it when you send
+it back.
 
 The five service entries are complete objects as above (shortened here).
 
@@ -188,7 +191,7 @@ and then for each other service in a request of its own.
 - Services that are `null` in `server` are left out of `results`.
 - `serverText`: what the mail server answered to the login, when it said something (at most 200 characters,
   plain text; escape it).
-- A failed test doesn't stop you from saving.
+- A failed test doesn't stop you from saving, except for a blocked address, which can't be saved.
 
 | `code` | Meaning | `params` |
 | --- | --- | --- |
@@ -208,7 +211,7 @@ and then for each other service in a request of its own.
 | `try_later` | The server says it can't check logins right now | |
 | `not_offered` | The web server answers, but has no contacts or calendars at that path | `host`, `path` |
 | `moved` | The web server sends contacts or calendars to another host; the password is not sent there. Use that host | `host`, `to` |
-| `address_blocked` | Link-local and cloud metadata addresses are never contacted | `host` |
+| `address_blocked` | Link-local and cloud metadata addresses are never contacted. Private addresses are fine | `host` |
 | `sign_in_first` | Skipped, because IMAP refused the login | |
 | `failed` | Something else | `host`, `port` |
 
@@ -225,8 +228,32 @@ Saves a new server. The body is a server object without `id`. Answers 201 with t
 
 ## PUT /servers/{id}
 
-Replaces a server's settings. Same body. Answers 200 with the saved object. When a host or port changes, open
-connections to the old one are closed; people stay signed in.
+Replaces a server's settings. Same body. Answers 200 with the saved object and one more field:
+
+```json
+{ "id": "example-com", "domains": [], "imap": {}, "smtp": {}, "sieve": null, "carddav": null, "caldav": null, "signedOut": 3 }
+```
+
+`signedOut` is the number of accounts whose stored logins the proxy deleted. A stored login only goes to the
+server it was accepted at, so the proxy deletes the logins of all accounts of this server when, for any service,
+
+- the host, the port or the path is another one,
+- the encryption got weaker (`tls` to `starttls`, either of them to `none`), or
+- the service was `null` before.
+
+Their sessions, event streams and push subscriptions end with it, and people sign in again. With other changes
+(domains, `login`, a service set to `null`, better encryption) it is 0 and people stay signed in.
+
+## POST /servers/{id}/preview
+
+What `PUT` with the same body would do, without saving. Same checks and errors, except that `domain_taken` and
+`everyone_taken` only come when you save.
+
+```json
+{ "signedOut": 3 }
+```
+
+Ask it before saving a changed server. When the number isn't 0, say that saving signs these people out.
 
 ## DELETE /servers/{id}
 

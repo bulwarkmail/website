@@ -5,7 +5,7 @@ description: What Bulwark and Bulwark Lite need to run, which architectures are 
 
 # Requirements and sizing
 
-Bulwark is a mail client, so it needs a Stalwart mail server to talk to and somewhere to run.
+Bulwark is a mail client, so it needs a mail server to talk to and somewhere to run.
 
 ## What you need
 
@@ -13,6 +13,7 @@ Bulwark is a mail client, so it needs a Stalwart mail server to talk to and some
 | --- | --- | --- |
 | Mail server | Stalwart 1.0.3 or later | the same |
 | Older Stalwart | Bulwark 1.22.3 for Stalwart 0.16 (0.16.6 or later) and 1.0.0 to 1.0.2 | the same |
+| Other mail servers | any with IMAP and SMTP, through the Legacy Proxy: [Use Bulwark with an IMAP server](/docs/imap-proxy). Needs Docker with Compose 2.24 or later | not tried |
 | Where it runs | Docker on `linux/amd64` or `linux/arm64`, or Node.js 22.23.4, 24.22.1, 26.15.1 or a later release of one of these lines for the standalone build | any web server that serves static files, the Lite container image, or Stalwart itself |
 | A server process | yes, one Node.js process | none |
 
