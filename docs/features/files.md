@@ -95,7 +95,7 @@ The [desktop app](/docs/features/pwa#desktop-app) can keep Files on your compute
 
 When a file was changed in both places, both versions are kept. **Recent activity** on the same page lists what was synced and what wasn't, with the reason.
 
-On Windows, a shortcut in Files that points to another computer isn't put on yours, because Windows would sign in to that computer to draw the shortcut's icon. It stays in Files. A file of yours with the same name isn't sent; save it under another name.
+On Windows, shortcuts in Files that point to another computer [aren't downloaded](/docs/features/pwa#files-on-your-computer). A file of yours with the same name as such a shortcut isn't sent; save it under another name.
 
 ## Integration
 
