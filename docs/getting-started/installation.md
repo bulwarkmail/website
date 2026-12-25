@@ -50,7 +50,18 @@ width: 668
 
 Choose **Stalwart** or **Another mail server**. For any other mail server, go on with [Use Bulwark with an IMAP server](/docs/imap-proxy#2-connect-your-mail-server).
 
-For Stalwart, enter its address, `https://mail.example.com`, and click **Test**. It has to say **Connected.** Bulwark's server and your browser both try the address, because mail goes straight from the mail server to the browser. Any other message says what stands in the way and how to fix it:
+For Stalwart, enter its address, `https://mail.example.com`, and click **Test**. It has to say **Connected.** Bulwark's server and your browser both try the address, because mail goes straight from the mail server to the browser. Any other message says what stands in the way and how to fix it.
+
+```picture
+name: setup-mail-server
+alt: The wizard's Mail server step with Stalwart chosen, its address entered and the test saying Connected
+width: 668
+1 | 2.8 | 28.9 | Also for another server with JMAP
+2 | 2.8 | 50.4 | The address has to work in people's browsers too
+3 | 2.8 | 59.6 | Has to be there before you click **Next**
+4 | 2.8 | 79.6 | Leave it on for Stalwart
+```
+
 
 | The setup says | What to do |
 | --- | --- |
