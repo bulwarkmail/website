@@ -111,6 +111,7 @@ Authorization: Bearer <JMAP access token>
 - The webmail checks the token by fetching the JMAP session from its configured server, never from a URL in the request. With several configured servers and no global server URL, send `X-JMAP-Server-Url: <server url>`; it must match a configured entry.
 - A valid token gets what a signed-in user of that account gets: the policy with the scopes for their domains, and the organisation settings. The `x-bulwark-policy-domains` header names those domains.
 - An invalid token gets the public subset with status 200 and `x-bulwark-policy-scope: public`, the same answer as without a token. Basic credentials are ignored.
+- From 1.26, the public subset has `organisation.devices.pushWithoutContent`, always `true` or `false`: whether notifications leave out sender and subject, as set for Everyone. The app needs it for a password sign-in, which has no token. Scopes for domains and groups aren't in it, and a missing value comes from an older webmail and means "not known". Tell a full policy by the `x-bulwark-policy-scope` header, not by this field.
 - Each refused token counts as a failed login on the mail server, so the webmail stops checking tokens from a client after 10 refusals in 15 minutes.
 
 ## Related pages
