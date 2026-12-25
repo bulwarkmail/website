@@ -1,7 +1,21 @@
 /**
+ * Which Stalwart versions Bulwark works with. The pages in src import these;
+ * docs markdown spells the versions out. public/press/README.md is
+ * served as it is, so it does too.
+ */
+
+/** The oldest Stalwart the current Bulwark and Bulwark Lite work with. */
+export const STALWART_MIN = "1.0.3";
+
+/** The last release line for older Stalwart: 0.16.6 or newer, and 1.0.0 to 1.0.2. */
+export const BULWARK_FOR_OLDER_STALWART = "1.22";
+
+/** The docs page on moving an older server. */
+export const STALWART_UPGRADE_PATH = "/docs/deployment/updating/stalwart-1-0";
+
+/**
  * The first Bulwark release that works with Stalwart 1.0. Docs markdown
  * writes the token {{BULWARK_VERSION}}, which lib/docs.ts replaces with this
- * value. public/press/README.md is served as it is, so it spells the version
- * out.
+ * value.
  */
-export const BULWARK_VERSION = "1.18.0";
+export const FIRST_BULWARK_FOR_STALWART_1 = "1.18.0";

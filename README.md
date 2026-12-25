@@ -123,7 +123,7 @@ The documentation system supports:
 - Auto-generated sidebar navigation
 - Full-text search
 - An `edition: full | lite | both` front-matter field (default `both`) with an `editionNote:` sentence. Every page is shown to every reader; a page marked `full` or `lite` opens with a "Not in Lite." or "Bulwark Lite." note that carries the sentence, and search results get a small tag. Inside a page, `<div class="bw-note bw-note-brand"><b>Not in Lite.</b> …</div>` is an inline note.
-- A `{{BULWARK_VERSION}}` token for the Bulwark release that works with Stalwart 1.0, usable in the body, the title and the description. The value is `BULWARK_VERSION` in `src/lib/version.ts`, which pages written in TSX import directly.
+- A `{{BULWARK_VERSION}}` token for the first Bulwark release that works with Stalwart 1.0, usable in the body, the title and the description. The value is `FIRST_BULWARK_FOR_STALWART_1` in `src/lib/version.ts`. The same file holds the oldest supported Stalwart, which the code in `src` imports.
 
 ## Contributing
 

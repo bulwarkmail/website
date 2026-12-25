@@ -7,7 +7,7 @@ import { CopyButton } from "@/components/copy-button";
 import { Shot } from "@/components/ui";
 import { LogoTile, type LogoAsset } from "@/components/logo-tile";
 import { ICON } from "@/lib/icon";
-import { BULWARK_VERSION } from "@/lib/version";
+import { BULWARK_FOR_OLDER_STALWART, STALWART_MIN, STALWART_UPGRADE_PATH } from "@/lib/version";
 import { pageMetadata } from "@/lib/og";
 
 export const metadata: Metadata = pageMetadata({
@@ -58,7 +58,7 @@ const FACTS: [string, React.ReactNode][] = [
   ["Source", "github.com/bulwarkmail/webmail"],
   ["Licence", "GNU AGPL v3"],
   ["Mail server", "Stalwart Mail Server, over JMAP"],
-  ["Stalwart versions", `0.16.6 or newer, and 1.0 with Bulwark ${BULWARK_VERSION} or newer`],
+  ["Stalwart versions", <>{STALWART_MIN} or newer. On an older server, use Bulwark {BULWARK_FOR_OLDER_STALWART} until it is updated (<a className="bw-link" href={STALWART_UPGRADE_PATH}>upgrade guide</a>).</>],
   ["Social card", <><a className="bw-link" href="/og-full.png">og-full.png</a> (1200 × 630 PNG)</>],
   ["Contact", <a key="mail" className="bw-link" href="mailto:dev@bulwarkmail.org">dev@bulwarkmail.org</a>],
   ["Trademarks", "Stalwart is a trademark of Stalwart Labs. Bulwark is an independent project."],

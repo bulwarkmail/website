@@ -10,6 +10,8 @@
 //    traceable to the docs (editions.md, lite.md, static.md, pwa.md,
 //    files.md, authentication.md). If a row changes there, change it here.
 
+import { BULWARK_FOR_OLDER_STALWART, STALWART_MIN, STALWART_UPGRADE_PATH } from "./version.ts";
+
 export type Edition = "full" | "lite";
 
 export type Link = { label: string; href: string };
@@ -77,7 +79,7 @@ export const QUESTIONS: Question[] = [
         tag: "A simple website host",
       },
       {
-        // Stalwart 0.16.6 and later, 1.0 included, serves Lite itself as an Application
+        // Stalwart serves Lite itself as an Application
         // (docs/deployment/stalwart-app.md). Only Lite can live there, and only
         // someone with Stalwart can pick it.
         id: "stalwart",
@@ -230,6 +232,7 @@ const LINKS = {
   installLite: { label: "Set up Bulwark Lite", href: "/docs/getting-started/lite" },
   stalwartApp: { label: "Install on Stalwart", href: "/docs/deployment/stalwart-app" },
   stalwart: { label: "Setting up Stalwart", href: "/docs/getting-started/stalwart-setup" },
+  stalwartUpgrade: { label: "How to update", href: STALWART_UPGRADE_PATH },
   proxy: { label: "Legacy Proxy", href: "https://github.com/bulwarkmail/legacy-proxy" },
   roundcube: { label: "Roundcube", href: "https://roundcube.net" },
   snappymail: { label: "SnappyMail", href: "https://snappymail.eu" },
@@ -435,7 +438,10 @@ function evaluateEdition(answers: Answers): Verdict {
         text: "Installing it needs admin rights on Stalwart, so your mail provider has to do it. Ask them first; Bulwark doesn't need their help.",
       });
     } else {
-      caveats.push({ text: "It needs Stalwart 0.16.6 or later and an admin account there.", link: LINKS.stalwartApp });
+      caveats.push({
+        text: `It needs Stalwart ${STALWART_MIN} or newer and an admin account there. On an older server, use Bulwark Lite ${BULWARK_FOR_OLDER_STALWART} until the server is updated.`,
+        link: LINKS.stalwartUpgrade,
+      });
     }
     if (answers.login?.includes("sso")) {
       caveats.push({ text: "In Lite, single sign-on works when Stalwart signs those accounts in through your login service." });
@@ -454,7 +460,7 @@ function evaluateEdition(answers: Answers): Verdict {
       caveats.push({ text: "Lite needs one setting switched on in Stalwart. It takes a minute.", link: LINKS.liteSetting });
       options.push({
         title: "Or let Stalwart host it",
-        text: "Stalwart 0.16.6 or later can serve Lite itself, next to its admin page. Then there's no website host and no setting to switch on.",
+        text: `Stalwart ${STALWART_MIN} or newer can serve Lite itself, next to its admin page. Then there's no website host and no setting to switch on.`,
         link: LINKS.stalwartApp,
       });
     }

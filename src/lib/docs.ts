@@ -12,7 +12,7 @@ import rehypeHighlight from "rehype-highlight";
 import rehypeRaw from "rehype-raw";
 import GithubSlugger from "github-slugger";
 import { parseEdition, type DocEdition } from "./editions";
-import { BULWARK_VERSION } from "./version";
+import { FIRST_BULWARK_FOR_STALWART_1 } from "./version";
 import { rehypeFigures } from "./docs-figures";
 import { rehypeScreenshots } from "./docs-screenshots";
 
@@ -20,7 +20,7 @@ const docsDirectory = path.join(process.cwd(), "docs");
 
 /** Reads a docs file. {{BULWARK_VERSION}} becomes the constant in the body, title and description. */
 function readDocFile(filePath: string) {
-  const expand = (text: string) => text.replaceAll("{{BULWARK_VERSION}}", BULWARK_VERSION);
+  const expand = (text: string) => text.replaceAll("{{BULWARK_VERSION}}", FIRST_BULWARK_FOR_STALWART_1);
   const { data: raw, content } = matter(fs.readFileSync(filePath, "utf-8"));
   const data = { ...raw };
   for (const key of ["title", "description"]) {

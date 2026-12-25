@@ -1,18 +1,17 @@
 import Link from "next/link";
-import { BULWARK_VERSION } from "@/lib/version";
+import { BULWARK_FOR_OLDER_STALWART, STALWART_MIN, STALWART_UPGRADE_PATH } from "@/lib/version";
 
 /**
- * Which Bulwark works with which Stalwart, as a two-column table. The full
- * list, with the features later 0.16 releases add, is in the docs under
- * Stalwart setup > Supported versions.
+ * Which Bulwark works with which Stalwart, as a two-column table. The docs
+ * have the same list under Stalwart setup > Supported versions.
  */
 export const STALWART_VERSIONS: [string, string][] = [
   ["0.16.5 or older", "Not supported"],
-  ["0.16.6 or a newer 0.16", "Any current release"],
-  ["1.0", `${BULWARK_VERSION} or newer`],
+  ["0.16.6 to 1.0.2", `${BULWARK_FOR_OLDER_STALWART}, until the server is updated`],
+  [`${STALWART_MIN} or newer`, "The current release"],
 ];
 
-export function VersionTable({ link = true }: { link?: boolean }) {
+export function VersionTable() {
   return (
     <>
       <div className="bw-table-wrap" style={{ maxWidth: 520 }}>
@@ -33,12 +32,9 @@ export function VersionTable({ link = true }: { link?: boolean }) {
           </tbody>
         </table>
       </div>
-      {link ? (
-        <p>
-          What later 0.16 releases add is under{" "}
-          <Link href="/docs/getting-started/stalwart-setup#supported-versions">supported versions</Link>.
-        </p>
-      ) : null}
+      <p>
+        On an older server, read <Link href={STALWART_UPGRADE_PATH}>Upgrading to Stalwart 1.0</Link>.
+      </p>
     </>
   );
 }

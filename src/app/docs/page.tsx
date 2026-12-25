@@ -32,7 +32,7 @@ export default function DocsPage() {
             <strong>Have Stalwart running.</strong> Stalwart is the mail server. The{" "}
             <Link href="/docs/getting-started/stalwart-setup">Stalwart setup</Link> page covers installing it
             first. Which versions work together:
-            <VersionTable link={false} />
+            <VersionTable />
           </div>
         </li>
         <li>

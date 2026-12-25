@@ -1,6 +1,6 @@
 import manifest from "@/generated/screenshots.json";
 import { getAllDocs, getDocSections, getDocSource, getReadingOrder, type DocMeta, type DocSection } from "./docs";
-import { BULWARK_VERSION } from "./version";
+import { BULWARK_FOR_OLDER_STALWART, STALWART_MIN, STALWART_UPGRADE_PATH } from "./version";
 import { docUpdated } from "./doc-dates";
 import { PLANS_PAGE } from "./licensing-plans";
 import { AUDIENCE_PAGES, DEMO_URL, DISCORD_URL, EXTENSIONS_URL, GITHUB_ORG, GITHUB_REPO, INSTALL_COMMAND, PROXMOX_COMMAND, SITE_URL } from "./site";
@@ -155,7 +155,7 @@ function about(): string {
   return [
     `# Bulwark Webmail`,
     `> ${SUMMARY}`,
-    `It ships in two editions. Bulwark is a Node.js service, usually run as the Docker image ghcr.io/bulwarkmail/webmail, with a setup wizard, an admin console and plugins. Bulwark Lite is the same client exported as static files for any web host, with no server process. Bulwark needs Stalwart 0.16.6 or newer; Stalwart 1.0 needs Bulwark ${BULWARK_VERSION} or newer. For an existing IMAP account there is the separate Legacy Proxy (${GITHUB_ORG}/legacy-proxy).`,
+    `It ships in two editions. Bulwark is a Node.js service, usually run as the Docker image ghcr.io/bulwarkmail/webmail, with a setup wizard, an admin console and plugins. Bulwark Lite is the same client exported as static files for any web host, with no server process. Bulwark needs Stalwart ${STALWART_MIN} or newer. On an older Stalwart, use Bulwark ${BULWARK_FOR_OLDER_STALWART} until the server is updated (${SITE_URL}${STALWART_UPGRADE_PATH}.md). For an existing IMAP account there is the separate Legacy Proxy (${GITHUB_ORG}/legacy-proxy).`,
     `Every docs page below is markdown at the URL shown. The same page as HTML is at that URL without .md. A request for a docs page with \`Accept: text/markdown\` also gets the markdown. All docs in one file: ${SITE_URL}/llms-full.txt`,
   ].join("\n\n");
 }

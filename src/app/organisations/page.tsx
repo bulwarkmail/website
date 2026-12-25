@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { AUDIENCE_PAGES } from "@/lib/site";
-import { BULWARK_VERSION } from "@/lib/version";
+import { BULWARK_FOR_OLDER_STALWART, STALWART_MIN, STALWART_UPGRADE_PATH } from "@/lib/version";
 import { pageMetadata } from "@/lib/og";
 import { EDITIONS_NOTE, FullEdition } from "@/components/edition-link";
 import { FeatureRow, PageHero, TableSection, TextSection, TileSection } from "@/components/sections";
@@ -120,18 +120,19 @@ export default function OrganisationsPage() {
 
         <TableSection
           heading="What each part needs."
-          text={`Bulwark runs against Stalwart 0.16.6 or newer; Stalwart 1.0 needs Bulwark ${BULWARK_VERSION} or newer. These parts need more. ${EDITIONS_NOTE}`}
+          text={`Bulwark needs Stalwart ${STALWART_MIN} or newer. These parts need more. ${EDITIONS_NOTE} On an older Stalwart, use Bulwark ${BULWARK_FOR_OLDER_STALWART} until the server is updated.`}
+          link={{ label: "Upgrading to Stalwart 1.0", href: STALWART_UPGRADE_PATH }}
           columns={["Feature", "Needs"]}
           rows={[
             ["Sign-in with OpenID Connect", <><FullEdition />, or Lite served by Stalwart, and a provider Stalwart accepts. Stalwart&apos;s own provider needs nothing extra; another one needs an OpenID directory in Stalwart, and several directories per domain need a Stalwart Enterprise licence.</>],
             ["Policies, signatures, templates, External label", "Nothing extra. In Lite, a policy.json file you write."],
-            ["Team templates and shared tag names", "Stalwart 1.0"],
+            ["Team templates and shared tag names", "Nothing extra"],
             ["Recover deleted items", "A Stalwart Enterprise licence with archiving turned on"],
             ["S/MIME", <>The S/MIME plugin from the extension directory, and <FullEdition /></>],
             ["Opening a mailbox from your panel", <>A Stalwart account with the Impersonate permission, and <FullEdition /></>],
             ["Office editing", <>Collabora Online, ONLYOFFICE or EuroOffice, and <FullEdition /></>],
             ["Branding per web address", <FullEdition key="branding" />],
-            ["Delegates, free/busy and people pickers", "On Stalwart 1.0, an admin turns on directory queries"],
+            ["Delegates, free/busy and people pickers", "An admin turns on directory queries in Stalwart"],
             ["Admin console", <><FullEdition />, not Lite</>],
           ]}
         />

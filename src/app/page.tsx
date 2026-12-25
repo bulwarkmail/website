@@ -7,7 +7,7 @@ import { DockerSteps, InstallerSteps, LiteSteps } from "@/components/install-ste
 import { Shot, Tile } from "@/components/ui";
 import { FeatureRow, TableSection, TileSection } from "@/components/sections";
 import { ICON } from "@/lib/icon";
-import { BULWARK_VERSION } from "@/lib/version";
+import { BULWARK_FOR_OLDER_STALWART, STALWART_MIN, STALWART_UPGRADE_PATH } from "@/lib/version";
 import { JsonLd } from "@/components/json-ld";
 import { ORGANIZATION, ORGANIZATION_ID, SOFTWARE_ID, WEBSITE } from "@/lib/structured-data";
 import { ANDROID_RELEASES, TESTFLIGHT_URL } from "@/lib/site";
@@ -496,14 +496,13 @@ const FAQS: Faq[] = [
     q: "Does it work with a Stalwart server I already run?",
     a: (
       <>
-        Yes, if it runs Stalwart 0.16.6 or newer. Stalwart 0.16 works with any current Bulwark; Stalwart 1.0 needs
-        Bulwark {BULWARK_VERSION} or newer. Point Bulwark at the
-        JMAP endpoint and sign in with the accounts you have. Nothing migrates, and Stalwart stays the source of truth.
-        Before a server moves to 1.0, read the{" "}
-        <Link href="/docs/deployment/updating/stalwart-1-0" className="bw-link">
+        Yes, if it runs Stalwart {STALWART_MIN} or newer. Point Bulwark at the JMAP endpoint and sign in with the accounts
+        you have. Nothing migrates, and Stalwart stays the source of truth. On an older server, use Bulwark{" "}
+        {BULWARK_FOR_OLDER_STALWART} until the server runs {STALWART_MIN} or newer. The{" "}
+        <Link href={STALWART_UPGRADE_PATH} className="bw-link">
           upgrade guide
-        </Link>
-        .
+        </Link>{" "}
+        has the steps.
       </>
     ),
   },
@@ -570,8 +569,12 @@ const FAQS: Faq[] = [
     q: "What does my server need?",
     a: (
       <>
-        Stalwart 0.16.6 or newer, or 1.0 with Bulwark {BULWARK_VERSION} or newer, and for the container Docker on
-        amd64 or arm64. On the project&apos;s test VM the
+        Stalwart {STALWART_MIN} or newer, and for the container Docker on amd64 or arm64. For an older Stalwart, use
+        Bulwark {BULWARK_FOR_OLDER_STALWART} and see the{" "}
+        <Link href={STALWART_UPGRADE_PATH} className="bw-link">
+          upgrade guide
+        </Link>
+        . On the project&apos;s test VM the
         container used about 70 MiB of memory at idle, signed out;{" "}
         <Link href="/docs/deployment/requirements" className="bw-link">
           Requirements

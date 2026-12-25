@@ -126,8 +126,8 @@ export default function SmallBusinessPage() {
           columns={["Feature", "Needs"]}
           rows={[
             ["Shared mailbox", "A group with a mailbox in Stalwart"],
-            ["Shared templates and tag names", "Stalwart 1.0"],
-            ["Free/busy and people pickers", "On Stalwart 1.0, an admin turns on directory queries, the Stalwart setting that lets people look each other up"],
+            ["Shared templates and tag names", "Nothing extra"],
+            ["Free/busy and people pickers", "An admin turns on directory queries, the Stalwart setting that lets people look each other up"],
             ["Office editing", <>Collabora Online, ONLYOFFICE or EuroOffice, and <FullEdition /></>],
             ["Team inbox (coming)", <>The team inbox plugin, uploaded in the admin console, and <FullEdition /></>],
             ["E-invoices (coming)", "The e-invoice plugin and Bulwark 1.20"],
