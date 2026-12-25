@@ -142,7 +142,7 @@ export function TextSection({
   id,
 }: {
   heading: string;
-  text: ReactNode;
+  text?: ReactNode;
   links?: LinkSpec[];
   band?: boolean;
   id?: string;
@@ -152,7 +152,7 @@ export function TextSection({
       <div className="bw-w">
         <div className="bw-stack" style={{ maxWidth: 720 }}>
           <h2 className="bw-h2">{heading}</h2>
-          <p className="bw-muted">{text}</p>
+          {text && <p className="bw-muted">{text}</p>}
           {links?.map((l) => (
             <SmartLink key={l.href} href={l.href} className="bw-tlink">
               {l.label} {arrowFor(l.href)}

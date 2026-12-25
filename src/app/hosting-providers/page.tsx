@@ -35,7 +35,7 @@ export default function HostingProvidersPage() {
       <main>
         <PageHero
           title="One webmail for every customer you host."
-          lead="For hosters and email providers that run Stalwart: Bulwark is the browser client your customers open, whether you host their domains or sell mailboxes on your own. One installation serves all of them, under your name or theirs, and sends everyone to the server that holds their mail."
+          lead="For hosters and email providers that run Stalwart: one installation serves all your customers, under your name or theirs, and sends everyone to the server that holds their mail."
           primary={{ label: "Running Bulwark for customers", href: DOCS }}
           secondary={{ label: "Try the demo", href: "https://demo.bulwarkmail.org" }}
           shot={{ name: "login-branded", alt: "The login page with a customer's own name, logo and colours", url: "mail.meridianlabs.example" }}
@@ -129,10 +129,9 @@ export default function HostingProvidersPage() {
             <div className="bw-stack" style={{ maxWidth: 720 }}>
               <h2 className="bw-h2">Support plans are on the way.</h2>
               <p>
-                We are planning support subscriptions with early security notices, an LTS release line and answers to
-                support requests, with terms for hosters and email providers on request. The{" "}
-                <Link href={PLANS_PAGE.path}>support plans</Link> page has the planned prices and a free reminder
-                for the start.
+                We plan early security notices, an LTS release line and answers to support requests,
+                with terms for hosters and email providers on request. The{" "}
+                <Link href={PLANS_PAGE.path}>support plans</Link> page has the planned prices.
               </p>
               <div className="bw-btns" style={{ marginTop: 8 }}>
                 <Link href={SIGNUP_PATH} className="bw-btn">

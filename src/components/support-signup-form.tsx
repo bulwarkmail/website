@@ -42,7 +42,7 @@ export function SupportSignupForm() {
         track({ name: "support-signup", data: { step: "sent" } });
         setState({ kind: "sent", email });
       } else if (res.status === 400) {
-        setState({ kind: "error", text: "This doesn't look like an email address. Check it and send it again." });
+        setState({ kind: "error", text: "This doesn't look like an email address." });
       } else if (res.status === 429) {
         setState({ kind: "error", text: "Too many sign-ups from your network or for this address just now. Try again later, or write to", mail: true });
       } else {
@@ -58,8 +58,7 @@ export function SupportSignupForm() {
       <div className="bw-remind" role="status">
         <h2 className="bw-h3">Check your inbox.</h2>
         <p>
-          We sent a link to {state.email}. Open it and confirm, and you are on the list. The link works for{" "}
-          {CONFIRM_DAYS} days.
+          Open the link we sent to {state.email} to confirm. It works for {CONFIRM_DAYS} days.
         </p>
       </div>
     );
@@ -107,7 +106,7 @@ export function SupportSignupForm() {
         </p>
       ) : null}
       <p className="bw-help" id="signup-help">
-        We send a link to confirm your address and write when the plans go on sale, nothing else.{" "}
+        We write to confirm your address and when the plans go on sale, nothing else.{" "}
         <SiteLink href="/docs/legal/privacy">Privacy policy</SiteLink>
       </p>
     </form>
@@ -180,7 +179,7 @@ export function SupportSignupConfirm({ id, email }: { id: string; email: string 
     >
       <h1 className="bw-h1">Confirm your address.</h1>
       <p className="bw-lead">
-        We will write to {email} when the support plans for Bulwark go on sale. The reminder is free.
+        We will write to {email} when the support plans for Bulwark go on sale.
       </p>
       {state === "failed" ? (
         <p role="alert">
@@ -262,8 +261,7 @@ export function SignupLinkGone() {
     <div className="bw-hero-text">
       <h1 className="bw-h1">This link no longer works.</h1>
       <p className="bw-lead">
-        It was already used, or it is older than {CONFIRM_DAYS} days. If you have confirmed before, you are on the
-        list. Otherwise ask for a new link.
+        It was already used, or it is older than {CONFIRM_DAYS} days. If you confirmed before, you are on the list.
       </p>
       <div className="bw-btns">
         <SiteLink href="/support" className="bw-btn">

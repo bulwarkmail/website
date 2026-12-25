@@ -83,7 +83,7 @@ export function ImapSteps() {
       <li>
         <span className="bw-steps-n">1</span>
         <div>
-          Start Bulwark and its IMAP proxy on a server with Docker. Put in your own name for webmail.example.com.
+          Start Bulwark and its IMAP proxy on a server with Docker. Replace webmail.example.com with your own name.
           <CodeBlock code={IMAP_COMMANDS} label="Copy the commands" />
         </div>
       </li>
@@ -101,7 +101,7 @@ export function ImapSteps() {
           <Link href="/docs/imap-proxy" className="bw-link">
             Use Bulwark with an IMAP server
           </Link>{" "}
-          has each step, and what doesn&apos;t work this way.
+          has every step and the limits.
         </div>
       </li>
     </ol>

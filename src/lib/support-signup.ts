@@ -85,8 +85,8 @@ function escapeHtml(text: string): string {
  */
 export function confirmationMail(link: string): { subject: string; text: string; html: string } {
   const intro =
-    "Someone entered this address on bulwarkmail.org to get a reminder when the support plans for Bulwark go on sale. If that was you, confirm it. The reminder is free and you don't have to buy anything.";
-  const outro = `The link works for ${CONFIRM_DAYS} days. If it wasn't you, ignore this mail. Without the confirmation the address is deleted and we won't write again.`;
+    "Confirm this address to get a reminder when the support plans for Bulwark go on sale. The reminder costs nothing.";
+  const outro = `The link works for ${CONFIRM_DAYS} days. If you didn't ask for it on bulwarkmail.org, ignore this mail: the address is deleted and we won't write again.`;
   const href = escapeHtml(link);
   return {
     subject: "Confirm your reminder for the Bulwark support plans",

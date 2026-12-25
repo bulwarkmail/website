@@ -90,8 +90,7 @@ export default function SupportPlansPage() {
             <div id="sign-up" className="bw-hero-text">
               <h1 className="bw-h1">Get a reminder when support plans start.</h1>
               <p className="bw-lead">
-                The reminder is free, and you don&apos;t have to buy anything. Bulwark stays free software, with or
-                without a plan.
+                The reminder costs nothing, and Bulwark stays free software.
               </p>
               <SupportSignupForm />
             </div>
@@ -199,7 +198,7 @@ export default function SupportPlansPage() {
 
         <TextSection
           heading="The LTS line gets fixes and no feature changes."
-          text={`One LTS line exists at a time. It stays on the features it started with and gets security fixes and fixes for serious bugs for ${LTS.supportMonths} months, with ${LTS.overlapMonths} months of overlap to move to the next line. The regular releases keep bringing features and fixes together, free as they are today.`}
+          text={`It gets security fixes and fixes for serious bugs for ${LTS.supportMonths} months, with ${LTS.overlapMonths} months of overlap to move to the next line. The regular releases stay free.`}
           links={[{ label: "Security fixes and updates today", href: "/docs/deployment/security-updates" }]}
         />
 
@@ -208,12 +207,12 @@ export default function SupportPlansPage() {
           text={
             <>
               Every feature works without a licence, and nothing is switched off when one ends. Community support
-              stays on GitHub and Discord, as it is today. Everything in the webmail today, and everything that goes
-              into its core, stays under the AGPL. A licence records what you bought; the{" "}
+              stays on GitHub and Discord. Everything in the webmail today, and everything that goes
+              into its core, stays under the AGPL. The{" "}
               <Link href="/docs/guides/licensing" className="bw-link">
                 licensing guide
               </Link>{" "}
-              describes how one is installed.
+              describes how to install one.
             </>
           }
         />

@@ -52,7 +52,7 @@ export default function HomelabPage() {
       <main>
         <PageHero
           title="Webmail for the Stalwart server in your home lab."
-          lead="Run Bulwark as one container next to Stalwart on a NAS, a VM or a 64-bit ARM board, or put Bulwark Lite on a web server you already run and skip the Node process. It works for one person, a family or a club."
+          lead="Run Bulwark as one container next to Stalwart on a NAS, a VM or a 64-bit ARM board, or put Bulwark Lite on a web server you already run and skip the Node process."
           primary={{ label: "Run Bulwark at home", href: "/docs/deployment/home-server" }}
           secondary={{ label: "Try the demo", href: "https://demo.bulwarkmail.org" }}
           shot={{ name: "unified-inbox", alt: "One inbox showing mail from two accounts and a shared mailbox together" }}
@@ -92,7 +92,7 @@ export default function HomelabPage() {
         />
         <FeatureRow
           heading="Plugins and themes, and your own."
-          text="The admin console installs plugins and themes from the extension directory, such as Paperless-ngx, Nextcloud or a Thunderbird-like theme. A plugin of your own is a manifest and some JavaScript, a theme a manifest and CSS, and the guides cover both."
+          text="The admin console installs plugins and themes from the extension directory, such as Paperless-ngx, Nextcloud or a Thunderbird-like theme. A plugin of your own is a manifest and some JavaScript, a theme a manifest and CSS."
           link={{ label: "Plugins", href: "/docs/guides/plugins" }}
           shot={{ name: "admin-marketplace", alt: "The admin console's marketplace listing plugins and themes from the extension directory" }}
         />

@@ -341,7 +341,7 @@ function evaluateEdition(answers: Answers): Verdict {
       lead: "Possible, with an extra piece.",
       title: "Bulwark + Legacy Proxy",
       pitch:
-        "Bulwark is built for Stalwart, and most other mail servers can't talk to it directly. Legacy Proxy sits between it and your mail server. One file starts both, and you connect your mail server in the browser. Lite doesn't help here, because the proxy needs a server anyway.",
+        "Legacy Proxy sits between Bulwark and your mail server. One file starts both, and you connect your mail server in the browser.",
       primary: LINKS.proxy,
       secondary: LINKS.proxyFeatures,
       reasons: [why, ...needs],

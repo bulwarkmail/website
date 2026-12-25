@@ -90,7 +90,7 @@ export default function OrganisationsPage() {
           band
           id="gdpr"
           heading="GDPR: the mail stays on servers you run."
-          text="Bulwark and Stalwart both run on your own servers, so mail, contacts and calendars never pass through the Bulwark project, and Bulwark keeps no copy of the mail. What the project's own services see is small and documented: the push relay gets a device token, an account label and the ids of changed messages, never subjects, senders or bodies, and every server the project operates is in Germany. Usage stats stay off until an admin turns them on, and No third-party traffic ends every outside connection. Bulwark is written and maintained in the EU."
+          text="Bulwark and Stalwart both run on your own servers, so mail, contacts and calendars never pass through the Bulwark project, and Bulwark keeps no copy of the mail. The project's push relay gets a device token, an account label and the ids of changed messages, never subjects, senders or bodies. Every server the project operates is in Germany. Bulwark is written and maintained in the EU."
           links={[
             { label: "What the project's services collect", href: "/docs/legal/privacy" },
             { label: "Third-party traffic", href: "/docs/guides/organisation/third-party-traffic" },
@@ -120,20 +120,19 @@ export default function OrganisationsPage() {
 
         <TableSection
           heading="What each part needs."
-          text={`Bulwark needs Stalwart ${STALWART_MIN} or newer. These parts need more. ${EDITIONS_NOTE} On an older Stalwart, use Bulwark ${BULWARK_FOR_OLDER_STALWART} until the server is updated.`}
+          text={`Bulwark needs Stalwart ${STALWART_MIN} or newer. On an older one, use Bulwark ${BULWARK_FOR_OLDER_STALWART} until the server is updated. ${EDITIONS_NOTE}`}
           link={{ label: "Upgrading to Stalwart 1.0", href: STALWART_UPGRADE_PATH }}
           columns={["Feature", "Needs"]}
           rows={[
             ["Sign-in with OpenID Connect", <><FullEdition />, or Lite served by Stalwart, and a provider Stalwart accepts. Stalwart&apos;s own provider needs nothing extra; another one needs an OpenID directory in Stalwart, and several directories per domain need a Stalwart Enterprise licence.</>],
             ["Policies, signatures, templates, External label", "Nothing extra. In Lite, a policy.json file you write."],
-            ["Team templates and shared tag names", "Nothing extra"],
             ["Recover deleted items", "A Stalwart Enterprise licence with archiving turned on"],
             ["S/MIME", <>The S/MIME plugin from the extension directory, and <FullEdition /></>],
             ["Opening a mailbox from your panel", <>A Stalwart account with the Impersonate permission, and <FullEdition /></>],
             ["Office editing", <>Collabora Online, ONLYOFFICE or EuroOffice, and <FullEdition /></>],
             ["Branding per web address", <FullEdition key="branding" />],
             ["Delegates, free/busy and people pickers", "An admin turns on directory queries in Stalwart"],
-            ["Admin console", <><FullEdition />, not Lite</>],
+            ["Admin console", <FullEdition key="admin" />],
           ]}
         />
 
@@ -155,9 +154,8 @@ export default function OrganisationsPage() {
             <div className="bw-stack" style={{ maxWidth: 720 }}>
               <h2 className="bw-h2">Support plans are on the way.</h2>
               <p>
-                We are planning support subscriptions with early security notices, an LTS release line and answers to
-                support requests. The <Link href={PLANS_PAGE.path}>support plans</Link> page has the planned prices
-                and a free reminder for the start.
+                We plan early security notices, an LTS release line and answers to support requests.
+                The <Link href={PLANS_PAGE.path}>support plans</Link> page has the planned prices.
               </p>
               <div className="bw-btns" style={{ marginTop: 8 }}>
                 <Link href={SIGNUP_PATH} className="bw-btn">

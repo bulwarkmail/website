@@ -103,7 +103,7 @@ export default function AboutPage() {
               <a href="https://github.com/sponsors/bulwarkmail" className="bw-link">GitHub Sponsors</a> pay for the
               work, and the release notes in the{" "}
               <Link href="/changelog" className="bw-link">changelog</Link> thank them by name. Support subscriptions are
-              planned, and they will never unlock a feature: the{" "}
+              planned, and they will never unlock a feature. The{" "}
               <Link href="/support" className="bw-link">support plans</Link> page has the planned prices and a free reminder.
             </>
           }
@@ -127,7 +127,7 @@ export default function AboutPage() {
           band
           id="contact"
           heading="Contact."
-          text="Pick the channel by what you need. Public channels help the next person with the same question."
+          text="Public channels help the next person with the same question."
           columns={["For", "Where"]}
           rows={CONTACTS}
         />

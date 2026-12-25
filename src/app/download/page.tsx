@@ -40,7 +40,7 @@ const SETS_UP: [React.ReactNode, React.ReactNode][] = [
     </>,
   ],
   ["Security updates", "The system's security updates install every day; a reboot they need happens in the window."],
-  ["Firewall", "Lets in SSH and ports 80 and 443, and nothing else."],
+  ["Firewall", "Opens only SSH and ports 80 and 443."],
 ];
 
 const QUESTIONS: [React.ReactNode, React.ReactNode][] = [
@@ -84,8 +84,8 @@ export default function DownloadPage() {
             <div className="bw-hero-text">
               <h1 className="bw-h1">{TITLE}</h1>
               <p className="bw-lead">
-                One command installs Bulwark on a Debian or Ubuntu server, with HTTPS and automatic updates. It installs
-                the webmail for the Stalwart server you already run.
+                One command installs Bulwark on a Debian or Ubuntu server, with HTTPS and automatic
+                updates. You need a Stalwart server.
               </p>
               <div style={{ maxWidth: 720, width: "100%" }}>
                 <CodeBlock prompt code={INSTALL_COMMAND} label="Copy the install command" />
@@ -154,7 +154,6 @@ export default function DownloadPage() {
 
         <TextSection
           heading="Everything about the installer."
-          text="Updates and their settings, the bulwark command on the host, backups, and how the updater is secured."
           links={[
             { label: "Automatic updates", href: "/docs/deployment/updates" },
             { label: "The bulwark command", href: "/docs/deployment/installer/command" },
