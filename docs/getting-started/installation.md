@@ -6,14 +6,15 @@ edition: both
 
 # Installation
 
-Bulwark is the webmail for a mail server you already have. Pick the row that describes your server; each page takes you from there to an open inbox.
+Bulwark is the webmail for a mail server you already have, Stalwart or [another one with IMAP](/docs/imap-proxy). Pick the row that describes your server; each page takes you from there to an open inbox.
 
 | You have | Use | What you do yourself |
 | --- | --- | --- |
 | A Debian or Ubuntu server for the webmail | [The installer](/docs/deployment/installer): one command, with HTTPS and automatic updates | nothing but two answers |
 | Proxmox VE, or another place for virtual machines | [Proxmox VE](/docs/deployment/installer/proxmox) or [the VM image](/docs/deployment/installer/vm-image), with the installer inside | nothing but two answers |
-| Docker, and a mail server that runs | [Docker](/docs/deployment/docker) | HTTPS with a reverse proxy, and updates |
+| Docker, and a Stalwart that runs | [Docker](/docs/deployment/docker) | HTTPS with a reverse proxy, and updates |
 | Docker, and no mail server yet | [Docker Compose](/docs/deployment/docker/compose): Stalwart, Bulwark and HTTPS from one file | updates |
+| Docker, and Dovecot, mailcow, a hosting provider or another IMAP server | [Use Bulwark with an IMAP server](/docs/imap-proxy): Bulwark, the Legacy Proxy and HTTPS from one file | updates |
 | A web host for files only | [Bulwark Lite](/docs/getting-started/lite) | upload the new files for an update |
 | Only Stalwart, and no other server | [Install on Stalwart](/docs/deployment/stalwart-app): Stalwart serves Bulwark Lite itself | set the new version for an update |
 | Kubernetes | [Kubernetes](/docs/deployment/kubernetes) | the cluster |
@@ -23,9 +24,9 @@ If two rows fit, take the upper one. [A few questions](/choose) also lead to an 
 
 ## What every way needs
 
-- **Stalwart 1.0.3 or newer**, with its address reachable over HTTPS from the devices people read mail on. The browser loads the mail straight from there. On an older Stalwart, [use Bulwark 1.22.3](/docs/deployment/updating/stalwart-1-0) until it is updated. Other mail servers with IMAP need the [Legacy Proxy](https://github.com/bulwarkmail/legacy-proxy) in between.
+- **A mail server.** For every way but the one with an IMAP server that is **Stalwart 1.0.3 or newer**, with its address reachable over HTTPS from the devices people read mail on. The browser loads the mail straight from there. On an older Stalwart, [use Bulwark 1.22.3](/docs/deployment/updating/stalwart-1-0) until it is updated.
 - **Two host names**, one for the mail server and one for the webmail. These docs use `mail.example.com` for Stalwart and `webmail.example.com` for Bulwark throughout.
-- **One setting in Stalwart** that lets the webmail's address talk to it, on [Stalwart setup](/docs/getting-started/stalwart-setup).
+- **One setting in Stalwart**, if that is your mail server, that lets the webmail's address talk to it, on [Stalwart setup](/docs/getting-started/stalwart-setup).
 
 To look at Bulwark without a server, open the [demo](https://demo.bulwarkmail.org) or start the container in [demo mode](/docs/getting-started/demo-mode).
 

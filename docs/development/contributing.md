@@ -46,14 +46,14 @@ When a plugin can't do what you need because an API, slot or hook is missing, se
 | Newsletter management with automatic routing | Plugin | A subsystem of its own. An unsubscribe view alone would fit core |
 | Smart folders | Declined as built | Overlapped the unified mailbox and the search filters. A saved search would fit core |
 | A switch to hide the tags in the sidebar | Declined | The section collapses and each tag can be hidden already |
-| CardDAV address books | [Legacy proxy](https://github.com/bulwarkmail/legacy-proxy) | Bulwark only speaks JMAP |
+| CardDAV address books | [Legacy Proxy](/docs/imap-proxy) | Bulwark only speaks JMAP |
 | Snoozing mail, deleting mail after a set age | [Stalwart](https://support.stalw.art/) | The server has to do it, or other clients and signed-out users miss it |
 
 If you can't tell where your feature goes, open an issue and ask before you write it.
 
 ### Never in core
 
-- **Other protocols:** IMAP, POP3, CalDAV, CardDAV and other non-JMAP backends. Bridges such as the [legacy proxy](https://github.com/bulwarkmail/legacy-proxy) are separate projects.
+- **Other protocols:** IMAP, POP3, CalDAV, CardDAV and other non-JMAP backends. Bridges such as the [Legacy Proxy](/docs/imap-proxy) are separate projects.
 - **Integrations with other services:** CRMs, chat, video calls, cloud storage, AI assistants and the like. Write them as plugins.
 - **What the mail server has to do:** anything that must also work for other clients or while the user is signed out. Ask for it at [support.stalw.art](https://support.stalw.art/); Bulwark adds the interface once Stalwart supports it.
 - **Stalwart server administration:** domains, queues, DNS and server settings stay in Stalwart's own admin interface. Bulwark covers what users manage for their own account and what the webmail's admin console needs.

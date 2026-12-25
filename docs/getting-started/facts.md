@@ -15,11 +15,11 @@ A webmail you run on your own server: mail, calendar, contacts and files in the 
 
 ## Which mail servers does it work with?
 
-Stalwart Mail Server 1.0.3 or newer, directly. For an older one (0.16.6 or newer, or 1.0.0 to 1.0.2), use Bulwark 1.22.3 until the server is [updated](/docs/deployment/updating/stalwart-1-0). Other mail servers work if they speak IMAP and SMTP, with the [Legacy Proxy](https://github.com/bulwarkmail/legacy-proxy) in between. Bulwark itself speaks only JMAP, a newer mail protocol, and the proxy translates.
+Stalwart Mail Server 1.0.3 or newer, directly. For an older one (0.16.6 or newer, or 1.0.0 to 1.0.2), use Bulwark 1.22.3 until the server is [updated](/docs/deployment/updating/stalwart-1-0). Other mail servers work if they speak IMAP and SMTP, with the [Legacy Proxy](/docs/imap-proxy) in between. Bulwark itself speaks only JMAP, a newer mail protocol, and the proxy translates.
 
 ## Does it work with Dovecot or Postfix?
 
-Yes, through the Legacy Proxy. It uses IMAP for the mail and SMTP for sending. Filters and out-of-office replies need ManageSieve (Dovecot with Pigeonhole has it), contacts need a CardDAV server and calendars a CalDAV server. There are no files, because those protocols have none. You run one more container next to Bulwark. Checked with Legacy Proxy 1.1.0, Dovecot 2.4.5 and Radicale: mail, search, sending, an out-of-office reply, contacts and a calendar.
+Yes, through the Legacy Proxy. It uses IMAP for the mail and SMTP for sending. Filters and out-of-office replies need ManageSieve (Dovecot with Pigeonhole has it), contacts need a CardDAV server and calendars a CalDAV server. There are no files, because those protocols have none. One Compose file starts Bulwark and the proxy together, and you connect the mail server in the browser: [Use Bulwark with an IMAP server](/docs/imap-proxy). Checked with Legacy Proxy 1.2.0, Dovecot 2.3, Postfix and Radicale.
 
 ## Does it work with mailcow?
 
@@ -27,11 +27,11 @@ mailcow offers the protocols the Legacy Proxy uses: IMAP, SMTP, ManageSieve, and
 
 ## Does it work with Gmail?
 
-Mail does, through the Legacy Proxy with a Google app password, which needs 2-Step Verification on the Google account. Google's contacts and calendar don't come along. The proxy also has an experimental connection to the Gmail API, for which you set up your own project at Google.
+Mail does, through the Legacy Proxy with a Google app password, which needs 2-Step Verification on the Google account. Google's contacts and calendar don't come along. This was not checked with a real Gmail account for this page. The proxy also has an experimental connection to the Gmail API, for which you set up your own project at Google. See [Gmail](/docs/imap-proxy/gmail).
 
 ## What does the server need?
 
-For the [installer](/docs/deployment/installer): Debian 12 or 13, or Ubuntu 22.04 or 24.04, on amd64 or arm64, with 1 GB of memory and 4 GB of free disk. Otherwise anything that runs Docker, or Node.js without Docker. Bulwark Lite needs only a web host for static files. [Requirements and sizing](/docs/deployment/requirements) has the full list.
+For the [installer](/docs/deployment/installer): Debian 12 or 13, or Ubuntu 22.04 or 24.04, on amd64 or arm64, with 1 GB of memory and 4 GB of free disk. Otherwise anything that runs Docker, or Node.js without Docker. With an IMAP server, Docker with Compose 2.24 or newer. Bulwark Lite needs only a web host for static files. [Requirements and sizing](/docs/deployment/requirements) has the full list.
 
 ## How much memory does it use?
 

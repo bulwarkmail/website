@@ -5,7 +5,7 @@ description: What moves on its own when you switch to Bulwark, and what you move
 
 # Moving from another webmail
 
-Your mail lives on the mail server, not in the webmail. If your mail server is moving to Stalwart too, moving the mail is Stalwart's job: its migration tool, Vandelay, copies an account from IMAP, CardDAV, CalDAV, ManageSieve and other sources into Stalwart ([Stalwart's migration docs](https://stalw.art/docs/migration/)). Bulwark doesn't move mail between servers. What you move by hand is what the old webmail kept for itself: contacts, identities and signatures, canned replies, settings. Filters are the exception. All three webmails below save them as Sieve scripts on the mail server, so they travel with the account.
+Your mail lives on the mail server, not in the webmail. You can keep a mail server with IMAP and [connect Bulwark to it](/docs/imap-proxy). If your mail server is moving to Stalwart too, moving the mail is Stalwart's job: its migration tool, Vandelay, copies an account from IMAP, CardDAV, CalDAV, ManageSieve and other sources into Stalwart ([Stalwart's migration docs](https://stalw.art/docs/migration/)). Bulwark doesn't move mail between servers. What you move by hand is what the old webmail kept for itself: contacts, identities and signatures, canned replies, settings. Filters are the exception. All three webmails below save them as Sieve scripts on the mail server, so they travel with the account.
 
 The pages for each webmail were checked by running it in Docker against Stalwart 1.0.1, exporting what it can export, and feeding the result through Bulwark's own import code into Stalwart. Steps marked "Not tested." were read in the product's docs or source but not run.
 

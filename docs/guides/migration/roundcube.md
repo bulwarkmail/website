@@ -1,6 +1,6 @@
 ---
 title: Moving from Roundcube
-description: Contacts, filters, identities and settings from Roundcube to Bulwark on Stalwart.
+description: Contacts, filters, identities and settings from Roundcube to Bulwark, with the mail server you have or on Stalwart.
 ---
 
 # Moving from Roundcube
@@ -9,9 +9,12 @@ Roundcube keeps your contacts, identities, signatures, responses and preferences
 
 ## Before you start
 
-- Stalwart runs and has your account. It is version 1.0.3 or newer. See [Setting up Stalwart](/docs/getting-started/stalwart-setup).
-- Your mail is on Stalwart. If Roundcube already talked to Stalwart, it's there. If it talked to another server, such as Dovecot, move the account with Stalwart's migration tool, Vandelay ([Stalwart's migration docs](https://stalw.art/docs/migration/)). Not tested.
-- You can sign in to Bulwark with that account.
+First decide where your mail lives from now on:
+
+- **Keep your mail server.** If Roundcube uses Dovecot or another IMAP server, Bulwark can use the same one through the Legacy Proxy, see [Use Bulwark with an IMAP server](/docs/imap-proxy). The mail and the folders stay where they are, and so do the filters. You bring over the contacts, identities and responses below. Contacts need a CardDAV server; without one they stay in the browser you import them in.
+- **Move to Stalwart.** Stalwart runs, version 1.0.3 or newer, and has your account, see [Setting up Stalwart](/docs/getting-started/stalwart-setup). If Roundcube already talked to Stalwart, the mail is there. If it talked to another server, move the account with Stalwart's migration tool, Vandelay ([Stalwart's migration docs](https://stalw.art/docs/migration/)). Not tested.
+
+Then make sure you can sign in to Bulwark with that account. The import steps below were run on Stalwart only.
 
 Keep Roundcube running until you're done. Every step below starts there.
 
@@ -49,6 +52,10 @@ What to expect:
 ## Filters
 
 Roundcube's filters are not in Roundcube. Its managesieve plugin writes them onto the mail server as a Sieve script, by default a filter set named `roundcube`. Out of Office and Forwarding set in Roundcube are rules in that same script.
+
+### If you keep your mail server
+
+The script is already where Bulwark looks for it, and nothing needs to move. The proxy needs the server's ManageSieve service turned on.
 
 ### If Roundcube already used Stalwart
 

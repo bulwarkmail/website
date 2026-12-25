@@ -34,7 +34,8 @@ Every feature, with what it needs, is in [All features](/docs/features/overview)
 
 ## What you need
 
-- **Stalwart** 1.0.3 or newer ([supported versions](/docs/getting-started/stalwart-setup#supported-versions)). A few features need a Stalwart Enterprise licence; [All features](/docs/features/overview) marks them. Other mail servers with IMAP and SMTP work through the [Legacy Proxy](https://github.com/bulwarkmail/legacy-proxy).
+- **Stalwart** 1.0.3 or newer ([supported versions](/docs/getting-started/stalwart-setup#supported-versions)). A few features need a Stalwart Enterprise licence; [All features](/docs/features/overview) marks them.
+- **Or another mail server with IMAP**, such as Dovecot, through the Legacy Proxy: [Use Bulwark with an IMAP server](/docs/imap-proxy). There are no files that way.
 - **For Bulwark:** Docker, or Node.js for a manual install.
 - **For Bulwark Lite:** a web host for static files, or Stalwart itself.
 

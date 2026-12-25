@@ -20,6 +20,7 @@ const ROWS: { title: string; links: [href: string, label: string][] }[] = [
       ["/docs/deployment/installer", "One command on Debian or Ubuntu"],
       ["/docs/deployment/docker", "Docker, next to a Stalwart you have"],
       ["/docs/deployment/docker/compose", "Docker Compose, Stalwart included"],
+      ["/docs/imap-proxy", "With an IMAP server, such as Dovecot"],
       ["/docs/getting-started/lite", "Bulwark Lite, as static files"],
       ["/docs/getting-started/stalwart-setup", "Settings Stalwart needs"],
       ["/docs/deployment/home-server", "At home or on a NAS"],

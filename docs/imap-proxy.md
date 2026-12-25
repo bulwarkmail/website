@@ -31,7 +31,7 @@ docker compose up -d
 
 The certificate comes from Let's Encrypt.
 
-To try it on your own computer first, leave out the `echo` line and use `http://bulwark.localhost` below.
+To try it on your own computer first, leave out the `echo` line and use `http://bulwark.localhost` below. Without `DOMAIN` everything runs over plain HTTP and answers on that computer only (`127.0.0.1`). `BIND=0.0.0.0` in the `.env` file opens it to your network. Others there can then read the passwords on their way, so use it for a test with a test mailbox only.
 
 ## 2. Connect your mail server
 
@@ -44,10 +44,26 @@ To try it on your own computer first, leave out the `echo` line and use `http://
 2. Open `https://webmail.example.com/proxy/`, enter the **Setup code** and choose an admin password.
 3. Enter an email address of your mail server and click **Find**. The proxy looks for the servers, ports and encryption. **Change** corrects what isn't right.
 
-<img class="theme-light-only" src="/screenshots/light-imap-proxy-server.webp" alt="The proxy's setup page with a Dovecot server found: server, port and encryption for mail, sending, filters, contacts and calendars" width="1136" height="1308" style="width:568px;height:auto" />
-<img class="theme-dark-only" src="/screenshots/dark-imap-proxy-server.webp" alt="The proxy's setup page with a Dovecot server found: server, port and encryption for mail, sending, filters, contacts and calendars" width="1136" height="1308" style="width:568px;height:auto" />
+```picture
+name: imap-mail-server
+alt: The proxy's setup page with a Dovecot server found, and server, port and encryption for mail, sending, filters, contacts and calendars
+width: 600
+1 | 83 | 22.9 | Corrects the server, the port or the encryption
+2 | 57.5 | 46.5 | Untick what your mail server doesn't have
+3 | 25 | 83.8 | Who may sign in here, and the name the mail server expects
+```
 
-4. Test it with a mailbox. The password is used for this test and not saved, and no mail is sent. Each service shows whether it works and, if not, what to change.
+4. Click **Next** and test it with a mailbox. The password is used for this test and not saved, and no mail is sent. Each service shows whether it works and, if not, what to change.
+
+```picture
+name: imap-mailbox-test
+alt: The proxy's test page with an address and a password filled in, and Works under every service
+width: 600
+1 | 25.4 | 35.1 | Signs in to each service once
+2 | 35 | 42.8 | When a line says something else, it also says what to change
+3 | 79.2 | 95 | Saves the server
+```
+
 5. Click **Save**. The page shows the address Bulwark needs.
 
 ## 3. Set up Bulwark
@@ -133,6 +149,15 @@ location ~ ^/(\.well-known/jmap$|jmap(/|$)|proxy(/|$)) {
 ## Change it later
 
 `https://webmail.example.com/proxy/` shows the mail servers and whether they answer. There you add, change, test and remove servers and change the admin password. With several servers, one can serve every address and the others the domains you enter.
+
+```picture
+name: imap-proxy-servers
+alt: The proxy's page with one mail server that serves every address and is reachable
+width: 600
+1 | 73.8 | 17.9 | Adds another mail server
+2 | 24.2 | 67.6 | Whether the server answers now
+3 | 31.7 | 82.6 | Tests it with a mailbox, changes it or removes it
+```
 
 Removing a server signs out everyone who used it and deletes their stored logins from the proxy. Their mail isn't touched.
 
