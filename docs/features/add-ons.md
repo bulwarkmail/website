@@ -59,6 +59,8 @@ On its page under Settings > Add-ons:
 - **Moved senders:** senders you moved to a tab, with a button to forget each.
 - **Reset tabs** removes your own tabs, names, rules and moved senders.
 
+From the plugin version after 1.2.1, your category rules stay out of the filters of shared mailboxes, where they would show your senders to everyone who manages the mailbox and sort their mail. In a shared inbox, the tabs always sort as with **When the inbox opens**.
+
 Changes save on their own. Tab names follow the app's language until you rename a tab.
 
 ## Filters from removed plugins

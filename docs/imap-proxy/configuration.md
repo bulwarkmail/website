@@ -73,7 +73,7 @@ proxy believes, as a comma-separated list of IP addresses and CIDR ranges. The
 - Unset, empty, `false`, `0`, `no` or `off`: the socket's address is the
   client's. Behind a reverse proxy that is the proxy's address, so everyone
   behind it shares one budget: ten wrong passwords from anyone hold that user
-  name for everyone, and 50 hold every login. Docker's userland proxy (Docker
+  name for everyone, and 50 hold every new login. Docker's userland proxy (Docker
   Desktop, published IPv6 ports) hides client addresses the same way.
 - The reverse proxy's own address or network: a request that arrives from one
   of them is counted by the address that proxy appended to `X-Forwarded-For`
@@ -117,7 +117,7 @@ TRUST_PROXY=127.0.0.1,::1,10.0.0.7
 ```
 
 Without it, 50 wrong passwords through the webmail within 15 minutes hold every
-sign-in that goes through it, for every user.
+new sign-in that goes through it, for every user.
 
 Private, loopback and link-local ranges may be given whole (`10.0.0.0/8`,
 `172.16.0.0/12`, `192.168.0.0/16`, `100.64.0.0/10`, `127.0.0.0/8`,

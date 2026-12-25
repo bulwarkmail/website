@@ -150,6 +150,7 @@ These controls come from the S/MIME plugin in the extension directory, which an 
 - Enable encryption when every recipient has a known public certificate
 - Unlock protected keys on demand from the composer without leaving the draft
 - Keep default signing and encryption preferences in the S/MIME settings panel
+- Drafts are encrypted too while Encrypt is ticked, and Bcc recipients get copies of their own, from the plugin version after 1.7.0 (see [S/MIME](/docs/guides/smime#sending-signed-and-encrypted-mail))
 
 ## Proofreading
 
