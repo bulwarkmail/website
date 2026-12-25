@@ -3158,7 +3158,8 @@ ul.bw-rules > li::before {
   justify-items: start;
   align-content: start;
 }
-.bw-quiz-result-main svg {
+/* The mark above the name, not the arrows in the buttons. */
+.bw-quiz-result-main > svg {
   margin-bottom: 12px;
 }
 .bw-quiz-name {
