@@ -104,7 +104,7 @@ When the user grants notification permission, Bulwark subscribes the browser to 
 
 On start, the app re-syncs any push registrations it already holds, so a registration created before the spam filter existed, or one whose Junk mailbox id went stale, is repaired without the user re-enabling notifications. Each device's subscription can be revoked individually from settings.
 
-Your organisation can keep sender and subject out of notifications ([device policies](/docs/guides/organisation/device-policies)): they then say only "New mail" or how many messages are unread, and Bulwark's server doesn't read the sender, subject or text for them at all. This covers the web app, not the Bulwark mobile app yet. It can also hold back the install prompt; the browser's menu can still install Bulwark.
+Your organisation can keep sender and subject out of notifications ([device policies](/docs/guides/organisation/device-policies)): they then say only "New mail" or how many messages are unread, and Bulwark's server doesn't read the sender, subject or text for them at all. The Bulwark mobile app follows the rule too, for accounts signed in through the webmail. Your organisation can also hold back the install prompt; the browser's menu can still install Bulwark.
 
 Push needs two things: Stalwart must be able to reach the push relay over HTTPS, and the browser must reach the relay and Bulwark's `/api/push/preview` (the service worker calls it to fill in sender and subject). Keep `/sw.js` reachable and uncached.
 
@@ -121,6 +121,15 @@ Bulwark also has a [desktop app](https://github.com/bulwarkmail/desktop/releases
 5. Then **Choose a layout**: **Default**, **Full width** or [**Tabs**](/docs/features/tabs).
 
 A page is left out when there is nothing to ask, for instance when your organisation has set the server. An account that has used Bulwark before isn't asked for light or dark. The last two can be changed later in Settings → Appearance. **Change connection…** in the **File** menu changes the server.
+
+From the next beta, an address that sends you to a sign-in page on another host, such as a company sign-in in front of Bulwark, brings up a question: the app can't check yet that Bulwark is behind it, so it names the host and asks **Continue anyway?** Choose **Continue anyway** if you know that sign-in page.
+
+### Files on your computer
+
+Under **Settings > Files on this computer**, the desktop app can keep folders on your computer the same as folders in Files, and on Windows show Files as a drive. From the next beta:
+
+- **The drive has a folder of its own for each server,** also when you use the same address on two servers. The second one's folder is then called `<address> (2)`.
+- **On Windows, shortcuts in Files that point to another computer aren't downloaded.** Windows signs in to that computer just to draw the shortcut's icon, which can give your sign-in away. This also holds back your own shortcut to a company share. It stays in Files, and shortcuts you make on the computer itself aren't touched.
 
 ## Reverse proxy notes
 
