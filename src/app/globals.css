@@ -2519,6 +2519,9 @@ samp {
 .bw-field .bw-input::placeholder {
   color: color-mix(in srgb, var(--bw-ink) 68%, var(--bw-on-field));
 }
+.bw-field .bw-check input {
+  accent-color: var(--bw-ink);
+}
 .bw-field .bw-input[aria-invalid="true"] {
   border-color: var(--bw-ink);
 }
@@ -2538,6 +2541,9 @@ samp {
 @media (max-width: 480px) {
   .bw-remind-row {
     flex-direction: column;
+  }
+  .bw-remind-row .bw-btn {
+    justify-content: center;
   }
 }
 .bw-calc {

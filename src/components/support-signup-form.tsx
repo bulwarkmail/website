@@ -68,6 +68,8 @@ export function SupportSignupForm() {
   return (
     <form
       className="bw-remind"
+      // Sent before the script has loaded, the address must not end up in the URL.
+      method="post"
       onSubmit={submit}
       onInput={() => {
         if (state.kind === "error") setState({ kind: "idle" });
@@ -143,6 +145,7 @@ export function SupportSignupConfirm({ id, email }: { id: string; email: string 
       if (res.status === 400) {
         const answer = (await res.json().catch(() => ({}))) as { fields?: SignupField[] };
         setInvalid(answer.fields ?? []);
+        if (answer.fields?.[0]) document.getElementById(`signup-${answer.fields[0]}`)?.focus();
         setState(answer.fields?.length ? "idle" : "failed");
         return;
       }
@@ -169,6 +172,7 @@ export function SupportSignupConfirm({ id, email }: { id: string; email: string 
   return (
     <form
       className="bw-hero-text"
+      method="post"
       onSubmit={confirm}
       onInput={() => {
         if (invalid.length) setInvalid([]);
@@ -182,13 +186,6 @@ export function SupportSignupConfirm({ id, email }: { id: string; email: string 
         <p role="alert">
           That did not work. Try again in a moment, or write to{" "}
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
-        </p>
-      ) : null}
-      {invalid.length ? (
-        <p role="alert">
-          {invalid.includes("users")
-            ? "Enter the number of users as a whole number, or leave it empty."
-            : "Your message is too long. Shorten it and confirm again."}
         </p>
       ) : null}
       <div className="bw-btns">
@@ -217,7 +214,13 @@ export function SupportSignupConfirm({ id, email }: { id: string; email: string 
                 placeholder="250"
                 maxLength={12}
                 aria-invalid={invalid.includes("users") || undefined}
+                aria-describedby={invalid.includes("users") ? "signup-users-error" : undefined}
               />
+              {invalid.includes("users") ? (
+                <p id="signup-users-error" role="alert">
+                  Enter a whole number, or leave this empty.
+                </p>
+              ) : null}
             </div>
             <fieldset className="bw-checks">
               <legend className="bw-label">What would you want?</legend>
@@ -239,7 +242,13 @@ export function SupportSignupConfirm({ id, email }: { id: string; email: string 
                 rows={4}
                 maxLength={SIGNUP_LIMITS.message}
                 aria-invalid={invalid.includes("message") || undefined}
+                aria-describedby={invalid.includes("message") ? "signup-message-error" : undefined}
               />
+              {invalid.includes("message") ? (
+                <p id="signup-message-error" role="alert">
+                  This is too long. Shorten it and confirm again.
+                </p>
+              ) : null}
             </div>
           </div>
         </details>
