@@ -190,9 +190,13 @@ Every login the proxy makes at the mail server for a caller without a session
   `Retry-After`.
 - A held pair gets `429` for HTTP Basic even when the header is in the 5-minute
   cache or a login for it is still running; the same header from another
-  address is a different pair and keeps working. A Basic client that shares an
-  address with someone who keeps failing (one NAT, one IPv6 /64, or everyone
-  behind a reverse proxy without `TRUST_PROXY`) is held with them.
+  address is a different pair and keeps working. While only the address is held
+  (one NAT, one IPv6 /64, or everyone behind a reverse proxy without
+  `TRUST_PROXY`), from the release after 1.2.0 a Basic client that signed in
+  from that address keeps working until its login lapses in the cache. Wrong
+  passwords for its user name still count, and ten of them hold it too.
+- Without `TRUST_PROXY`, the log says once per start when an address is held, in
+  case it is your reverse proxy (from the release after 1.2.0).
 - Requests with a Bearer token are not limited, so a user with a session keeps
   working while their login is held.
 - A request with a valid Gmail bridge password or sign-in token is never
