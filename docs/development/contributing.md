@@ -1,7 +1,6 @@
 ---
 title: Contributing
 description: Set up a development environment, run the tests, and get a change merged.
-order: 1
 edition: both
 ---
 
@@ -117,37 +116,6 @@ On every commit, Husky typechecks the project and lints the files you staged. CI
 Run a single unit test file with `npx vitest run lib/__tests__/<name>.test.ts`, or `npx vitest` to watch.
 
 The integration suite needs Docker and takes several minutes. It has its own setup notes and findings log in [integration/README.md](https://github.com/bulwarkmail/webmail/blob/main/integration/README.md). New behaviour that touches mail or folder synchronization, or multi-account handling, belongs there.
-
-## Project structure
-
-```tree
-webmail/
-├── app/                      # Next.js App Router
-│   ├── (main)/[locale]/     # Locale-aware app pages (mail, calendar, contacts, files, settings)
-│   ├── (main)/admin/        # Admin dashboard
-│   ├── (main)/setup/        # First-launch setup wizard
-│   ├── (sandbox)/           # Isolated plugin sandbox routes
-│   └── api/                 # Route handlers (auth, admin, setup, push, plugin proxy, wopi, …)
-├── components/              # React components, by feature
-│   ├── email/               # Email list, viewer, composer
-│   ├── calendar/ contacts/ files/ filters/ templates/
-│   ├── layout/              # Sidebar, shell, navigation
-│   ├── settings/            # Settings panels
-│   ├── plugins/             # Plugin host UI
-│   └── ui/                  # Reusable primitives
-├── contexts/                # React contexts
-├── hooks/                   # Custom React hooks
-├── i18n/                    # next-intl routing, locale detection, RTL direction
-├── lib/                     # Utilities and libraries
-│   ├── jmap/                # JMAP client implementation
-│   ├── stalwart/            # Stalwart-specific admin/API helpers
-│   ├── admin/ auth/ oauth/  # Config, sessions, OAuth flows
-│   └── plugin-sandbox/      # Plugin sandbox bridge and hardening
-├── locales/                 # Translation files, one directory per locale
-├── stores/                  # Zustand state stores
-├── public/                  # Static assets and branding
-└── integration/             # Dockerized Stalwart + Playwright suite
-```
 
 ## Code style
 
@@ -280,7 +248,3 @@ Open an [issue on GitHub](https://github.com/bulwarkmail/webmail/issues) and inc
 ## License
 
 By contributing, you agree that your contributions are licensed under the [GNU Affero General Public License v3 (AGPL-3.0-only)](https://www.gnu.org/licenses/agpl-3.0.html), together with the additional permission for app store distribution in the [webmail](https://github.com/bulwarkmail/webmail/blob/main/LICENSE) and [mobile app](https://github.com/bulwarkmail/native/blob/main/LICENSE) LICENSE files.
-
-## Next step
-
-Read [Architecture](/docs/development/architecture) to see how the parts fit together before you change them. To add a feature as a plugin instead of a core change, start at [Extensions](/docs/extensions/introduction).

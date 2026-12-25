@@ -1,7 +1,6 @@
 ---
 title: Licences and support
 description: What a Bulwark licence is, how to install and renew one in the admin console, the customer portal, the mails the licence server sends, what the daily sync sends and how to run it offline.
-order: 1.5
 edition: full
 editionNote: "Licences are installed in Bulwark's admin console (not Lite). Lite has no server and no admin console."
 ---
@@ -91,7 +90,7 @@ With more users than licensed, the page and the admin sidebar say how many are o
 
 With a licence installed, the server contacts the licence server once a day, within two hours either way so that not every installation calls at the same time. It hands in the licence, takes a renewed one and the current notices and news, and reports what it runs:
 
-- the licence and a random id for this installation, made for licensing only (it is not the id of the [anonymous usage stats](/docs/features/telemetry))
+- the licence and a random id for this installation, made for licensing only (it is not the id of the [anonymous usage stats](/docs/legal/privacy/telemetry))
 - Bulwark's version and build, the platform, the Node.js version, the operating system family and the Stalwart version if `STALWART_VERSION` is set
 - which features are turned on
 - the number of users in the last 90 days and in the last 7 days, as exact numbers

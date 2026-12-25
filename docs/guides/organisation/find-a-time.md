@@ -1,7 +1,6 @@
 ---
 title: Find a time
 description: What the event editor's free time needs from Stalwart, and how to share every user's free/busy with a group.
-order: 16
 edition: both
 ---
 
@@ -67,7 +66,3 @@ Both work the same in Lite: the lookups and the share are plain JMAP from the br
 - **People outside your server:** JMAP can only ask for the free/busy of accounts on the same server.
 - **Telling free from not shared:** Stalwart's answer is the same for both, so an attendee without visible busy time stays "unknown".
 - **Working hours of the attendees:** only the organiser's hours count. Stalwart doesn't publish other people's working hours.
-
-## Next step
-
-Go on to [Out-of-office](/docs/guides/organisation/out-of-office).

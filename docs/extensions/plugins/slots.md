@@ -1,7 +1,6 @@
 ---
 title: Slot catalog
 description: Every place a Bulwark plugin can draw, with its kind, its permission, and what becomes of it on a phone and on a tablet.
-order: 3
 edition: full
 editionNote: "Plugins run in Bulwark (not Lite)."
 ---

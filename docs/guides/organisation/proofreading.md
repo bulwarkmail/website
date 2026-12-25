@@ -1,8 +1,8 @@
 ---
 title: Proofreading
 description: Underline spelling and grammar mistakes while users write, with LanguageTool on your own server, and decide whether users may turn it off.
-order: 22
 edition: full
+editionNote: "Proofreading is a plugin, and plugins run in Bulwark (not Lite)."
 ---
 
 # Proofreading

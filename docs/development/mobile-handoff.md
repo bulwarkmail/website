@@ -1,8 +1,8 @@
 ---
 title: Mobile app hand-off
 description: How the mobile app signs in through the webmail with a one-time code, and how it reads the organisation policy with its token.
-order: 3
 edition: full
+editionNote: "The server keeps the sign-in for the app, so this needs Bulwark. With Lite the app gets the older link with a fragment."
 ---
 
 # Mobile app hand-off

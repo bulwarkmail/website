@@ -1,7 +1,6 @@
 ---
 title: Frames
 description: How Bulwark sizes, shows and names a plugin's frames, the props that tell a frame where it is, and the line it shows when a frame fails.
-order: 2
 edition: full
 editionNote: "Plugins run in Bulwark (not Lite)."
 ---

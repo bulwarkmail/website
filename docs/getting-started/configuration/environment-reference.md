@@ -1,7 +1,6 @@
 ---
 title: Environment reference
 description: Every environment variable Bulwark reads, with defaults and when to set it.
-order: 2
 edition: full
 editionNote: "These variables configure Bulwark (not Lite). Lite reads config.json; see Bulwark Lite."
 ---
@@ -349,11 +348,11 @@ Stalwart's own scopes (`urn:stalwart:oauth:scope:security`, `urn:stalwart:oauth:
 
 ### `BOOKING_PAGES_ENABLED`
 
-Set to `true` on all full-server replicas to let calendar users [publish appointment request pages](/docs/features/calendar#booking-pages). Off by default. In versions after 1.23.0 the switch under **Admin > Settings > Scheduling** does the same for every replica and wins over this variable. Requires a configured mail server. Disabling the flag stops access for organizers and guests without clearing stored records. The public page accepts unverified addresses. Review the privacy and abuse risks before enabling it.
+Set to `true` on all full-server replicas to let calendar users [publish appointment request pages](/docs/features/calendar/booking-pages#booking-pages). Off by default. In versions after 1.23.0 the switch under **Admin > Settings > Scheduling** does the same for every replica and wins over this variable. Requires a configured mail server. Disabling the flag stops access for organizers and guests without clearing stored records. The public page accepts unverified addresses. Review the privacy and abuse risks before enabling it.
 
 ### `MEETING_POLLS_ENABLED`
 
-Set to `true` on all full-server replicas to enable [meeting polls](/docs/features/calendar#meeting-polls) and guest voting links. Off by default. In versions after 1.23.0 the switch under **Admin > Settings > Scheduling** does the same for every replica and wins over this variable. Requires a configured mail server and a signed-in calendar account. Disabling the flag stops access to all polls, including existing guest links. Stored polls remain available if you enable it again.
+Set to `true` on all full-server replicas to enable [meeting polls](/docs/features/calendar/booking-pages#meeting-polls) and guest voting links. Off by default. In versions after 1.23.0 the switch under **Admin > Settings > Scheduling** does the same for every replica and wins over this variable. Requires a configured mail server and a signed-in calendar account. Disabling the flag stops access to all polls, including existing guest links. Stored polls remain available if you enable it again.
 
 ### `ADMIN_DISCOVERY_CASES`
 
@@ -385,7 +384,7 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 
 ### `ADMIN_GROUPS`
 
-- **Purpose:** groups at your identity provider whose members get what a Stalwart admin account gets under `STALWART_ADMIN_ACCESS`. See [Admin groups](/docs/guides/admin#admin-groups).
+- **Purpose:** groups at your identity provider whose members get what a Stalwart admin account gets under `STALWART_ADMIN_ACCESS`. See [Admin groups](/docs/guides/admin/signing-in#admin-groups).
 - **Allowed values:** a JSON list of group names as the provider reports them, for example `["mail-admins"]`.
 - **Default:** empty.
 - **Dependency:** OAuth sign-in through an identity provider whose userinfo answer lists the user's groups. Add the scope that carries the claim (often `groups`) to `OAUTH_EXTRA_SCOPES`.
@@ -399,7 +398,7 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 
 ### `ADMIN_PASSWORD_LOGIN`
 
-- **Purpose:** whether the shared admin password still opens the admin console. See [Turning the admin password off](/docs/guides/admin#turning-the-admin-password-off).
+- **Purpose:** whether the shared admin password still opens the admin console. See [Turning the admin password off](/docs/guides/admin/signing-in#turning-the-admin-password-off).
 - **Allowed values:** `true`, `false`.
 - **Default:** `true`
 - **Behavior:** with `false`, only mail accounts open the console: Stalwart admins, the additional admin accounts and the admin groups. Set this way, nothing checks that such an account exists, so prefer the switch in the admin console, which does. `true` here wins over the console's setting, which makes it the way back in after a lockout.
@@ -444,7 +443,7 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 - **Required:** no.
 - **Default:** off. Nothing is sent until an admin opts in through the admin console, the installer, or this variable.
 - **When to set it:** set to `on` to opt in from the environment, or `off` to lock it off. Setting it to either value greys out the admin toggle.
-- **See also:** [Anonymous Usage Stats](/docs/features/telemetry) and [Telemetry privacy](/docs/legal/privacy/telemetry).
+- **See also:** [Anonymous Usage Stats](/docs/legal/privacy/telemetry) and [Telemetry privacy](/docs/legal/privacy/telemetry).
 
 ### `BULWARK_TELEMETRY_ERRORS` _(from 1.20)_
 
@@ -452,7 +451,7 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 - **Required:** no.
 - **Default:** off. It is also off whenever the heartbeat is off or no third-party traffic is on, whatever this variable says.
 - **When to set it:** `on` to send error counts with the daily heartbeat, `instant` to also send the current day's counts within about a minute, `off` to lock them off. Any value greys out the error-count switches in the admin console.
-- **See also:** [Anonymous usage stats](/docs/features/telemetry#error-counts) and [Sending error counts right away](/docs/features/telemetry#sending-error-counts-right-away).
+- **See also:** [Anonymous usage stats](/docs/legal/privacy/telemetry#error-counts-schema-2) and [Sending error counts right away](/docs/legal/privacy/telemetry#instant-error-counts).
 
 ### `BULWARK_TELEMETRY_DISABLED` _(legacy)_
 
@@ -612,7 +611,7 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 
 - **Purpose:** comma-separated origins on your own network that the plugin credential proxy may reach, although they resolve to private addresses (a Nextcloud on the LAN, for example). These may also be plain `http`.
 - **Default:** empty (every other origin must be `https` and resolve to a public address).
-- **When to set it:** for a plugin's service on your own network, and when Bulwark reaches Stalwart at a private or http address (`http://stalwart:8080`) and a plugin makes an [app password for the user's account](/docs/guides/plugins#app-passwords-for-the-mail-account).
+- **When to set it:** for a plugin's service on your own network, and when Bulwark reaches Stalwart at a private or http address (`http://stalwart:8080`) and a plugin makes an [app password for the user's account](/docs/extensions/plugins/network#app-passwords-for-the-mail-account).
 
 ### `PLUGIN_DEV_DIR`
 

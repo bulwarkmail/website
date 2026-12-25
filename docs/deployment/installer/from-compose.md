@@ -1,8 +1,8 @@
 ---
 title: Moving from a Compose install
 description: "Run the installer on a machine with a Docker Compose install of Bulwark: what it takes over, what it leaves in place, Watchtower, and how to go back."
-order: 3
 edition: full
+editionNote: "The installer sets up Bulwark (not Lite)."
 ---
 
 # Moving from a Compose install

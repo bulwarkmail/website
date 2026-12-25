@@ -1,7 +1,6 @@
 ---
 title: Moving from SnappyMail
 description: Contacts, filters, identities and settings from SnappyMail to Bulwark on Stalwart.
-order: 2
 ---
 
 # Moving from SnappyMail
@@ -112,7 +111,3 @@ If you added more mail accounts in SnappyMail (Settings > Accounts), add them ag
 - PGP keys are kept in your SnappyMail data folder. Bulwark has no built-in PGP.
 - S/MIME certificates are kept in your SnappyMail data folder too. In Bulwark, S/MIME comes from the [S/MIME plugin](/docs/guides/smime), which an admin installs; it isn't available in Bulwark Lite. Moving the certificates was not tried. Not tested.
 - SnappyMail 2.38.2.1 has no templates.
-
-## Next step
-
-See what Bulwark does with what you brought over: [Contacts](/docs/features/contacts) and [Filters](/docs/features/email#filters).

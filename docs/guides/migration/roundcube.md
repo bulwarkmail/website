@@ -1,7 +1,6 @@
 ---
 title: Moving from Roundcube
 description: Contacts, filters, identities and settings from Roundcube to Bulwark on Stalwart.
-order: 1
 ---
 
 # Moving from Roundcube
@@ -115,7 +114,3 @@ Roundcube's responses (Settings > Responses) have no export. Recreate them as Bu
 
 - Roundcube's preferences are stored in its database with no export, and Bulwark has no import for them. Set Bulwark up again in Settings.
 - Address books from LDAP or CardDAV plugins stay on their own servers. This page doesn't cover them.
-
-## Next step
-
-See what Bulwark does with what you brought over: [Contacts](/docs/features/contacts) and [Filters](/docs/features/email#filters).

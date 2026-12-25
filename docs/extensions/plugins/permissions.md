@@ -1,7 +1,6 @@
 ---
 title: Permissions
 description: Every permission a Bulwark plugin can ask for, the ones the consent dialog marks as high risk, and how optional permissions keep a plugin working on older webmails.
-order: 11
 edition: full
 editionNote: "Plugins run in Bulwark (not Lite)."
 ---

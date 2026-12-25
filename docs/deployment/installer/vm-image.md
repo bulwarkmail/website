@@ -1,7 +1,6 @@
 ---
 title: The VM image
 description: "Bulwark as a ready VM image for KVM, Proxmox, VirtualBox, VMware and Hyper-V: which file to take, the first start on the console or through cloud-init, SSH, and disk size."
-order: 0.5
 edition: full
 editionNote: "The VM image runs Bulwark (not Lite). For static files with no Node process, see Bulwark Lite."
 ---

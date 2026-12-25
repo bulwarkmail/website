@@ -1,7 +1,6 @@
 ---
 title: All features
 description: The complete feature list of Bulwark Webmail, section by section.
-order: 0
 edition: both
 ---
 
@@ -193,7 +192,7 @@ Related pages: [Organisation settings](/docs/guides/organisation), [Roll Bulwark
 - **Shared tags**: the members of a shared mailbox see the same tag names and colours (Stalwart 1.0) ([shared tags](/docs/guides/organisation/shared-tags))
 - **Delegates**: users give a colleague read or read-and-write access to their mail, calendars and contacts in one step ([delegates](/docs/guides/organisation/delegates))
 - **Recover deleted items**: users bring back mail deleted for good from Stalwart's archive (Stalwart Enterprise licence, archiving turned on) ([recover deleted items](/docs/guides/organisation/recover-deleted-items))
-- **Team inbox**: assign messages in a shared mailbox to a member and mark them done (plugin, uploaded as a ZIP until it is in the directory; not in Lite) ([team inbox](/docs/guides/organisation/team-inbox))
+- **Team inbox**: assign messages in a shared mailbox to a member and mark them done (plugin, uploaded as a ZIP until it is in the directory; not in Lite) ([team inbox](/docs/guides/organisation/team-mailboxes))
 - **Announcement**: one message across the top of every app, per language, with a start and an end; users can close it unless the admin says otherwise ([announcements](/docs/guides/organisation/announcements))
 - **Out-of-office templates**: reply texts users fill in with their dates and a deputy ([out-of-office](/docs/guides/organisation/out-of-office#reply-templates))
 - **Retention notice**: a line in Trash and Junk that says how long the server keeps mail there ([announcements](/docs/guides/organisation/announcements#how-long-trash-and-junk-keep-mail))
@@ -228,13 +227,13 @@ Related pages: [Add-ons](/docs/features/add-ons), [Plugins](/docs/guides/plugins
 
 ## Operations
 
-Related pages: [Installation](/docs/getting-started/installation), [Docker](/docs/deployment/docker), [Bulwark Lite](/docs/getting-started/lite), [Install on Stalwart](/docs/deployment/stalwart-app), [Progressive Web App](/docs/features/pwa), [Anonymous usage stats](/docs/features/telemetry), [Updating](/docs/deployment/updating).
+Related pages: [Installation](/docs/getting-started/installation), [Docker](/docs/deployment/docker), [Bulwark Lite](/docs/getting-started/lite), [Install on Stalwart](/docs/deployment/stalwart-app), [Progressive Web App](/docs/features/pwa), [Anonymous usage stats](/docs/legal/privacy/telemetry), [Updating](/docs/deployment/updating).
 
 - **Progressive Web App**: installs from the browser, with a dynamic manifest and install screenshots per domain; the install prompt and the notification prompt never compete, and neither shows on login, setup or settings screens
 - **Web push**: new-mail notifications through a push relay, the hosted one or your own (not in Lite)
 - **Update check**: logs new releases on the server, puts a dot on the admin button and a tag in the settings About card, and the sign-in page says "New version available", or "Security update available" in red; `BULWARK_UPDATE_CHECK=off` stops it (not in Lite)
 - **Logs**: `text` or `json` with one level (`LOG_LEVEL`), and a debug mode in the browser with categories to switch
-- **Anonymous telemetry**: off until you turn it on in the admin console, the installer or with `BULWARK_TELEMETRY=on`; no addresses, hostnames or IPs ([what it sends](/docs/features/telemetry))
+- **Anonymous telemetry**: off until you turn it on in the admin console, the installer or with `BULWARK_TELEMETRY=on`; no addresses, hostnames or IPs ([what it sends](/docs/legal/privacy/telemetry))
 - **Docker images**: on GHCR, `webmail` for releases and `webmail-beta` built from `main`, plus `webmail-lite` and `webmail-lite-beta`
 - **Bulwark Lite**: the client as static files (`bulwark-lite-<version>.zip` on every release) for any static host, with `config.json` read at runtime and cookie-free token sign-in against Stalwart ([Bulwark Lite](/docs/getting-started/lite))
 - **Lite on Stalwart**: `bulwark-lite-stalwart.zip` installs as a Stalwart Application and is served by Stalwart on the same origin; password sign-in needs no setup, and sign-in at an identity provider needs the bundle's redirect URI registered there ([Install on Stalwart](/docs/deployment/stalwart-app))

@@ -1,7 +1,6 @@
 ---
 title: Search and filters
 description: Full-text search, structured filters, and search chips.
-order: 2
 edition: both
 ---
 
@@ -67,7 +66,3 @@ Press `Ctrl/Cmd+K` and type. With [tabs](/docs/features/tabs) the search entry a
 To find mail without a tag here, type `is:untagged` (or `has:notag`).
 
 With tabs, "Show all results" opens a search tab with facets and scope chips that stays open next to your other tabs, for the searches you keep coming back to.
-
-## Next step
-
-Go on to [Keyboard shortcuts](/docs/guides/keyboard-shortcuts), for searching and moving through mail without the mouse.

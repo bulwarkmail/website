@@ -1,7 +1,6 @@
 ---
 title: Bulwark Lite
 description: The same webmail as static files, with no Node.js process to run.
-order: 4
 edition: lite
 editionNote: "This page is about Bulwark Lite, the static build. Bulwark with its admin console and plugins is covered in Installation."
 ---

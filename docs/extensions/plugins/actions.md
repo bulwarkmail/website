@@ -1,7 +1,6 @@
 ---
 title: Actions
 description: Buttons and menu entries a plugin declares as data, how Bulwark orders them, folds them into More and draws them before the plugin has started.
-order: 6
 edition: full
 editionNote: "Plugins run in Bulwark (not Lite)."
 ---

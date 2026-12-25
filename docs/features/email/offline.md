@@ -1,7 +1,6 @@
 ---
 title: Offline mode
 description: Keep recent mail on your device, read and write without a connection, and send what waited from the outbox.
-order: 6
 edition: full
 editionNote: "Offline mode needs Bulwark's service worker. Bulwark Lite doesn't have it."
 ---
@@ -48,7 +47,3 @@ When you're online again, Bulwark first sends your changes (read, flags, moves),
 ## Signing out
 
 Signing out removes everything offline mode kept on this device, the outbox included, and turns the switch off. If messages haven't been sent yet, Bulwark asks first. If you're signed out automatically (after a time without activity, or when the server ends your session), it can't ask: the sign-in page then names the messages that were deleted unsent.
-
-## Next step
-
-Admins: see [Offline mode](/docs/guides/organisation/offline-mode) for what a device keeps, how it is protected and how to forbid it.

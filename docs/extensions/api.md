@@ -1,7 +1,6 @@
 ---
 title: REST API reference
 description: The public REST API of the Bulwark Extensions directory.
-order: 3
 edition: full
 editionNote: "Plugins and themes from the directory run in Bulwark (not Lite). Lite has its built-in themes but no plugin system."
 ---
@@ -193,7 +192,3 @@ The statement is base64 canonical JSON that names the extension, version, kind, 
 ## Rate limiting
 
 Reads need no account. The directory limits reports, publishing and the polling of submissions, and answers `429` with a `Retry-After` header when a limit is hit. Integrations that poll the API should cache what they read.
-
-## Next step
-
-To put your own extension in the directory, see [Publishing and updates](/docs/extensions/publishing).

@@ -1,8 +1,8 @@
 ---
 title: Link check
 description: Check links when users click them, with your company's own service or Google Safe Browsing, and always show where a link really goes.
-order: 13
 edition: full
+editionNote: "The link check is a plugin, and plugins run in Bulwark (not Lite)."
 ---
 
 # Link check
@@ -109,7 +109,3 @@ Lite has no plugins, so it has no link check.
 - **Mail in other apps.** Links in mail read in Outlook, Thunderbird or a phone's mail app aren't checked.
 - **Per domain or group.** Plugin settings are global.
 - **A guarantee.** A check service only knows the dangerous sites it has seen. The check adds a warning; it doesn't replace a filtering proxy.
-
-## Next step
-
-Go on to [Send checks](/docs/guides/organisation/send-checks).

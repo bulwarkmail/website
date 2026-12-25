@@ -11,9 +11,11 @@ import rehypeAutolinkHeadings from "rehype-autolink-headings";
 import rehypeHighlight from "rehype-highlight";
 import rehypeRaw from "rehype-raw";
 import GithubSlugger from "github-slugger";
+import { DOCS_NAV, navEntries } from "./docs-nav";
 import { parseEdition, type DocEdition } from "./editions";
 import { FIRST_BULWARK_FOR_STALWART_1 } from "./version";
 import { rehypeFigures } from "./docs-figures";
+import { rehypePictures } from "./docs-pictures";
 import { rehypeScreenshots } from "./docs-screenshots";
 import { rehypeDocsLinks } from "./docs-links";
 
@@ -42,7 +44,6 @@ function readDocFile(filePath: string): DocFile {
 
 /** A front matter field that has to be text, or the fallback. */
 const text = (value: unknown, fallback: string) => (typeof value === "string" ? value : fallback);
-const orderOf = (value: unknown) => (typeof value === "number" ? value : 99);
 
 export interface DocHeading {
   text: string;
@@ -55,9 +56,10 @@ export type { DocEdition } from "./editions";
 export interface DocMeta {
   title: string;
   description: string;
-  order: number;
   slug: string;
+  /** The group it is listed in (lib/docs-nav.ts). */
   section: string;
+  /** The page it is listed under, if any. */
   parent?: string;
   edition: DocEdition;
   /** One sentence for the note at the top of a page that applies to one edition. */
@@ -75,7 +77,6 @@ export interface Doc extends DocMeta {
 export interface DocSection {
   slug: string;
   label: string;
-  order: number;
   /** One paragraph for the section's own page. */
   intro: string;
   items: DocMeta[];
@@ -85,180 +86,58 @@ function noteOf(data: Record<string, unknown>): string | undefined {
   return typeof data.editionNote === "string" && data.editionNote.trim() ? data.editionNote.trim() : undefined;
 }
 
+/** The ## headings, with the ids rehype-slug gives them: it counts headings of every level when two have the same text. */
 function extractHeadings(content: string): DocHeading[] {
   const slugger = new GithubSlugger();
   const headings: DocHeading[] = [];
-  const lines = content.split("\n");
-  let inCodeBlock = false;
-  for (const line of lines) {
-    const trimmedLine = line.replace(/\r$/, "");
-    if (trimmedLine.startsWith("```")) {
-      inCodeBlock = !inCodeBlock;
+  let fence: string | null = null;
+  for (const line of content.split(/\r?\n/)) {
+    const mark = line.match(/^\s*(`{3,}|~{3,})/)?.[1];
+    if (mark && (fence === null || mark.startsWith(fence))) {
+      fence = fence === null ? mark : null;
       continue;
     }
-    if (inCodeBlock) continue;
-    const match = trimmedLine.match(/^##\s+(.+)$/);
-    if (match) {
-      const text = match[1].trim();
-      headings.push({ text, id: slugger.slug(text) });
-    }
+    const match = fence === null ? line.match(/^(#{1,6})\s+(.+?)\s*$/) : null;
+    if (!match) continue;
+    const id = slugger.slug(match[2]);
+    if (match[1].length === 2) headings.push({ text: match[2].replace(/`/g, ""), id });
   }
   return headings;
 }
 
-// `intro` is the one paragraph on the section's own page, /docs/<section>.
-const SECTION_LABELS: Record<string, { label: string; order: number; intro: string }> = {
-  "getting-started": {
-    label: "Getting started",
-    order: 1,
-    intro:
-      "Start here. What Bulwark is, the Stalwart settings it needs, installing Bulwark or Bulwark Lite, and the configuration you set once it runs.",
-  },
-  features: {
-    label: "Features",
-    order: 2,
-    intro:
-      "What people can do in Bulwark: mail, calendar, contacts and files, the phone app and the web app, and the accessibility settings.",
-  },
-  deployment: {
-    label: "Deployment",
-    order: 3,
-    intro:
-      "Ways to run Bulwark on your own servers: the installer with automatic updates, the VM image and Proxmox VE, static files, Docker and Compose, Stalwart's application install, Kubernetes or a manual install, and how to update each one.",
-  },
-  guides: {
-    label: "Guides",
-    order: 4,
-    intro:
-      "Tasks step by step, for the people who use Bulwark and for the admins who run it: the admin console and the organisation settings, sign-in and security, plugins and troubleshooting.",
-  },
-  extensions: {
-    label: "Extensions",
-    order: 5,
-    intro:
-      "Build plugins and themes for Bulwark and publish them in the extension directory: the manifest, the directory's API, the review rules and updates.",
-  },
-  development: {
-    label: "Development",
-    order: 6,
-    intro: "Work on Bulwark itself: set up a development environment, run the tests and find your way around the code.",
-  },
-  legal: {
-    label: "Legal",
-    order: 8,
-    intro:
-      "What the Bulwark project collects and why, what the anonymous usage telemetry sends, and what accessibility law asks of you if you host Bulwark in Germany or the EU.",
-  },
-};
-
-function getSectionMeta(sectionSlug: string) {
-  return (
-    SECTION_LABELS[sectionSlug] ?? {
-      label: sectionSlug.replace(/-/g, " ").replace(/\b\w/g, (c) => c.toUpperCase()),
-      order: 99,
-      intro: "",
-    }
-  );
+/** The front matter of a page as the site uses it. A page for one edition has to say so in a note. */
+function metaOf({ page, group, parent }: ReturnType<typeof navEntries>[number]): DocMeta {
+  const { data, content } = readDocFile(path.join(docsDirectory, `${page}.md`));
+  const edition = parseEdition(data.edition, page);
+  const editionNote = noteOf(data);
+  if (edition !== "both" && !editionNote) {
+    throw new Error(`docs/${page}.md is for one edition (edition: ${edition}) and needs an editionNote that says so`);
+  }
+  return {
+    title: text(data.title, page),
+    description: text(data.description, ""),
+    slug: page,
+    section: group,
+    parent,
+    edition,
+    editionNote,
+    faq: data.faq === true,
+    headings: extractHeadings(content),
+  };
 }
 
+let catalog: DocMeta[] | null = null;
+
+/** Every docs page in reading order: the order of lib/docs-nav.ts. */
 export function getAllDocs(): DocMeta[] {
-  const sections = fs.readdirSync(docsDirectory, { withFileTypes: true });
-  const docs: DocMeta[] = [];
-
-  for (const section of sections) {
-    if (!section.isDirectory()) continue;
-    const sectionPath = path.join(docsDirectory, section.name);
-    const entries = fs.readdirSync(sectionPath, { withFileTypes: true });
-
-    for (const entry of entries) {
-      if (entry.isFile() && entry.name.endsWith(".md")) {
-        const { data, content } = readDocFile(path.join(sectionPath, entry.name));
-
-        docs.push({
-          title: text(data.title, entry.name.replace(".md", "")),
-          description: text(data.description, ""),
-          order: orderOf(data.order),
-          slug: `${section.name}/${entry.name.replace(".md", "")}`,
-          section: section.name,
-          edition: parseEdition(data.edition),
-          editionNote: noteOf(data),
-          headings: extractHeadings(content),
-        });
-      } else if (entry.isDirectory()) {
-        // Subpages: docs/<section>/<parent>/<child>.md
-        const parentSlug = `${section.name}/${entry.name}`;
-        const subPath = path.join(sectionPath, entry.name);
-        const subFiles = fs.readdirSync(subPath);
-
-        for (const subFile of subFiles) {
-          if (!subFile.endsWith(".md")) continue;
-          const { data, content: subContent } = readDocFile(path.join(subPath, subFile));
-
-          docs.push({
-            title: text(data.title, subFile.replace(".md", "")),
-            description: text(data.description, ""),
-            order: orderOf(data.order),
-            slug: `${section.name}/${entry.name}/${subFile.replace(".md", "")}`,
-            section: section.name,
-            parent: parentSlug,
-            edition: parseEdition(data.edition),
-            editionNote: noteOf(data),
-            headings: extractHeadings(subContent),
-          });
-        }
-      }
-    }
-  }
-
-  return docs.sort((a, b) => a.order - b.order);
+  if (catalog && files) return catalog;
+  catalog = navEntries().map(metaOf);
+  return catalog;
 }
 
 export function getDocSections(): DocSection[] {
   const docs = getAllDocs();
-  const sectionMap = new Map<string, DocMeta[]>();
-
-  for (const doc of docs) {
-    const items = sectionMap.get(doc.section) ?? [];
-    items.push(doc);
-    sectionMap.set(doc.section, items);
-  }
-
-  const sections: DocSection[] = [];
-  for (const [slug, items] of sectionMap) {
-    const meta = getSectionMeta(slug);
-    sections.push({
-      slug,
-      label: meta.label,
-      order: meta.order,
-      intro: meta.intro,
-      // Children carry their own 1, 2, 3, so sorting by order alone would mix
-      // them in with the top-level pages. Keep each child under its parent.
-      items: inSidebarOrder(items),
-    });
-  }
-
-  return sections.sort((a, b) => a.order - b.order);
-}
-
-/**
- * A section's pages as the sidebar shows them: top-level pages by order, each
- * followed by its children by order.
- */
-export function inSidebarOrder(items: DocMeta[]): DocMeta[] {
-  const byOrder = (a: DocMeta, b: DocMeta) => a.order - b.order;
-  const topLevel = items.filter((i) => !i.parent).sort(byOrder);
-  const ordered = topLevel.flatMap((parent) => [
-    parent,
-    ...items.filter((c) => c.parent === parent.slug).sort(byOrder),
-  ]);
-  // Children whose parent page is missing still get a place, at the end.
-  const orphans = items.filter((i) => i.parent && !topLevel.some((p) => p.slug === i.parent)).sort(byOrder);
-  return [...ordered, ...orphans];
-}
-
-/** Every docs page in reading order: sections in order, each in sidebar order. */
-export function getReadingOrder(): DocMeta[] {
-  return getDocSections().flatMap((s) => s.items);
+  return DOCS_NAV.map(({ slug, label, intro }) => ({ slug, label, intro, items: docs.filter((d) => d.section === slug) }));
 }
 
 /** A page's markdown with the version filled in, front matter split off. Null for an unknown slug. */
@@ -268,17 +147,16 @@ export function getDocSource(slug: string): { data: Record<string, unknown>; con
 }
 
 export async function getDocBySlug(slug: string): Promise<Doc | null> {
-  const filePath = path.join(docsDirectory, `${slug}.md`);
-
-  if (!fs.existsSync(filePath)) return null;
-
-  const { data, content } = readDocFile(filePath);
+  const meta = getAllDocs().find((d) => d.slug === slug);
+  if (!meta) return null;
+  const { content } = readDocFile(path.join(docsDirectory, `${slug}.md`));
 
   const result = await unified()
     .use(remarkParse)
     .use(remarkGfm)
     .use(remarkRehype, { allowDangerousHtml: true })
     .use(rehypeFigures)
+    .use(rehypePictures)
     .use(rehypeRaw)
     .use(rehypeScreenshots)
     .use(rehypeDocsLinks)
@@ -288,33 +166,45 @@ export async function getDocBySlug(slug: string): Promise<Doc | null> {
     .use(rehypeStringify)
     .process(content);
 
-  const parts = slug.split("/");
-  const section = parts[0];
-
-  return {
-    title: text(data.title, ""),
-    description: text(data.description, ""),
-    order: orderOf(data.order),
-    slug,
-    section,
-    parent: parts.length === 3 ? `${parts[0]}/${parts[1]}` : undefined,
-    edition: parseEdition(data.edition),
-    editionNote: noteOf(data),
-    faq: data.faq === true,
-    content,
-    html: result.toString(),
-    headings: extractHeadings(content),
-  };
+  return { ...meta, content, html: result.toString() };
 }
 
 export interface SearchResult {
   title: string;
   slug: string;
   section: string;
+  sectionLabel: string;
   edition: DocEdition;
   heading?: { text: string; id: string };
   excerpt: string;
   score: number;
+}
+
+/** A page prepared for the search: its texts in lower case, and the parts below its ## headings. */
+interface IndexedPage {
+  doc: DocMeta;
+  content: string;
+  lower: { title: string; description: string; content: string };
+  parts: { heading: DocHeading; body: string; lower: { heading: string; body: string } }[];
+}
+
+let index: IndexedPage[] | null = null;
+
+/** Built on the first search and kept: the docs of a running release never change. */
+function searchIndex(): IndexedPage[] {
+  if (index && files) return index;
+  index = getAllDocs().map((doc) => {
+    const { content } = readDocFile(path.join(docsDirectory, `${doc.slug}.md`));
+    return {
+      doc,
+      content,
+      lower: { title: doc.title.toLowerCase(), description: doc.description.toLowerCase(), content: content.toLowerCase() },
+      parts: splitBySections(content).flatMap(({ heading, body }) =>
+        heading ? [{ heading, body, lower: { heading: heading.text.toLowerCase(), body: body.toLowerCase() } }] : [],
+      ),
+    };
+  });
+  return index;
 }
 
 /** Tokenize text into lowercase alphanumeric words */
@@ -353,36 +243,24 @@ function stripMarkdown(text: string): string {
 
 /** Split markdown content by ## headings into sections */
 function splitBySections(content: string): { heading: DocHeading | null; body: string }[] {
-  const slugger = new GithubSlugger();
+  const headings = extractHeadings(content);
   const sections: { heading: DocHeading | null; body: string }[] = [];
-  const lines = content.split("\n");
-  let currentHeading: DocHeading | null = null;
-  let currentBody: string[] = [];
-  let inCodeBlock = false;
-
-  for (const line of lines) {
-    const trimmed = line.replace(/\r$/, "");
-    if (trimmed.startsWith("```")) {
-      inCodeBlock = !inCodeBlock;
-      currentBody.push(line);
-      continue;
-    }
-    if (inCodeBlock) {
-      currentBody.push(line);
-      continue;
-    }
-    const match = trimmed.match(/^##\s+(.+)$/);
-    if (match) {
-      // Save previous section
-      sections.push({ heading: currentHeading, body: currentBody.join("\n") });
-      const text = match[1].trim();
-      currentHeading = { text, id: slugger.slug(text) };
-      currentBody = [];
+  let heading: DocHeading | null = null;
+  let body: string[] = [];
+  let fence: string | null = null;
+  let next = 0;
+  for (const line of content.split(/\r?\n/)) {
+    const mark = line.match(/^\s*(`{3,}|~{3,})/)?.[1];
+    if (mark && (fence === null || mark.startsWith(fence))) fence = fence === null ? mark : null;
+    if (fence === null && !mark && /^##\s+\S/.test(line)) {
+      sections.push({ heading, body: body.join("\n") });
+      heading = headings[next++];
+      body = [];
     } else {
-      currentBody.push(line);
+      body.push(line);
     }
   }
-  sections.push({ heading: currentHeading, body: currentBody.join("\n") });
+  sections.push({ heading, body: body.join("\n") });
   return sections;
 }
 
@@ -428,33 +306,17 @@ function buildExcerpt(text: string, terms: string[], maxLen = 140): string {
   return (start > 0 ? "..." : "") + excerpt + (end < clean.length ? "..." : "");
 }
 
-/** Count how many times terms appear in text (sum of per-term occurrences) */
-function countTermHits(text: string, terms: string[]): number {
-  const lower = text.toLowerCase();
+/** How often the terms appear in a text that is in lower case, all together. */
+function countTermHits(lower: string, terms: string[]): number {
   let count = 0;
   for (const term of terms) {
-    let idx = 0;
-    while (true) {
-      idx = lower.indexOf(term, idx);
-      if (idx === -1) break;
-      count++;
-      idx += term.length;
-    }
+    for (let at = lower.indexOf(term); at !== -1; at = lower.indexOf(term, at + term.length)) count++;
   }
   return count;
 }
 
-/** Check if all terms appear in the given text */
-function allTermsMatch(text: string, terms: string[]): boolean {
-  const lower = text.toLowerCase();
-  return terms.every((t) => lower.includes(t));
-}
-
-/** Check if any term appears in the given text */
-function anyTermMatch(text: string, terms: string[]): boolean {
-  const lower = text.toLowerCase();
-  return terms.some((t) => lower.includes(t));
-}
+const hasAll = (lower: string, terms: string[]) => terms.every((t) => lower.includes(t));
+const hasAny = (lower: string, terms: string[]) => terms.some((t) => lower.includes(t));
 
 /**
  * Full-text search over every docs page. Each hit carries its page's edition
@@ -477,104 +339,42 @@ export function searchDocs(query: string): SearchResult[] {
 
 /** The pages that hold at least `needed` of the terms, best first. */
 function searchWith(trimmed: string, terms: string[], needed: number): SearchResult[] {
-  const docs = getAllDocs();
+  const phrase = trimmed.toLowerCase();
   const results: SearchResult[] = [];
 
-  for (const doc of docs) {
-    const { content } = readDocFile(path.join(docsDirectory, `${doc.slug}.md`));
+  for (const { doc, content, lower, parts } of searchIndex()) {
+    const found = terms.filter((t) => lower.title.includes(t) || lower.description.includes(t) || lower.content.includes(t));
+    if (found.length < needed) continue;
+    const sectionLabel = DOCS_NAV.find((g) => g.slug === doc.section)?.label ?? "";
+    const page = { title: doc.title, slug: doc.slug, section: doc.section, sectionLabel, edition: doc.edition };
 
-    const titleText = doc.title;
-    const descText = doc.description;
-    const fullText = `${titleText} ${descText} ${content}`;
+    let score = Math.min(countTermHits(lower.content, terms), 20);
+    if (hasAll(lower.title, terms)) score += 100;
+    else score += 40 * terms.filter((t) => lower.title.includes(t)).length;
+    if (lower.title.includes(phrase)) score += 50;
+    if (lower.content.includes(phrase)) score += 10;
+    if (hasAll(lower.description, terms)) score += 30;
+    else if (hasAny(lower.description, terms)) score += 10;
 
-    const lower = fullText.toLowerCase();
-    if (terms.filter((t) => lower.includes(t)).length < needed) continue;
-
-    // Score the document overall
-    let docScore = 0;
-
-    // Title scoring (highest weight)
-    if (allTermsMatch(titleText, terms)) {
-      docScore += 100;
-    } else if (anyTermMatch(titleText, terms)) {
-      docScore += 40 * terms.filter((t) => titleText.toLowerCase().includes(t)).length;
-    }
-
-    // Exact phrase match bonus
-    if (titleText.toLowerCase().includes(trimmed.toLowerCase())) {
-      docScore += 50;
-    }
-    if (content.toLowerCase().includes(trimmed.toLowerCase())) {
-      docScore += 10;
-    }
-
-    // Description scoring
-    if (allTermsMatch(descText, terms)) {
-      docScore += 30;
-    } else if (anyTermMatch(descText, terms)) {
-      docScore += 10;
-    }
-
-    // Content frequency scoring
-    docScore += Math.min(countTermHits(content, terms), 20);
-
-    // Add a result for the document itself
-    const docExcerpt = allTermsMatch(descText, terms) || !anyTermMatch(content, terms)
-      ? descText || stripMarkdown(content).slice(0, 140)
-      : buildExcerpt(content, terms);
     results.push({
-      title: doc.title,
-      slug: doc.slug,
-      section: doc.section,
-      edition: doc.edition,
-      excerpt: docExcerpt,
-      score: docScore,
+      ...page,
+      score,
+      excerpt:
+        hasAll(lower.description, terms) || !hasAny(lower.content, terms)
+          ? doc.description || stripMarkdown(content).slice(0, 140)
+          : buildExcerpt(content, terms),
     });
 
-    // Also check individual heading sections for deep-link results
-    const sections = splitBySections(content);
-    for (const sec of sections) {
-      if (!sec.heading) continue;
-      const sectionText = `${sec.heading.text} ${sec.body}`;
-      if (!anyTermMatch(sectionText, terms)) continue;
-
-      let headingScore = 0;
-      if (allTermsMatch(sec.heading.text, terms)) {
-        headingScore += 60;
-      } else if (anyTermMatch(sec.heading.text, terms)) {
-        headingScore += 25;
-      }
-      if (allTermsMatch(sec.body, terms)) {
-        headingScore += 15;
-      }
-      headingScore += Math.min(countTermHits(sectionText, terms), 10);
-
-      // Only add heading result if it's specifically relevant (not just general doc match)
-      if (headingScore > 10) {
-        results.push({
-          title: doc.title,
-          slug: doc.slug,
-          section: doc.section,
-          edition: doc.edition,
-          heading: sec.heading,
-          excerpt: buildExcerpt(sec.body, terms),
-          score: headingScore,
-        });
-      }
+    // The parts of the page that are about it, to open right there.
+    for (const part of parts) {
+      let partScore = Math.min(countTermHits(part.lower.heading, terms) + countTermHits(part.lower.body, terms), 10);
+      if (partScore === 0) continue;
+      if (hasAll(part.lower.heading, terms)) partScore += 60;
+      else if (hasAny(part.lower.heading, terms)) partScore += 25;
+      if (hasAll(part.lower.body, terms)) partScore += 15;
+      if (partScore > 10) results.push({ ...page, heading: part.heading, excerpt: buildExcerpt(part.body, terms), score: partScore });
     }
   }
 
-  // Deduplicate: if a heading result and its parent doc result overlap closely, keep the better one
-  const deduped = new Map<string, SearchResult>();
-  for (const r of results) {
-    const key = r.heading ? `${r.slug}#${r.heading.id}` : r.slug;
-    const existing = deduped.get(key);
-    if (!existing || r.score > existing.score) {
-      deduped.set(key, r);
-    }
-  }
-
-  return Array.from(deduped.values())
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 15);
+  return results.sort((a, b) => b.score - a.score).slice(0, 15);
 }

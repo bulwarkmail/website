@@ -1,7 +1,6 @@
 ---
 title: Requirements and sizing
 description: What Bulwark and Bulwark Lite need to run, which architectures are built, and how much memory they used in a measured setup.
-order: 1
 ---
 
 # Requirements and sizing
@@ -131,7 +130,3 @@ The browser loads mail, calendars, contacts and files straight from Stalwart, in
 For push, nothing has to come in from the internet. Stalwart sends each change out to the relay, the relay wakes the browser or phone, and the device then fetches the mail from Stalwart itself. The default relay is `https://notifications.relay.bulwarkmail.org`. If you run your own relay, Stalwart has to reach it over HTTPS at a public name: Stalwart refuses push addresses on private IPs, and Stalwart 1.0 also refuses names that resolve to one. A relay on your LAN doesn't work.
 
 The other outside services Bulwark can contact, and the No third-party traffic switch that turns them all off, are on [Third-party traffic](/docs/guides/organisation/third-party-traffic).
-
-## Next step
-
-Pick an install: [Docker Compose](/docs/deployment/docker/compose) runs Bulwark next to Stalwart, [Run Bulwark at home](/docs/deployment/home-server) covers a home server or NAS, and [Static hosting](/docs/deployment/static) puts Lite on any web server.

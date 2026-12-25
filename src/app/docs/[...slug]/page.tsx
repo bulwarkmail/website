@@ -1,10 +1,10 @@
 import { notFound } from "next/navigation";
 import Link from "@/components/site-link";
-import { getDocBySlug, getAllDocs, getDocSections, getReadingOrder, questionsOf, type DocSection } from "@/lib/docs";
+import { getDocBySlug, getAllDocs, getDocSections, questionsOf, type DocSection } from "@/lib/docs";
 import { CopyPage } from "@/components/docs/copy-page";
 import { MovedHeading } from "@/components/docs/moved-heading";
-import { CopyableCode } from "@/components/docs/copyable-code";
-import { Tile } from "@/components/ui";
+import { DocsBody } from "@/components/docs/docs-body";
+import { OnThisPage, OnThisPageRow } from "@/components/docs/on-this-page";
 import { Pencil } from "@/components/icons";
 import { JsonLd } from "@/components/json-ld";
 import { ICON } from "@/lib/icon";
@@ -71,19 +71,18 @@ export default async function DocPage({ params }: PageProps) {
 
   if (!doc) notFound();
 
-  // Previous and next follow the sidebar from top to bottom, across sections,
-  // so the last page of a section leads into the next one.
-  const sections = getDocSections();
-  const readingOrder = getReadingOrder();
-  const idx = readingOrder.findIndex((i) => i.slug === slugStr);
-  const prev = idx > 0 ? readingOrder[idx - 1] : null;
-  const next = idx !== -1 && idx < readingOrder.length - 1 ? readingOrder[idx + 1] : null;
+  // Previous and next follow the page list and stop at the ends of the group.
+  const group = getDocSections().find((s) => s.slug === doc.section);
+  const siblings = group?.items ?? [];
+  const at = siblings.findIndex((i) => i.slug === slugStr);
+  const prev = siblings[at - 1];
+  const next = siblings[at + 1];
+  const groupLabel = group?.label ?? "";
+  const parent = siblings.find((i) => i.slug === doc.parent);
 
-  const labelOf = (section: string) => sections.find((s) => s.slug === section)?.label ?? section;
-  const sectionLabel = labelOf(doc.section);
-  // A neighbour in another section names that section, so the reader sees the jump.
-  const pagerLabel = (word: string, item: { section: string }) =>
-    item.section === doc.section ? word : `${word} in ${labelOf(item.section)}`;
+  // The title goes above the row with the headings, which goes above the text.
+  const titleEnd = doc.html.indexOf("</h1>") + "</h1>".length;
+  const showHeadings = doc.headings.length > 1;
 
   const updated = docUpdated(slugStr);
   const structuredData = docsPageData({
@@ -94,18 +93,33 @@ export default async function DocPage({ params }: PageProps) {
     questions: doc.faq ? questionsOf(doc.content) : [],
     crumbs: [
       { name: "Docs", path: "/docs" },
-      { name: sectionLabel, path: `/docs/${doc.section}` },
+      { name: groupLabel, path: `/docs/${doc.section}` },
+      ...(parent ? [{ name: parent.title, path: `/docs/${parent.slug}` }] : []),
     ],
   });
 
   return (
+    <div className="bw-docs-page">
     <article className="bw-docs-article">
       <JsonLd data={structuredData} />
       <MovedHeading moved={movedHeadingsOf(slugStr)} />
-      {/* The breadcrumb is the only label on a docs page */}
       <div className="bw-crumb">
         <span>
-          <Link docs href="/docs">Docs</Link> / <Link docs href={`/docs/${doc.section}`}>{sectionLabel}</Link>
+          <Link docs href="/docs">
+            Docs
+          </Link>{" "}
+          /{" "}
+          <Link docs href={`/docs/${doc.section}`}>
+            {groupLabel}
+          </Link>
+          {parent ? (
+            <>
+              {" / "}
+              <Link docs href={`/docs/${parent.slug}`}>
+                {parent.title}
+              </Link>
+            </>
+          ) : null}
         </span>
         <span className="bw-crumb-actions">
           {/* The last commit that changed the page, so a reader can tell how current it is. */}
@@ -134,26 +148,29 @@ export default async function DocPage({ params }: PageProps) {
         </div>
       ) : null}
 
-      {/* Rendered markdown */}
-      <CopyableCode html={doc.html} />
+      <div className="prose-docs bw-docs-title" dangerouslySetInnerHTML={{ __html: doc.html.slice(0, titleEnd) }} />
+      {showHeadings ? <OnThisPageRow headings={doc.headings} /> : null}
+      <DocsBody html={doc.html.slice(titleEnd)} />
 
       {prev || next ? (
         <nav className="bw-pager" aria-label="Previous and next page">
           {prev ? (
             <Link docs href={`/docs/${prev.slug}`}>
-              <span>{pagerLabel("Previous", prev)}</span>
+              <span>Previous</span>
               {prev.title}
             </Link>
           ) : null}
           {next ? (
             <Link docs href={`/docs/${next.slug}`} className="bw-pager-next">
-              <span>{pagerLabel("Next", next)}</span>
+              <span>Next</span>
               {next.title}
             </Link>
           ) : null}
         </nav>
       ) : null}
     </article>
+    {showHeadings ? <OnThisPage key={slugStr} headings={doc.headings} /> : null}
+    </div>
   );
 }
 
@@ -172,18 +189,16 @@ function SectionPage({ section }: { section: DocSection }) {
         <h1>{section.label}</h1>
         <p>{section.intro}</p>
       </div>
-      <div className="bw-tiles bw-tiles-1" style={{ marginTop: 32 }}>
+      <ul className="bw-doclist">
         {section.items.map((item) => (
-          <Tile
-            key={item.slug}
-            compact
-            nested={Boolean(item.parent)}
-            href={`/docs/${item.slug}`}
-            title={item.title}
-            text={item.description}
-          />
+          <li key={item.slug} data-child={item.parent ? "" : undefined}>
+            <Link docs href={`/docs/${item.slug}`}>
+              {item.title}
+            </Link>
+            <p>{item.description}</p>
+          </li>
         ))}
-      </div>
+      </ul>
     </article>
   );
 }

@@ -1,7 +1,6 @@
 ---
 title: Delegates
 description: Let users give a colleague access to their mail, calendars and contacts in one step, and limit what they can give.
-order: 8
 edition: both
 ---
 

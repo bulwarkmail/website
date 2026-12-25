@@ -1,7 +1,6 @@
 ---
 title: Proxmox VE
 description: "One command in the Proxmox VE node's shell creates a Bulwark VM from the release's image: what it asks, its flags, the VM it creates, cloud-init and snippets, errors, and the same by hand with qm."
-order: 0.6
 edition: full
 editionNote: "The Proxmox VM runs Bulwark (not Lite). For static files with no Node process, see Bulwark Lite."
 ---

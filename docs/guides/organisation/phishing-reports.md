@@ -1,7 +1,6 @@
 ---
 title: Phishing reports
 description: Give users a Report phishing action that sends a suspicious message to your security team and moves it to Junk.
-order: 11
 edition: both
 ---
 

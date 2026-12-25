@@ -1,7 +1,6 @@
 ---
 title: Kubernetes
 description: Run Bulwark on Kubernetes with the project's manifests (one or many replicas) or the community HelmForge chart.
-order: 6
 edition: full
 editionNote: "This page runs Bulwark (not Lite) on Kubernetes. Lite is static files and needs none of this; see Static hosting."
 ---
@@ -161,7 +160,3 @@ readinessProbe:
 ```
 
 A Stalwart outage then takes the pods out of the Service without restarting them. For Prometheus metrics, set `METRICS_TOKEN` from a Secret and scrape every pod (`kubernetes_sd_configs` with `role: pod`); for traces, set `OTEL_EXPORTER_OTLP_ENDPOINT`. See [Monitoring](/docs/deployment/monitoring).
-
-## Next step
-
-Before people sign in, work through [Roll Bulwark out to an organisation](/docs/guides/organisation/rollout), which lists what to set in Stalwart and in Bulwark.

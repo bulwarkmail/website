@@ -1,7 +1,6 @@
 ---
 title: Install with the installer
 description: "One command sets up Bulwark on a Debian or Ubuntu server: Docker, the webmail, Caddy with Let's Encrypt, automatic updates and a firewall."
-order: 1.5
 edition: full
 editionNote: "The installer sets up Bulwark (not Lite). For static files with no Node process, see Bulwark Lite."
 ---
@@ -170,12 +169,3 @@ sudo bulwark uninstall
 This stops the updater, removes the webmail containers, the `bulwark` binary, its services and logs, the firewall rules the installer added, and the Caddy configuration. When the installer replaced a Caddyfile of yours, the old one comes back; otherwise Caddy stops. It keeps the data volume, the backups and `/etc/bulwark`, and prints a `docker run` command that serves the kept data on 127.0.0.1:3000. Running the installer again picks up the kept install. Docker and Caddy stay installed; the last line of the output says how to remove them.
 
 `sudo bulwark uninstall --purge-data` also deletes the data volume, the backups and `/etc/bulwark`. It asks you to type the hostname first; `--yes` skips that question where there is no terminal. Mail stays on the mail server either way.
-
-## Next steps
-
-- [Automatic updates](/docs/deployment/updates): how updates run and their settings
-- [The VM image](/docs/deployment/installer/vm-image) and [Proxmox VE](/docs/deployment/installer/proxmox)
-- [The bulwark command](/docs/deployment/installer/command)
-- [Backup and restore](/docs/deployment/installer/backups)
-- [Moving from a Compose install](/docs/deployment/installer/from-compose)
-- [How the updater is secured](/docs/deployment/installer/security)

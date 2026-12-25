@@ -1,7 +1,6 @@
 ---
 title: Master-user impersonation
 description: Land platform admins directly inside a tenant's mailbox via signed JWT handoff, without storing tenant passwords.
-order: 11
 edition: full
 editionNote: "Impersonation goes through Bulwark's server (not Lite). Lite has no way to open another user's mailbox."
 ---
@@ -176,7 +175,3 @@ Errors other than the 404 come as JSON, `{"error": "..."}`; the 404 is plain tex
 - **Way back after a restart:** without `REDIS_URL` the kept session lives in the process's memory, so after a restart during an impersonation you sign in again.
 - **Single master account:** all impersonations go through one master user. Per-tenant master accounts and JWKS-based rotation are not yet supported; open an issue if you need them.
 - **HS256 only:** nobody has asked for RS256 or EdDSA yet. Open an issue if you would use it.
-
-## Next step
-
-[Running Bulwark for customers](/docs/deployment/hosting-providers) covers the rest of a hosting setup: servers picked by domain, branding per web address and several replicas.

@@ -1,7 +1,6 @@
 ---
 title: Manual deployment
 description: Deploy Bulwark manually on a server.
-order: 7
 edition: full
 editionNote: "This page installs Bulwark (not Lite) on Node.js without Docker. Lite needs no Node process; see Static hosting."
 ---

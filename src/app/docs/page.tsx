@@ -1,109 +1,118 @@
 import Link from "@/components/site-link";
 import type { Metadata } from "next";
-import { InstallQuickstart } from "@/components/docs/install-quickstart";
-import { Tile } from "@/components/ui";
-import { VersionTable } from "@/components/version-table";
+import { SearchButton } from "@/components/docs/docs-search";
 import { pageMetadata } from "@/lib/og";
 
 export const metadata: Metadata = pageMetadata({
   title: "Documentation - Bulwark Webmail for Stalwart",
   description:
-    "Documentation for Bulwark, the open-source JMAP webmail client for Stalwart Mail Server: installation, configuration, features, and Docker deployment.",
+    "How to install, use and run Bulwark, the open-source webmail for Stalwart Mail Server, for an organisation or for customers, and how to write plugins for it.",
   path: "/docs",
+  markdown: "/docs/llms.txt",
 });
+
+/** What people come here for, with the pages for it. Titles say what a page helps with. */
+const ROWS: { title: string; links: [href: string, label: string][] }[] = [
+  {
+    title: "Install Bulwark",
+    links: [
+      ["/docs/getting-started/installation", "Pick a way to install"],
+      ["/docs/deployment/installer", "One command on Debian or Ubuntu"],
+      ["/docs/deployment/docker", "Docker, next to a Stalwart you have"],
+      ["/docs/deployment/docker/compose", "Docker Compose, Stalwart included"],
+      ["/docs/getting-started/lite", "Bulwark Lite, as static files"],
+      ["/docs/getting-started/stalwart-setup", "Settings Stalwart needs"],
+      ["/docs/deployment/home-server", "At home or on a NAS"],
+      ["/docs/deployment/updating", "Update"],
+    ],
+  },
+  {
+    title: "Use the webmail",
+    links: [
+      ["/docs/features/email", "Email"],
+      ["/docs/features/calendar", "Calendar"],
+      ["/docs/features/contacts", "Contacts"],
+      ["/docs/features/files", "Files"],
+      ["/docs/features/mobile", "Phone app and notifications"],
+      ["/docs/guides/multi-account", "Several accounts"],
+      ["/docs/guides/account-security", "Password and two-factor"],
+      ["/docs/features/accessibility", "Accessibility"],
+    ],
+  },
+  {
+    title: "Run it for an organisation",
+    links: [
+      ["/docs/guides/organisation/rollout", "Plan a rollout"],
+      ["/docs/guides/admin", "Admin console"],
+      ["/docs/getting-started/configuration/authentication", "Single sign-on"],
+      ["/docs/guides/organisation/domains-and-groups", "Rules per domain or group"],
+      ["/docs/guides/organisation/signatures", "Company signatures"],
+      ["/docs/guides/migration", "Move from another webmail"],
+      ["/docs/guides/licensing", "Licences and support"],
+    ],
+  },
+  {
+    title: "Host it for customers",
+    links: [
+      ["/docs/deployment/hosting-providers", "Branding and servers per customer"],
+      ["/docs/deployment/multi-instance", "Several instances"],
+      ["/docs/deployment/kubernetes", "Kubernetes"],
+      ["/docs/guides/embedded-sso", "Inside your customer portal"],
+      ["/docs/guides/impersonation", "Open a customer's mailbox"],
+      ["/docs/deployment/monitoring", "Monitoring"],
+    ],
+  },
+  {
+    title: "Write a plugin or theme",
+    links: [
+      ["/docs/extensions/plugins", "Write a plugin"],
+      ["/docs/guides/customization", "Make a theme"],
+      ["/docs/extensions/manifest", "manifest.json"],
+      ["/docs/extensions/publishing", "Publish it"],
+      ["/docs/development/contributing", "Work on Bulwark itself"],
+    ],
+  },
+  {
+    title: "Use AI tools",
+    links: [
+      ["/docs/getting-started/ai-agents", "Let an agent install Bulwark"],
+      ["/docs/guides/ai-tools", "These docs in an assistant"],
+      ["/docs/features/ai-assistant", "The AI assistant in the webmail"],
+    ],
+  },
+  {
+    title: "Fix a problem",
+    links: [
+      ["/docs/guides/troubleshooting", "Troubleshooting"],
+      ["/docs/getting-started/facts", "Questions and answers"],
+      ["https://github.com/bulwarkmail/webmail/issues", "Report a bug"],
+    ],
+  },
+];
 
 export default function DocsPage() {
   return (
-    <div className="bw-docs-wide prose-docs">
-      <h1>Documentation</h1>
-      <p>
-        Three steps take you from a Stalwart server to a working inbox. The rest of the manual is
-        reference: configuration, features, deployment and the extension API. If you are deciding whether Bulwark
-        fits, start with the page written for <Link docs href="/organisations">organisations</Link>,{" "}
-        <Link docs href="/small-business">small businesses</Link> or <Link docs href="/homelab">homelabs</Link>.
-      </p>
-
-      {/* The numbers are a real sequence. */}
-      <h2 id="start-here">Start here</h2>
-      <ol className="bw-steps" style={{ maxWidth: 760 }}>
-        <li>
-          <span className="bw-steps-n">1</span>
-          <div>
-            <strong>Have Stalwart running.</strong> Stalwart is the mail server. The{" "}
-            <Link docs href="/docs/getting-started/stalwart-setup">Stalwart setup</Link> page covers installing it
-            first. Which versions work together:
-            <VersionTable />
-          </div>
-        </li>
-        <li>
-          <span className="bw-steps-n">2</span>
-          <div>
-            <strong>Run the container.</strong> Docker is the only requirement. There is nothing to clone and no{" "}
-            <code>.env</code> file to write first.
-            <InstallQuickstart />
-          </div>
-        </li>
-        <li>
-          <span className="bw-steps-n">3</span>
-          <div>
-            <strong>Open the setup link.</strong> <code>docker logs bulwark</code> prints a link with a one-time
-            setup token, valid for an hour. The setup wizard checks your JMAP server, chooses OAuth or password
-            sign-in, generates a session secret and sets the admin password. The{" "}
-            <Link docs href="/docs/getting-started/configuration">configuration</Link> and{" "}
-            <Link docs href="/docs/getting-started/configuration/authentication">authentication</Link> pages cover each
-            screen.
-          </div>
-        </li>
-      </ol>
-      <p>
-        Bulwark Lite has no container and no wizard: download the zip from a{" "}
-        <a href="https://github.com/bulwarkmail/webmail/releases/latest">release</a>, set <code>jmapServerUrl</code> in{" "}
-        <code>config.json</code>, upload the folder to any web host and allow CORS in Stalwart. The{" "}
-        <Link docs href="/docs/getting-started/lite">Lite guide</Link> has the details.
-      </p>
-
-      <h2 id="install-paths">Choose how to install</h2>
-      <div className="bw-tiles bw-tiles-3" style={{ marginTop: 16 }}>
-        <Tile
-          href="/docs/deployment/docker"
-          title="Docker"
-          text="One container and a setup wizard. The route for most installs."
-        />
-        <Tile
-          href="/docs/deployment/docker/compose"
-          title="Compose with Stalwart"
-          text="One Compose file brings up Stalwart and Bulwark together, for a new mail server."
-        />
-        <Tile
-          href="/docs/deployment/stalwart-app"
-          title="Install on Stalwart"
-          text="Stalwart serves Bulwark Lite from its own address. No web server to run and no CORS setting."
-        />
-        <Tile
-          href="/docs/getting-started/lite"
-          title="Bulwark Lite"
-          text="The same client as static files, uploaded to any web host."
-        />
-        <Tile
-          href="/docs/deployment/manual"
-          title="Manual install"
-          text="A standalone tarball or your own build, run under systemd or PM2."
-        />
-        <Tile
-          href="/docs/deployment/kubernetes"
-          title="Kubernetes"
-          text="HelmForge's community Helm chart. Set the image tag yourself, since its default lags behind."
-        />
+    <div className="bw-docs-wide">
+      <div className="prose-docs">
+        <h1>Documentation</h1>
       </div>
-
-      <h2 id="help">When something doesn&apos;t work</h2>
-      <p>
-        <Link docs href="/docs/guides/troubleshooting">Troubleshooting</Link> collects the problems people run into most:
-        sign-in failures, an empty mailbox tree, sending limits, push, a setup wizard that comes back, and plugins
-        that do nothing. The{" "}
-        <Link docs href="/docs/guides">guides</Link> walk through the admin console, sign-in, plugins and the
-        organisation settings step by step.
-      </p>
+      <SearchButton large />
+      <div className="bw-manual">
+        {ROWS.map((row) => (
+          <section key={row.title}>
+            <h2>{row.title}</h2>
+            <ul>
+              {row.links.map(([href, label]) => (
+                <li key={href}>
+                  <Link docs href={href} className="bw-link">
+                    {label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        ))}
+      </div>
     </div>
   );
 }

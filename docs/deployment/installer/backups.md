@@ -1,8 +1,8 @@
 ---
 title: Backup and restore
 description: "What the updater backs up before each update, where the backups are, how many it keeps, and how to restore one or copy it off the machine."
-order: 2
 edition: full
+editionNote: "The installer sets up Bulwark (not Lite)."
 ---
 
 # Backup and restore

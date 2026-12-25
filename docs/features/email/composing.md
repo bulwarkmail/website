@@ -1,7 +1,6 @@
 ---
 title: Composing emails
 description: Rich text editor and composing features.
-order: 1
 edition: both
 ---
 
@@ -194,7 +193,3 @@ From the release after 1.22.1, a reply you saved as a draft shows on the message
 | `Ctrl/Cmd+Shift+V`     | Paste as plain text  |
 | `Alt+F10`              | Open the formatting toolbar and move into it |
 | `Escape`               | Close the composer (or the proofreading popup) |
-
-## Next step
-
-Go on to [Search and filters](/docs/features/email/search).

@@ -1,7 +1,6 @@
 ---
 title: Tabs
 description: Keep messages, folders and apps open in tabs, two of them side by side.
-order: 11
 edition: both
 ---
 

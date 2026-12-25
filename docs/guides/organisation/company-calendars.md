@@ -1,7 +1,6 @@
 ---
 title: Company calendars
 description: Give every user in a domain or group read-only calendars such as holidays, office closures or company events.
-order: 15
 edition: both
 ---
 
@@ -118,7 +117,3 @@ Lite has no server, so the browser fetches the feed address itself:
 - **Free/busy:** the events live only in the browser, so they don't make anyone busy in the event editor's free time or other people's free/busy. That is on purpose: a holiday calendar shouldn't block everyone.
 - **Answering:** attendees in a feed are dropped. A company calendar shows events, never invitations to answer.
 - **Other apps:** the calendars exist only in Bulwark. Phone and desktop calendar apps that use CalDAV don't see them; subscribe to the feed there instead.
-
-## Next step
-
-Go on to [Find a time](/docs/guides/organisation/find-a-time).

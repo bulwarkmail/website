@@ -1,7 +1,6 @@
 ---
 title: Questions and answers
 description: "Short, dated answers about Bulwark: which mail servers work, what it needs, what it costs, who makes it and what it can't do."
-order: 8
 edition: both
 faq: true
 ---

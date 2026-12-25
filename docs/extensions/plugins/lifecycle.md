@@ -1,7 +1,6 @@
 ---
 title: Lifecycle
 description: What happens to a Bulwark plugin and its data when it is installed, updated, turned off, disconnected and removed, and what the plugin must clean up itself.
-order: 9
 edition: full
 editionNote: "Plugins run in Bulwark (not Lite)."
 ---

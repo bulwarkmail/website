@@ -1,7 +1,6 @@
 ---
 title: Classification labels
 description: Let users mark outgoing mail as Internal, Confidential or VS-NfD, require a label, and show the label of received mail.
-order: 12
 edition: both
 ---
 

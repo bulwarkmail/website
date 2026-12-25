@@ -1,7 +1,6 @@
 ---
 title: Upgrading to Stalwart 1.0
 description: Which Stalwart versions Bulwark needs, what users see on an older server, how to move a 0.16 server, and which server settings to check.
-order: 1
 edition: both
 ---
 

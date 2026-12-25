@@ -1,7 +1,6 @@
 ---
 title: Mobile apps and push
 description: The Bulwark Mobile beta for Android and iOS, linking it to the webmail, and push through the relay or UnifiedPush.
-order: 6
 ---
 
 # Mobile apps and push
@@ -138,7 +137,3 @@ Web push needs:
 Installed to the home screen, the webmail opens without browser chrome and shows the unread count on its icon where the browser supports it. With [offline mode](/docs/features/email/offline) turned on, it keeps your recent mail on the phone, so you can read and write without a connection; without it, every page and all mail come from the server. On a phone the mail list has a search-first header, and swiping a row left or right runs a quick action (archive, delete, read, star or spam, set per direction).
 
 [Progressive Web App](/docs/features/pwa) covers the install, the branding of the installed app and the reverse-proxy paths push needs.
-
-## Next step
-
-Install the webmail on your phone with the [Progressive Web App](/docs/features/pwa) guide, or check what has to be reachable from where in [Requirements and sizing](/docs/deployment/requirements).

@@ -1,7 +1,6 @@
 ---
 title: Install guide for AI agents
 description: "Steps an AI agent can follow to install Bulwark for a person: what to ask, exact commands, how to check each step and what never to do."
-order: 3.5
 edition: both
 ---
 

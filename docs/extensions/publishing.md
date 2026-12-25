@@ -1,7 +1,6 @@
 ---
 title: Publishing and updates
 description: How to publish a new extension and ship updates through the Bulwark directory.
-order: 5
 edition: full
 editionNote: "Plugins and themes from the directory run in Bulwark (not Lite). Lite has its built-in themes but no plugin system."
 ---
@@ -101,7 +100,3 @@ Write a **changelog**. The directory takes a version's notes from a `CHANGELOG.m
 ## Taking your extension down
 
 To take an extension down, open its page in the dashboard. **Archive** hides it from search but keeps the bundles, so installed copies keep working. **Deprecate** keeps it installable, lists it lower, and tells webmails that have it, with your message and a replacement if you name one.
-
-## Next step
-
-Before you submit, check your extension against the [submission guidelines](/docs/extensions/guidelines) and the [manifest.json reference](/docs/extensions/manifest).

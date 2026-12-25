@@ -1,7 +1,6 @@
 ---
 title: Moving from Nextcloud Mail
 description: Mail accounts, contacts and calendars from Nextcloud to Bulwark on Stalwart.
-order: 3
 ---
 
 # Moving from Nextcloud Mail
@@ -144,7 +143,3 @@ Text blocks (Mail settings, **Text blocks**) have no export. Recreate them as Bu
 ## What has no counterpart
 
 Quick actions, tags, trusted senders, snoozed messages, S/MIME certificates and the "important" classification are kept in Nextcloud's database, and no export for them was found. Bulwark has no snooze. In Bulwark, S/MIME comes from the [S/MIME plugin](/docs/guides/smime), which an admin installs; it isn't available in Bulwark Lite.
-
-## Next step
-
-See what Bulwark does with what you brought over: [Contacts](/docs/features/contacts), [Calendar](/docs/features/calendar) and [Filters](/docs/features/email#filters).

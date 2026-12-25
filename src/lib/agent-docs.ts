@@ -1,7 +1,8 @@
 import manifest from "@/generated/screenshots.json";
-import { getAllDocs, getDocSections, getDocSource, getReadingOrder, type DocMeta, type DocSection } from "./docs";
+import { getAllDocs, getDocSections, getDocSource, type DocMeta, type DocSection } from "./docs";
 import { BULWARK_FOR_OLDER_STALWART, STALWART_MIN, STALWART_UPGRADE_PATH } from "./version";
 import { docUpdated } from "./doc-dates";
+import { parsePicture } from "./picture-block";
 import { PLANS_PAGE } from "./licensing-plans";
 import { AUDIENCE_PAGES, DEMO_URL, DISCORD_URL, EXTENSIONS_URL, GITHUB_ORG, GITHUB_REPO, INSTALL_COMMAND, PROXMOX_COMMAND, SITE_URL, DOCS_URL, siteUrl } from "./site";
 
@@ -12,6 +13,7 @@ import { AUDIENCE_PAGES, DEMO_URL, DISCORD_URL, EXTENSIONS_URL, GITHUB_ORG, GITH
 // and a language model doesn't is rewritten here:
 //   - screenshots come as a light and a dark <img>; the dark one is dropped
 //     and the light one becomes a markdown image of the 1280 px WebP
+//   - a ```picture block becomes that image and the list of its numbers
 //   - notes are one-line <div class="bw-note"> blocks; they become quotes
 //   - site links become absolute, and links to docs pages point at the .md
 //     copy, so an agent that follows them keeps getting markdown
@@ -86,9 +88,25 @@ function attributes(tag: string): Record<string, string> {
 export function toAgentMarkdown(content: string): string {
   const out: string[] = [];
   let fence: string | null = null;
+  let picture: string[] | null = null;
 
   for (const line of content.replace(/\r\n?/g, "\n").split("\n")) {
     const fenceMark = line.match(/^\s*(`{3,}|~{3,})/)?.[1];
+    if (picture) {
+      if (!fenceMark) {
+        picture.push(line);
+        continue;
+      }
+      const { name, alt, markers } = parsePicture(picture.join("\n"));
+      out.push(`![${alt}](${screenshotUrl(`/screenshots/light-${name}.webp`)})`, "");
+      out.push(...markers.map((m, i) => rewriteLinks(`${i + 1}. ${m.text}`)));
+      picture = null;
+      continue;
+    }
+    if (/^\s*```picture\s*$/.test(line)) {
+      picture = [];
+      continue;
+    }
     if (fence) {
       out.push(line);
       if (fenceMark && fenceMark[0] === fence[0] && fenceMark.length >= fence.length) fence = null;
@@ -237,7 +255,7 @@ export function llmsTxt(): string {
 
 /** /llms-full.txt: the summary, then every docs page in reading order. */
 export function llmsFullTxt(): string {
-  const pages = getReadingOrder()
+  const pages = getAllDocs()
     .map((doc) => docPageMarkdown(doc.slug))
     .filter((page): page is string => page !== null);
   return `${about()}\n\n---\n\n${pages.join("\n---\n\n")}`;

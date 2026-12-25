@@ -7,13 +7,26 @@ import { useRouter } from "next/navigation";
 import { ICON } from "@/lib/icon";
 import { docsHostPath } from "@/lib/site";
 
-/** Dispatched on window by the phone docs bar to open the dialog. */
-export const OPEN_SEARCH_EVENT = "open-docs-search";
+const OPEN_SEARCH_EVENT = "open-docs-search";
+
+/** Opens the one search dialog (DocsSearch), from any button on the page. */
+export const openDocsSearch = () => window.dispatchEvent(new Event(OPEN_SEARCH_EVENT));
+
+export function SearchButton({ large = false }: { large?: boolean }) {
+  return (
+    <button type="button" onClick={openDocsSearch} className={large ? "bw-searchbtn bw-searchbtn-large" : "bw-searchbtn"}>
+      <Search size={large ? 20 : 16} {...ICON} />
+      <span>Search the docs</span>
+      <kbd className="bw-kbd">/</kbd>
+    </button>
+  );
+}
 
 interface SearchResult {
   title: string;
   slug: string;
   section: string;
+  sectionLabel: string;
   edition: "full" | "lite" | "both";
   heading?: { text: string; id: string };
   excerpt: string;
@@ -24,16 +37,6 @@ const EDITION_TAGS: Record<SearchResult["edition"], string | null> = {
   both: null,
   full: "Not in Lite",
   lite: "Bulwark Lite",
-};
-
-const SECTION_LABELS: Record<string, string> = {
-  "getting-started": "Getting started",
-  features: "Features",
-  deployment: "Deployment",
-  guides: "Guides",
-  extensions: "Extensions",
-  development: "Development",
-  legal: "Legal",
 };
 
 function highlightTerms(text: string, query: string) {
@@ -51,16 +54,13 @@ function highlightTerms(text: string, query: string) {
   return parts.map((part, i) => (isTerm.test(part) ? <mark key={i}>{part}</mark> : part));
 }
 
-type DocsSearchProps = {
-  /** Also open on the phone bar's event. Only one mounted instance should listen. */
-  listen?: boolean;
-};
-
-export function DocsSearch({ listen = false }: DocsSearchProps) {
+/** The search dialog. The docs layout has it once; the buttons and the / key open it. */
+export function DocsSearch() {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchResult[]>([]);
   const [loading, setLoading] = useState(false);
+  const [failure, setFailure] = useState<string | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
@@ -89,12 +89,12 @@ export function DocsSearch({ listen = false }: DocsSearchProps) {
     };
     const handleOpen = () => setOpen(true);
     document.addEventListener("keydown", handleKeyDown);
-    if (listen) window.addEventListener(OPEN_SEARCH_EVENT, handleOpen);
+    window.addEventListener(OPEN_SEARCH_EVENT, handleOpen);
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
-      if (listen) window.removeEventListener(OPEN_SEARCH_EVENT, handleOpen);
+      window.removeEventListener(OPEN_SEARCH_EVENT, handleOpen);
     };
-  }, [close, listen]);
+  }, [close]);
 
   useEffect(() => {
     if (open) {
@@ -115,11 +115,13 @@ export function DocsSearch({ listen = false }: DocsSearchProps) {
       setLoading(true);
       try {
         const res = await fetch(`/api/docs-search?q=${encodeURIComponent(query)}`);
-        if (res.ok) {
-          const data = await res.json();
-          setResults(data);
-          setActiveIndex(0);
-        }
+        if (!res.ok) throw new Error(res.status === 429 ? "Too many searches. Try again in a minute." : undefined);
+        setResults(await res.json());
+        setActiveIndex(0);
+        setFailure(null);
+      } catch (error) {
+        setResults([]);
+        setFailure((error instanceof Error && error.message.startsWith("Too many") && error.message) || "The search didn't answer. Check your connection and try again.");
       } finally {
         setLoading(false);
       }
@@ -139,7 +141,7 @@ export function DocsSearch({ listen = false }: DocsSearchProps) {
       }
       bySection.get(result.section)!.push(result);
     }
-    return order.map((section) => ({ section, items: bySection.get(section)! }));
+    return order.map((section) => ({ section, label: bySection.get(section)![0].sectionLabel, items: bySection.get(section)! }));
   }, [results]);
   const ordered = useMemo(() => groups.flatMap((g) => g.items), [groups]);
 
@@ -176,19 +178,7 @@ export function DocsSearch({ listen = false }: DocsSearchProps) {
     [ordered, activeIndex, navigateTo]
   );
 
-  const trigger = (
-    <button type="button" onClick={() => setOpen(true)} className="bw-searchbtn">
-      <Search size={16} {...ICON} />
-      <span>
-        Search the docs
-      </span>
-      <kbd className="bw-kbd">/</kbd>
-    </button>
-  );
-
-  if (!open || typeof document === "undefined") {
-    return trigger;
-  }
+  if (!open || typeof document === "undefined") return null;
 
   const modal = (
     <>
@@ -222,7 +212,8 @@ export function DocsSearch({ listen = false }: DocsSearchProps) {
           <div ref={listRef} className="bw-search-list">
             {!query ? <p className="bw-search-empty">Type to search the documentation.</p> : null}
             {query && loading && ordered.length === 0 ? <p className="bw-search-empty">Searching.</p> : null}
-            {query && !loading && ordered.length === 0 ? (
+            {query && !loading && failure ? <p className="bw-search-empty" role="alert">{failure}</p> : null}
+            {query && !loading && !failure && ordered.length === 0 ? (
               <p className="bw-search-empty">
                 Nothing matches &ldquo;{query}&rdquo;. Try another word, or check the spelling.
               </p>
@@ -230,7 +221,7 @@ export function DocsSearch({ listen = false }: DocsSearchProps) {
 
             {groups.map((group) => (
               <div key={group.section}>
-                <div className="bw-search-group">{SECTION_LABELS[group.section] ?? group.section}</div>
+                <div className="bw-search-group">{group.label}</div>
                 {group.items.map((result) => {
                   const i = ordered.indexOf(result);
                   return (
@@ -278,10 +269,5 @@ export function DocsSearch({ listen = false }: DocsSearchProps) {
     </>
   );
 
-  return (
-    <>
-      {trigger}
-      {createPortal(modal, document.body)}
-    </>
-  );
+  return createPortal(modal, document.body);
 }

@@ -1,7 +1,6 @@
 ---
 title: Authentication
 description: Authentication methods supported by Bulwark.
-order: 1
 edition: full
 editionNote: "This page covers sign-in for Bulwark (not Lite). Lite signs in with a password and a two-factor code, or with Stalwart's own sign-in when Stalwart serves it."
 ---
@@ -182,7 +181,3 @@ Users can enable or disable TOTP from Settings → Security within Bulwark (thro
 - CORS misconfiguration is automatically detected with detailed error messages
 - External content is blocked by default to protect privacy
 - CSP, X-Content-Type-Options, X-Frame-Options, and Referrer-Policy headers are set
-
-## Next step
-
-To run Bulwark inside a portal with silent sign-in, see [Embedded SSO](/docs/guides/embedded-sso). Every other setting the server reads is in the [environment reference](/docs/getting-started/configuration/environment-reference).

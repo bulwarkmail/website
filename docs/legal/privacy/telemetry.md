@@ -1,15 +1,28 @@
 ---
 title: Anonymous usage telemetry
 description: Exact data collected by self-hosted Bulwark instances that opt into anonymous usage stats, and how it's stored.
-order: 1
 edition: both
 ---
 
 # Anonymous usage telemetry
 
-This sub-page covers the **anonymous usage heartbeat** sent by self-hosted Bulwark webmail instances that opt in. The general project privacy policy is at [/docs/legal/privacy](/docs/legal/privacy). The [feature page](/docs/features/telemetry) is the plain-language version; this page is the formal terms.
+A Bulwark you run yourself can send the project one anonymous heartbeat a day. It is **off until an admin turns it on**. This page says what it counts and why, how to turn it on and off, and how the project stores it. The project's other services are in the [privacy policy](/docs/legal/privacy).
 
 Last updated: 1 November 2026. Schema v1, and schema v2 with the separately consented error counts and the optional instant error counts from 1.20 (see [Error counts](#error-counts-schema-2) and [Instant error counts](#instant-error-counts)). Schema v1: the `push_relay` and `webdav_enabled` feature booleans were removed in an earlier revision (`push_relay` was always reported false, `webdav_enabled` duplicated `files`). From Bulwark {{BULWARK_VERSION}} on, `stalwart_version` is only what the admin sets in the `STALWART_VERSION` environment variable. Earlier releases, when it was unset, read it from the JMAP server's `Server` response header, which Stalwart doesn't send, so they reported null or the version of a reverse proxy in front of Stalwart.
+
+## Why we ask for it
+
+We don't know whether a feature is used by 5 people or 500, whether the last release got adopted, or whether the deprecated config we're about to remove still has live users, so every roadmap call is a guess.
+
+The heartbeat answers five questions and nothing else:
+
+1. **How many instances are running:** are we shipping to a hobby audience or a small business audience?
+2. **What versions are deployed:** how fast does a new release roll out, and which old ones are still in the wild?
+3. **Which features are turned on:** if 4% of installs enable S/MIME, we don't pour weeks into S/MIME UX.
+4. **What deployment shape people use:** Docker, bare metal, or Kubernetes, which decides where the docs effort goes.
+5. **Roughly how big the install is:** a homelab of one and a 200-seat business need different things.
+
+If a future field can't fill in a sentence about which decision it changes, it doesn't ship.
 
 ## Scope
 
@@ -25,9 +38,9 @@ When an admin opts in, the first heartbeat fires **one hour** later, and the exa
 
 Enable it in one of three ways:
 
-- In the setup wizard, step Security & sessions: Send anonymous usage stats to help improve Bulwark.
-- In the admin console: Usage stats → Send anonymous heartbeats, then Save.
-- By setting `BULWARK_TELEMETRY=on` in the environment.
+- In the setup wizard: **Send anonymous usage stats to help improve Bulwark**, under **More settings** on the last step. The `setup.sh` script asks the same question; a yes there writes `BULWARK_TELEMETRY=on` to `.env.local`, which locks the admin switch until you remove the line.
+- In the admin console: **System > Usage stats > Send anonymous heartbeats**, then **Save**.
+- By setting `BULWARK_TELEMETRY=on` in the environment. That locks the choice and greys out the switch in the admin console.
 
 Disable it in one of four ways:
 
@@ -41,6 +54,21 @@ Error counts (schema v2) have their own consent, off by default: Usage stats →
 Sending error counts right away is a further choice on top, off by default: Usage stats → Send error counts right away, or `BULWARK_TELEMETRY_ERRORS=instant`. See [Instant error counts](#instant-error-counts).
 
 Clearing the endpoint field stops sending: with no collector URL, no heartbeat and no error counts go out until one is set again.
+
+## In the admin console
+
+<img class="theme-light-only" src="/screenshots/light-admin-telemetry.webp" alt="The telemetry section of the admin console" width="5120" height="2880" />
+<img class="theme-dark-only" src="/screenshots/dark-admin-telemetry.webp" alt="The telemetry section of the admin console" width="5120" height="2880" />
+
+In the admin console under **System → Usage stats** you can:
+
+- Turn the heartbeat on or off at any time with **Send anonymous heartbeats**, then press **Save**.
+- From 1.20, turn **Also send anonymous error counts** on or off (it needs the heartbeat on). The payload preview switches to schema 2 as soon as you flip it, before you save.
+- From 1.20, turn **Send error counts right away** on to also send the current day's counts within about a minute. The preview then also shows the batch that would go out now.
+- See the **Payload preview**: the exact JSON the next heartbeat would send, filled in with your install's current values.
+- **Send now** fires a heartbeat immediately, for testing or just to see it happen (only while heartbeats are on).
+- Change the **Collector URL** (default `https://telemetry.bulwarkmail.org/v1/heartbeat`) to point at your own collector. Clearing the field stops sending until you enter a URL again. Private and loopback addresses are refused unless `BULWARK_TELEMETRY_ALLOW_PRIVATE=1` is set, which is only useful while developing a collector.
+- See when the last one went out.
 
 ## What is sent
 
@@ -69,7 +97,36 @@ One heartbeat per 24 hours, jittered ± 2 hours, containing exactly the followin
 | `counts.themes_installed`     | small int      | `0`                                | Same.                                                                                                                                                                                                                                                       |
 | `uptime_days`                 | int            | `17`                               | Stability signal. Capped at 365.                                                                                                                                                                                                                            |
 
-Total payload size is under 1 KB for schema v1.
+Total payload size is under 1 KB for schema v1. An example:
+
+```json
+{
+  "schema": "1",
+  "instance_id": "f0c1...",
+  "ts": "2026-10-31T17:00:00.000Z",
+  "version": "1.19.1",
+  "build": "release",
+  "platform": "docker",
+  "node_version": "22.x.x",
+  "os_family": "linux",
+  "stalwart_version": null,
+  "features": {
+    "calendar": true,
+    "contacts": true,
+    "files": false,
+    "extensions": true,
+    "oauth_enabled": false,
+    "smime_enabled": true
+  },
+  "counts": {
+    "accounts": "2-5",
+    "accounts_active_7d": "1",
+    "extensions_installed": 2,
+    "themes_installed": 0
+  },
+  "uptime_days": 17
+}
+```
 
 ### Error counts (schema 2)
 
@@ -88,6 +145,32 @@ Only with the separate error-count consent. The heartbeat then has `"schema": "2
 | `errors[].count` | bucket string | `"6-10"` | How often, in the same buckets as the account counts (`1` to `201+`). |
 | `errors[].days` | int, 1-7 | `3` | On how many of the last 7 days it happened. |
 | `errors[].message` | string, optional | `"Email/set: overQuota"` | Only one of Bulwark's fixed error codes (a JMAP error type, optionally with the method name, or `http:<status>`). Never other message text. |
+
+An example:
+
+```json
+"errors": [
+  {
+    "name": "TypeError",
+    "fingerprint": "3f9a0c71d2e84b65",
+    "frames": [
+      { "path": "/_next/static/chunks/4821-ab12cd34ef56.js", "line": 1, "col": 20817, "debug_id": "c40c4654-00a8-5efe-b3a3-42818d0ccc15" }
+    ],
+    "version": "1.20.0",
+    "count": "6-10",
+    "days": 3
+  },
+  {
+    "name": "JmapMethodError",
+    "fingerprint": "a07b55e19c3d2f80",
+    "frames": [],
+    "version": "1.20.0",
+    "count": "1",
+    "days": 1,
+    "message": "Email/set: overQuota"
+  }
+]
+```
 
 The collector rejects a schema 2 heartbeat with any other field, with free text where a code or identifier belongs, with a path outside Bulwark's bundles, or with more than 50 errors or 5 frames. Each error adds a few hundred bytes, and the collector refuses a heartbeat over 64 KB.
 
@@ -135,7 +218,7 @@ The aggregated numbers we derive from this data (active-instance counts, version
 
 ## Run your own collector
 
-The receiving service is open source at [github.com/bulwarkmail/dashboard](https://github.com/bulwarkmail/dashboard) under `telemetry-collector/`. If you'd rather not share data with us, you can point your installs at your own collector from the endpoint field in the admin UI.
+The receiving service is open source at [github.com/bulwarkmail/dashboard](https://github.com/bulwarkmail/dashboard) under `telemetry-collector/`. If you'd rather not share data with us, you can point your installs at your own collector from the **Collector URL** field in the admin console. Private and loopback addresses are refused unless `BULWARK_TELEMETRY_ALLOW_PRIVATE=1` is set, which is only useful while developing a collector.
 
 ## How to opt out again
 
@@ -143,6 +226,10 @@ The receiving service is open source at [github.com/bulwarkmail/dashboard](https
 - **By environment variable:** `BULWARK_TELEMETRY=off` (or the legacy `BULWARK_TELEMETRY_DISABLED=1`). Either wins over the admin switch.
 - **With the no-third-party switch:** `NO_THIRD_PARTY_TRAFFIC=true`, or Organisation → Security → Third-party traffic. It wins over every other setting.
 - **At the network:** block `telemetry.bulwarkmail.org` at your firewall. Each failed heartbeat logs one warning, and Bulwark otherwise works as before.
+
+Clearing the **Collector URL** also stops sending. To stop only the error counts, turn off **Also send anonymous error counts** or set `BULWARK_TELEMETRY_ERRORS=off`; the heartbeat goes on as schema 1. To go back from instant to daily counts, turn off **Send error counts right away** or set `BULWARK_TELEMETRY_ERRORS=on`.
+
+A change takes effect as soon as you save it. With [several instances](/docs/deployment/multi-instance) on a shared store, the consent, the `instance_id` and the account counts are shared, and one instance sends the heartbeat for the whole deployment; another takes over within about 40 seconds if it stops.
 
 To also make any future heartbeats from this install look like a brand-new instance to us, delete the `.telemetry-id` file in your telemetry data directory before re-enabling.
 
@@ -166,7 +253,3 @@ Turning telemetry off stops further collection but doesn't delete data already r
 ## Contact
 
 For data-protection questions, see the contact details at [github.com/bulwarkmail/webmail?tab=contributing-ov-file](https://github.com/bulwarkmail/webmail?tab=contributing-ov-file) (email is at the bottom).
-
-## Next step
-
-To turn the heartbeat on or off, see [Anonymous usage stats](/docs/features/telemetry).

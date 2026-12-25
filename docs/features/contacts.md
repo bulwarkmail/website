@@ -1,7 +1,6 @@
 ---
 title: Contacts
 description: Address books, groups, categories, and vCard import and export.
-order: 3
 edition: both
 ---
 
@@ -111,7 +110,3 @@ Turn on **Collect addresses you write to** in Settings > Composing to keep them 
 ## Several contacts at once
 
 Tick the checkbox on each row, or the box at the top of the list to select all of them. The detail pane then names the contacts you selected and offers **Send email** first, then **Add to group…**, **Move to address book**, **Merge…** (when the cards can be merged), **Export as vCard** and **Delete**, followed by actions from plugins. Contacts you can't change can't be moved or deleted. Esc clears the selection. On a phone, a bar at the foot of the list holds the count, Send email and a menu with the rest.
-
-## Next step
-
-Go on to [Files](/docs/features/files), the fourth app.

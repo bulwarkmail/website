@@ -1,7 +1,6 @@
 ---
 title: Troubleshooting
 description: The failures people hit, and what each one means.
-order: 12
 edition: both
 ---
 

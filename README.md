@@ -65,28 +65,16 @@ src/
 │   ├── edition-quiz.tsx      # The /choose quiz
 │   ├── theme-provider.tsx, theme-image.tsx
 │   ├── navbar.tsx, footer.tsx, bulwark-mark.tsx
-│   └── docs/                 # Sidebar, search, navbar, quickstart
+│   └── docs/                 # Page list, search, navbar, pictures
 └── lib/
     ├── site.ts, routing.ts   # The two hosts, and what each one answers
+    ├── docs-nav.ts           # The page list of the docs, in one place
     ├── docs-moves.ts         # Docs pages and headings that moved. Entries stay for good
     ├── docs.ts               # Markdown loading, front matter, search
     ├── click-events.ts       # The clicks the site counts, listed in docs/legal/privacy.md
     ├── editions.ts           # Front matter `edition:` for the page note and search tag
     └── og.ts                 # Open Graph card paths
-docs/                         # Documentation content (Markdown with front matter)
-├── getting-started/          # Introduction, Stalwart setup, editions, installation, Lite,
-│   │                         # configuration, demo
-│   └── configuration/        # Authentication, env reference
-├── features/                 # Email, calendar, contacts, files, PWA, mobile, telemetry
-│   └── email/                # Composing, search
-├── deployment/               # Static hosting (Lite), Docker, manual, updating
-│   └── docker/               # Compose, reverse proxy
-├── guides/                   # Customization, shortcuts, embedded SSO, plugins,
-│                             # account security, multi-account, S/MIME, marketplace,
-│                             # admin, impersonation, troubleshooting
-├── extensions/               # Extension directory: manifest, API, guidelines, publishing
-├── development/              # Architecture, contributing
-└── legal/                    # Privacy, telemetry terms
+docs/                         # Documentation content (Markdown with front matter). A file's path is its address
 public/
 ├── branding/                 # Logos and favicons
 ├── screenshots/              # Product screenshots, light-/dark- pairs (docs, landing, press page)
@@ -119,19 +107,30 @@ Documentation is written in Markdown under the `docs/` directory. Files use gray
 ---
 title: Page Title
 description: A brief description.
-order: 1
 ---
 
 # Content here
 ```
 
+`src/lib/docs-nav.ts` is the page list: add a new page there, in the group of the people it is for. When a page or a heading moves, add its old place to `src/lib/docs-moves.ts`, because released versions of Bulwark link to it. `npm test` checks the page list, every link with its #heading, every moved address and the addresses other repositories use (`src/lib/linked-addresses.txt`).
+
 The documentation system supports:
 
 - GitHub Flavored Markdown
 - Syntax-highlighted code blocks with copy button
-- Auto-generated sidebar navigation
 - Full-text search
-- An `edition: full | lite | both` front-matter field (default `both`) with an `editionNote:` sentence. Every page is shown to every reader; a page marked `full` or `lite` opens with a "Not in Lite." or "Bulwark Lite." note that carries the sentence, and search results get a small tag. Inside a page, `<div class="bw-note bw-note-brand"><b>Not in Lite.</b> …</div>` is an inline note.
+- An `edition: full | lite | both` front-matter field (default `both`) with an `editionNote:` sentence. Every page is shown to every reader; a page marked `full` or `lite` needs the note, or the build fails, and opens with a "Not in Lite." or "Bulwark Lite." note that carries the sentence, and search results get a small tag. Inside a page, `<div class="bw-note bw-note-brand"><b>Not in Lite.</b> …</div>` is an inline note.
+- A picture with numbers over it: a fenced block with the language `picture`. The files are `light-<name>.webp` and `dark-<name>.webp` in `public/screenshots`. `width` is the widest it is shown, in browser pixels. A marker is `number | x | y | text`, with x and y in percent of the picture to the middle of the circle. The page draws the circles and puts the list with the same numbers below.
+
+  ````md
+  ```picture
+  name: admin-policy
+  alt: The Policy page of the admin console with one feature off and locked
+  width: 680
+  1 | 12.5 | 18 | **Applies to** picks the domain or group the policy is for.
+  2 | 91 | 44 | The switch turns the feature on or off.
+  ```
+  ````
 - `faq: true` in the front matter when every `##` heading is a question with its answer below; the page then carries FAQPage structured data.
 - A `{{BULWARK_VERSION}}` token for the first Bulwark release that works with Stalwart 1.0, usable in the body, the title and the description. The value is `FIRST_BULWARK_FOR_STALWART_1` in `src/lib/version.ts`. The same file holds the oldest supported Stalwart, which the code in `src` imports.
 

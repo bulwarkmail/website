@@ -1,7 +1,6 @@
 ---
 title: Add-ons
 description: Where plugins show up in Bulwark, their pages in Settings, how they work on a phone, and the Translate and category tabs plugins.
-order: 11
 edition: full
 editionNote: "Plugins run in Bulwark (not Lite)."
 ---

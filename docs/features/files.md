@@ -1,7 +1,6 @@
 ---
 title: Files
 description: Cloud file browser and JMAP FileNode storage features.
-order: 4
 edition: both
 ---
 
@@ -94,7 +93,3 @@ On Stalwart 1.0, picking a principal from the server's directory needs directory
 - Files use the same sign-in and permissions as the rest of Bulwark
 - With several accounts connected, each account's files stay separate. From the release after 1.25.1, so do its starred folders and recent files, and files you cut or copy can't be pasted into another account
 - Attachments and stored files are one click apart
-
-## Next step
-
-To get mail, calendar, contacts and files on a phone, see [Mobile apps and push](/docs/features/mobile).

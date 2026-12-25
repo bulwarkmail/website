@@ -1,8 +1,8 @@
 ---
 title: How the updater is secured
 description: "The boundary between the webmail container and the updater on the host, what the shared files may contain, and what the updater verifies before it runs an image or a binary."
-order: 4
 edition: full
+editionNote: "The installer sets up Bulwark (not Lite)."
 ---
 
 # How the updater is secured

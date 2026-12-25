@@ -1,7 +1,6 @@
 ---
 title: Bulwark and other webmail
 description: "Bulwark next to Roundcube, SOGo, SnappyMail and Nextcloud Mail: mail servers, calendars, phones, licence and when another one is the better choice."
-order: 9
 edition: both
 ---
 

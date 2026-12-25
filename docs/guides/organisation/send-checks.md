@@ -1,8 +1,8 @@
 ---
 title: Send checks
 description: Warn or stop users before mail with bank account or card numbers, keywords, your own patterns or disallowed attachments goes out.
-order: 14
 edition: full
+editionNote: "Send checks are a plugin, and plugins run in Bulwark (not Lite)."
 ---
 
 # Send checks
@@ -108,7 +108,3 @@ Lite has no plugins, so it has no send checks.
 - **A guarantee against leaks.** The check is a safety net against mistakes. Someone who wants to get around it can write a number differently, or use another mail program.
 - **Checking on the server.** The mail server sends what other programs hand it unchecked. For that you need a filter on the mail server or the gateway.
 - **Per domain or group rules.** Plugin settings are global.
-
-## Next step
-
-Go back to the [Organisation settings](/docs/guides/organisation).

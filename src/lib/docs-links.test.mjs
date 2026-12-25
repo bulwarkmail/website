@@ -11,6 +11,9 @@ import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 import { MOVED_HEADINGS, MOVED_PAGES } from "./docs-moves.ts";
+import { navEntries } from "./docs-nav.ts";
+import { parseEdition } from "./editions.ts";
+import { parsePicture } from "./picture-block.ts";
 import { MAIN_SITE, route } from "./routing.ts";
 import { DOCS_URL } from "./site.ts";
 
@@ -125,4 +128,52 @@ test("every docs link in the source of the site leads to a page and a heading th
     }
   }
   assert.deepEqual(wrong, []);
+});
+
+test("the page list has every page once and nothing that isn't there", () => {
+  const listed = navEntries().map((e) => e.page);
+  assert.deepEqual([...pages.keys()].filter((slug) => !listed.includes(slug)), []);
+  assert.deepEqual(listed.filter((slug, i) => !pages.has(slug) || listed.indexOf(slug) !== i), []);
+});
+
+test("every page for one edition says so in a note", () => {
+  const wrong = [];
+  for (const slug of pages.keys()) {
+    const { data } = matter(readFileSync(path.join(DOCS, `${slug}.md`), "utf-8"));
+    if (parseEdition(data.edition, slug) !== "both" && !data.editionNote?.trim()) wrong.push(slug);
+  }
+  assert.deepEqual(wrong, []);
+  assert.throws(() => parseEdition("ful", "x"), /full, lite or both/);
+});
+
+test("every picture block can be read and has its light and its dark file", () => {
+  const wrong = [];
+  for (const slug of pages.keys()) {
+    for (const [, block] of readFileSync(path.join(DOCS, `${slug}.md`), "utf-8").matchAll(/^```picture\r?\n([\s\S]*?)^```/gm)) {
+      try {
+        const { name } = parsePicture(block);
+        for (const theme of ["light", "dark"]) {
+          if (!existsSync(path.join(ROOT, "public", "screenshots", `${theme}-${name}.webp`))) wrong.push(`${slug}: no ${theme}-${name}.webp`);
+        }
+      } catch (error) {
+        wrong.push(`${slug}: ${error.message}`);
+      }
+    }
+  }
+  assert.deepEqual(wrong, []);
+});
+
+test("a picture block is refused when its numbers or places are wrong", () => {
+  const block = (markers) => `name: admin-policy\nalt: The Policy page\nwidth: 680\n${markers}`;
+  assert.deepEqual(parsePicture(block("1 | 12.5 | 18 | **Applies to** | the domain")), {
+    name: "admin-policy",
+    alt: "The Policy page",
+    width: 680,
+    markers: [{ x: 12.5, y: 18, text: "**Applies to** | the domain" }],
+  });
+  assert.throws(() => parsePicture(block("2 | 1 | 1 | b")), /expected marker 1/);
+  assert.throws(() => parsePicture(block("1 | 101 | 1 | b")), /percent/);
+  assert.throws(() => parsePicture("alt: x"), /name/);
+  assert.throws(() => parsePicture("name: x"), /alt/);
+  assert.throws(() => parsePicture("name: ../x\nalt: y"), /name/);
 });

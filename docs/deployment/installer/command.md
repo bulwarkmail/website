@@ -1,8 +1,8 @@
 ---
 title: The bulwark command
 description: "Every command of bulwark, the updater's command line on an installer machine: status, update, rollback, backups, settings and --json."
-order: 1
 edition: full
+editionNote: "The installer sets up Bulwark (not Lite)."
 ---
 
 # The bulwark command

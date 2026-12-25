@@ -1,7 +1,6 @@
 ---
 title: Monitoring
 description: Send errors to your own error tracker, scrape Prometheus metrics, wire up health checks and export OpenTelemetry traces.
-order: 8.5
 edition: full
 editionNote: "Metrics, health checks and tracing come from Bulwark's server (not Lite). Lite can only send browser errors to an error tracker, set in policy.json; see Error reporting in Lite below."
 ---
@@ -82,7 +81,7 @@ The build gives every bundle file a debug ID, and every report names the debug I
 
 ### Errors today
 
-**System > Monitoring > Errors today** lists the errors of the current UTC day, most frequent first, with their name, top frame, runtime and version. Bulwark counts errors whenever error reporting, the metrics endpoint or the [error counts in the usage stats](/docs/features/telemetry) are on; otherwise it counts nothing. The counts are kept for 8 days, at most 200 different errors a day, in the telemetry data directory (or the shared store when you run [several instances](/docs/deployment/multi-instance), where every replica adds to the same counts).
+**System > Monitoring > Errors today** lists the errors of the current UTC day, most frequent first, with their name, top frame, runtime and version. Bulwark counts errors whenever error reporting, the metrics endpoint or the [error counts in the usage stats](/docs/legal/privacy/telemetry) are on; otherwise it counts nothing. The counts are kept for 8 days, at most 200 different errors a day, in the telemetry data directory (or the shared store when you run [several instances](/docs/deployment/multi-instance), where every replica adds to the same counts).
 
 ### No third-party traffic
 
@@ -254,7 +253,3 @@ With no third-party traffic on, the OTLP endpoint is a host you set, so it is li
 ## Logs
 
 `LOG_FORMAT=json` covers every line Bulwark itself writes, its startup messages included. Admin actions also go to the log as `audit: <action>` entries, besides the audit log the admin console shows. See [Logging](/docs/getting-started/configuration/environment-reference#logging).
-
-## Next step
-
-For the variables in one place, see the [Environment reference](/docs/getting-started/configuration/environment-reference#monitoring).

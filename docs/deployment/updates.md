@@ -1,8 +1,8 @@
 ---
 title: Automatic updates
 description: "How the updater installs new releases without dropping sessions: channels, the maintenance window, security releases, OS updates, rollback and the settings in the admin console."
-order: 1.6
 edition: full
+editionNote: "The updater belongs to a Bulwark installed with the installer or the VM image. Lite is updated by uploading a new zip."
 ---
 
 # Automatic updates

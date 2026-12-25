@@ -1,7 +1,6 @@
 ---
 title: Run Bulwark at home
 description: "Stalwart and Bulwark on a home server, NAS or ARM board: Compose, a reverse proxy, bind mounts, Lite on an existing web server, and packages other people maintain."
-order: 4
 ---
 
 # Run Bulwark at home
@@ -136,7 +135,3 @@ These packages are maintained outside the Bulwark project. Report problems with 
 - **TrueNAS**: the community app [bulwark-webmail](https://github.com/truenas/apps/tree/master/ix-dev/community/bulwark-webmail) in TrueNAS's community train.
 - **Kubernetes**: the HelmForge chart `helmforge/bulwark-mail`, described on [Kubernetes](/docs/deployment/kubernetes).
 - **NixOS**: the [bulwark package](https://github.com/NixOS/nixpkgs/blob/master/pkgs/by-name/bu/bulwark/package.nix) and the `services.bulwark` module in nixpkgs.
-
-## Next step
-
-Start with the [Docker Compose](/docs/deployment/docker/compose) file, or read the [homelab page](/homelab) for what Bulwark adds on top of Stalwart at home.

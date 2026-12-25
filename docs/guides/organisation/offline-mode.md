@@ -1,7 +1,6 @@
 ---
 title: Offline mode
 description: What Bulwark keeps on a device when users turn on offline mode, how it is protected, when it is deleted, and how to forbid it.
-order: 20
 edition: full
 editionNote: "Offline mode needs Bulwark's service worker, which Bulwark Lite doesn't register. Lite has no offline mode."
 ---
@@ -117,7 +116,3 @@ The service worker keeps the files of each Bulwark version apart. A tab that is 
 ## Bulwark Lite
 
 Lite has no offline mode: it registers no service worker. The switch doesn't show there. The reload prompt after a deploy does work in Lite; it compares the build with `lite-build.json`.
-
-## Next step
-
-Go back to [device policies](/docs/guides/organisation/device-policies) for the other switches on the Devices page.

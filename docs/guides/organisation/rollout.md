@@ -1,7 +1,6 @@
 ---
 title: Roll Bulwark out to an organisation
 description: "A checklist for an IT department: what to set up in Stalwart, what to set in Bulwark, and what to test before people sign in."
-order: 0
 ---
 
 # Roll Bulwark out to an organisation
@@ -21,7 +20,7 @@ This is the order to work in when you give Bulwark to a whole organisation. Stal
 
 ## In Bulwark
 
-1. **Install and run the setup wizard:** start Bulwark without `JMAP_SERVER_URL` and open it in a browser. The wizard asks for a one-time setup token, which the container prints to its log in the SETUP REQUIRED block (`docker logs bulwark`). It expires after an hour; restarting the container prints a new one. The wizard then sets the Stalwart server, OAuth, the session secret, branding and the admin password. See [Installation](/docs/getting-started/installation). Afterwards a Stalwart administrator can sign in to the admin console at `/admin` with their own mail account; see [the admin console](/docs/guides/admin#signing-in).
+1. **Install and run the setup wizard:** start Bulwark without `JMAP_SERVER_URL` and open it in a browser. The wizard asks for a one-time setup token, which the container prints to its log in the SETUP REQUIRED block (`docker logs bulwark`). It expires after an hour; restarting the container prints a new one. The wizard then sets the Stalwart server, OAuth, the session secret, branding and the admin password. See [Installation](/docs/getting-started/installation). Afterwards a Stalwart administrator can sign in to the admin console at `/admin` with their own mail account; see [the admin console](/docs/guides/admin/signing-in#signing-in).
 2. **Register Bulwark with Stalwart:** on **Admin > Authentication**, the **Set up with Stalwart** button registers Bulwark as an OAuth client in Stalwart and fills in the settings. It asks for a Stalwart admin sign-in. Run it once even if you don't want the SSO button: it gives Bulwark's client the access users need to reach their account security settings, and it registers a client for the phone app. For an external provider, set its issuer URL instead. To hide the password form, set `OAUTH_ONLY=true`. See [Authentication](/docs/getting-started/configuration/authentication#oauth-20--openid-connect).
 3. **Keep the session secret in a file:** without `SESSION_SECRET`, Bulwark generates a secret on first start and keeps it in the admin state directory. For an organisation, manage it yourself and hand it in as a Docker or Kubernetes secret. It encrypts every sign-in cookie, so a new secret signs everyone out, and several replicas need the same one.
 
@@ -66,7 +65,7 @@ This is the order to work in when you give Bulwark to a whole organisation. Stal
 10. **Sign-out times:** under **Admin > Users > Security > Sessions**, set **Sign out after inactivity**, **Maximum session length**, or both. Both are off until you set them. See [Sign-out times](/docs/guides/organisation/sessions).
     On shared or classroom computers, also show the **Remember me** box with `LOGIN_SHOW_REMEMBER_ME=true`: by default Bulwark remembers every sign-in, so the next person at the computer would find the last one still signed in.
 11. **Third-party traffic:** to keep Bulwark and the browsers from contacting outside services, turn on **No third-party traffic** under **Admin > Users > Security > Third-party traffic**, or set `NO_THIRD_PARTY_TRAFFIC=true`. This also drops the hosted push relay, so add a relay of your own under **Features and settings > Push relays** first if people want notifications. See [Third-party traffic](/docs/guides/organisation/third-party-traffic).
-12. **Usage stats:** off by default. Bulwark sends nothing until an admin turns them on under **Usage stats** in the admin console. To keep them off for good, set `BULWARK_TELEMETRY=off`, which greys out the switch. See [Anonymous usage stats](/docs/features/telemetry).
+12. **Usage stats:** off by default. Bulwark sends nothing until an admin turns them on under **Usage stats** in the admin console. To keep them off for good, set `BULWARK_TELEMETRY=off`, which greys out the switch. See [Anonymous usage stats](/docs/legal/privacy/telemetry).
 13. **Accessibility and help links:** under **Admin > Branding > Company information > Accessibility and help links**, add your accessibility statement, where to report a barrier, a help page, and Easy Read and sign language pages. Bulwark shows them on the login page, in the settings sidebar and in the account menu. [Accessibility for admins](/docs/features/accessibility/admin) covers the defaults you can preset, and [the accessibility statement](/docs/legal/accessibility) has a template.
 
 ## Before people sign in
@@ -81,7 +80,3 @@ From the release after 1.25.1, a line at the top of the page says so, and downlo
 ## Bulwark Lite
 
 Bulwark Lite has no admin console and no setup wizard. Write `config.json` and `policy.json` by hand, or export the policy from a Bulwark (not Lite) instance, and put both next to `index.html`. The Organisation settings, including domain and group entries, work the same, but every visitor can read `policy.json`. Branding per web address, linking the phone app, plugins such as the team inbox, and the server-side check of the maximum session length need Bulwark (not Lite). The Stalwart steps are the same.
-
-## Next step
-
-Set up your first entries on [Domains and groups](/docs/guides/organisation/domains-and-groups). For an overview of what Bulwark offers an organisation, see [Bulwark for organisations](/organisations).

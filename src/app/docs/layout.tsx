@@ -13,25 +13,11 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
           and the desktop sidebar; the page sits in the second column. */}
       <div className="bw-docs">
         <DocsSidebar
-          sections={sections.map((s) => {
-            const topLevel = s.items.filter((i) => !i.parent);
-            return {
-              slug: s.slug,
-              label: s.label,
-              items: topLevel.map((i) => ({
-                title: i.title,
-                slug: i.slug,
-                headings: i.headings.map((h) => ({ text: h.text, id: h.id })),
-                children: s.items
-                  .filter((c) => c.parent === i.slug)
-                  .map((c) => ({
-                    title: c.title,
-                    slug: c.slug,
-                    headings: c.headings.map((h) => ({ text: h.text, id: h.id })),
-                  })),
-              })),
-            };
-          })}
+          sections={sections.map((s) => ({
+            slug: s.slug,
+            label: s.label,
+            items: s.items.map(({ title, slug, parent }) => ({ title, slug, parent })),
+          }))}
         />
         <main className="bw-docs-main">{children}</main>
       </div>

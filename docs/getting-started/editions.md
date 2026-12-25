@@ -1,7 +1,6 @@
 ---
 title: Editions
 description: Bulwark and Bulwark Lite side by side, and how to choose.
-order: 5
 edition: both
 ---
 

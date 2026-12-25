@@ -1,7 +1,6 @@
 ---
 title: Templates
 description: Give every user a library of templates, let teams share templates in their shared mailbox, and keep users' own templates in their account.
-order: 3
 edition: both
 ---
 

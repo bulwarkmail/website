@@ -1,7 +1,6 @@
 ---
 title: Docker Compose
 description: Run Bulwark alongside Stalwart with Docker Compose.
-order: 1
 edition: full
 editionNote: "This Compose file runs Bulwark (not Lite) next to Stalwart. Lite has its own container image, described under Static hosting."
 ---
@@ -183,7 +182,3 @@ bulwark:
     - stalwart
   restart: unless-stopped
 ```
-
-## Next step
-
-Put a [reverse proxy](/docs/deployment/docker/reverse-proxy) in front of Bulwark so users reach it over HTTPS.

@@ -1,7 +1,6 @@
 ---
 title: Bulwark docs in AI tools
 description: "Connect Claude, ChatGPT, Cursor or VS Code to the Bulwark docs through the MCP server at bulwarkmail.org/mcp, or use the docs as markdown."
-order: 14
 ---
 
 # Bulwark docs in AI tools

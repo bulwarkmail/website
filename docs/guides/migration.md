@@ -1,7 +1,6 @@
 ---
 title: Moving from another webmail
 description: What moves on its own when you switch to Bulwark, and what you move by hand, for Roundcube, SnappyMail and Nextcloud Mail.
-order: 13
 ---
 
 # Moving from another webmail
@@ -22,7 +21,3 @@ The pages for each webmail were checked by running it in Docker against Stalwart
 Moving the mail itself with Vandelay was not run for these guides. Not tested.
 
 Vandelay doesn't carry passwords, aliases, account settings, groups, sharing rights or server-wide Sieve scripts (Stalwart's guide lists them under "Items not carried over"). If you sent from more than one address, your admin adds those addresses to your account in Stalwart before you set up your identities in Bulwark.
-
-## Next step
-
-Pick the page for the webmail you're leaving: [Roundcube](/docs/guides/migration/roundcube), [SnappyMail](/docs/guides/migration/snappymail) or [Nextcloud Mail](/docs/guides/migration/nextcloud-mail).

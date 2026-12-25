@@ -1,7 +1,6 @@
 ---
 title: Team mailboxes
 description: Write notes for your team beside a message, mention a colleague, assign messages and mark them done in a mailbox you share.
-order: 10
 edition: both
 ---
 

@@ -1,14 +1,13 @@
 ---
 title: Host API
 description: The plugin API methods and hooks of Bulwark 1.24, each with a short example.
-order: 8
 edition: full
 editionNote: "Plugins run in Bulwark (not Lite)."
 ---
 
 # Host API
 
-The methods and hooks Bulwark 1.24 adds to the plugin API, each with its permission and a short example. Everything here is an addition: older calls keep working. A plugin that also runs on older webmails checks for the method first (`typeof api.translate === 'object'`) or sets `minAppVersion` to `1.24.0`. The API groups that were there before are on the [Plugins](/docs/guides/plugins#apis) page, and every method with its permission is in the [plugin guide](https://github.com/bulwarkmail/plugins/blob/main/WRITING_PLUGINS.md#api-reference).
+The methods and hooks Bulwark 1.24 adds to the plugin API, each with its permission and a short example. Everything here is an addition: older calls keep working. A plugin that also runs on older webmails checks for the method first (`typeof api.translate === 'object'`) or sets `minAppVersion` to `1.24.0`. The API groups that were there before are on the [Plugins](/docs/extensions/plugins/api#apis) page, and every method with its permission is in the [plugin guide](https://github.com/bulwarkmail/plugins/blob/main/WRITING_PLUGINS.md#api-reference).
 
 Described on other pages:
 

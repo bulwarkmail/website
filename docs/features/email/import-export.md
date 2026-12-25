@@ -1,7 +1,6 @@
 ---
 title: Import and export mail
 description: Bring in mail from Thunderbird, Outlook, Gmail or .eml files, and save a folder or your whole mailbox as a file.
-order: 4
 edition: both
 ---
 

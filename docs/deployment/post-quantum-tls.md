@@ -1,7 +1,6 @@
 ---
 title: Post-quantum TLS
 description: Get a post-quantum key exchange (X25519MLKEM768) between browsers and Bulwark at your reverse proxy, and check that it works.
-order: 9.5
 ---
 
 # Post-quantum TLS

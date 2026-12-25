@@ -1,7 +1,6 @@
 ---
 title: Shared tags
 description: Give the members of a shared mailbox the same tag names and colors, and decide who may change them.
-order: 7
 edition: both
 ---
 

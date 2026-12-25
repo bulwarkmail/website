@@ -1,7 +1,6 @@
 ---
 title: Speed and errors
 description: How Bulwark starts plugins, the rules that keep a plugin from slowing the app down, and how failures show to users and to plugin code.
-order: 10
 edition: full
 editionNote: "Plugins run in Bulwark (not Lite)."
 ---

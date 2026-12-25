@@ -1,7 +1,6 @@
 ---
 title: Writing plugins
 description: How a Bulwark plugin fits into the app on every device, and which part of the plugin API to reach for first.
-order: 1.5
 edition: full
 editionNote: "Plugins run in Bulwark (not Lite)."
 ---
@@ -22,7 +21,36 @@ A plugin's own settings are usually a form the host draws from `settingsSchema`,
 
 ## Start from the template
 
-`plugin-template` in the [plugins repository](https://github.com/bulwarkmail/plugins) is the one to copy. It has a sidebar section as host-drawn rows, a command palette entry, one dialog drawn with the kit, change events instead of polling, and `onUninstall`. `slot-showcase` fills every surface and has a kit gallery page. Load your plugin with `PLUGIN_DEV_DIR` while you work on it, as described under [Development workflow](/docs/guides/plugins#development-workflow).
+`plugin-template` in the [plugins repository](https://github.com/bulwarkmail/plugins) is the one to copy. It has a sidebar section as host-drawn rows, a command palette entry, one dialog drawn with the kit, change events instead of polling, and `onUninstall`. `slot-showcase` fills every surface and has a kit gallery page. Load your plugin with `PLUGIN_DEV_DIR` while you work on it, as described under [Development workflow](#development-workflow).
+
+## Development workflow
+
+Plugins can be developed with hot reload outside the registry:
+
+- Set `PLUGIN_DEV_DIR=/path/to/plugins-src` to load every subfolder of that directory as a plugin.
+- Bulwark bundles the plugin's `src/` entry point with **esbuild** on each request, so a browser reload picks up changes. No separate build step is needed.
+- Dev plugins show up in the admin plugin list next to installed ones and are enabled the same way.
+- Try a plugin in a production build before you release it. In `next dev` the plugin frames get `allow-same-origin` so the dev server can hydrate them, and things that work there can fail in the real sandbox.
+
+The plugins repository has a build script that packages a plugin into its ZIP, a fake `api` for unit tests, Playwright helpers for end-to-end tests and a Docker setup with test services. `hello-world` is the smallest example. `plugin-template` is the one to copy: a sidebar section as rows the webmail draws, a command palette entry, one dialog drawn with the UI kit, change events instead of polling and `onUninstall`. `slot-showcase` fills every surface.
+
+## How a plugin runs
+
+Each plugin runs in an iframe with `sandbox="allow-scripts"` and nothing else. Its origin is opaque, so it has no cookies, no `localStorage` and no access to the webmail page. A hidden background frame runs the plugin's hooks and its `activate` function, and every place the plugin draws into gets a frame of its own. Everything else goes through the `api` object, and the host checks the plugin's permissions on every call.
+
+The sandbox's Content Security Policy blocks direct network access, remote images, web fonts and form posts. A plugin reaches the network only through the host (see [Network access](/docs/extensions/plugins/network)).
+
+React and the plugin API come from the host. The host also copies its theme into each frame, so a plugin follows light, dark and custom themes and the user's language, including right-to-left layouts.
+
+## The app's controls
+
+From the release after 1.14.2, plugins draw their UI with the app's own components from `@plugin-host/ui`: buttons, text fields, selects, check boxes and switches, settings rows, tabs, lists, info bars, badges, alerts, side panels, detail rows and a change preview, among others. The sandbox provides them like React, so they add nothing to the bundle, match the app version they run in and take their colours from the theme. Kit 4, in Bulwark 1.24, adds menus, date and time fields, tag fields, colour swatches, a chat box, Markdown, skeletons and error states, and gives every part a 44 px touch target. The [UI kit](/docs/extensions/plugins/kit) page lists every part.
+
+```js
+import { Stack, Field, Input, DialogButtons } from '@plugin-host/ui';
+```
+
+Plugin dialogs opened with `api.ui.openDialog` look like the app's own dialogs. The host draws the title, the plugin's name, the close button and the footer, and the plugin declares the footer buttons with `DialogButtons`. From the release after 1.22.2 a dialog with its own frame (`slot`) gives the frame the focus once it has started, so a field the plugin focuses then gets what the user types, also when a keyboard shortcut opened the dialog. It doesn't when the user has already moved the focus in the dialog, or when another dialog is open on top.
 
 ## Older webmails
 

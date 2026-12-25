@@ -1,7 +1,6 @@
 ---
 title: Slots on phones and tablets
 description: Where a plugin's panels, dialogs and actions go on a phone and a tablet, what the plugin sees, and how to check it.
-order: 4
 edition: full
 editionNote: "Plugins run in Bulwark (not Lite)."
 ---

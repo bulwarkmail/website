@@ -1,7 +1,6 @@
 ---
 title: Host-drawn surfaces
 description: Notices, sidebar rows, detail rows, keyword badges, event buttons and list filters that a plugin hands Bulwark as data and Bulwark draws itself.
-order: 1
 edition: full
 editionNote: "Plugins run in Bulwark (not Lite)."
 ---

@@ -56,7 +56,7 @@ export default function SmallBusinessPage() {
         <FeatureRow
           heading="Signatures, templates and out-of-office replies, set once."
           text="Give everyone the same signature with their own name and phone, keep templates for the replies you write every week, and schedule an automatic reply for the holidays. Stalwart sends it even when nobody has the browser open."
-          link={{ label: "Out of office", href: "/docs/features/email#vacation-responder" }}
+          link={{ label: "Out of office", href: "/docs/features/email/filters#vacation-responder" }}
           shot={{ name: "vacation", alt: "The out-of-office settings turned on, with dates and a short reply" }}
         />
         <FeatureRow
@@ -74,8 +74,8 @@ export default function SmallBusinessPage() {
         />
         <FeatureRow
           heading="Assign a conversation to a colleague."
-          text="The team inbox plugin lets members assign a conversation, mark it done and filter for Assigned to me. An admin installs it from the extension directory. It needs the full edition."
-          link={{ label: "Team inbox", href: "/docs/guides/organisation/team-inbox" }}
+          text="In a shared mailbox, members leave notes only the team sees, assign a conversation, mark it done and filter for Assigned to me. An admin turns it on with one switch."
+          link={{ label: "Team mailboxes", href: "/docs/guides/organisation/team-mailboxes" }}
           shot={{ name: "team-inbox", alt: "The shared Support mailbox with conversations assigned to colleagues and one marked done" }}
         />
         <FeatureRow

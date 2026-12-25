@@ -1,7 +1,6 @@
 ---
 title: Signatures and disclaimers
 description: Give every message the organisation's signature, filled in with each user's details, and a legal disclaimer.
-order: 2
 edition: both
 ---
 

@@ -1,7 +1,8 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { copyEvent, track } from "@/lib/click-events";
+import { PictureViewer } from "./picture-viewer";
 
 // The same square icon style as the rest of the site (see lib/icon.ts), as
 // markup because the buttons are attached to server-rendered <pre> elements.
@@ -9,8 +10,11 @@ const SVG_OPEN = `<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16"
 const COPY_ICON = `${SVG_OPEN}<rect x="8" y="8" width="12" height="12"/><path d="M16 8V4H4v12h4"/></svg>`;
 const CHECK_ICON = `${SVG_OPEN}<path d="m5 12 5 5 9-10"/></svg>`;
 
-export function CopyableCode({ html }: { html: string }) {
+/** The rendered markdown of a docs page: code with a copy button, and pictures that open large. */
+export function DocsBody({ html }: { html: string }) {
   const containerRef = useRef<HTMLDivElement>(null);
+  const [picture, setPicture] = useState<HTMLAnchorElement | null>(null);
+  const closePicture = useCallback(() => setPicture(null), []);
 
   useEffect(() => {
     const container = containerRef.current;
@@ -65,10 +69,20 @@ export function CopyableCode({ html }: { html: string }) {
   }, [html]);
 
   return (
-    <div
-      ref={containerRef}
-      className="prose-docs"
-      dangerouslySetInnerHTML={{ __html: html }}
-    />
+    <>
+      <div
+        ref={containerRef}
+        className="prose-docs"
+        onClick={(event) => {
+          if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+          const link = event.target instanceof Element ? event.target.closest("a.bw-picture-open") : null;
+          if (!(link instanceof HTMLAnchorElement)) return;
+          event.preventDefault();
+          setPicture(link);
+        }}
+        dangerouslySetInnerHTML={{ __html: html }}
+      />
+      <PictureViewer link={picture} onClose={closePicture} />
+    </>
   );
 }

@@ -1,7 +1,6 @@
 ---
 title: Organisation settings
 description: Signatures, external mail warnings, sign-out times, shared templates and tags, delegates, announcements, device policies, and settings per domain or group.
-order: 2
 edition: both
 ---
 
@@ -24,7 +23,7 @@ The admin console's **Organisation** section holds the settings a company or a h
 | [Mail import and export](/docs/guides/organisation/mail-import-export) | Stalwart's upload limit for migrations from mbox, PST and EML files, and turning export off |
 | [Team mailboxes](/docs/guides/organisation/team-mailboxes) | Notes beside messages, @ mentions, assigning messages and marking them done in shared group mailboxes |
 
-Assigning messages in a shared mailbox and marking them done is part of [Team mailboxes](/docs/guides/organisation/team-mailboxes) from Bulwark 1.22 on. Older versions get it from the [Team inbox plugin](/docs/guides/organisation/team-inbox).
+Assigning messages in a shared mailbox and marking them done is part of [Team mailboxes](/docs/guides/organisation/team-mailboxes) from Bulwark 1.22 on. Older versions get it from the [Team inbox plugin](/docs/guides/organisation/team-mailboxes).
 
 Two official plugins add checks an organisation sets up under **Extensions > Plugins**, not on these pages: the [link check](/docs/guides/organisation/link-check) of links when users click them (company service or Google Safe Browsing), and [send checks](/docs/guides/organisation/send-checks) for IBANs, card numbers, keywords and attachment types before mail goes out.
 

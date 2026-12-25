@@ -1,7 +1,6 @@
 ---
 title: Running Bulwark for customers
 description: "One Bulwark for many customer domains: servers picked by domain, branding per web address, opening a mailbox from your panel, embedding, and several replicas."
-order: 8
 edition: full
 editionNote: "Branding per web address, opening a mailbox from your panel and embedded sign-in need Bulwark (not Lite). Lite can offer the same server list from config.json."
 ---
@@ -108,7 +107,3 @@ Run as many replicas as you like behind any load balancer, round robin included,
 - **Stalwart's own multi-tenancy needs a Stalwart Enterprise licence**: tenants, tenant quotas and tenant permission limits. Without one, run one Stalwart with many domains, or one Stalwart per customer picked by domain as above.
 - Several identity providers or directories on one Stalwart, per domain or per issuer, also need the Enterprise licence. One directory for the whole server doesn't.
 - Signing in to Bulwark's admin console with a Stalwart account works for a superuser only. Tenant administrators are refused.
-
-## Next step
-
-The [page for hosters and email providers](/hosting-providers) shows these parts in screenshots, and the [organisations page](/organisations) has what else Bulwark offers an organisation. Or set up [master-user impersonation](/docs/guides/impersonation) for your panel.

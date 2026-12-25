@@ -1128,13 +1128,6 @@ a.bw-tile:hover {
   bottom: auto;
   margin-top: -10px;
 }
-/* A docs section page lists a child page under its parent, indented. */
-.bw-tile-compact.bw-tile-nested {
-  padding-left: calc(var(--bw-tile-pad) + 24px);
-}
-.bw-tile-nested .bw-tile-title {
-  font-size: var(--bw-body);
-}
 @media (max-width: 1024px) {
   .bw-tiles,
   .bw-tiles-3 {
@@ -1578,7 +1571,7 @@ a.bw-tile:hover {
     position: sticky;
     top: 64px;
     align-self: start;
-    max-height: calc(100vh - 64px);
+    height: calc(100vh - 64px);
     overflow-y: auto;
     padding: 24px 24px 48px 32px;
     border-right: 1px solid var(--bw-rule);
@@ -1591,10 +1584,19 @@ a.bw-tile:hover {
   }
 }
 .bw-docs-article {
+  min-width: 0;
   max-width: 820px;
 }
 .bw-docs-wide {
-  max-width: 1000px;
+  max-width: 860px;
+}
+/* The text, and "On this page" beside it where there is room. */
+@media (min-width: 1320px) {
+  .bw-docs-page {
+    display: grid;
+    grid-template-columns: minmax(0, 820px) 200px;
+    gap: 56px;
+  }
 }
 
 .bw-docs-bar {
@@ -1634,13 +1636,24 @@ a.bw-tile:hover {
 .bw-docs-drawer {
   position: fixed;
   inset: 0 auto 0 0;
-  z-index: 60;
-  width: 300px;
+  width: 320px;
   max-width: 86vw;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
   overflow-y: auto;
-  padding: 16px 20px 32px;
+  color: var(--bw-text);
   background: var(--bw-page);
+  border: 0;
   border-right: 1px solid var(--bw-control);
+}
+.bw-docs-drawer::backdrop {
+  background: color-mix(in srgb, var(--bw-ink) 55%, transparent);
+}
+.bw-docs-drawer-in {
+  min-height: 100%;
+  padding: 16px 20px 32px;
 }
 .bw-docs-scrim {
   position: fixed;
@@ -1684,60 +1697,124 @@ a.bw-tile:hover {
   border-radius: var(--bw-radius-control);
 }
 
-.bw-side-group {
-  margin-top: 24px;
+/* A phone has no / key. */
+@media (max-width: 1023px) {
+  .bw-searchbtn .bw-kbd {
+    display: none;
+  }
 }
-.bw-side-group h4 {
-  font-size: 13px;
-  font-weight: 600;
-  margin-bottom: 6px;
+.bw-searchbtn-large {
+  max-width: 640px;
+  padding: 13px 14px;
+  gap: 12px;
+  font-size: 17px;
 }
-.bw-side-group h4 a:hover {
-  text-decoration: underline;
+
+/* The page list: the groups, and the pages of the current one. */
+.bw-side-list {
+  margin-top: 20px;
 }
+.bw-side-list ul {
+  margin: 2px 0 14px;
+}
+.bw-side-list ul ul {
+  margin: 0;
+}
+.bw-side-group,
 .bw-side-item {
-  display: flex;
-  align-items: center;
-  gap: 6px;
+  display: block;
   padding: 6px 10px;
   font-size: 14px;
+}
+.bw-side-group {
+  font-size: 15px;
+  font-weight: 500;
+}
+.bw-side-item {
   color: var(--bw-text-muted);
   border-left: 2px solid var(--bw-rule);
-}
-.bw-side-item:hover {
-  color: var(--bw-text);
-}
-.bw-side-item a {
-  flex: 1;
-}
-.bw-side-item button {
-  flex: none;
-  display: grid;
-  place-items: center;
-  background: none;
-  border: 0;
-  padding: 0;
-  color: inherit;
-  cursor: pointer;
-}
-.bw-side-item[data-active="true"] {
-  color: var(--bw-text);
-  font-weight: 500;
-  background: var(--bw-surface);
-  border-left-color: var(--bw-brand);
 }
 .bw-side-child {
   padding-left: 26px;
 }
-.bw-side-heading {
-  display: block;
-  padding: 4px 10px 4px 38px;
-  font-size: 13px;
-  color: var(--bw-text-muted);
-  border-left: 2px solid var(--bw-rule);
-}
-.bw-side-heading:hover {
+.bw-side-group:hover,
+.bw-side-item:hover {
   color: var(--bw-text);
+  text-decoration: underline;
+}
+.bw-side-list [aria-current="page"] {
+  color: var(--bw-text);
+  font-weight: 500;
+  background: var(--bw-surface);
+}
+.bw-side-item[aria-current="page"] {
+  border-left-color: var(--bw-brand);
+}
+@media (max-width: 1023px) {
+  .bw-side-group,
+  .bw-side-item {
+    padding-block: 10px;
+    font-size: 16px;
+  }
+}
+
+/* The headings of a page: a column on wide screens, one row under the title otherwise. */
+.bw-toc {
+  display: none;
+}
+.bw-toc a,
+.bw-toc-row a {
+  display: block;
+  padding: 5px 0;
+  font-size: 13.5px;
+  line-height: 1.35;
+  color: var(--bw-text-muted);
+}
+.bw-toc a:hover,
+.bw-toc a[aria-current],
+.bw-toc-row a:hover {
+  color: var(--bw-text);
+}
+.bw-toc a[aria-current] {
+  font-weight: 500;
+}
+.bw-toc h2 {
+  margin-bottom: 6px;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.bw-toc-row {
+  margin: 0 0 24px;
+  border-block: 1px solid var(--bw-rule);
+}
+.bw-toc-row summary {
+  padding: 11px 0;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+}
+.bw-toc-row ul {
+  padding-bottom: 10px;
+}
+.bw-toc-row a {
+  padding-block: 8px;
+  font-size: 15px;
+}
+@media (min-width: 1320px) {
+  .bw-toc {
+    display: block;
+    position: sticky;
+    top: 64px;
+    align-self: start;
+    max-height: calc(100vh - 64px);
+    margin-top: -48px;
+    padding-block: 48px;
+    overflow-y: auto;
+  }
+  .bw-toc-row {
+    display: none;
+  }
 }
 
 .bw-crumb {
@@ -1825,31 +1902,72 @@ a.bw-tile:hover {
   }
 }
 
-/* Docs index: the ruled list of the manual */
-.bw-manual > div {
+/* Docs start page: one row per thing people come for */
+.bw-manual {
+  margin-top: 32px;
+}
+.bw-manual > section {
   display: grid;
   grid-template-columns: 220px 1fr;
   gap: 8px 24px;
-  align-items: baseline;
-  padding: 16px 0;
+  padding: 20px 0;
   border-top: 1px solid var(--bw-rule);
 }
-.bw-manual > div:last-child {
+.bw-manual > section:last-child {
   border-bottom: 1px solid var(--bw-rule);
 }
-.bw-manual h3 {
+.bw-manual h2 {
   font-size: 18px;
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: 0;
 }
 .bw-manual ul {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px 22px;
-  font-size: 15px;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px 24px;
+  font-size: 16px;
+  line-height: 1.4;
 }
 @media (max-width: 640px) {
-  .bw-manual > div {
+  .bw-manual > section {
     grid-template-columns: 1fr;
   }
+  .bw-manual ul {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+  .bw-manual li a {
+    display: block;
+    padding: 9px 0;
+  }
+}
+
+/* The pages of a group */
+.bw-doclist {
+  margin-top: 28px;
+}
+.bw-doclist li {
+  padding: 14px 0;
+  border-top: 1px solid var(--bw-rule);
+}
+.bw-doclist li[data-child] {
+  padding-left: 28px;
+}
+.bw-doclist a {
+  font-weight: 500;
+  color: var(--bw-link);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.bw-doclist a:hover {
+  text-decoration-thickness: 2px;
+}
+.bw-doclist p {
+  max-width: 66ch;
+  font-size: var(--bw-small);
+  color: var(--bw-text-muted);
 }
 
 /* ----------------------------------------------------------------------
@@ -2007,7 +2125,11 @@ a.bw-tile:hover {
   margin: 24px 0 8px;
   scroll-margin-top: 5rem;
 }
-.prose-docs h1 + p {
+.bw-docs-title h1 {
+  margin-bottom: 20px;
+}
+.prose-docs h1 + p,
+.bw-docs-article > .prose-docs > p:first-child {
   font-size: 1.1875em;
   color: var(--bw-text-muted);
 }
@@ -2260,10 +2382,7 @@ samp {
 
 .prose-docs blockquote {
   margin: 0 0 24px;
-  padding: 14px 18px;
   font-size: 15px;
-  background: var(--bw-surface);
-  border-left: 3px solid var(--bw-control);
 }
 .prose-docs blockquote p:last-child {
   margin-bottom: 0;
@@ -2304,25 +2423,104 @@ samp {
   border: 1px solid var(--bw-rule);
 }
 
-/* System components used inside prose (the docs index) keep their own look. */
-.prose-docs .bw-steps {
-  list-style: none;
-  padding-left: 0;
-  max-width: none;
+/* Pictures: a link that opens them large, with the numbers of a ```picture block over them. */
+.bw-picture-open {
+  cursor: zoom-in;
 }
-.prose-docs .bw-steps > li {
-  padding: 16px 0;
+.bw-picture-open:not(.theme-light-only, .theme-dark-only) {
+  position: relative;
+  display: block;
 }
-.prose-docs .bw-steps > li:first-child {
-  padding-top: 0;
+.bw-picture {
+  margin: 24px 0;
 }
-.prose-docs .bw-steps pre {
+.bw-picture img {
+  width: 100%;
   margin: 0;
 }
-.prose-docs a.bw-tile {
-  color: inherit;
-  text-decoration: none;
+.bw-marker,
+.prose-docs .bw-marks > li::before {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  font: 700 12px/1 var(--bw-font);
+  color: var(--bw-on-brand);
+  background: var(--bw-field);
+  border-radius: 50%;
 }
+.bw-marker {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 0 0 2px var(--bw-page);
+}
+.prose-docs .bw-marks {
+  padding: 0;
+  margin: -8px 0 24px;
+  list-style: none;
+  counter-reset: mark;
+}
+.prose-docs .bw-marks > li {
+  position: relative;
+  padding: 5px 0 5px 34px;
+}
+.prose-docs .bw-marks > li::before {
+  position: absolute;
+  left: 0;
+  top: 7px;
+  counter-increment: mark;
+  content: counter(mark);
+}
+@media (max-width: 640px) {
+  .bw-marker {
+    width: 20px;
+    height: 20px;
+  }
+}
+
+.bw-viewer {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  color: var(--bw-text);
+  background: var(--bw-page);
+}
+.bw-viewer-close {
+  position: fixed;
+  top: 12px;
+  right: 12px;
+  z-index: 1;
+  width: 44px;
+  height: 44px;
+  background: var(--bw-page);
+  border: 1px solid var(--bw-control);
+}
+.bw-viewer-body {
+  display: flex;
+  height: 100%;
+  padding: 68px 16px 16px;
+  overflow: auto;
+}
+/* Never narrower than what can be read: a phone scrolls sideways. */
+.bw-viewer-frame {
+  position: relative;
+  flex: none;
+  width: min(var(--w), max(100%, 900px));
+  height: max-content;
+  margin: auto;
+}
+.bw-viewer-frame img {
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--bw-rule);
+}
+
 @media (min-width: 901px) {
   .bw-docs-bar {
     top: 64px;

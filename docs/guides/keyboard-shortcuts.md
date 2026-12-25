@@ -1,7 +1,6 @@
 ---
 title: Keyboard shortcuts
 description: All keyboard shortcuts available in Bulwark.
-order: 4
 edition: both
 ---
 
@@ -187,7 +186,3 @@ A theme can bring Thunderbird's keys, as Bolt does. The dialog that `?` opens th
 | `Ctrl/Cmd+1` … `9` | only in the desktop app on Windows and macOS | Go to tab 1 to 8, or the last one |
 
 Closing a tab goes back to the one you were on before, not to the one beside it as in Thunderbird.
-
-## Next step
-
-Go on to [Accessibility](/docs/features/accessibility), where single-key shortcuts can be turned off.

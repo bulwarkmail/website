@@ -1,7 +1,6 @@
 ---
 title: Security fixes and updates
 description: Where fixes are announced, how Bulwark tells you about a new release, and how to verify a download or image.
-order: 9
 ---
 
 # Security fixes and updates
@@ -98,7 +97,3 @@ Error: HTTP 404: Not Found (.../attestations/sha256:2ab8952f...)
 ## Reporting a vulnerability
 
 Report it privately through GitHub's [private vulnerability reporting](https://github.com/bulwarkmail/webmail/security/advisories/new) on the webmail repository, not in a public issue. Every public Bulwark repository takes private reports, so use the repository of the project the problem is in. The [security policy](https://github.com/bulwarkmail/.github/blob/main/SECURITY.md) lists what to include in a report.
-
-## Next step
-
-[Updating](/docs/deployment/updating) shows how to upgrade each kind of install and what survives an upgrade.
