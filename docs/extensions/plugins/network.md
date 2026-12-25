@@ -10,10 +10,10 @@ editionNote: "Plugins run in Bulwark (not Lite)."
 A plugin frame can't make requests of its own. It has three ways out, each declared in the manifest:
 
 - **`api.http.fetch`** (`http:fetch`) - requests to the origins listed in `httpOrigins`, sent from the browser without cookies. The other site has to allow the webmail's origin through CORS. The URL is checked again after redirects. `api.http.eventSource` subscribes to Server-Sent Events from the same origins, for a plugin that should hear of something the moment it happens instead of asking again and again (see [Server-Sent Events](#server-sent-events)).
-- **`api.http.post`** (`http:post`) - requests to the `/api/` paths listed in `apiPostPaths`, with the user's login, such as a sidecar service you run beside the webmail. From the release after 1.25.1, none of the webmail's own routes is reachable except `/api/translate`, whatever the manifest says. `/api/translate` is still open to a plugin that lists it in `apiPostPaths`, but deprecated: from 1.24 a plugin translates with `api.translate` and the `translate` permission (see [Translation](/docs/extensions/plugins/host-api#translation)). For anything else, post to your plugin's own sidecar routes.
+- **`api.http.post`** (`http:post`) - requests to the `/api/` paths listed in `apiPostPaths`, with the user's login, such as a sidecar service you run beside the webmail. From 1.26, none of the webmail's own routes is reachable except `/api/translate`, whatever the manifest says. `/api/translate` is still open to a plugin that lists it in `apiPostPaths`, but deprecated: from 1.24 a plugin translates with `api.translate` and the `translate` permission (see [Translation](/docs/extensions/plugins/host-api#translation)). For anything else, post to your plugin's own sidecar routes.
 - **`api.proxy.fetch`** (`http:proxy`) - requests through Bulwark's server with an account or API key declared under `credentials`. The secret stays on the server and is only sent to the credential's own origin, and the plugin never sees it. A user-scope credential is an account each user connects in a dialog the host draws; an admin-scope credential is a `secret` field in the plugin's admin configuration. The proxy supports streaming, upload progress and WebDAV methods, and has per-user rate limits.
 
-From the release after 1.25.1, the webmail's server has to reach the mail server, which confirms the user's sign-in before the proxy makes a request.
+From 1.26, the webmail's server has to reach the mail server, which confirms the user's sign-in before the proxy makes a request.
 
 The proxy only reaches public addresses. To let plugins reach a server on your own network, such as a Nextcloud on the LAN, list its origin in `PLUGIN_PROXY_PRIVATE_ORIGINS` (comma separated, for example `http://nextcloud.lan:8080`). Those origins may also be plain http.
 
@@ -43,7 +43,7 @@ When an administrator removes a plugin, every account users connected for it is 
 
 ## App passwords for the mail account
 
-From the release after 1.21.3, a plugin that works with the user's own Stalwart account, for example to read their calendars, doesn't need the user to make an app password and type it in. Its user-scope credential lists the Stalwart permissions it needs under `appPassword`:
+From 1.22, a plugin that works with the user's own Stalwart account, for example to read their calendars, doesn't need the user to make an app password and type it in. Its user-scope credential lists the Stalwart permissions it needs under `appPassword`:
 
 ```json
 "credentials": {
@@ -102,4 +102,4 @@ Plugins that embed external UIs (e.g., a Jitsi room, a video player) declare all
 }
 ```
 
-Entries are https origins, optionally with a port or one level of `*.` subdomain wildcard, with no path and no IP address. Invalid entries are dropped with a warning. The proxy reads the union of `frameOrigins` from all enabled plugins and merges it into the host CSP `frame-src` at runtime, so the host CSP doesn't have to know about specific embed providers. From the release after 1.25.1, a sandboxed plugin's own frames show only the origins that plugin lists. Scripts don't run in a frame it nests inside its frame, and `import()` of an outside address fails. `httpOrigins` takes the same format.
+Entries are https origins, optionally with a port or one level of `*.` subdomain wildcard, with no path and no IP address. Invalid entries are dropped with a warning. The proxy reads the union of `frameOrigins` from all enabled plugins and merges it into the host CSP `frame-src` at runtime, so the host CSP doesn't have to know about specific embed providers. From 1.26, a sandboxed plugin's own frames show only the origins that plugin lists. Scripts don't run in a frame it nests inside its frame, and `import()` of an outside address fails. `httpOrigins` takes the same format.

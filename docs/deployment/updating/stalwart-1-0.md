@@ -10,7 +10,7 @@ Bulwark needs Stalwart 1.0.3 or newer. Releases after 1.22 don't work with Stalw
 
 ## On a server that is too old
 
-A Bulwark release after 1.22 stops at sign-in on Stalwart 0.16 and says: "Bulwark needs Stalwart 1.0.3 or later. Update Stalwart, or use Bulwark 1.22 until then." It says so for every way of signing in: password, password and two-factor code, single sign-on, the desktop app, linking a phone and Bulwark Lite. Accounts that were signed in before the update are asked to sign in again and then see the same message.
+Bulwark 1.23 and newer stops at sign-in on Stalwart 0.16 and says: "Bulwark needs Stalwart 1.0.3 or later. Update Stalwart, or use Bulwark 1.22 until then." It says so for every way of signing in: password, password and two-factor code, single sign-on, the desktop app, linking a phone and Bulwark Lite. Accounts that were signed in before the update are asked to sign in again and then see the same message.
 
 Stalwart 1.0.0 to 1.0.2 look like 1.0.3 at sign-in. Bulwark names them where Stalwart's own answers show the version: a sign-in with a two-factor code, and **Set up with Stalwart** on the admin **Authentication** page. Other features may fail on them without that message.
 

@@ -34,10 +34,10 @@ width: 728
 
 ## Entries
 
-- **Domains** match users by the domain of their address. From the release after 1.25.1 that is the address the mail server reports for the account, not the name or alias typed at sign-in; where the server's account names have no domain, the typed name decides. `example.com` matches `anna@example.com`; `*.example.com` matches `anna@eu.example.com` but not `anna@example.com`.
+- **Domains** match users by the domain of their address. From 1.26 that is the address the mail server reports for the account, not the name or alias typed at sign-in; where the server's account names have no domain, the typed name decides. `example.com` matches `anna@example.com`; `*.example.com` matches `anna@eu.example.com` but not `anna@example.com`.
 - **Groups** match the members of a Stalwart group, by the group's address (`sales@example.com`). A user counts as a member when the group's mailbox is in their session, which is the case for every group Stalwart lets them use. Groups without a mailbox are invisible to Bulwark.
 
-With [custom JMAP servers](/docs/getting-started/configuration/environment-reference#allow_custom_jmap_endpoint) allowed, only logins at a server you configured get domain and group entries (from the release after 1.25.1).
+With [custom JMAP servers](/docs/getting-started/configuration/environment-reference#allow_custom_jmap_endpoint) allowed, only logins at a server you configured get domain and group entries (from 1.26).
 
 The **Applies to** bar at the top of the other pages under **Users** picks whose settings you change. A value the entry doesn't set comes from **Everyone**; the page shows it as "From Everyone: …". When the entry sets its own value, the page shows Everyone's value next to it, with **Use Everyone's value** to go back to it.
 

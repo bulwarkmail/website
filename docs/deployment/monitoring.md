@@ -114,7 +114,7 @@ METRICS_TOKEN=<a long random string>
 | Variable | What it does |
 |---|---|
 | `METRICS_TOKEN` | Bearer token the scraper must send. Without one the endpoint answers 404, as if it didn't exist. |
-| `METRICS_TOKEN_FILE` | Path to a file holding the token. `METRICS_TOKEN` wins when both are set. From the release after 1.25.1, a changed file counts after 30 seconds at most. |
+| `METRICS_TOKEN_FILE` | Path to a file holding the token. `METRICS_TOKEN` wins when both are set. From 1.26, a changed file counts after 30 seconds at most. |
 
 A request without `Authorization: Bearer <token>`, or with another token, gets 401. The token is read from the environment only; the admin console shows whether the endpoint is on but can't change it. Set it before starting Bulwark: request counting starts at startup.
 

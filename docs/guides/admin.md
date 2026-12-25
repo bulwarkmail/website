@@ -88,7 +88,7 @@ Order of precedence: **admin config > env var > legacy build-time fallback > bui
 
 #### Fonts
 
-List font files on this site that themes can use under **Branding > Fonts** (from the release after 1.22.2), or with [`THEME_FONTS`](/docs/getting-started/configuration/environment-reference#branding-fonts) as a JSON list of `{ family, src, weight?, style?, unicodeRange? }`. Each src is a path on this site ending in .woff2, .woff, .ttf or .otf. A theme names the family, for example in `--font-sans`. A variable font takes a weight range like `100 900`. Fonts apply to every domain.
+List font files on this site that themes can use under **Branding > Fonts**, or with [`THEME_FONTS`](/docs/getting-started/configuration/environment-reference#branding-fonts) as a JSON list of `{ family, src, weight?, style?, unicodeRange? }`. Each src is a path on this site ending in .woff2, .woff, .ttf or .otf. A theme names the family, for example in `--font-sans`. A variable font takes a weight range like `100 900`. Fonts apply to every domain.
 
 ### Features and settings
 
@@ -120,13 +120,13 @@ width: 715
 
 In `policy.json` they are `directorySameDomainOnly` and `directoryHiddenLocalparts`. Both change what Bulwark shows, not what Stalwart answers. With directory queries on, any signed-in user can still list all accounts through Stalwart's API.
 
-**Remote pictures through this server**, under the features on the same page (from the release after 1.21.3, off by default): when a user loads remote content, Bulwark fetches the pictures on the server and serves them from its own address, so senders see the server instead of the reader's IP address and browser. They still see that a mail was opened, and when. Users still decide whether remote content loads. Only pictures come through (PNG, JPEG, GIF, WebP, AVIF, BMP, ICO, up to 10 MB each). Remote fonts, video, audio and SVG pictures stay off, and so do pictures in attached messages and HTML files. It needs `SESSION_SECRET`, fetches nothing while [third-party traffic](/docs/guides/organisation/third-party-traffic) is off, and isn't in Bulwark Lite. In `policy.json` it is `remoteContentProxyEnabled` under `features`. To have a proxy of your own fetch the pictures, set [`REMOTE_CONTENT_PROXY_URL`](/docs/getting-started/configuration/environment-reference#remote_content_proxy_url).
+**Remote pictures through this server**, under the features on the same page (off by default): when a user loads remote content, Bulwark fetches the pictures on the server and serves them from its own address, so senders see the server instead of the reader's IP address and browser. They still see that a mail was opened, and when. Users still decide whether remote content loads. Only pictures come through (PNG, JPEG, GIF, WebP, AVIF, BMP, ICO, up to 10 MB each). Remote fonts, video, audio and SVG pictures stay off, and so do pictures in attached messages and HTML files. It needs `SESSION_SECRET`, fetches nothing while [third-party traffic](/docs/guides/organisation/third-party-traffic) is off, and isn't in Bulwark Lite. In `policy.json` it is `remoteContentProxyEnabled` under `features`. To have a proxy of your own fetch the pictures, set [`REMOTE_CONTENT_PROXY_URL`](/docs/getting-started/configuration/environment-reference#remote_content_proxy_url).
 
 **Default sidebar apps**, on the same page, can be set per domain or group. Pick the scope under **Applies to** and click **Set apps for this scope**. The scope starts with a copy of Everyone's apps, which you can change. A scope's list replaces Everyone's for its users; scopes without their own list get Everyone's. With several accounts signed in, the rail follows the active account. **Use Everyone's apps** removes the scope's list.
 
 #### Inline sidebar apps
 
-A sidebar app set to open **Inline** shows inside Bulwark, in a frame. From the release after 1.21.3, Bulwark keeps up to three opened apps loaded while users move between Mail, Calendar and the other pages.
+A sidebar app set to open **Inline** shows inside Bulwark, in a frame. Bulwark keeps up to three opened apps loaded while users move between Mail, Calendar and the other pages.
 
 An inline app can show a count on its rail icon. From inside the app, post this message to Bulwark's window, with Bulwark's origin as the target, never `"*"`:
 
@@ -139,7 +139,7 @@ window.parent.postMessage(
 
 - `count` is unread items and `mentions` is what needs the user, both whole numbers from 0 to 99,999.
 - With `mentions`, the icon shows the number of mentions, or a dot when there are only unread items. Without `mentions`, it shows `count`.
-- From the release after 1.22.1, `state` can also be `signed-out` (the icon shows "!" and the opened app a line with a link to sign in in a new tab), `offline` (the last count, greyed, with "?") or `unknown` ("?"); `count` may be left out for these. Other states clear the icon.
+- `state` can also be `signed-out` (the icon shows "!" and the opened app a line with a link to sign in in a new tab), `offline` (the last count, greyed, with "?") or `unknown` ("?"); `count` may be left out for these. Other states clear the icon.
 - Bulwark only accepts the message from the app's own frame and from the origin of the app's address.
 - Counts appear once the app has been opened in that tab.
 
@@ -167,7 +167,7 @@ See [Plugins](/docs/guides/plugins) for the full architecture.
 - Upload theme ZIP bundles, or install them from the marketplace, for every user. Users can upload their own themes while **Users may upload themes** is on (the default).
 - Turn installed themes on or off, or force one on for everyone.
 - Set the default theme and colour mode, lock the colour mode, and hide the themes you don't want users to pick under **Offered to users**.
-- The sign-in page shows an installed theme that is **Always on for everyone**, or else the installed theme set as **Default theme**, also in a new browser or a private window that never signed in (from the release after 1.21.3).
+- The sign-in page shows an installed theme that is **Always on for everyone**, or else the installed theme set as **Default theme**, also in a new browser or a private window that never signed in.
 - Theme API v2, with a token compiler and a skin slot.
 
 ### Audit log
@@ -176,7 +176,7 @@ Filter by action, account, outcome and UTC date range. Search for a request's co
 
 **Export CSV** and **Export JSON** download all matching rows across pages. Narrow the date range if the result exceeds 5,000 entries or 8 MiB. Bulwark records the export format and which filters were used, leaving the search terms out of the audit entry. The download requires a working audit store. Keep exports private because they can contain account names and client IP addresses.
 
-Every admin action (sign-in, config and policy changes, plugin and theme changes) is recorded. From the release after 1.25.1, that includes a change to a plugin's settings (`plugin.config`, which names the setting and not its value) and a refused password change (`admin.change-password_failed`). A sign-out Bulwark makes itself gives its reason: `no_longer_admin` when the account lost its admin access, `support_session` when a support session took over the browser's sign-in. **Audit log** shows the time, the action, the admin, its details (old and new values for config changes) and the client IP (after `TRUSTED_PROXY_DEPTH` resolution).
+Every admin action (sign-in, config and policy changes, plugin and theme changes) is recorded. From 1.26, that includes a change to a plugin's settings (`plugin.config`, which names the setting and not its value) and a refused password change (`admin.change-password_failed`). A sign-out Bulwark makes itself gives its reason: `no_longer_admin` when the account lost its admin access, `support_session` when a support session took over the browser's sign-in. **Audit log** shows the time, the action, the admin, its details (old and new values for config changes) and the client IP (after `TRUSTED_PROXY_DEPTH` resolution).
 
 The admin is the mail account that opened the session, as its mail server names it. A session opened with the shared admin password shows as "Admin password", since it names no one; [turn the password off](/docs/guides/admin/signing-in#turning-the-admin-password-off) to have a name on every entry. Entries written in no admin session, such as a refused sign-in, have none.
 
@@ -217,7 +217,7 @@ TRUSTED_PROXY_DEPTH=2   # CDN -> ingress -> app
 The admin console is part of the running Bulwark process, so it cannot be turned off. Restrict it instead:
 
 - Block `/admin` and `/api/admin` at your reverse proxy and only allow your management network. Leave `GET` requests to `/api/admin/branding/`, `/api/admin/plugins/` and `/api/admin/themes/` open: users' browsers load your logos, plugins and themes from there.
-- Users' browsers also need your policy. From the release after 1.25.1, they ask at `/api/policy` when `/api/admin` doesn't answer, so leave that address open. In earlier releases the policy comes only from `/api/admin/policy`: leave `GET` requests to it open too, or the rules you set don't reach your users.
+- Users' browsers also need your policy. From 1.26, they ask at `/api/policy` when `/api/admin` doesn't answer, so leave that address open. In earlier releases the policy comes only from `/api/admin/policy`: leave `GET` requests to it open too, or the rules you set don't reach your users.
 - Use a strong admin password and change it from time to time with **Change password** in the console. Changing `ADMIN_PASSWORD` later has no effect once `admin.json` exists.
 - Keep it off the public internet in production. A VPN or an IP allowlist is the right gate.
 

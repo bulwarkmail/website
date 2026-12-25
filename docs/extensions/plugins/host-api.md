@@ -18,7 +18,7 @@ Described on other pages:
 
 ## Limits on writing calls
 
-From the release after 1.25.1, each plugin has a limit on the calls that write. A call over the limit rejects with "too many calls".
+From 1.26, each plugin has a limit on the calls that write. A call over the limit rejects with "too many calls".
 
 | Calls | Limit |
 | --- | --- |

@@ -245,7 +245,7 @@ Bulwark reads the provider's endpoints from `/.well-known/oauth-authorization-se
 
 ### Installed apps on Apple devices
 
-From the release after 1.22.1, on an iPhone or iPad Home Screen app, or a Safari web app on the Mac, the SSO sign-in may finish in Safari instead of the app. Safari then shows a six-digit code. Type it into the app within a few minutes. Never give the code to anyone.
+On an iPhone or iPad Home Screen app, or a Safari web app on the Mac, the SSO sign-in may finish in Safari instead of the app. Safari then shows a six-digit code. Type it into the app within a few minutes. Never give the code to anyone.
 
 ### Signing out
 

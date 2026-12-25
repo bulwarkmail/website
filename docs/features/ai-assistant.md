@@ -62,8 +62,6 @@ The mail search filters by sender, recipient, subject, words, date, folder, tag,
 
 With a team mailbox or one shared with you, the search looks in the mailbox whose folder is open, or in the one you name ("what came into info@ today?"): in all its folders, or in the folder you name.
 
-This needs a webmail release after 1.22.2. On 1.22.2 and older the search lists up to 10 messages, filters by sender, subject, words, date and folder, and searches one folder at a time in a team or shared mailbox, the inbox unless you name another.
-
 ### How far one answer goes
 
 One answer may take up to 30 rounds of lookups, and your admin can change the number. The lookups of one round run at the same time. At the limit the assistant answers from what it found so far, and a line under the answer says that it stopped looking: ask it to continue if something is missing. The same happens after ten minutes of looking; the time you take to confirm an action doesn't count.
@@ -161,7 +159,7 @@ One read takes 20,000 characters unless the model asks for more. Everything one 
 Two more things go along with every request you type in the chat, so you don't have to explain where you are:
 
 - **Your folders and tags**: your folders with how many messages each has and how many are unread, your tags, and your team and shared mailboxes with their folders. "How much is unread in Projects?" or "file this where the other invoices go" then need no lookup. The counts are read when you ask, so they are current. Junk and Trash are named but not counted. A big account sends its main folders and the ones with the most unread mail (40 of your own, 8 per other mailbox, 5,000 characters at most), and the assistant lists the rest when it needs them. **Know my folders and tags** turns this off.
-- **What you are looking at**: next to your mail, the other messages of the open conversation, the message list next to the panel (its folder, your search or filter, its first 25 rows) and the rows you ticked; in the composer, who the draft goes to and what is attached. "What was decided here?", "which of these are still unread?" or "answer the second one" then work without explaining. The conversation goes along while **Read the whole conversation** is on, and the message list needs a webmail release after 1.22.2. **See what I am looking at** turns this off: the assistant then gets the open message only and reads the rest when your question needs it.
+- **What you are looking at**: next to your mail, the other messages of the open conversation, the message list next to the panel (its folder, your search or filter, its first 25 rows) and the rows you ticked; in the composer, who the draft goes to and what is attached. "What was decided here?", "which of these are still unread?" or "answer the second one" then work without explaining. The conversation goes along while **Read the whole conversation** is on. **See what I am looking at** turns this off: the assistant then gets the open message only and reads the rest when your question needs it.
 
 You can switch reading attachments, looking at pictures, reading whole conversations and these two off in the plugin's settings.
 
@@ -221,7 +219,7 @@ Only what a request needs, and only when you ask something. The privacy notice b
 | Ask about your tasks (lookups on, **Look at your tasks** on) | The tasks the lookup finds, up to 100: title, notes (the first 200 characters), due date, priority, whether it is done and its id, and the names of your task lists |
 | Let it add, change, tick off or delete tasks | The titles and ids of the tasks it changed, the names of your task lists when it names one that doesn't exist, and what could not be done |
 | Ask anything with a message open (more context on) | The names, types and sizes of its attachments, the descriptions of its pictures, and how many messages its conversation has; with messages ticked in the list, how many |
-| Type a request in the chat next to your mail (**See what I am looking at** on, the default) | The other messages of the open conversation, while **Read the whole conversation** is on: sender, recipients, date, subject and text without quotes, up to 24,000 characters in all, the newest when they don't all fit. The message list on screen (a webmail release after 1.22.2): its folder, the search and filters in effect or the tag, how many messages it has, and the id, date, sender, subject, read state, star and attachment mark of its first 25 rows and of up to 25 rows you ticked, and which of them is open |
+| Type a request in the chat next to your mail (**See what I am looking at** on, the default) | The other messages of the open conversation, while **Read the whole conversation** is on: sender, recipients, date, subject and text without quotes, up to 24,000 characters in all, the newest when they don't all fit. The message list on screen: its folder, the search and filters in effect or the tag, how many messages it has, and the id, date, sender, subject, read state, star and attachment mark of its first 25 rows and of up to 25 rows you ticked, and which of them is open |
 | Type a request in the composer (**See what I am looking at** on, the default) | The draft's recipients (To, Cc, Bcc, up to 20 each), its subject and the names of up to 20 attachments; when you work on a selected part, also the rest of your draft (up to 12,000 characters, without signature and quote) |
 | Ask about an attachment (more context on) | Its text (up to 20,000 characters, more when the model asks, at most 60,000 per round of lookups with everything else it reads), or the picture itself, made smaller, when the model can see images (otherwise its name and description) |
 | Ask when or where a photo was taken (with **Send a photo's date and place** on) | The date and place stored in the photo |
@@ -271,7 +269,7 @@ Settings > AI Assistant shows which service and model you use. There you can:
 - under **Other views and Catch me up** (from 1.20): Show in Calendar, Contacts, Files and Settings, Offer Catch me up, Look for mail waiting for a reply
 - connect your own API key, when your admin allows it. You type the key into the webmail's own dialog, so the plugin never sees it; it is stored encrypted on the server. With your own key you also set **My model can see images**.
 
-Where Bulwark syncs plugin settings (from the release after 1.21.3), these settings follow your account to your other browsers, including your own key's service, address and model. The key itself stays on the server.
+Where Bulwark syncs plugin settings, these settings follow your account to your other browsers, including your own key's service, address and model. The key itself stays on the server.
 
 ## Changing the key from an error
 
@@ -286,6 +284,6 @@ width: 504
 ```
 
 - **Only for me**, when your admin allows own keys: the service, the address and the model, filled in with what is in use. **Enter key** opens the webmail's own dialog for the key, as connecting your key in the settings does, so the assistant never sees the key and a stored one is never shown back. Once it is saved, the question is asked again by itself. With your own key in use you can also go back to the admin's key here.
-- **For everyone**, when this browser has an open session in the admin console: **Open admin settings** opens the plugin's page there in a new tab. When you come back to the mail tab, the question is asked again by itself. If the failed answer had already done something, Try again is left to you, so nothing happens twice. This choice needs a webmail release after 1.22.2.
+- **For everyone**, when this browser has an open session in the admin console: **Open admin settings** opens the plugin's page there in a new tab. When you come back to the mail tab, the question is asked again by itself. If the failed answer had already done something, Try again is left to you, so nothing happens twice.
 
 Without an admin session the dialog says to ask your administrator. Where you can change nothing yourself (no own keys, no admin session), the error says so and has no button. Try again always reads the admin's settings fresh, so a model or address changed in the admin console is used without reloading the page.

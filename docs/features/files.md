@@ -33,7 +33,7 @@ With several items selected, the details pane shows their icons, how many folder
 - Folder upload via drag-and-drop or **New** > **Upload folder…** (recursive)
 - Uploads go straight from the browser to the mail server's JMAP upload address, with progress and cancel. The file isn't loaded into memory first, so large uploads work, up to the server's upload limit.
 - Download files or entire selections, unless your organisation turned downloads off ([device policies](/docs/guides/organisation/device-policies)); files then only preview
-- From the release after 1.21.3, right-click a folder and choose **Download to a folder…** to save it with its folders and files into a folder on your computer, without a zip (Chrome and Edge on a computer). **Download as zip** works everywhere; photos and videos go into the zip without being compressed again, which makes it faster
+- Right-click a folder and choose **Download to a folder…** to save it with its folders and files into a folder on your computer, without a zip (Chrome and Edge on a computer). **Download as zip** works everywhere; photos and videos go into the zip without being compressed again, which makes it faster
 - Upload size limits come from the server's configuration, so Bulwark knows what's allowed before you try
 - Clipboard-style cut, copy, paste, and duplicate actions
 - Drop zone fills the available viewport height for easy bulk drops
@@ -88,5 +88,5 @@ On Stalwart 1.0, picking a principal from the server's directory needs directory
 ## Integration
 
 - Files use the same sign-in and permissions as the rest of Bulwark
-- With several accounts connected, each account's files stay separate. From the release after 1.25.1, so do its starred folders and recent files, and files you cut or copy can't be pasted into another account
+- With several accounts connected, each account's files stay separate. From 1.26, so do its starred folders and recent files, and files you cut or copy can't be pasted into another account
 - Attachments and stored files are one click apart

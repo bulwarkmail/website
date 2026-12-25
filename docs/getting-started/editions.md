@@ -34,9 +34,9 @@ Pages that apply to one edition say so at the top. Where a page says **Bulwark (
 | "Remember me" | Encrypted server-side cookie | Stalwart refresh token in the browser |
 | Themes | Yes, including uploaded ZIP bundles | Yes |
 | Plugins | Yes | No |
-| Sidebar apps | Yes | Only the operator's `defaultSidebarApps` from `policy.json` (from the release after 1.22.1) |
+| Sidebar apps | Yes | Only the operator's `defaultSidebarApps` from `policy.json` |
 | Admin console and setup wizard | Yes | No |
-| Settings sync across devices | Yes | Only the settings the mobile app shares, on Stalwart 1.0 and later (from the release after 1.22.1); the rest by export / import |
+| Settings sync across devices | Yes | Only the settings the mobile app shares, on Stalwart 1.0 and later; the rest by export / import |
 | Account security tab (password change, TOTP enrolment, app passwords) | Yes | No |
 | iCal / webcal URL subscriptions, CalDAV discovery | Yes | No (`.ics` import still works) |
 | Office document editing (WOPI) | Yes | No |

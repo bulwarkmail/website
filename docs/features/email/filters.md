@@ -25,7 +25,7 @@ Build rules visually (From, To, Cc, Delivered to, Subject, Size, Body, Attachmen
 
 **New rule** first asks what should happen: move mail into a folder, tag mail about a topic, star mail from someone important, mark mail as read, forward it, delete mail from a sender, or something else. Then it shows that action under **What happens** and asks **Which mail**. **Add an action** adds more actions, and **More options** holds **Continue to apply other rules**, **Only active during a period** and **Skip this rule**. While you type the conditions, the editor counts the mail the rule already matches. Click the count to see the messages. A rule that moves or copies mail skips what the spam filter flagged, unless **Also move messages marked as spam** is on. The editor says so when flagged mail is among the matches (from 1.25).
 
-For From, To and Cc, **contains** also looks at the display name. From the release after 1.25.1, **address contains** looks at the address only: `example` finds `news@example.org`, but not `"Example" <help@test.invalid>`.
+For From, To and Cc, **contains** also looks at the display name. From 1.26, **address contains** looks at the address only: `example` finds `news@example.org`, but not `"Example" <help@test.invalid>`.
 
 To write Sieve directly, turn on **Show advanced settings**: the Filters page then has **Edit rules as code (Sieve)**, an editor for the whole script with syntax validation. When the whole script was written by hand, the page says **Your filters are a script** and opens it in that editor.
 
@@ -44,7 +44,7 @@ The whole section only appears when the server advertises Sieve support.
 
 ### Server rules from your mail host
 
-Only one Sieve script can be active, so a mail host with rules of its own (a block list in its admin panel, a forward set up outside the webmail) puts them into the user's filters script instead of activating a script of its own. From the release after 1.21.3, Bulwark keeps everything between these two lines of the script `filters` as it is, ahead of the out-of-office reply and the user's rules, and writes it back on every save:
+Only one Sieve script can be active, so a mail host with rules of its own (a block list in its admin panel, a forward set up outside the webmail) puts them into the user's filters script instead of activating a script of its own. Bulwark keeps everything between these two lines of the script `filters` as it is, ahead of the out-of-office reply and the user's rules, and writes it back on every save:
 
 ```sieve
 # --- Server rules (managed outside Bulwark) ---

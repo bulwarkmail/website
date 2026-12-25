@@ -21,7 +21,7 @@ What a Stalwart administrator account is worth here is configurable, under **Aut
 
 **Additional admin accounts**, under **Authentication > Admin access**, lists mail accounts that get the same access as Stalwart admin accounts without an admin role in Stalwart, and follow the setting above. Each entry is tied to one configured mail server. The account has to match the name the mail server reports for the signed-in user; upper and lower case of ASCII letters count as the same. The list can only be set in the admin console, not in the environment.
 
-Taking admin access away also ends a session that is already open. From the release after 1.25.1, a change to these settings counts at once, and a change at the mail server or identity provider within about a minute. When neither of those answers, nobody is signed out.
+Taking admin access away also ends a session that is already open. From 1.26, a change to these settings counts at once, and a change at the mail server or identity provider within about a minute. When neither of those answers, nobody is signed out.
 
 ## Signing in with SSO
 
@@ -31,7 +31,7 @@ The admin session is tied to that webmail sign-in: signing the account out of th
 
 ## Admin groups
 
-**Admin groups**, under **Authentication > Admin access**, lists groups at your identity provider whose members get the same access as Stalwart admin accounts. Admins are then kept where you keep your users: from the release after 1.25.1, someone you take out of the group loses the console within about a minute, an open session included.
+**Admin groups**, under **Authentication > Admin access**, lists groups at your identity provider whose members get the same access as Stalwart admin accounts. Admins are then kept where you keep your users: from 1.26, someone you take out of the group loses the console within about a minute, an open session included.
 
 - Membership is read from the provider's userinfo endpoint, asked with the token of the user's own webmail sign-in. It applies to accounts that sign in with SSO; a password sign-in has no provider token to ask with.
 - The provider has to put the groups into its userinfo answer. Most need a scope for that, often `groups`: add it under **Extra scopes** (`OAUTH_EXTRA_SCOPES`), then sign in again.

@@ -33,7 +33,7 @@ SESSION_SECRET_FILE=/run/secrets/session_secret
 
 ### A server for extra accounts only
 
-From the release after 1.21.3, an admin can mark an entry of the server list **Only as an extra account** (`extraAccountOnly: true` in `JMAP_SERVERS`), for example a [Legacy Proxy](/docs/imap-proxy#if-you-already-run-bulwark) for external mailboxes. It is then left off the sign-in page and can only be added next to a sign-in to your main server.
+An admin can mark an entry of the server list **Only as an extra account** (`extraAccountOnly: true` in `JMAP_SERVERS`), for example a [Legacy Proxy](/docs/imap-proxy#if-you-already-run-bulwark) for external mailboxes. It is then left off the sign-in page and can only be added next to a sign-in to your main server.
 
 Set the same `LOGIN_GRANT_SECRET` (at least 32 characters, `openssl rand -base64 32`) in Bulwark and in the [Legacy Proxy](/docs/imap-proxy/configuration#only-for-users-of-your-webmail), so the proxy takes new addresses only from your users. `LOGIN_GRANT_SECRET_FILE` works too. Not available in Bulwark Lite.
 
@@ -73,7 +73,7 @@ You can mark one account as the default. The default account loads on initial si
 <img class="theme-light-only" src="/screenshots/light-unified-inbox.webp" alt="The unified inbox: mail from both accounts and the shared mailbox in one list" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-unified-inbox.webp" alt="The unified inbox: mail from both accounts and the shared mailbox in one list" width="5120" height="2880" />
 
-Turn on **Unified mailbox** in Settings > Account > Multiple accounts to get one Inbox, Sent, Drafts and so on for the active account, its shared mailboxes and the folders shared with it. It is off by default. If your admin allows it (**Unified Mailbox: Cross-account** in the admin console, off on new installs), **Across all accounts** adds every signed-in account, and **All accounts** becomes the first choice in the account menu. Pick it to see the merged folders in place of the account's own folders, favourites, shared mailboxes and tags; pick an account, the open one included, to go back to its folders. Rows show the folder they come from, and **Tell accounts apart** marks each with its account's color. From the release after 1.22.1, each account gets a color none of your other accounts has, and red isn't used. Accounts added earlier whose colors were too close get a new one once. There's no color picker.
+Turn on **Unified mailbox** in Settings > Account > Multiple accounts to get one Inbox, Sent, Drafts and so on for the active account, its shared mailboxes and the folders shared with it. It is off by default. If your admin allows it (**Unified Mailbox: Cross-account** in the admin console, off on new installs), **Across all accounts** adds every signed-in account, and **All accounts** becomes the first choice in the account menu. Pick it to see the merged folders in place of the account's own folders, favourites, shared mailboxes and tags; pick an account, the open one included, to go back to its folders. Rows show the folder they come from, and **Tell accounts apart** marks each with its account's color. Each account gets a color none of your other accounts has, and red isn't used. Accounts added earlier whose colors were too close get a new one once. There's no color picker.
 
 The views across accounts (**All unread**, **All starred** and **All mail**, when you turn them on) come first, above the merged folders (from 1.25).
 
@@ -81,11 +81,11 @@ The views across accounts (**All unread**, **All starred** and **All mail**, whe
 
 To empty the Trash of every account the unified Trash shows, right-click it and choose **Empty trash (all accounts)**. That includes the shared and group accounts whose Trash you may delete from. The confirmation names those accounts, and the ones whose Trash stays as it is because you can't delete there.
 
-With **Include group inboxes** on and two or more shared mailboxes, untick a mailbox under **Shared mailboxes in the unified mailbox** to keep it out of the unified inbox, its counts and search (from the release after 1.21.3). It stays in the sidebar. The choice is per signed-in account.
+With **Include group inboxes** on and two or more shared mailboxes, untick a mailbox under **Shared mailboxes in the unified mailbox** to keep it out of the unified inbox, its counts and search. It stays in the sidebar. The choice is per signed-in account.
 
 ## Writing from the right account
 
-From the release after 1.21.3, with more than one account signed in, the composer's From row starts with the account the message goes out from, marked with that account's color (the same one **Tell accounts apart** uses). When two accounts have the same name, it shows the address instead.
+With more than one account signed in, the composer's From row starts with the account the message goes out from, marked with that account's color (the same one **Tell accounts apart** uses). When two accounts have the same name, it shows the address instead.
 
 When you reply from another account than the one the message came to, Bulwark asks before sending. **Change the sender** takes you back to the From field; **Send anyway** sends it as it is. Forwards aren't checked.
 

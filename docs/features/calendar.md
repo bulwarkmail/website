@@ -59,11 +59,11 @@ The editor covers:
 - **Drag** across days in the month view or the week view's all-day row for one all-day event over all of them; with the keyboard, `Shift+←`/`Shift+→` then `Enter`
 - On phones a tap opens the full editor
 
-**Default event length** in Settings > Calendar sets how long a new event lasts when you click a time in the calendar or create one: 15 minutes to 2 hours, 1 hour by default (from the release after 1.21.3).
+**Default event length** in Settings > Calendar sets how long a new event lasts when you click a time in the calendar or create one: 15 minutes to 2 hours, 1 hour by default.
 
 ### Create an event from a message
 
-From the release after 1.21.3, choose **Create event…** in a message's **More actions**. The editor opens with the subject, the message text, a link back to the mail and the people on it as guests. Pick a time and save.
+Choose **Create event…** in a message's **More actions**. The editor opens with the subject, the message text, a link back to the mail and the people on it as guests. Pick a time and save.
 
 ## Reminders
 
@@ -97,7 +97,7 @@ Reminders that the editor can't show as rows, such as ones at a fixed date and t
 
 ### Attachments
 
-From the release after 1.21.3, files attached to an event show in its details, including files added in other apps such as Thunderbird or Outlook. Click a file to download it; a file that is a web address opens in a new tab.
+Files attached to an event show in its details, including files added in other apps such as Thunderbird or Outlook. Click a file to download it; a file that is a web address opens in a new tab.
 
 To attach a file, open the event in the editor and click **Add file**. The file is uploaded when you save the event, and invitees receive it with the invitation. Remove a file with the × next to it. Only the organizer can add or remove files.
 
@@ -113,7 +113,7 @@ Hovering an event opens a popover with its time, location, participants, and des
 
 ## Addresses on a map
 
-Click the address of an event to open it on a map. From the release after 1.22.2, **Map service for addresses** in Settings > Calendar picks the service: Google Maps (the default), OpenStreetMap or cartes.app. The service you pick receives the address. Your admin can pick it for everyone, or lock it.
+Click the address of an event to open it on a map. **Map service for addresses** in Settings > Calendar picks the service: Google Maps (the default), OpenStreetMap or cartes.app. The service you pick receives the address. Your admin can pick it for everyone, or lock it.
 
 With [third-party traffic](/docs/guides/organisation/third-party-traffic) off, the address is plain text with a copy button, and the setting is hidden.
 
@@ -125,9 +125,9 @@ Settings > Calendar > Calendar management has **Copy CalDAV URL** for each calen
 
 ## Multiple calendars
 
-Create and manage multiple calendars with different colors. Toggle visibility of individual calendars using the mini-calendar sidebar. Hidden calendars are synced with your settings, so from the release after 1.21.3 they stay hidden after signing out and in your other browsers.
+Create and manage multiple calendars with different colors. Toggle visibility of individual calendars using the mini-calendar sidebar. Hidden calendars are synced with your settings, so they stay hidden after signing out and in your other browsers.
 
-From the release after 1.25.1, **Count in my availability** in a calendar's menu, and in Settings > Calendar > Calendar management, sets which of its events make you busy for others: all events, only the ones you attend, or none. For a calendar shared with you it changes only your own availability.
+From 1.26, **Count in my availability** in a calendar's menu, and in Settings > Calendar > Calendar management, sets which of its events make you busy for others: all events, only the ones you attend, or none. For a calendar shared with you it changes only your own availability.
 
 ## Birthday calendar
 
@@ -180,11 +180,11 @@ Tasks are off by default. Turn on **Enable tasks** in Settings > Calendar to get
 
 ### Subtasks
 
-From the release after 1.21.3, a task can have subtasks. Right-click a task and choose **Add subtask…**, or open a task and click **Add subtask…** under its description. The subtask goes into the same list and shows indented under its parent. Subtasks made in other apps (tasks.org, Nextcloud Tasks, jtx Board, Thunderbird) show the same way. When a filter hides the parent, its subtasks show on their own.
+A task can have subtasks. Right-click a task and choose **Add subtask…**, or open a task and click **Add subtask…** under its description. The subtask goes into the same list and shows indented under its parent. Subtasks made in other apps (tasks.org, Nextcloud Tasks, jtx Board, Thunderbird) show the same way. When a filter hides the parent, its subtasks show on their own.
 
 ### Links
 
-From the release after 1.22.2, the task editor lists a task's links, up to 10. A task a plugin made from a message, as the [AI assistant](/docs/features/ai-assistant#tasks) does, links back to that message: the link shows the message's subject and opens the message in Bulwark. Links to other sites and mail addresses, such as ones a task got in another app, open in a new tab. Links to attached files aren't shown.
+The task editor lists a task's links, up to 10. A task a plugin made from a message, as the [AI assistant](/docs/features/ai-assistant#tasks) does, links back to that message: the link shows the message's subject and opens the message in Bulwark. Links to other sites and mail addresses, such as ones a task got in another app, open in a new tab. Links to attached files aren't shown.
 
 ## Plugin integration
 
@@ -196,6 +196,6 @@ Plugins can also list your coming events in the mail sidebar, as Calendar agenda
 
 Settings > Calendar has the default view (month, week, day or agenda), **Show time in month view**, **Light event colors**, **Show week numbers**, **Limit visible hours**, **Hide non-working days**, **Free scrolling**, **Default event length**, **Event hover preview**, **Contact birthday calendar**, **Organize invitations as**, **Parse email invitations** and the tasks switches. Persisted view preferences are validated so the calendar always falls back to a supported view mode.
 
-From the release after 1.22.1, the calendar view syncs with your other settings: the last view you pick, in Settings > Calendar or in the calendar, is the one your other devices open in after their next sign-in or reload. A view you pick on a phone stays on that phone and doesn't change the synced one.
+The calendar view syncs with your other settings: the last view you pick, in Settings > Calendar or in the calendar, is the one your other devices open in after their next sign-in or reload. A view you pick on a phone stays on that phone and doesn't change the synced one.
 
 First day of week (Monday, Saturday or Sunday), 12- or 24-hour time, time zone and date format are in Settings > General and apply to the whole app, including calendar grids, date fields, event cards, popovers and import previews.

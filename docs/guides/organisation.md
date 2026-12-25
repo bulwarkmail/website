@@ -51,8 +51,8 @@ Some more settings can be preset in `policy.json` under `defaults`, at the top l
 }
 ```
 
-- `attachmentReminderKeywords` (from the release after 1.21.3): the words and phrases that make the composer warn about a missing attachment. Up to 50, each at most 40 characters, in any case. Your list replaces the built-in one, it doesn't add to it. A list that names the same word twice is ignored, as is one that breaks the limits; users then keep the built-in list.
-- `calendarWorkingDays` (from the release after 1.21.3): the working days, as numbers from 0 (Sunday) to 6 (Saturday), each once and at least one. They are the days **Hide non-working days** keeps and the days **Find a time** looks in.
+- `attachmentReminderKeywords`: the words and phrases that make the composer warn about a missing attachment. Up to 50, each at most 40 characters, in any case. Your list replaces the built-in one, it doesn't add to it. A list that names the same word twice is ignored, as is one that breaks the limits; users then keep the built-in list.
+- `calendarWorkingDays`: the working days, as numbers from 0 (Sunday) to 6 (Saturday), each once and at least one. They are the days **Hide non-working days** keeps and the days **Find a time** looks in.
 - `startApp` (from 1.25): the app that opens at start, `mail`, `calendar`, `contacts` or `tasks`. See [Open at start](/docs/guides/customization#mail-behavior).
 
 The two lists reach every user who never changed the setting, also users who signed in before you set the default. A user who saved their own list keeps it.

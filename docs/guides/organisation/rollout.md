@@ -69,7 +69,7 @@ This is the order to work in when you give Bulwark to a whole organisation. Stal
 
 ## When users see that the settings couldn't be loaded
 
-From the release after 1.25.1, a line at the top of the page says so, and downloads, export and printing are off until the policy loads. See [Device policies](/docs/guides/organisation/device-policies#while-the-policy-cant-be-loaded). Check that `/api/admin/policy` or `/api/policy` answers from the user's network. A reverse proxy that [restricts the admin console](/docs/guides/admin#restricting-access) has to leave one of them open.
+From 1.26, a line at the top of the page says so, and downloads, export and printing are off until the policy loads. See [Device policies](/docs/guides/organisation/device-policies#while-the-policy-cant-be-loaded). Check that `/api/admin/policy` or `/api/policy` answers from the user's network. A reverse proxy that [restricts the admin console](/docs/guides/admin#restricting-access) has to leave one of them open.
 
 ## Bulwark Lite
 

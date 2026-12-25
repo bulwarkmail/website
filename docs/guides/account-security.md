@@ -71,7 +71,7 @@ width: 728
 ### Masked addresses
 
 - Users create addresses in Settings → Password & sign-in → **Masked addresses** to receive mail without sharing their main address, with an optional website and description. Disabling one rejects new mail to it; these addresses can't send.
-- From the release after 1.21.3, when the account has addresses on several domains, users pick the domain for a new masked address under **Domain**. **Default domain** is the one of the login.
+- When the account has addresses on several domains, users pick the domain for a new masked address under **Domain**. **Default domain** is the one of the login.
 
 ### Encryption at rest
 

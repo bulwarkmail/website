@@ -66,7 +66,7 @@ If a shared address book contains a work card for someone in the directory, sele
 
 Search by department, job title or expertise. The department menu appears when shared cards include organisational units. Selecting a parent department includes its teams. These details come from shared address books and can be out of date. Check the source book before relying on them.
 
-**Directory** in Contacts lists the people and groups on your mail server, read-only, with **Send email** and **Add to contacts**. In the composer, **Select from directory** picks recipients from the same list. From the release after 1.21.3, **Show** with All, People or Groups narrows the list. Mailing lists aren't listed: Stalwart doesn't hand them to normal users.
+**Directory** in Contacts lists the people and groups on your mail server, read-only, with **Send email** and **Add to contacts**. In the composer, **Select from directory** picks recipients from the same list. **Show** with All, People or Groups narrows the list. Mailing lists aren't listed: Stalwart doesn't hand them to normal users.
 
 ## Trusted senders
 
@@ -95,7 +95,7 @@ Groups collect contacts you address together:
 
 When composing an email, Bulwark auto-completes recipient addresses (To, Cc, Bcc) from your contacts stored on the JMAP server, and from the server's directory of users and groups. On Stalwart 1.0 the directory part needs directory queries, as for sharing above.
 
-From the release after 1.22.2, the people you just sent a message to are suggested at once, Bcc included, for the rest of the session.
+The people you just sent a message to are suggested at once, Bcc included, for the rest of the session.
 
 Turn on **Collect addresses you write to** in Settings > Composing to keep them for longer. It is off by default. When it is on, each recipient who is in none of your address books, not in the directory and not one of your own addresses gets a card in a **Collected Addresses** address book on the server, created the first time it is needed. The automatic Bcc of an address isn't collected. Compose suggests these cards after your contacts and the directory. The book shows in Contacts, where you can delete an address or move it to another address book with **Move to address book**, and other clients see it too. Turning the setting off collects nothing new and keeps what the book holds. Admins can set a default or lock it on the User policy page.
 

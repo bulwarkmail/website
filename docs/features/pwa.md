@@ -59,7 +59,7 @@ If `PWA_ICON_URL` is not set, the app falls back to `FAVICON_URL`, then to the b
 
 ### Notification badge
 
-From the release after 1.21.3, **Notification badge** (`NOTIFICATION_BADGE_URL`) sets the small mark Android shows in the status bar for push notifications. Android draws only the image's shape, so use a white cut-out on a transparent background (PNG or SVG, about 96×96). An opaque icon shows as a solid blob. Empty uses the Bulwark mark, not the PWA icon. It can be set per domain.
+**Notification badge** (`NOTIFICATION_BADGE_URL`) sets the small mark Android shows in the status bar for push notifications. Android draws only the image's shape, so use a white cut-out on a transparent background (PNG or SVG, about 96×96). An opaque icon shows as a solid blob. Empty uses the Bulwark mark, not the PWA icon. It can be set per domain.
 
 ### Install screenshots
 

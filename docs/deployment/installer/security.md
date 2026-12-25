@@ -26,7 +26,7 @@ The webmail may write exactly these, and nothing else is read:
 
 Neither file names a version, an image, a path or a command. **Update now** installs what the version server offers, never a version the webmail picks.
 
-The updater reads a file only through its fixed name, without following links, when it is a regular file of at most 4 KiB owned by the webmail's user or root. It decodes it strictly: unknown fields, a wrong type or a value out of range refuse the whole file. A request must carry a sequence number higher than the last one and a time no older than 10 minutes. From the release after 1.25.1, the number of a request or of the settings may be at most 1000 above the last one; if changes from the console are no longer taken, any setting made with [`bulwark`](/docs/deployment/installer/command) on the host lets the console make them again. The updater takes at most six updates, rollbacks, restarts or reboots per hour. A refused file changes nothing; the reason shows in `bulwark status` and in the console.
+The updater reads a file only through its fixed name, without following links, when it is a regular file of at most 4 KiB owned by the webmail's user or root. It decodes it strictly: unknown fields, a wrong type or a value out of range refuse the whole file. A request must carry a sequence number higher than the last one and a time no older than 10 minutes. From 1.26, the number of a request or of the settings may be at most 1000 above the last one; if changes from the console are no longer taken, any setting made with [`bulwark`](/docs/deployment/installer/command) on the host lets the console make them again. The updater takes at most six updates, rollbacks, restarts or reboots per hour. A refused file changes nothing; the reason shows in `bulwark status` and in the console.
 
 The updater writes its status, the run history and the run logs into `out`. They contain versions, digests, times, reason codes and the updater's log lines, plus the last lines of a new container's own log when it failed to start.
 
@@ -35,7 +35,7 @@ The updater writes its status, the run history and the run logs into `out`. They
 - **Images by digest.** The updater resolves a version's tag to a digest once, verifies that digest and runs the image by digest. A tag moved after the check doesn't change what runs.
 - **Build provenance.** Before an image starts, the updater checks its GitHub build provenance attestation against the public Sigstore trust root. The attestation must come from the `bulwarkmail/webmail` repository, from the release workflow on the release's tag (for beta: the branch workflow on `main` at the exact commit), built on a GitHub-hosted runner. An image that fails is not installed and its version is skipped.
 - **Its own updates.** A new `bulwark` binary must carry an attestation from the release workflow of the agent on the release tag. The new binary then has to pass a self-check before it replaces the old one, and the old one comes back when the new one doesn't start.
-- **The installer download.** The installer script checks the `bulwark` binary against the release's `SHA256SUMS` before it runs it, and from the release after 1.25.1 also its signature when the GitHub CLI is installed.
+- **The installer download.** The installer script checks the `bulwark` binary against the release's `SHA256SUMS` before it runs it, and from 1.26 also its signature when the GitHub CLI is installed.
 
 You can run the same checks yourself, see [Verifying by hand](/docs/deployment/updates#verifying-by-hand).
 

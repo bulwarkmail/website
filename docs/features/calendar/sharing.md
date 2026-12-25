@@ -23,11 +23,11 @@ edition: both
 
 ### Invitations you haven't answered
 
-From the release after 1.21.3, the calendar sidebar lists them under **Invitations**, with Accept, Maybe and Decline. It covers the next six months of your own calendars.
+The calendar sidebar lists them under **Invitations**, with Accept, Maybe and Decline. It covers the next six months of your own calendars.
 
 ### Forwarding an invitation
 
-From the release after 1.21.3, use **Forward…** in an event's menu, or on the invitation card in a mail. The composer opens with the invitation attached; add who should get it. When they answer, the organizer gets their reply, and the organizer's card for that reply offers **Add _name_ to the meeting**.
+Use **Forward…** in an event's menu, or on the invitation card in a mail. The composer opens with the invitation attached; add who should get it. When they answer, the organizer gets their reply, and the organizer's card for that reply offers **Add _name_ to the meeting**.
 
 <div class="bw-note"><b>Note.</b> On Stalwart 1.0, free/busy and the list of people you can share a calendar with depend on directory queries, which are off by default. An administrator turns them on with <b>Allow Directory Queries</b> under <b>Settings &gt; Files &amp; Sharing &gt; Sharing</b> in the web admin. Stalwart 1.0 also accepts at most 20 participants per event; an administrator can change that with <b>Max iCal Attendees</b> under <b>Settings &gt; Calendar &amp; Contacts &gt; Calendar</b>.</div>
 
@@ -67,7 +67,7 @@ Calendars shared with you are grouped separately in the sidebar, below your own.
 
 To choose which of them show, turn on **Hide shared calendars you haven't subscribed to** in Settings > Calendar > Calendar management. While it's on, a calendar someone shares with you shows in Calendar only after you subscribe to it with the eye button next to it in that list (in the ⋮ menu on a phone). Unsubscribe there or from the calendar's menu in the sidebar. The subscription is stored on the server, so other apps see it too.
 
-From the release after 1.22.1, if someone shared a calendar with you and gave you the right to share it, you can share it with others too: right-click it in the sidebar and choose **Share**, or open it in Settings > Calendar > Calendar management. You change the sharing of the owner's calendar.
+If someone shared a calendar with you and gave you the right to share it, you can share it with others too: right-click it in the sidebar and choose **Share**, or open it in Settings > Calendar > Calendar management. You change the sharing of the owner's calendar.
 
 <img class="theme-light-only" src="/screenshots/light-calendar-shared.webp" alt="The week view with only a colleague's shared calendar shown, listed under Other calendars in the sidebar" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-calendar-shared.webp" alt="The week view with only a colleague's shared calendar shown, listed under Other calendars in the sidebar" width="5120" height="2880" />

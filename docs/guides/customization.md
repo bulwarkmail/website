@@ -186,7 +186,7 @@ LOGIN_BACKGROUND_BLUR=8
 
 Dark mode uses the light picture when it has none of its own. Uploaded backgrounds can be JPEG, PNG, WebP or SVG up to 5 MB. On phones the split layout falls back to the card.
 
-For your own colours on the sign-in page, install a theme in the admin console and switch on **Always on for everyone**, or set it as **Default theme**. From the release after 1.21.3 the sign-in page shows it to every visitor, also in a browser that never signed in.
+For your own colours on the sign-in page, install a theme in the admin console and switch on **Always on for everyone**, or set it as **Default theme**. The sign-in page shows it to every visitor, also in a browser that never signed in.
 
 ## In-app settings
 
@@ -194,10 +194,10 @@ Settings has its pages in three groups: Account, Password & sign-in, Privacy & s
 
 ### Appearance and layout
 
-- **Density** (Appearance) - Extra compact, Compact, Regular, Regular without avatars or Comfortable. The two compact settings hide the preview line. Extra compact and Regular without avatars leave out the avatar or sender logo at the start of each row; Regular without avatars keeps Regular's spacing and preview line. In `policy.json` the new one is `regular-no-avatars` (from the release after 1.21.3)
+- **Density** (Appearance) - Extra compact, Compact, Regular, Regular without avatars or Comfortable. The two compact settings hide the preview line. Extra compact and Regular without avatars leave out the avatar or sender logo at the start of each row; Regular without avatars keeps Regular's spacing and preview line. In `policy.json` the new one is `regular-no-avatars`
 - **Text size** and **Reduce motion** - on the Accessibility page; text size goes from 87.5% to 200%
 - **Theme:** light, dark, or system
-- **Always show emails in light mode:** avoid dark-mode color transformation for problematic HTML mail. From the release after 1.21.3, in a dark theme the composer's writing area is a light page too, so you see the message as most recipients will. The fields and toolbar stay dark
+- **Always show emails in light mode:** avoid dark-mode color transformation for problematic HTML mail. In a dark theme the composer's writing area is a light page too, so you see the message as most recipients will. The fields and toolbar stay dark
 - **Toolbar position:** top or below subject
 - **Interface layout** (Appearance): **Default** has apps and folders on the left and search above the list. In **Full width** (called Search bar on top before) the list fills the window, a message opens in its place and search is at the top. [**Tabs**](/docs/features/tabs) keep messages, folders and apps open side by side
 - **Inbox type:** in the **Full width** layout, **Unread first** shows your 25 newest unread messages in an Unread section above Everything else. If you have more unread mail than fits, use the arrows next to the section's counter to see older unread messages
@@ -226,7 +226,7 @@ Settings has its pages in three groups: Account, Password & sign-in, Privacy & s
 
 - **Open at start** (General) - the app Bulwark opens with: Mail, Calendar, Contacts or Tasks (from 1.25). A link to a message still opens that message, and an app the admin turned off falls back to Mail. With [tabs](/docs/features/tabs) it has no effect: they open on the ones you had. Admins can set a default or lock it in `policy.json` (`startApp`)
 - **Conversation threading:** enable or disable
-- **Show the whole conversation** (Reading) - a message opens with the other messages of its conversation around it. When off, the reader shows only the message you open, in the **Default** and **Full width** layouts, and a click on a conversation in the list unfolds it into its messages. On a phone the conversation opens as a list with its newest message open. Admins can set a default or lock it (from the release after 1.22.2)
+- **Show the whole conversation** (Reading) - a message opens with the other messages of its conversation around it. When off, the reader shows only the message you open, in the **Default** and **Full width** layouts, and a click on a conversation in the list unfolds it into its messages. On a phone the conversation opens as a list with its newest message open. Admins can set a default or lock it
 - **Mark as read delay:** instant, delayed (configurable), or never
 - **Delete action:** move to trash or permanent delete
 - **Archive mode:** direct, by year, or by year/month
@@ -234,7 +234,7 @@ Settings has its pages in three groups: Account, Password & sign-in, Privacy & s
 - **Double-click a message** (Reading) - open the message in the reading pane or in a new window. Only shown in the installed app; the desktop app has its own switch in its window settings. Admins can set a default or lock it
 - **Composer mode:** rich text or plain text only
 - **Auto-select reply identity:** match reply identity to original recipient, by exact address or by domain
-- **Collect addresses you write to** (Composing) - keeps recipients who are in none of your address books in a Collected Addresses book on the server and suggests them when you compose ([details](/docs/features/contacts#autocomplete)). Off by default. Admins can set a default or lock it (from the release after 1.22.2)
+- **Collect addresses you write to** (Composing) - keeps recipients who are in none of your address books in a Collected Addresses book on the server and suggests them when you compose ([details](/docs/features/contacts#autocomplete)). Off by default. Admins can set a default or lock it
 - **Message list order:** unread, starred or tagged first, or custom sort levels, for the Inbox or every folder
 - **Reply-to addresses** (Account) - set for each address under Addresses and signatures, next to its name and signature
 - **Signature position:** above or below quoted text, one setting for all addresses
@@ -244,7 +244,7 @@ Settings has its pages in three groups: Account, Password & sign-in, Privacy & s
 - **Forgotten attachment warning:** detect attachment-related keywords in the body and warn before send
 - **Quick reply:** show or hide the quick reply box below messages
 - **Quoted text in replies:** Collapsed hides the earlier messages quoted in a reply behind •••, Expanded shows them in full when you open a reply
-- **Always collapse quoted text** (Reading) - hides the quoted text of a message behind ••• even when a reply or signature follows it. When off, only a quote at the end of a message starts collapsed. In a plain text message it folds every quoted block that has text before it. Admins can set a default or lock it (from the release after 1.22.2)
+- **Always collapse quoted text** (Reading) - hides the quoted text of a message behind ••• even when a reply or signature follows it. When off, only a quote at the end of a message starts collapsed. In a plain text message it folds every quoted block that has text before it. Admins can set a default or lock it
 - **Replies under the message:** open a reply or forward under its message, which folds to one line, or in the whole reading pane like a new message
 - **Default mail program:** register Bulwark as the system mail handler
 

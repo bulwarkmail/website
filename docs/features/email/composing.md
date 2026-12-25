@@ -22,16 +22,16 @@ While a long message scrolls, the open toolbar stays pinned to the top of the ed
 - **Bold**, _italic_, ~~strikethrough~~, and underline
 - A font-size picker and text and background colors
 - Ordered and unordered lists
-- Inline hyperlinks. From the release after 1.21.3 a link address may contain spaces; they are sent as `%20`
+- Inline hyperlinks. A link address may contain spaces; they are sent as `%20`
 - Tables (insert and edit)
 - Block quotes
 - Code blocks
 - Inline images you can resize (sent as inline images, so a dropped image doesn't also become an attachment)
 - A format painter
 
-From the release after 1.25.1, the font menu next to the font size offers eight fonts most mail programs have, and **Default** takes the font off again. Settings > Accessibility offers the same fonts for new messages.
+From 1.26, the font menu next to the font size offers eight fonts most mail programs have, and **Default** takes the font off again. Settings > Accessibility offers the same fonts for new messages.
 
-The **Format painter** copies formatting from one piece of text to another, from the release after 1.21.3. Select the text whose look you want, click the format painter button in the toolbar, then select the text to change. It copies bold, italic, underline, strikethrough, text and background colour, font, font size and a heading's level, and formatting the first text doesn't have comes off the second. Double-click the button to paint one selection after another, and press Escape or click the button again to stop. In a narrow window the button is under **More formatting**, which stays highlighted while the painter is on.
+The **Format painter** copies formatting from one piece of text to another. Select the text whose look you want, click the format painter button in the toolbar, then select the text to change. It copies bold, italic, underline, strikethrough, text and background colour, font, font size and a heading's level, and formatting the first text doesn't have comes off the second. Double-click the button to paint one selection after another, and press Escape or click the button again to stop. In a narrow window the button is under **More formatting**, which stays highlighted while the painter is on.
 
 ## Identity selection
 
@@ -48,7 +48,7 @@ Give an address a **Reply-to address** in Settings > Account > Addresses and sig
 
 ### Addresses for replies only
 
-From the release after 1.21.3, turn off **Use for new mail** in Settings > Account > Addresses and signatures on an address you only want to answer from, such as a group address. It no longer appears in From for new messages, but replies to mail sent to it still go out from it. The default address is always offered.
+Turn off **Use for new mail** in Settings > Account > Addresses and signatures on an address you only want to answer from, such as a group address. It no longer appears in From for new messages, but replies to mail sent to it still go out from it. The default address is always offered.
 
 ### From-header override and catch-all auto-reply
 
@@ -73,7 +73,7 @@ On desktop, a reply or forward opens in the reading pane under its message, whic
 
 Replying to or forwarding a message marks it read, unless you turn off **Mark as read after replying or forwarding**. The unread messages of the same conversation that came before it are marked read with it; newer ones, and those in Trash or Spam, stay unread.
 
-**Archive after replying** in Settings > Composing archives a message in your Inbox once your reply to it, or your forward of it, is sent (from the release after 1.21.3, off by default). Nothing is archived if you undo the send, and a reply that waits in the offline outbox leaves the original in the Inbox. Replies from other folders leave the original where it is. The setting is hidden when the admin turns off Archive.
+**Archive after replying** in Settings > Composing archives a message in your Inbox once your reply to it, or your forward of it, is sent (off by default). Nothing is archived if you undo the send, and a reply that waits in the offline outbox leaves the original in the Inbox. Replies from other folders leave the original where it is. The setting is hidden when the admin turns off Archive.
 
 **Reply with attachments** and **Reply all with attachments** start a reply that already has the message's files attached (from 1.25). They are in the message's ⋮ menu, and under **More actions** when you right-click it in the list, on messages that have attachments. **Reply all with attachments** shows only when it reaches more people than a reply. Pictures inside the quoted text aren't attached, and the reply stays in its conversation. If the message has a saved reply draft, this starts a new reply and the draft stays in Drafts.
 
@@ -87,7 +87,7 @@ Replying to or forwarding a message marks it read, unless you turn off **Mark as
 
 To send a message again with changes, open it in Sent and choose Edit as new from the ⋮ menu or the right-click menu. A new message opens with the same sender, recipients, subject, text and attachments. It is a new message, not a reply, and the original stays in Sent.
 
-From the release after 1.25.1, Edit as new is there for received messages too. A message someone else sent opens with its subject, text and attachments, and without recipients.
+From 1.26, Edit as new is there for received messages too. A message someone else sent opens with its subject, text and attachments, and without recipients.
 
 ## Attachments
 
@@ -112,9 +112,9 @@ width: 728
 
 Each address you send from has its own signature. Edit it together with the address in Settings > Account > Addresses and signatures: pick an address in the list, and its name, signature and reply-to address show beside it. Bulwark adds the signature of the address in From, and changing From changes the signature.
 
-With several addresses, set **Signature** to **Same as** another address to give an address that address's signature (from the release after 1.21.3). Edit it on that address; every change reaches the addresses that use it.
+With several addresses, set **Signature** to **Same as** another address to give an address that address's signature. Edit it on that address; every change reaches the addresses that use it.
 
-**Signature** in the row under the subject puts the signature into a message that has none: one written with the automatic signature turned off in Settings > Composing, or one where you deleted it (from the release after 1.22.2). It goes to the end of a new message, and above or below the quoted text of a reply as **Signature position** says. The button shows only while the message has no signature and gets none when it is sent.
+**Signature** in the row under the subject puts the signature into a message that has none: one written with the automatic signature turned off in Settings > Composing, or one where you deleted it. It goes to the end of a new message, and above or below the quoted text of a reply as **Signature position** says. The button shows only while the message has no signature and gets none when it is sent.
 
 ## Templates
 
@@ -131,7 +131,7 @@ Insert reusable email templates from **Templates** under the subject:
 
 ### Save a message as a template
 
-From the release after 1.22.1, any message can become one of your templates: pick **Save as template…** in its **⋮** menu in the reader (**More actions** on a phone), or under **More actions** in its right-click menu in the list. Give it a name and click **Save**, or click **Edit details…** to set the category, recipients and favourite first. The composer's own **Templates > Save as template…** works the same way for the message you're writing.
+Any message can become one of your templates: pick **Save as template…** in its **⋮** menu in the reader (**More actions** on a phone), or under **More actions** in its right-click menu in the list. Give it a name and click **Save**, or click **Edit details…** to set the category, recipients and favourite first. The composer's own **Templates > Save as template…** works the same way for the message you're writing.
 
 The template keeps the message's text and formatting, without what doesn't belong in a template:
 
@@ -187,7 +187,7 @@ Drafts save themselves two seconds after you stop typing. They sync across devic
 
 Click a draft in the Drafts folder to resume it: content, recipients, attachments, and the identity you had selected all come back.
 
-From the release after 1.22.1, a reply you saved as a draft shows on the message it answers, marked **Draft**, with **Edit draft** and **Discard**. **Reply** and **Reply all** open that draft instead of starting a second one. In the **Full width** layout it sits above the Reply buttons. A draft moved to Trash no longer counts.
+A reply you saved as a draft shows on the message it answers, marked **Draft**, with **Edit draft** and **Discard**. **Reply** and **Reply all** open that draft instead of starting a second one. In the **Full width** layout it sits above the Reply buttons. A draft moved to Trash no longer counts.
 
 ## Keyboard shortcuts
 

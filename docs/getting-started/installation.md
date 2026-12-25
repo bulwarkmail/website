@@ -93,7 +93,7 @@ To configure Bulwark from a file or your deployment tool instead, set `JMAP_SERV
 
 ## The older setup script
 
-`setup.sh` from the repository installs from a checkout with Node.js, Docker or Docker Compose and sets up no updates. For a server, use the [installer](/docs/deployment/installer) instead. From the release after 1.25.1, the script refuses Node.js 26.0.0 to 26.15.0, and with Docker or Docker Compose it publishes the port on `127.0.0.1` only, for a reverse proxy on the same machine.
+`setup.sh` from the repository installs from a checkout with Node.js, Docker or Docker Compose and sets up no updates. For a server, use the [installer](/docs/deployment/installer) instead. From 1.26, the script refuses Node.js 26.0.0 to 26.15.0, and with Docker or Docker Compose it publishes the port on `127.0.0.1` only, for a reverse proxy on the same machine.
 
 ```bash
 curl -fsSL https://bulwarkmail.org/install | bash -s -- --dry-run   # shows what it would do

@@ -54,7 +54,7 @@ Filters combine with AND: every condition has to match. Pairing a text query wit
 
 ## Saved searches
 
-From the release after 1.22.1, **Save search** in the advanced search panel keeps the search text, the filters and the folder it searches. Saved searches appear in the sidebar under **Saved searches**; click one to run it again. While a saved search is open, **Update saved search** stores the current filters in it. The **…** menu next to a saved search renames or deletes it.
+**Save search** in the advanced search panel keeps the search text, the filters and the folder it searches. Saved searches appear in the sidebar under **Saved searches**; click one to run it again. While a saved search is open, **Update saved search** stores the current filters in it. The **…** menu next to a saved search renames or deletes it.
 
 Saved searches belong to the mail account they were made in and sync to your other browsers when settings sync is on. Dates are kept as the fixed dates you picked. A search that uses a plugin's filter can't be saved.
 

@@ -44,13 +44,13 @@ React and the plugin API come from the host. The host also copies its theme into
 
 ## The app's controls
 
-From the release after 1.14.2, plugins draw their UI with the app's own components from `@plugin-host/ui`: buttons, text fields, selects, check boxes and switches, settings rows, tabs, lists, info bars, badges, alerts, side panels, detail rows and a change preview, among others. The sandbox provides them like React, so they add nothing to the bundle, match the app version they run in and take their colours from the theme. Kit 4, in Bulwark 1.24, adds menus, date and time fields, tag fields, colour swatches, a chat box, Markdown, skeletons and error states, and gives every part a 44 px touch target. The [UI kit](/docs/extensions/plugins/kit) page lists every part.
+From 1.15, plugins draw their UI with the app's own components from `@plugin-host/ui`: buttons, text fields, selects, check boxes and switches, settings rows, tabs, lists, info bars, badges, alerts, side panels, detail rows and a change preview, among others. The sandbox provides them like React, so they add nothing to the bundle, match the app version they run in and take their colours from the theme. Kit 4, in Bulwark 1.24, adds menus, date and time fields, tag fields, colour swatches, a chat box, Markdown, skeletons and error states, and gives every part a 44 px touch target. The [UI kit](/docs/extensions/plugins/kit) page lists every part.
 
 ```js
 import { Stack, Field, Input, DialogButtons } from '@plugin-host/ui';
 ```
 
-Plugin dialogs opened with `api.ui.openDialog` look like the app's own dialogs. The host draws the title, the plugin's name, the close button and the footer, and the plugin declares the footer buttons with `DialogButtons`. From the release after 1.22.2 a dialog with its own frame (`slot`) gives the frame the focus once it has started, so a field the plugin focuses then gets what the user types, also when a keyboard shortcut opened the dialog. It doesn't when the user has already moved the focus in the dialog, or when another dialog is open on top.
+Plugin dialogs opened with `api.ui.openDialog` look like the app's own dialogs. The host draws the title, the plugin's name, the close button and the footer, and the plugin declares the footer buttons with `DialogButtons`. From 1.23 a dialog with its own frame (`slot`) gives the frame the focus once it has started, so a field the plugin focuses then gets what the user types, also when a keyboard shortcut opened the dialog. It doesn't when the user has already moved the focus in the dialog, or when another dialog is open on top.
 
 ## Older webmails
 
