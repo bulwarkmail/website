@@ -61,7 +61,7 @@ To try it in your home network, write `BIND=0.0.0.0` into `.env` in place of `DO
    name: imap-mail-server
    alt: The wizard's Mail server step with Another mail server chosen, the five services it found at mail.example.com and the domains that may sign in
    width: 668
-   1 | 82.9 | 36.6 | Corrects the server, port or encryption of a service
+   1 | 82.9 | 36.8 | Corrects the server, port or encryption of a service
    2 | 2.8 | 49.7 | Untick what your mail server doesn't have
    3 | 2.8 | 82.4 | All domains with mailboxes on this server
    ```

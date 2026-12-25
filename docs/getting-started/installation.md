@@ -59,7 +59,7 @@ width: 668
 1 | 2.8 | 28.9 | Also for another server with JMAP
 2 | 2.8 | 50.4 | The address has to work in people's browsers too
 3 | 2.8 | 59.6 | Has to be there before you click **Next**
-4 | 2.8 | 79.6 | Leave it on for Stalwart
+4 | 2.8 | 79.3 | Leave it on for Stalwart
 ```
 
 
@@ -80,7 +80,7 @@ Click **Next** without changing anything if people sign in with their mail passw
 name: setup-sign-in
 alt: The wizard's Sign-in step with single sign-on turned on, the client ID and issuer URL filled in and the redirect URI to register
 width: 668
-1 | 2.7 | 31 | Turns on single sign-on. Leave it off to sign in with mail passwords only
+1 | 2.7 | 30.7 | Turns on single sign-on. Leave it off to sign in with mail passwords only
 2 | 3 | 44.5 | Register this address at the provider
 3 | 3 | 57.4 | From your identity provider
 ```
