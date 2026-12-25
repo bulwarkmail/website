@@ -72,6 +72,8 @@ Search by department, job title or expertise. The department menu appears when s
 
 Trusted senders are stored in a dedicated JMAP address book separate from your personal contacts. When you allow images from a sender or otherwise trust them, Bulwark saves the entry on the server, so it syncs across devices.
 
+Taking a sender off the list deletes the entry when it holds only a name and the address. From 1.26, a contact that holds more, such as a phone number, is kept: it leaves the trusted senders and stays in its other address books, or moves to your default one.
+
 ## Categories
 
 Organize contacts with categories:
