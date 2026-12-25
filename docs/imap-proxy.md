@@ -165,27 +165,44 @@ width: 600
 
 When the page runs at the same address as Bulwark, as with the Compose file above, every change of a server asks for the admin password.
 
-The proxy keeps the logins of the people who use it, so that new mail reaches them. A stored login only goes to the server it was made for. When a change would send logins somewhere else, the proxy deletes the stored logins of that server, and people sign in again. That is the case when:
+### Changing a server
+
+The proxy keeps the logins of the people who use it, so that new mail reaches them. A stored login only goes to the server it was made for. When a change would send logins somewhere else, the proxy erases the stored logins of that server, and people sign in again. That is the case when:
 
 - the host, the port or the path of a service changes,
 - its encryption gets weaker, or
 - you turn on a service that was off.
 
-The page says so before you save, with the number of accounts:
+**People keep what they set up:** after signing in again they find their identities, signatures, folder order and push notifications as they were. If it is another mailbox than before, only what the proxy had cached of the mail starts over.
+
+The page says so before you save:
 
 ```picture
 name: imap-server-moved
-alt: The proxy's test page for a changed server, with the notice that saving deletes the stored logins of two accounts
+alt: The proxy's test page for a changed server, with the notice that saving signs two people out and that they keep their identities, signatures and notifications
 width: 600
-1 | 87 | 76 | How many people have to sign in again
-2 | 40 | 89 | Saves without a test
+1 | 42 | 75.5 | How many people are signed in now and have to do it again
+2 | 40 | 87.2 | Saves without a test
 ```
 
 Other domains, a service turned off or better encryption sign nobody out.
 
-Removing a server signs out everyone who used it and deletes their stored logins from the proxy. Their mail isn't touched. If another server serves every address, the people of the removed one sign in there from then on; the page says that too.
+### Removing a server
 
-If you forget the admin password, run this. The log then has a new setup code, and the mail servers stay as they are:
+Removing a server signs out everyone who used it. It also deletes what the proxy keeps for them: their stored logins, identities, signatures, the order of their folders and their push notifications. **This can't be undone.** Mail, filters, contacts and calendars stay on the mail server.
+
+```picture
+name: imap-server-remove
+alt: The question before a server is removed, which says what is deleted and that it can't be undone
+width: 400
+1 | 13 | 65.5 | How many accounts are deleted
+```
+
+So don't remove a server to add it again with another address: change it. If another server serves every address, the people of the removed one sign in there from then on; the page says that too.
+
+### A forgotten admin password
+
+Run this. The log then has a new setup code, and the mail servers stay as they are:
 
 ```bash
 docker compose exec legacy-proxy node dist/admin/reset-password.js
@@ -196,11 +213,11 @@ Some things are set by file or environment variable instead, see [Configure the 
 
 ## Backups and stored logins
 
-The mail stays on your mail server. What the proxy keeps is in the Docker volume `proxy-data`: the mail servers, and the mail passwords of the people who sign in, encrypted.
+The mail stays on your mail server. What the proxy keeps is in the Docker volume `proxy-data`: the mail servers, the identities, signatures and folder order of the people who sign in, and their mail passwords, encrypted.
 
 - **The key to those passwords is in the same volume.** Anyone who gets a copy of it (a backup, a snapshot, an old disk) can open them. Encrypt your backups, or [keep the key apart](/docs/imap-proxy/security#data-at-rest) in `VAULT_KEY`.
-- **Without the key the stored logins can't be opened.** Bring it along when you move to another server. If it is lost, people sign in again.
-- **Accounts whose mail server you no longer have in the proxy are deleted after 30 days**, with their stored logins. The log warns about them at each start. Their mail isn't touched.
+- **Without the key the stored logins can't be opened.** Bring it along when you move to another machine. If it is lost, people sign in again.
+- **Accounts without a mail server are deleted after 30 days.** That happens when you take a server out of `providers.json` or rename it there, or move from that file to the page. Whoever signs in again with their email address in that time keeps their identities and signatures. The log warns about them at each start, see [Mail servers by file](/docs/imap-proxy/configuration#mail-servers-by-file). Mail isn't touched.
 
 Bulwark's own data is in the volume `bulwark-data`, see [What survives an upgrade](/docs/deployment/updating#what-survives-an-upgrade).
 

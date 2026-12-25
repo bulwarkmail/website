@@ -23,12 +23,14 @@ width: 600
 ```
 
 - The password has at least 10 characters and is stored as an scrypt hash.
-- A session ends after 30 minutes without use and after 12 hours. A restart ends all sessions, and so does changing or resetting the password. Adding, changing or removing a mail server needs a password typed within the last 15 minutes. When Bulwark runs at the same address (the admin API has a token), every single change needs it, because a script on the webmail's pages could use the session of someone who is signed in. Finding and testing servers needs a password typed within the last 15 minutes in both cases.
+- A session ends after 30 minutes without use and after 12 hours. A restart ends all sessions, and so does changing or resetting the password. Adding, changing or removing a mail server needs a password typed within the last 15 minutes. When Bulwark runs at the same address (the admin API has a token), every single change needs it, because a script on the webmail's pages could use the session of someone who is signed in. Finding and testing servers needs a password typed within the last 15 minutes in both cases. So next to Bulwark, a script on the webmail's pages could make the proxy look for mail servers in your network during those 15 minutes, within the limit on tests. It can't change anything or get a password that way.
 - The session cookie is `HttpOnly` and `SameSite=Strict`. Each change also needs a second token that other sites can't read. The page loads nothing from other hosts and can't be framed.
 - For a server entered on the page or through the admin API, the proxy never connects to link-local addresses and the other addresses where cloud providers keep their metadata service. This is checked when you save and for every connection, for the address the connection goes to. Private addresses are allowed. A `providers.json` is not checked. At most 100 services are tested in 10 minutes. The login for the test isn't stored or logged.
 - `ADMIN_PAGE=off` removes the page.
 
-A stored login only goes to the server it was made for (see [Change it later](/docs/imap-proxy#change-it-later)). But whoever can change the mail servers decides where people sign in from then on, and a mail program that is open signs in again by itself. So protect the admin password and the token of the admin API like the mail server itself.
+A stored login only goes to the server it was made for (see [Change it later](/docs/imap-proxy#change-it-later)). But whoever can change the mail servers decides where people sign in from then on, and a mail program that is open signs in again by itself.
+
+That makes the token of the admin API worth as much as the admin password: with it, someone can point your mail server at a host of theirs and collect the passwords of everyone who signs in after that, or remove the server with all accounts. The token is in `ADMIN_API_TOKEN` or in the file that `ADMIN_API_TOKEN_FILE` names. That file can be read by every user of every container that has the volume, by `root` on the host and by anyone who may use Docker there. Give the volume to Bulwark only. If someone else may have read the token, delete the file and restart both containers: the proxy makes a new one.
 
 ## Signing in
 

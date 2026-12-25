@@ -11,14 +11,14 @@ An install with `VAULT_KEY`, `SESSION_HMAC_KEY` and a `providers.json` keeps wor
 
 - The proxy has a page of its own at `/proxy/`, and `/` leads there. As long as no admin password is set, each start prints a setup code to the log. With a `providers.json` the page only shows and tests the servers. If you don't want it, set `ADMIN_PAGE=off`.
 - If your reverse proxy sends only certain paths to the proxy, add `/proxy/*` to use the page.
-- `compose.prod.yml` no longer mounts `providers.json`. If you replace your Compose file with the new one, remove the `#` in front of that line, or enter your servers on the page. Accounts belong to the server's key in `providers.json`, so people sign in once more when you move to the page.
+- `compose.prod.yml` no longer mounts `providers.json`. If you replace your Compose file with the new one, remove the `#` in front of that line, or enter your servers on the page. Accounts belong to the server's key in `providers.json`, so people sign in once more when you move to the page. They keep their identities and signatures if they sign in with their email address within 30 days.
 - `PUBLIC_URL` is optional now. When it is set, nothing changes.
 - `docker-compose.yml`, which builds from source, still passes `VAULT_KEY`, `SESSION_HMAC_KEY`, `DEFAULT_PROVIDER` and `PUBLIC_URL` from the shell or `.env`. `compose.prod.yml` reads `.env` only: if you export variables in the shell instead, write them into that file.
 - If `VAULT_KEY` no longer reaches the proxy, it doesn't start. If `SESSION_HMAC_KEY` doesn't, it makes a new key and says so in the log; people who are signed in with a token sign in again.
-- With [discovery](/docs/imap-proxy/configuration#discovery) on, people sign in again when their domain names other mail servers than before. Until now their stored logins went to the new ones.
-- Accounts whose mail server is no longer configured are deleted from the proxy after 30 days, with their stored logins. The log warns about them at each start. Their mail isn't touched.
+- With [discovery](/docs/imap-proxy/configuration#discovery) on, people sign in again when their domain names other mail servers than before, and keep their identities and signatures. Until now their stored logins went to the new ones.
+- Accounts whose mail server is no longer in `providers.json` are deleted from the proxy after 30 days, with their identities and signatures. That is also so when you rename a server in the file: whoever signs in again within the 30 days keeps theirs, everyone else's are deleted. The log warns about them at each start. A start never deletes any, and the 30 days begin again when the proxy was off for more than two days. Mail isn't touched.
 - `npm run setup` is gone, since there is nothing left for it to do.
-- Rolling back to 1.1.0 works as long as the keys come from the environment. Servers saved on the page are not read by 1.1.0.
+- Rolling back to 1.1.0 works as long as the keys come from the environment. Servers saved on the page are not read by 1.1.0. With discovery on, people who signed in while 1.1.0 ran again sign in once more after you come back to 1.2.0.
 - Node.js 22.12 or later is needed when you run it without Docker.
 
 ## 1.0.0, from 0.2.0

@@ -10,7 +10,7 @@ The admin API does what the [setup page](/docs/imap-proxy) does, for programs. I
 - `ADMIN_API_TOKEN`: the token itself, at least 32 characters.
 - `ADMIN_API_TOKEN_FILE`: a file with the token. When the file is missing, the proxy makes it with a new token at the start. It is readable for other users (mode 0644), so another container can read it from a shared volume that nothing else mounts.
 
-Keep `/api/admin` away from the internet. In the Compose file with Bulwark it isn't reachable from outside.
+The token is worth as much as the admin password: see [who can read it](/docs/imap-proxy/security#the-setup-and-admin-page). Keep `/api/admin` away from the internet. In the Compose file with Bulwark it isn't reachable from outside.
 
 ```bash
 curl -s http://legacy-proxy:8080/api/admin/v1/state -H "Authorization: Bearer $(cat /run/legacy-proxy/token)"
@@ -84,7 +84,7 @@ Every error answer has this shape:
   "version": "1.2.0",
   "configured": false,
   "adminPassword": false,
-  "servers": { "source": "app", "path": null, "editable": true, "count": 0 },
+  "servers": { "source": "app", "path": null, "editable": true, "problem": null, "count": 0 },
   "publicUrl": { "value": null, "source": "request" }
 }
 ```
@@ -95,6 +95,9 @@ Every error answer has this shape:
   it. Servers can be saved through the API without one.
 - `servers.source`: `app` (saved here, changeable) or `file` (`path` names the file inside the container,
   `editable` is false, and saving answers 409 `read_only`).
+- `servers.problem`: `null`, or why the settings file can't be used while the proxy runs: `missing` (it is gone; the
+  next change writes it again) or `broken` (empty or unreadable; changes answer 500 `failed`). The proxy goes on
+  with the servers it had. Tell the admin to look at the volume before the next restart.
 - `publicUrl`: `environment` when `PUBLIC_URL` is set. Otherwise `request`: the proxy answers with the address
   it was asked at, and nothing has to be set.
 
@@ -104,8 +107,7 @@ Every error answer has this shape:
 { "servers": [ { "id": "example-com", "accounts": 3, "domains": [], "imap": {}, "smtp": {}, "sieve": null, "carddav": null, "caldav": null } ] }
 ```
 
-`accounts` is the number of people the proxy keeps a login for on this server. The API ignores it when you send
-it back.
+`accounts` is the number of accounts on this server, signed in or not. The API ignores it when you send it back.
 
 The five service entries are complete objects as above (shortened here).
 
@@ -234,14 +236,17 @@ Replaces a server's settings. Same body. Answers 200 with the saved object and o
 { "id": "example-com", "domains": [], "imap": {}, "smtp": {}, "sieve": null, "carddav": null, "caldav": null, "signedOut": 3 }
 ```
 
-`signedOut` is the number of accounts whose stored logins the proxy deleted. A stored login only goes to the
-server it was accepted at, so the proxy deletes the logins of all accounts of this server when, for any service,
+`signedOut` is the number of accounts whose stored logins the proxy erased. A stored login only goes to the
+server it was accepted at, so the proxy erases the logins of all accounts of this server when, for any service,
 
 - the host, the port or the path is another one,
 - the encryption got weaker (`tls` to `starttls`, either of them to `none`), or
 - the service was `null` before.
 
-Their sessions, event streams and push subscriptions end with it, and people sign in again. With other changes
+Their sessions and event streams end with it. The accounts stay: with the next sign-in people find their
+identities, signatures, folder order and push subscriptions as they were, under the same JMAP account id. Mail and
+folder ids stay too when it is still the same mailbox; otherwise they are new and the states move, so clients load
+the lists again. With other changes
 (domains, `login`, a service set to `null`, better encryption) it is 0 and people stay signed in.
 
 ## POST /servers/{id}/preview
@@ -253,12 +258,19 @@ What `PUT` with the same body would do, without saving. Same checks and errors, 
 { "signedOut": 3 }
 ```
 
-Ask it before saving a changed server. When the number isn't 0, say that saving signs these people out.
+Ask it before saving a changed server. When the number isn't 0, say that saving signs these people out and that
+they keep what they set up.
 
 ## DELETE /servers/{id}
 
-Answers 204. People who signed in through this server are signed out, and the proxy deletes their stored logins
-and its cache. The mail on the mail server isn't touched.
+Answers 204. Everyone who signed in through this server is signed out, and the proxy deletes all it keeps for these
+accounts: stored logins, identities, signatures, folder order, push subscriptions and its cache. This can't be
+undone. Mail, filters, contacts and calendars stay on the mail server.
+
+Show the number from `accounts` and what is lost before you call it. To change a server, use `PUT`: removing and
+adding it again loses all of this.
+
+This is the only way the API deletes accounts. Accounts whose server is missing for another reason stay for 30 days.
 
 ## POST /check
 

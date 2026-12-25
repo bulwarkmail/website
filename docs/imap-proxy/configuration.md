@@ -136,6 +136,8 @@ the reverse proxy's address or network when you upgrade.
 
 Mount a `providers.json` and the proxy uses it instead of what is saved on the page. The page then shows the servers, says which file they come from and can't change them. Restart the proxy after a change.
 
+Accounts belong to the key a server has in the file. When you rename a key, or move from the file to the page, people sign in again with their email address and go on with their old account, with identities and signatures. That works for 30 days: accounts without a server are deleted after that, with everything the proxy keeps for them. The log warns about them at each start. Accounts that sign in with a bare name instead of an address don't move over.
+
 ```yaml
     volumes:
       - data:/data
@@ -242,7 +244,7 @@ accounts keep
 working after a restart and while discovery has no answer. A later discovery
 that finds other servers replaces it after the next successful login. The stored
 logins of the domain's other accounts are not sent to the new servers: those people
-sign in again. With
+sign in again and keep their identities and signatures. With
 `DISCOVERY` unset, kept providers are not used. If you later add the domain to
 `providers.json`, its users get new accounts under that provider's key, as
 with any provider change.
