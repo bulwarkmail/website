@@ -7,7 +7,7 @@ editionNote: "The VM image runs Bulwark (not Lite). For static files with no Nod
 
 # The VM image
 
-Each release from 1.25 on comes with a VM image: Debian 13 with Bulwark set up by the same [installer](/docs/deployment/installer). Import it, start it, answer two questions on the console or pass them through cloud-init, and the webmail runs with HTTPS and [automatic updates](/docs/deployment/updates). The image holds the webmail only, not a mail server: you point it at a JMAP server you already run, such as [Stalwart](/docs/getting-started/stalwart-setup).
+Each release from 1.25 on comes with a VM image: Debian 13 with Bulwark set up by the same [installer](/docs/deployment/installer). Import it, start it, answer two questions on the console or pass them through cloud-init, and the webmail runs with HTTPS and [automatic updates](/docs/deployment/updates). The image holds the webmail only, not a mail server: you point it at a [Stalwart](/docs/getting-started/stalwart-setup) you already run, or at a [mail server with IMAP](/docs/imap-proxy).
 
 On Proxmox VE, one command on the host does the download and the import for you, see [Proxmox VE](/docs/deployment/installer/proxmox).
 
@@ -71,14 +71,15 @@ When a step fails, the console shows `FAIL` with the reason and tries again afte
 Without cloud-init, the console asks:
 
 ```text
-Hostname for the webmail (like mail.example.com):
+Hostname for the webmail (like webmail.example.com):
 Network: dhcp or static [dhcp]:
+With another mail server than Stalwart (Dovecot, mailcow, a hosting provider), answer imap.
 Your mail server's JMAP URL (like https://mail.example.com):
 ```
 
 - **Hostname**: the name the webmail is served on. Behind your own proxy (`"proxy": "local"`) it isn't asked.
 - **Network** is only asked when cloud-init didn't configure it. Press Enter for DHCP. `static` asks for the interface (when there is more than one), the address with prefix length such as `192.0.2.10/24`, the gateway and the DNS servers, and applies them right away.
-- **JMAP URL**: the console checks it from the machine before it goes on, like the installer does. A pasted `/.well-known/jmap` at the end is dropped.
+- **JMAP URL**: the console checks it from the machine before it goes on, like the installer does. A pasted `/.well-known/jmap` at the end is dropped. With another mail server than Stalwart, answer `imap`. You then enter the mail server in the setup wizard.
 
 Then it offers SSH:
 
@@ -145,6 +146,7 @@ Every key is optional. An unknown key or a wrong value makes the console show wh
 | Key | Default | What it does |
 | --- | --- | --- |
 | `jmapUrl` | | Your mail server's JMAP URL. Without it, the console asks. |
+| `mailServer` | `stalwart` | `other` for a mail server with IMAP. The mail proxy is installed too, and `jmapUrl` isn't needed. |
 | `hostname` | cloud-init's `fqdn` | The name the webmail is served on, when it differs from the machine's name. |
 | `proxy` | `caddy` | `local` puts the machine behind your own proxy, like the installer's `--no-caddy`: the webmail answers on `http://127.0.0.1:3000` and no hostname is needed. |
 | `email` | | Contact address for Let's Encrypt. |

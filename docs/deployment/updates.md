@@ -106,6 +106,12 @@ Some updates, such as a new kernel, need a reboot. unattended-upgrades never reb
 
 Each check also tells the updater whether a newer `bulwark` binary exists. It then downloads it from the GitHub release, verifies its build provenance, runs the new binary's self-check, keeps the old one as `/usr/local/bin/bulwark.previous` and restarts the service. This happens at any time, because the webmail keeps running while the updater restarts. Two minutes later the old binary checks that the new one runs, and if it doesn't, puts itself back and skips that version.
 
+## The mail proxy
+
+On an install with an [IMAP server](/docs/imap-proxy), the updater also updates the Legacy Proxy, in the maintenance window and within its 1.x releases. Unlike the webmail, the proxy has to stop for that: mail is unavailable for a few seconds. The updater backs up its data first, and when the new version doesn't stay healthy, the old one runs again with the data from before.
+
+**Update now** in the admin console updates the webmail only; `sudo bulwark update` updates both. The **Off** channel turns off the proxy's automatic updates too.
+
 ## In the admin console
 
 The **Updates** page under **System** shows the updater's state and settings.
@@ -163,6 +169,8 @@ sudo bulwark rollback --restore-data
 ```
 
 The webmail is down for the moment the restore takes. Changes users made since the update, such as settings, are lost. Mail is never affected: it stays on the mail server.
+
+The mail proxy goes back on its own, with [`rollback --mail-proxy`](/docs/deployment/installer/command#commands).
 
 ## Without the updater
 

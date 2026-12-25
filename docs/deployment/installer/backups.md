@@ -21,6 +21,8 @@ The updater makes a backup:
 
 It checks the free space first and stops the update with `disk-full`, changing nothing, when the backup wouldn't fit.
 
+The mail proxy of an install with an [IMAP server](/docs/imap-proxy) has backups of its own in `/var/lib/bulwark/backups/legacy-proxy/`, one before each of its updates. `bulwark backup` doesn't list them; `bulwark rollback --mail-proxy --restore-data` uses the last one.
+
 ## How many are kept
 
 After each successful update the updater keeps the newest three backups and the one taken before the running version, which a rollback with `--restore-data` needs. It deletes the rest. `sudo bulwark backup prune` does the same at any time.
@@ -55,6 +57,6 @@ The backups live on the same disk as the data, so they protect against a bad upd
 rsync -a --delete root@webmail.example.com:/var/lib/bulwark/backups/ /srv/backup/bulwark/
 ```
 
-Restic, Borg or your hoster's snapshots work as well. Copy `/etc/bulwark` too: `webmail.env` holds the session secret and every setting from the environment, and without it the restored data needs a new configuration. Both are readable by root only; keep the copies as private.
+Restic, Borg or your hoster's snapshots work as well. Copy `/etc/bulwark` too: `webmail.env` holds the session secret and every setting from the environment, and without it the restored data needs a new configuration. `legacy-proxy.env` holds the keys to the mail logins the proxy keeps; without it everyone signs in again. They are readable by root only; keep the copies as private.
 
 To move an install to a new machine, put `webmail.env` into `/etc/bulwark/` and the latest backup folder into `/var/lib/bulwark/backups/` on the new machine, both owned by root, then run the installer and restore the backup with `bulwark backup restore`. The installer keeps an existing `webmail.env` with its secrets. This works for backups of the one `bulwark-data` volume a fresh install has; a backup of an install taken over from Compose with seven volumes only restores into that layout.

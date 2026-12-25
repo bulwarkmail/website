@@ -27,14 +27,14 @@ Bridges: vmbr0
 Bridge [vmbr0]:
 
 Optional, for cloud-init. Left empty, the VM's console asks on the first start.
-Hostname for the webmail (like mail.example.com):
+Hostname for the webmail (like webmail.example.com):
 Your mail server's JMAP URL (like https://mail.example.com):
 SSH public key file for the user admin:
 ```
 
 Press Enter to take the value in brackets. The VM id defaults to the next free one, the storage to `local-lvm`, `local-zfs` or `local`, whichever takes VM disks, and the bridge to `vmbr0`.
 
-The last three go to the VM through cloud-init. Leave them empty and the VM's console asks for the hostname and the JMAP URL on the first start. The SSH key can be a file such as `/root/.ssh/id_ed25519.pub` or the key line itself. Without a key, SSH stays off, see [SSH](/docs/deployment/installer/vm-image#ssh).
+The last three go to the VM through cloud-init. Leave them empty and the VM's console asks for the hostname and the JMAP URL on the first start. For a mail server with IMAP, leave the JMAP URL empty and answer `imap` on the VM's console. The SSH key can be a file such as `/root/.ssh/id_ed25519.pub` or the key line itself. Without a key, SSH stays off, see [SSH](/docs/deployment/installer/vm-image#ssh).
 
 ## Unattended runs
 

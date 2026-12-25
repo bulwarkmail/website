@@ -7,7 +7,7 @@ editionNote: "The installer sets up Bulwark (not Lite). For static files with no
 
 # Install with the installer
 
-One command turns a Debian or Ubuntu server into a running Bulwark with HTTPS, automatic updates and a firewall. It installs the webmail only, not a mail server.
+One command turns a Debian or Ubuntu server into a running Bulwark with HTTPS, automatic updates and a firewall. It installs the webmail only, not a mail server. For a mail server without JMAP it also installs the [Legacy Proxy](/docs/imap-proxy).
 
 ## What you need
 
@@ -15,7 +15,7 @@ One command turns a Debian or Ubuntu server into a running Bulwark with HTTPS, a
 - **1 GB of memory and 4 GB of free disk.** During an update two webmail containers run side by side for a moment.
 - **A name for the webmail**, such as `webmail.example.com`, whose A record (and AAAA record, if there is one) points at this server. It is not the mail server's name.
 - **Ports 80 and 443** reachable from the internet, so Caddy can get a certificate. Behind your own proxy you need neither the name nor the ports, see [Behind your own proxy](#behind-your-own-proxy).
-- **The address of your mail server**, such as `https://mail.example.com`, with Stalwart 1.0.3 or newer and [its CORS setting on](/docs/getting-started/stalwart-setup#2-allow-the-webmails-address).
+- **Your mail server.** Stalwart 1.0.3 or newer with [its CORS setting on](/docs/getting-started/stalwart-setup#2-allow-the-webmails-address), or any server with IMAP and SMTP.
 
 ## Install
 
@@ -27,12 +27,13 @@ One command turns a Debian or Ubuntu server into a running Bulwark with HTTPS, a
 
    If you are root and the machine has no `sudo`, leave `sudo` out.
 
-2. Answer the two questions:
+2. Answer the questions:
 
    | Question | Example |
    | --- | --- |
+   | Which mail server you have: 1 for Stalwart, 2 for another one with IMAP | `1` |
    | The hostname for the webmail | `webmail.example.com` |
-   | Your mail server's JMAP URL | `https://mail.example.com` |
+   | Your mail server's JMAP URL (Stalwart only) | `https://mail.example.com` |
 
    The installer checks the machine first. A line that starts with `FAIL` says what to fix; [the table below](#before-it-changes-anything) has more on each.
 
@@ -46,7 +47,7 @@ One command turns a Debian or Ubuntu server into a running Bulwark with HTTPS, a
      https://webmail.example.com/setup#token=…
    ```
 
-   The mail server is already filled in. Click **Test**: it has to say **Connected: this looks like a JMAP server.** Go on, choose the password for the admin console, and click **Apply and finish**. For a new link, run `sudo bulwark restart`; `sudo bulwark setup` prints the link again while the wizard is still open.
+   With Stalwart, the address is already filled in: click **Test**, and it has to say **Connected.** With another mail server, enter an email address and follow [Connect your mail server](/docs/imap-proxy#2-connect-your-mail-server) from step 3. Then choose the password for the admin console and click **Apply and finish**. For a new link, run `sudo bulwark restart`; `sudo bulwark setup` prints the link again while the wizard is still open.
 
 4. Check the updater:
 
@@ -56,7 +57,7 @@ One command turns a Debian or Ubuntu server into a running Bulwark with HTTPS, a
 
    The first line says `Running 1.25.1 since …`.
 
-5. Open `https://webmail.example.com` and sign in with a Stalwart address and its password. The inbox opens.
+5. Open `https://webmail.example.com` and sign in with a mail address and its password. The inbox opens.
 
 To start from a ready machine instead, use the [VM image](/docs/deployment/installer/vm-image) for KVM, VirtualBox, VMware or Hyper-V, or the one command for [Proxmox VE](/docs/deployment/installer/proxmox). Both run this installer on their first start. A webmail that runs with Docker Compose already can [move to the installer](/docs/deployment/installer/from-compose) with its data.
 
@@ -64,6 +65,7 @@ To start from a ready machine instead, use the [VM image](/docs/deployment/insta
 
 - **Docker** from Docker's apt repository. A Docker that already works stays as it is. The installer turns on live-restore in `/etc/docker/daemon.json`, so an update of Docker itself doesn't stop the webmail.
 - **The webmail** as a container, with its data in the Docker volume `bulwark-data`. The image is pulled by version, pinned by digest and its build provenance is checked before it starts.
+- **The mail proxy**, only with another mail server than Stalwart: the container `bulwark-legacy-proxy`, with its data in the volume `bulwark-legacy-proxy-data`. It is pinned and checked like the webmail, and Caddy serves it at the webmail's address under `/jmap`.
 - **Caddy** from Caddy's apt repository, serving the hostname over HTTPS with a Let's Encrypt certificate.
 - **The updater**, the `bulwark-agent` service. It installs new releases in a nightly maintenance window without dropping open sessions, backs up the data first and rolls back by itself when a release doesn't come up. [Automatic updates](/docs/deployment/updates) describes it.
 - **Unattended security updates** for the operating system, Docker and Caddy, with a reboot in the maintenance window when one is needed.
@@ -84,12 +86,16 @@ The installer checks the machine first and reports every problem at once. When a
 | … does not resolve, refused the connection, did not answer within 15 seconds | The installer could not reach the JMAP server from this machine. Check the URL and the mail server's DNS and firewall. |
 | TLS error at …: the certificate is signed by an unknown authority, is for another name, is not valid, names no host in its subject alternative names | The webmail would refuse that certificate too. Give the mail server a certificate from a public CA such as Let's Encrypt, for the name in the URL. |
 | … answered HTTP 404 instead of a JMAP session | The URL is not the JMAP server, or it doesn't serve `/.well-known/jmap`. |
+| a web server asks for a password before … answers | Turn that prompt off for `/.well-known/jmap` and `/jmap`. The mail server checks the login itself. |
+| the Stalwart at … is older than 1.0.3 | Update Stalwart, then run the installer again. |
 | /etc/caddy/Caddyfile serves sites that setup did not write | Bulwark needs this machine's Caddy for itself. Move those sites to another proxy or machine. If another proxy holds ports 80 and 443, `--no-caddy` keeps it in front of Bulwark. |
 | Caddy 2.6.2 is installed, and --no-caddy needs Caddy 2.6.3 or newer | Ubuntu 24.04 and Debian 12 package an older Caddy. Add [Caddy's own package source](https://caddyserver.com/docs/install#debian-ubuntu-raspbian), run `sudo apt install caddy` and run the installer again. |
 | … GB free on /var/lib/docker; Bulwark needs about 4 GB | Free some space or grow the disk. |
 | … runs webmail …, newer than …, which this installer installs | You are taking over a newer install. Run the newest installer, or pass `--version` with that version. |
 
 A machine with less than 1 GB of memory gets a note, not an error.
+
+Later in the run, "the file with the mail proxy's keys is missing" means that the proxy's data is there without its keys. Put `/etc/bulwark/legacy-proxy.env` back from a backup. The message also says what to do when the keys are lost.
 
 The installer script checks the downloaded `bulwark` binary against the release's `SHA256SUMS` before it runs anything, and stops with "the download is broken or was changed. Nothing was installed" when it doesn't match. From 1.26, it also checks the binary's signature when the [GitHub CLI](https://cli.github.com/) (`gh`) is installed. Without it, one line says that only the checksum was checked.
 
@@ -106,6 +112,7 @@ curl -fsSL https://bulwarkmail.org/install.sh | sudo sh -s -- \
 | --- | --- |
 | `--hostname NAME` | The name the webmail is served on. |
 | `--jmap-url URL` | Your mail server's JMAP URL. A pasted `/.well-known/jmap` at the end is dropped. |
+| `--mail-server stalwart\|other` | `other` is for a mail server with IMAP. It installs the mail proxy and needs no `--jmap-url`; you enter the mail server in the setup wizard. `stalwart` is the default. |
 | `--no-caddy` | This machine is behind your own proxy, see below. |
 | `--caddy` | Let Caddy serve the hostname with a certificate. Moves an install behind your own proxy over to Caddy, see [Running it again](#running-it-again). |
 | `--email ADDRESS` | Contact address for Let's Encrypt. Optional. |
@@ -149,6 +156,8 @@ A move between the two modes runs the same checks as a fresh install first: the 
 
 When a run changes `webmail.env`, such as a new `--jmap-url`, the installer restarts the webmail the same way, so the change applies right away.
 
+`sudo bulwark setup --mail-server other` adds the mail proxy to an install that has none. People go on signing in where they did until you choose [**Use it for sign-in**](/docs/imap-proxy#moving-from-stalwart-to-an-imap-server) in the admin console. If the updater is busy, setup waits until it is done. Setup refuses to go back with `--mail-server stalwart`: enter the Stalwart address in the admin console instead.
+
 ## Behind your own proxy
 
 When another proxy already serves this machine, or a load balancer in front of it terminates TLS, run the installer with `--no-caddy`:
@@ -165,12 +174,15 @@ Caddy then answers on `http://127.0.0.1:3000` only, gets no certificates and ope
 | --- | --- |
 | `/usr/local/bin/bulwark` | The [`bulwark` command](/docs/deployment/installer/command), the updater and the installer in one binary |
 | `/etc/bulwark/webmail.env` | The webmail's environment, readable by root only. Add [environment variables](/docs/getting-started/configuration/environment-reference) here; `sudo bulwark restart` applies them. |
+| `/etc/bulwark/legacy-proxy.env` | The keys that open the mail logins the proxy keeps. Keep a copy with the backups: without it everyone signs in again |
+| `/etc/bulwark/legacy-proxy/shared/` | The token Bulwark and the proxy share. If your mail server's certificate comes from an authority of your own, put that authority's certificate here too and set `NODE_EXTRA_CA_CERTS=/run/legacy-proxy/<file>` in `legacy-proxy.env` |
 | `/etc/bulwark/install.json`, `setup.json` | What the installer set up: hostname, proxy mode, volumes, packages and firewall rules it added |
 | `/etc/bulwark/settings.json` | The update settings |
 | `/var/lib/bulwark/backups/` | [Backups](/docs/deployment/installer/backups) taken before updates |
 | `/var/log/bulwark/` | One log per update, rollback, restart or backup |
 | `/etc/caddy/Caddyfile` | Caddy's configuration. The installer writes it; the updater rewrites `bulwark-upstream.caddy` next to it when it switches containers. |
 | `bulwark-data` | The Docker volume with everything the webmail writes under `/app/data` |
+| `bulwark-legacy-proxy-data` | The Docker volume with the mail servers, identities, signatures and encrypted logins of the proxy |
 
 The two webmail containers are `bulwark-webmail-a` and `bulwark-webmail-b`. One of them runs at a time; the updater starts the other one for an update.
 
@@ -180,6 +192,6 @@ The two webmail containers are `bulwark-webmail-a` and `bulwark-webmail-b`. One 
 sudo bulwark uninstall
 ```
 
-This stops the updater, removes the webmail containers, the `bulwark` binary, its services and logs, the firewall rules the installer added, and the Caddy configuration. When the installer replaced a Caddyfile of yours, the old one comes back; otherwise Caddy stops. It keeps the data volume, the backups and `/etc/bulwark`, and prints a `docker run` command that serves the kept data on 127.0.0.1:3000. Running the installer again picks up the kept install. Docker and Caddy stay installed; the last line of the output says how to remove them.
+This stops the updater, removes the webmail containers and, if this install has one, the mail proxy, the `bulwark` binary, its services and logs, the firewall rules the installer added, and the Caddy configuration. When the installer replaced a Caddyfile of yours, the old one comes back; otherwise Caddy stops. It keeps the data volumes, the backups and `/etc/bulwark`, and prints a `docker run` command that serves the kept data on 127.0.0.1:3000. Running the installer again picks up the kept install. Docker and Caddy stay installed; the last line of the output says how to remove them.
 
-`sudo bulwark uninstall --purge-data` also deletes the data volume, the backups and `/etc/bulwark`. It asks you to type the hostname first; `--yes` skips that question where there is no terminal. Mail stays on the mail server either way.
+`sudo bulwark uninstall --purge-data` also deletes the data volumes, the proxy's included, the backups and `/etc/bulwark`. On an install [taken over from Compose](/docs/deployment/installer/from-compose), it removes the old stopped container too; data in host directories stays. When a volume can't be deleted because another container uses it, the command ends with an error that names the volume and says how to delete it. It asks you to type the hostname first; `--yes` skips that question where there is no terminal. Mail stays on the mail server either way.
