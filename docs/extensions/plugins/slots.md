@@ -52,7 +52,7 @@ alt: The whole window while writing a message, with three places plugins draw in
 | --- | --- | --- | --- | --- | --- |
 | `message-list-header` | frame | `ui:message-list` | Above the message list | Mounted | As on a desktop |
 | `message-list-empty` | frame | `ui:message-list` | In an empty list, below the "no messages" text | Mounted | As on a desktop |
-| `message-row-actions` | action | `ui:message-list` | Hover buttons on a row (the first two) and all of them in its right-click menu | Folded: entries in the row's menu (long press), no hover buttons | Hover buttons with a mouse, the row's menu on a touch screen |
+| `message-row-actions` | action | `ui:message-list` | Hover buttons on a row (the first two, from the release after 1.24.0 in the order the user set under Settings > Message list) and all of them in its right-click menu | Folded: entries in the row's menu (long press), no hover buttons | Hover buttons with a mouse, the row's menu on a touch screen |
 | `message-bulk-actions` | action | `ui:message-list` | Buttons in the selection bar; those that don't fit at the end of its ⋮ | Folded: in the selection bar's ⋮ | In the bar, or its ⋮ where it is narrow |
 | `context-menu-email` (deprecated) | frame | `ui:context-menu` | The right-click menu of a message | Moved: in the More submenu of the row's menu | As on a desktop |
 | `toolbar-actions` (deprecated) | frame | `ui:toolbar` | The message toolbar, at most 15rem wide, hidden where it has no room | In the top bar of a single message, not in a conversation | In the toolbar row; it doesn't fold into More |
