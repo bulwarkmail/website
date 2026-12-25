@@ -83,7 +83,19 @@ On Stalwart 1.0, picking a principal from the server's directory needs directory
 - Symbolic links, which Stalwart 1.0 can store, show as links: they can be renamed, moved and deleted, but not opened or downloaded
 - Files that legacy installs stored under flat, slash-encoded names are moved into folders automatically on first load
 - Each file shows its size and modified date
+- In the desktop app, **Attach** can offer the files you opened recently on this computer, once you allow it. **Recently opened files** under Settings > Privacy & security takes the permission back (from 1.26)
 - Recent files prune themselves automatically when underlying nodes are deleted on the server
+
+## On your computer
+
+The [desktop app](/docs/features/pwa#desktop-app) can keep Files on your computer, under **Settings > Files on this computer**:
+
+- **Synced folders:** a folder on this computer and a folder in Files are kept the same, in both directions. **Add folder…** picks the two.
+- **Files drive** (Windows 10 version 1809 or later): your Files show in File Explorer like a drive, and a file is downloaded when you open it.
+
+When a file was changed in both places, both versions are kept. **Recent activity** on the same page lists what was synced and what wasn't, with the reason.
+
+On Windows, a shortcut in Files that points to another computer isn't put on yours, because Windows would sign in to that computer to draw the shortcut's icon. It stays in Files. A file of yours with the same name isn't sent; save it under another name.
 
 ## Integration
 
