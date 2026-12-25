@@ -76,6 +76,8 @@ Bulwark shows a notice above the message, with the plugin's name when you hover 
 <img class="theme-light-only" src="/screenshots/light-smime-signed.webp" alt="A signed message with the S/MIME plugin's notice above the body, saying the signature is valid" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-smime-signed.webp" alt="A signed message with the S/MIME plugin's notice above the body, saying the signature is valid" width="5120" height="2880" />
 
+From 1.26, a line above the message says when its signature covers only part of it, as with a footer added by a mailing list. You see the signed part, and **Show all** adds the rest.
+
 To verify everyone whose certificate comes from one authority, import that authority under **Trusted issuers** in the plugin's settings. An admin can set trusted issuers for all users in the plugin's admin settings.
 
 When the signer is verified, Bulwark auto-imports their certificate so you can encrypt your reply without an extra step. You can turn this off in the plugin's settings.
