@@ -6,6 +6,9 @@ const nextConfig: NextConfig = {
   // standalone output stays opt-in.
   ...(process.env.NEXT_OUTPUT_STANDALONE === "1" ? { output: "standalone" as const } : {}),
   reactCompiler: true,
+  // lib/routing.ts drops the slash, together with the other redirects, so an
+  // address that needs both is redirected once.
+  skipTrailingSlashRedirect: true,
   turbopack: {
     root: __dirname,
   },
@@ -35,38 +38,20 @@ const nextConfig: NextConfig = {
       },
       // RFC 9116 puts security.txt under /.well-known; some scanners still try the root.
       { source: "/security.txt", destination: "/.well-known/security.txt", permanent: true },
-      // The branding guidelines moved out of the docs into /brand.
-      { source: "/docs/branding/guidelines", destination: "/brand", permanent: true },
-      { source: "/docs/branding", destination: "/brand", permanent: true },
-      // The address the admin console's Licence page and the shop link to.
-      { source: "/docs/licensing", destination: "/docs/guides/licensing", permanent: true },
-      // Stalwart setup moved from under Configuration to the start of Getting started.
-      {
-        source: "/docs/getting-started/configuration/stalwart-setup",
-        destination: "/docs/getting-started/stalwart-setup",
-        permanent: true,
-      },
-      // The site used to have a Lite mode behind /?edition=lite. Those links now
-      // open the Lite guide. ?edition=full and every other page with ?edition=
-      // render as they are: a redirect from /?edition=full to / would loop,
-      // because the query string is kept.
-      {
-        source: "/",
-        has: [{ type: "query", key: "edition", value: "lite" }],
-        destination: "/docs/getting-started/lite",
-        permanent: true,
-      },
     ];
   },
   async rewrites() {
-    // The markdown copies of the docs (src/app/docs-md, lib/agent-docs.ts).
-    // They run before the pages, since /docs/<page> is a page of its own.
-    const markdown = [{ type: "header" as const, key: "x-bulwark-markdown", value: "1" }];
+    // The docs host: src/proxy.ts marks each request with what to serve. A
+    // rewritten path is matched against the rules after it, so for each mark the
+    // rule for a page comes before the one for the start page.
+    const serve = (value: string) => [{ type: "header" as const, key: "x-bulwark-serve", value }];
     const beforeFiles = [
-      { source: "/docs.md", destination: "/llms.txt" },
-      { source: "/docs/:slug(.+)\\.md", destination: "/docs-md/:slug" },
-      { source: "/docs", has: markdown, destination: "/llms.txt" },
-      { source: "/docs/:slug+", has: markdown, destination: "/docs-md/:slug+" },
+      { source: "/:slug+", has: serve("page"), destination: "/docs/:slug+" },
+      { source: "/", has: serve("page"), destination: "/docs" },
+      { source: "/:slug+", has: serve("markdown"), destination: "/docs-md/:slug+" },
+      { source: "/", has: serve("markdown"), destination: "/llms.txt" },
+      { source: "/:slug(.+)\\.md", has: serve("markdown-file"), destination: "/docs-md/:slug" },
+      { source: "/:file", has: serve("file"), destination: "/docs-files/:file" },
     ];
     const afterFiles = [
       {

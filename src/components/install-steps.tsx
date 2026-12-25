@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/site-link";
 import { CodeBlock } from "@/components/code-block";
 import { INSTALL_COMMAND } from "@/lib/site";
 

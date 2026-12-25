@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { newestVersionFirst } from "./version.ts";
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
-import { DOCS_URL, SITE_URL, siteUrl } from "./site.ts";
+import { DOCS_URL, docsHostPath, SITE_URL, siteUrl } from "./site.ts";
 
 const ROOT = path.join(import.meta.dirname, "..", "..");
 
@@ -15,10 +15,15 @@ test("siteUrl sends docs paths to DOCS_URL and the rest to the site", () => {
   assert.equal(siteUrl("/docsearch"), `${SITE_URL}/docsearch`);
 });
 
-// The docs can move to another address by changing DOCS_URL only as long as
-// nothing spells their address out.
+test("docsHostPath drops /docs and keeps the rest", () => {
+  assert.equal(docsHostPath("/docs"), "/");
+  assert.equal(docsHostPath("/docs#help"), "/#help");
+  assert.equal(docsHostPath("/docs/guides/x#part"), "/guides/x#part");
+});
+
+// The beta has hosts of its own, so nothing may spell out the address of a page.
 test("no source file or docs page writes the address of a docs page itself", () => {
-  const spelledOut = /SITE_URL\}\/docs|SITE_URL\s*\+\s*["'`]\/docs|bulwarkmail\.org\/docs(?=[/"'`)\s.#?]|$)/m;
+  const spelledOut = /SITE_URL\}\/docs|SITE_URL\s*\+\s*["'`]\/docs|bulwarkmail\.org\/docs(?=[/"'`)\s.#?]|$)|docs\.bulwarkmail\.org/m;
   const found = [];
   for (const [dir, ext] of [["src", /(?<!\.test)\.(ts|tsx|mjs)$/], ["docs", /\.md$/]]) {
     for (const file of readdirSync(path.join(ROOT, dir), { recursive: true })) {

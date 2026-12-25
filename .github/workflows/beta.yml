@@ -44,6 +44,8 @@ jobs:
     env:
       # A push has no inputs; it always deploys.
       ACTION: ${{ inputs.action || 'deploy' }}
+      SITE_ADDRESS: https://beta.bulwarkmail.org
+      DOCS_ADDRESS: https://docs.beta.bulwarkmail.org
     environment:
       name: beta
       url: https://beta.bulwarkmail.org
@@ -96,6 +98,9 @@ jobs:
         env:
           NEXT_OUTPUT_STANDALONE: 1
           NEXT_TELEMETRY_DISABLED: 1
+          # Both hosts are built into the pages (src/lib/site.ts).
+          NEXT_PUBLIC_SITE_URL: ${{ env.SITE_ADDRESS }}
+          NEXT_PUBLIC_DOCS_URL: ${{ env.DOCS_ADDRESS }}
 
       - name: Assemble the release
         if: env.ACTION == 'deploy'
@@ -123,26 +128,7 @@ jobs:
           work="$RUNNER_TEMP/smoke"
           mkdir -p "$work" && tar -xzf release.tgz -C "$work"
           (cd "$work" && PORT=3100 HOSTNAME=127.0.0.1 NODE_ENV=production node server.js > "$RUNNER_TEMP/server.log" 2>&1 &)
-          for i in $(seq 1 30); do curl -fsS -o /dev/null http://127.0.0.1:3100/ && break; sleep 1; done
-          for path in / /docs /docs/getting-started/editions /choose /press /brand /hosting-providers /support /support/confirm /sitemap.xml /this-page-does-not-exist; do
-            code=$(curl -s -o /dev/null -w '%{http_code}' "http://127.0.0.1:3100${path}")
-            echo "$path $code"
-            if [ "$path" = /this-page-does-not-exist ]; then [ "$code" = 404 ]; else [ "$code" = 200 ]; fi
-          done
-          # The MCP server for the docs answers a search from the docs folder.
-          grep -q 'deployment/docker/reverse-proxy.md' <(curl -fsS http://127.0.0.1:3100/mcp \
-            -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
-            -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search_docs","arguments":{"query":"reverse proxy"}}}')
-          grep -q 'bw-field' <(curl -s http://127.0.0.1:3100/)
-          # Files from public/, and the built screenshot sizes the pages use.
-          hash=$(node -p 'require("./src/generated/screenshots.json").images["light-inbox"].hash')
-          grep -q "/_img/light-inbox.$hash.1280.avif" <(curl -s http://127.0.0.1:3100/)
-          for path in /screenshots/light-inbox.webp "/_img/light-inbox.$hash.1280.avif" "/_img/light-inbox.$hash.1280.webp"; do
-            type=$(curl -s -o /dev/null -w '%{http_code} %{content_type}' "http://127.0.0.1:3100${path}")
-            echo "$path $type"
-            case "$type" in "200 image/"*) ;; *) exit 1 ;; esac
-          done
-          curl -sI "http://127.0.0.1:3100/_img/light-inbox.$hash.1280.avif" | grep -qi '^cache-control: public, max-age=31536000, immutable'
+          bash deploy/smoke.sh 3100 "$SITE_ADDRESS" "$DOCS_ADDRESS"
 
       - name: Show the server log
         if: failure() && env.ACTION == 'deploy'
@@ -175,9 +161,12 @@ jobs:
 
       - name: Check the live site
         run: |
-          for i in $(seq 1 10); do
-            code=$(curl -s -o /dev/null -w '%{http_code}' https://beta.bulwarkmail.org/)
-            [ "$code" = 200 ] && { echo "live: $code"; exit 0; }
-            sleep 3
+          for url in "$SITE_ADDRESS/" "$DOCS_ADDRESS/"; do
+            for i in $(seq 1 10); do
+              code=$(curl -s -o /dev/null -w '%{http_code}' "$url" || true)
+              [ "$code" = 200 ] && break
+              sleep 3
+            done
+            echo "$url $code"
+            [ "$code" = 200 ] || exit 1
           done
-          echo "live site answered $code"; exit 1

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import NextLink from "next/link";
+import SiteLink from "@/components/site-link";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Info } from "@/components/icons";
 import { BulwarkMark } from "@/components/bulwark-mark";
 import {
@@ -188,9 +188,9 @@ function ResultLink({ link, className }: { link: Link; className: string }) {
     );
   }
   return (
-    <NextLink href={link.href} className={className}>
+    <SiteLink href={link.href} className={className}>
       {link.label} <ArrowRight size={16} {...ICON} />
-    </NextLink>
+    </SiteLink>
   );
 }
 
@@ -274,9 +274,9 @@ function Result({ rootRef, verdict, headingRef, onBack, onRestart }: ResultProps
                   {c.link.label}
                 </a>
               ) : (
-                <NextLink href={c.link.href} className="bw-link">
+                <SiteLink href={c.link.href} className="bw-link">
                   {c.link.label}
-                </NextLink>
+                </SiteLink>
               )
             ) : null}
           </span>
@@ -297,9 +297,9 @@ function Result({ rootRef, verdict, headingRef, onBack, onRestart }: ResultProps
         <button type="button" className="bw-tlink" onClick={onRestart}>
           Start over
         </button>
-        <NextLink href="/docs/getting-started/editions" className="bw-tlink">
+        <SiteLink href="/docs/getting-started/editions" className="bw-tlink">
           Compare the two versions
-        </NextLink>
+        </SiteLink>
       </div>
     </div>
   );

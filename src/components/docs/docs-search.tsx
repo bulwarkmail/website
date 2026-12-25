@@ -5,6 +5,7 @@ import { createPortal } from "react-dom";
 import { Search } from "@/components/icons";
 import { useRouter } from "next/navigation";
 import { ICON } from "@/lib/icon";
+import { docsHostPath } from "@/lib/site";
 
 /** Dispatched on window by the phone docs bar to open the dialog. */
 export const OPEN_SEARCH_EVENT = "open-docs-search";
@@ -153,7 +154,7 @@ export function DocsSearch({ listen = false }: DocsSearchProps) {
   const navigateTo = useCallback(
     (result: SearchResult) => {
       const hash = result.heading ? `#${result.heading.id}` : "";
-      router.push(`/docs/${result.slug}${hash}`);
+      router.push(docsHostPath(`/docs/${result.slug}${hash}`));
       close();
     },
     [router, close]

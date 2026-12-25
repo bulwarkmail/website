@@ -1,8 +1,8 @@
 "use client";
 
 import { useState, useEffect, useCallback } from "react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import Link from "@/components/site-link";
+import { usePagePath } from "@/components/use-page-path";
 import { ChevronDown, ChevronRight, Menu, Search, X } from "@/components/icons";
 import { ICON } from "@/lib/icon";
 import { DocsSearch, OPEN_SEARCH_EVENT } from "./docs-search";
@@ -55,7 +55,7 @@ function PageLink({
   return (
     <>
       <div className={child ? "bw-side-item bw-side-child" : "bw-side-item"} data-active={active}>
-        <Link href={href} onClick={onNavigate} aria-current={active ? "page" : undefined}>
+        <Link docs href={href} onClick={onNavigate} aria-current={active ? "page" : undefined}>
           {page.title}
         </Link>
         {hasHeadings ? (
@@ -73,7 +73,7 @@ function PageLink({
         <ul>
           {page.headings!.map((heading) => (
             <li key={heading.id}>
-              <Link href={`${href}#${heading.id}`} onClick={onNavigate} className="bw-side-heading">
+              <Link docs href={`${href}#${heading.id}`} onClick={onNavigate} className="bw-side-heading">
                 {heading.text}
               </Link>
             </li>
@@ -103,7 +103,7 @@ function SidebarEntry({ item, pathname, onNavigate }: { item: SidebarItem; pathn
 }
 
 export function DocsSidebar({ sections }: DocsSidebarProps) {
-  const pathname = usePathname();
+  const pathname = usePagePath();
   // The phone drawer is "open for this pathname": a route change closes it
   // without an effect, because the new pathname no longer matches.
   const [openFor, setOpenFor] = useState<string | null>(null);
@@ -135,7 +135,7 @@ export function DocsSidebar({ sections }: DocsSidebarProps) {
         return (
           <div key={section.slug} className="bw-side-group">
             <h4>
-              <Link href={`/docs/${section.slug}`} onClick={close}>
+              <Link docs href={`/docs/${section.slug}`} onClick={close}>
                 {section.label}
               </Link>
             </h4>

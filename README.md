@@ -16,7 +16,9 @@ The website and documentation for [Bulwark Webmail](https://github.com/bulwarkma
 
 ## What's in here
 
-One Next.js app serves the landing page at `/`, the pages for hosting providers, organisations, small businesses and homelab users, the support plans with their sign-up at `/support`, the /choose quiz, /brand and /press, and the documentation at `/docs`, rendered from the Markdown under [`docs/`](docs/).
+One Next.js app serves the landing page at `/`, the pages for hosting providers, organisations, small businesses and homelab users, the support plans with their sign-up at `/support`, the /choose quiz, /brand and /press at https://bulwarkmail.org, and the documentation at https://docs.bulwarkmail.org, rendered from the Markdown under [`docs/`](docs/).
+
+The source writes a docs page as `/docs/guides/x`, whatever its address is. `src/lib/site.ts` turns that into the address on the docs host, and `src/lib/routing.ts` decides what each host answers and where the old addresses lead.
 
 ## Quick start
 
@@ -29,14 +31,17 @@ npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view the site.
+Open [http://localhost:3001](http://localhost:3001) for the site and [http://docs.localhost:3001](http://docs.localhost:3001) for the docs. Browsers resolve `docs.localhost` on their own.
 
 ### Production build
 
 ```bash
+export NEXT_PUBLIC_SITE_URL=http://localhost:3000 NEXT_PUBLIC_DOCS_URL=http://docs.localhost:3000
 npm run build
 npm start
 ```
+
+Both addresses are built into the pages. Without the two settings they are the ones of the live site. `bash deploy/smoke.sh 3000 "$NEXT_PUBLIC_SITE_URL" "$NEXT_PUBLIC_DOCS_URL"` checks what both hosts answer.
 
 ## Project structure
 
@@ -62,6 +67,8 @@ src/
 │   ├── navbar.tsx, footer.tsx, bulwark-mark.tsx
 │   └── docs/                 # Sidebar, search, navbar, quickstart
 └── lib/
+    ├── site.ts, routing.ts   # The two hosts, and what each one answers
+    ├── docs-moves.ts         # Docs pages and headings that moved. Entries stay for good
     ├── docs.ts               # Markdown loading, front matter, search
     ├── click-events.ts       # The clicks the site counts, listed in docs/legal/privacy.md
     ├── editions.ts           # Front matter `edition:` for the page note and search tag

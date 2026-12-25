@@ -1,0 +1,91 @@
+# Addresses of the docs that other Bulwark repositories link to, on their main branch and in every
+# release still found by its tag, with the repositories that use them. Released versions keep these
+# links for years, so each has to reach its page, and its heading when it names one:
+# src/lib/docs-links.test.mjs. Add new ones, never remove one.
+
+https://bulwarkmail.org/docs  .github connector desktop licensing webmail
+https://bulwarkmail.org/docs/customization/themes  themes
+https://bulwarkmail.org/docs/deployment  .github
+https://bulwarkmail.org/docs/deployment/docker  webmail
+https://bulwarkmail.org/docs/deployment/docker/compose  webmail
+https://bulwarkmail.org/docs/deployment/docker/reverse-proxy  webmail
+https://bulwarkmail.org/docs/deployment/installer  webmail
+https://bulwarkmail.org/docs/deployment/installer/proxmox  webmail
+https://bulwarkmail.org/docs/deployment/installer/vm-image  webmail
+https://bulwarkmail.org/docs/deployment/kubernetes  webmail
+https://bulwarkmail.org/docs/deployment/manual  webmail
+https://bulwarkmail.org/docs/deployment/monitoring  webmail
+https://bulwarkmail.org/docs/deployment/monitoring#health  webmail
+https://bulwarkmail.org/docs/deployment/monitoring#metrics  webmail
+https://bulwarkmail.org/docs/deployment/monitoring#tracing  webmail
+https://bulwarkmail.org/docs/deployment/monitoring#what-is-removed  webmail
+https://bulwarkmail.org/docs/deployment/multi-instance  webmail
+https://bulwarkmail.org/docs/deployment/stalwart-app  webmail
+https://bulwarkmail.org/docs/deployment/static  webmail
+https://bulwarkmail.org/docs/deployment/static#container-image  webmail
+https://bulwarkmail.org/docs/deployment/static#error-reporting  webmail
+https://bulwarkmail.org/docs/deployment/updates  webmail
+https://bulwarkmail.org/docs/deployment/updating  webmail
+https://bulwarkmail.org/docs/deployment/updating/stalwart-1-0  .github
+https://bulwarkmail.org/docs/development/architecture  webmail
+https://bulwarkmail.org/docs/development/contributing  webmail
+https://bulwarkmail.org/docs/development/contributing#ai-assisted-contributions  webmail
+https://bulwarkmail.org/docs/development/contributing#before-you-write-code  webmail
+https://bulwarkmail.org/docs/development/contributing#core-or-plugin  .github webmail
+https://bulwarkmail.org/docs/development/contributing#what-fits-in-bulwark  webmail
+https://bulwarkmail.org/docs/development/mobile-handoff  native webmail
+https://bulwarkmail.org/docs/extensions  extensions-directory
+https://bulwarkmail.org/docs/extensions/guidelines  extensions-directory
+https://bulwarkmail.org/docs/extensions/introduction  extensions-directory webmail
+https://bulwarkmail.org/docs/extensions/manifest  webmail
+https://bulwarkmail.org/docs/extensions/publishing  webmail
+https://bulwarkmail.org/docs/features/accessibility  webmail
+https://bulwarkmail.org/docs/features/accessibility/admin  webmail
+https://bulwarkmail.org/docs/features/calendar  webmail
+https://bulwarkmail.org/docs/features/contacts  webmail
+https://bulwarkmail.org/docs/features/email  webmail
+https://bulwarkmail.org/docs/features/email/composing  webmail
+https://bulwarkmail.org/docs/features/email/search  webmail
+https://bulwarkmail.org/docs/features/files  webmail
+https://bulwarkmail.org/docs/features/overview  webmail
+https://bulwarkmail.org/docs/features/pwa  webmail
+https://bulwarkmail.org/docs/features/telemetry  webmail
+https://bulwarkmail.org/docs/getting-started/configuration  webmail
+https://bulwarkmail.org/docs/getting-started/configuration#custom-jmap-server-endpoints  webmail
+https://bulwarkmail.org/docs/getting-started/configuration/authentication  webmail
+https://bulwarkmail.org/docs/getting-started/configuration/environment-reference  webmail
+https://bulwarkmail.org/docs/getting-started/configuration/stalwart-setup  webmail
+https://bulwarkmail.org/docs/getting-started/configuration/stalwart-setup#multi-server-deployments  webmail
+https://bulwarkmail.org/docs/getting-started/demo-mode  webmail
+https://bulwarkmail.org/docs/getting-started/editions  webmail
+https://bulwarkmail.org/docs/getting-started/installation  .github webmail
+https://bulwarkmail.org/docs/getting-started/introduction  desktop webmail
+https://bulwarkmail.org/docs/getting-started/lite  webmail
+https://bulwarkmail.org/docs/guides/account-security  native webmail
+https://bulwarkmail.org/docs/guides/admin  webmail
+https://bulwarkmail.org/docs/guides/customization  webmail
+https://bulwarkmail.org/docs/guides/embedded-sso  webmail
+https://bulwarkmail.org/docs/guides/impersonation  webmail
+https://bulwarkmail.org/docs/guides/keyboard-shortcuts  webmail
+https://bulwarkmail.org/docs/guides/marketplace  webmail
+https://bulwarkmail.org/docs/guides/multi-account  webmail
+https://bulwarkmail.org/docs/guides/organisation/announcements  webmail
+https://bulwarkmail.org/docs/guides/organisation/announcements#how-long-trash-and-junk-keep-mail  webmail
+https://bulwarkmail.org/docs/guides/organisation/classification-labels  webmail
+https://bulwarkmail.org/docs/guides/organisation/company-calendars  webmail
+https://bulwarkmail.org/docs/guides/organisation/device-policies  webmail
+https://bulwarkmail.org/docs/guides/organisation/find-a-time  webmail
+https://bulwarkmail.org/docs/guides/organisation/offline-mode  webmail
+https://bulwarkmail.org/docs/guides/organisation/out-of-office  webmail
+https://bulwarkmail.org/docs/guides/organisation/phishing-reports  webmail
+https://bulwarkmail.org/docs/guides/organisation/recover-deleted-items  webmail
+https://bulwarkmail.org/docs/guides/organisation/team-mailboxes  webmail
+https://bulwarkmail.org/docs/guides/plugins  webmail
+https://bulwarkmail.org/docs/guides/smime  webmail
+https://bulwarkmail.org/docs/guides/troubleshooting  webmail
+https://bulwarkmail.org/docs/legal/accessibility  webmail
+https://bulwarkmail.org/docs/legal/privacy  webmail
+https://bulwarkmail.org/docs/legal/privacy/telemetry  dashboard webmail
+https://bulwarkmail.org/docs/licensing  licensing webmail
+https://bulwarkmail.org/docs/plugins  plugins
+https://bulwarkmail.org/docs/publishing  extensions-directory

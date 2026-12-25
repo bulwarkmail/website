@@ -1,7 +1,7 @@
 import { ArrowRight, ArrowUpRight, Calendar, Check, Code2, Contact, Folder, Globe, Mail, MapPin, Minus, Plus, Zap } from "@/components/icons";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
-import Link from "next/link";
+import Link from "@/components/site-link";
 import { InstallChoice } from "@/components/install-choice";
 import { DockerSteps, InstallerSteps, LiteSteps } from "@/components/install-steps";
 import { Shot, Tile } from "@/components/ui";

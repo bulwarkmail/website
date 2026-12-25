@@ -1,7 +1,7 @@
 "use client";
 
 import { useMemo, useState, useSyncExternalStore } from "react";
-import { usePathname } from "next/navigation";
+import { usePagePath } from "@/components/use-page-path";
 import { useMenu } from "@/components/use-menu";
 import {
   accountFromCookies,
@@ -12,7 +12,7 @@ import {
   signInUrl,
   type BulwarkAccount,
 } from "@/lib/bw-account";
-import { SITE_URL } from "@/lib/site";
+import { siteUrl } from "@/lib/site";
 
 const noSubscribe = () => () => {};
 
@@ -49,11 +49,11 @@ function AccountAvatar({ account }: { account: BulwarkAccount }) {
 
 /** The absolute URL of this page, for the portal to come back to. */
 function useHere(): string {
-  const pathname = usePathname();
+  const path = usePagePath();
   return useSyncExternalStore(
     noSubscribe,
     () => window.location.href,
-    () => SITE_URL + pathname
+    () => siteUrl(path)
   );
 }
 

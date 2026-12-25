@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "@/components/icons";
 import { useMenu } from "@/components/use-menu";
 import { ICON } from "@/lib/icon";
-import { siteUrl } from "@/lib/site";
+import { docsHostPath, siteUrl } from "@/lib/site";
 
 type State = "idle" | "copied" | "failed";
 
@@ -32,8 +32,7 @@ export function CopyPage({ slug }: { slug: string }) {
   useEffect(() => () => window.clearTimeout(reset.current), []);
 
   const address = siteUrl(`/docs/${slug}.md`);
-  // Copying and viewing stay on the host the page came from, the beta site for example.
-  const path = new URL(address).pathname;
+  const path = docsHostPath(`/docs/${slug}.md`);
   const ask = encodeURIComponent(`Read ${address} so I can ask you questions about it.`);
 
   const copy = async () => {

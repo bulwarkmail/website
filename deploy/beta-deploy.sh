@@ -26,6 +26,7 @@ set -euo pipefail
 BASE=/opt/bulwarkmail-website-beta
 APP=bulwarkmail-website-beta
 PORT=3012
+DOCS_HOST=docs.beta.bulwarkmail.org
 KEEP_RELEASES=5
 
 log() { echo "[beta-deploy] $*"; }
@@ -34,7 +35,7 @@ healthy() {
   local i
   for i in $(seq 1 30); do
     if curl -fsS -o /dev/null "http://127.0.0.1:${PORT}/" &&
-       curl -fsS -o /dev/null "http://127.0.0.1:${PORT}/docs"; then
+       curl -fsS -o /dev/null -H "Host: ${DOCS_HOST}" "http://127.0.0.1:${PORT}/"; then
       return 0
     fi
     sleep 2

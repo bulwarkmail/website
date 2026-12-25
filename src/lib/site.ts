@@ -1,14 +1,37 @@
 // Facts about the site that several pages, the structured data and the files
 // for AI tools (llms.txt, robots.txt) all state. Keep them in one place.
 
-export const SITE_URL = "https://bulwarkmail.org";
-/** Where the docs live. Every full address of a docs page is built from this, through siteUrl. */
-export const DOCS_URL = `${SITE_URL}/docs`;
+// The site answers on two hosts: SITE_URL for everything but the docs, and
+// DOCS_URL for the docs. Both are set when the site is built, because the pages
+// are built with their links in them (beta.yml and production.yml). `npm run
+// dev` uses localhost and docs.localhost, which browsers resolve without DNS.
+const DEV = process.env.NODE_ENV === "development";
+const origin = (url: string) => url.trim().replace(/\/+$/, "");
 
-/** The full address of a path on this site. A docs path, such as /docs/guides/x, goes to DOCS_URL. */
+export const SITE_URL = origin(process.env.NEXT_PUBLIC_SITE_URL || (DEV ? "http://localhost:3001" : "https://bulwarkmail.org"));
+export const DOCS_URL = origin(
+  process.env.NEXT_PUBLIC_DOCS_URL || (DEV ? "http://docs.localhost:3001" : "https://docs.bulwarkmail.org"),
+);
+export const DOCS_HOST = new URL(DOCS_URL).hostname;
+
+/** The part of a path after /docs ("" for the start page), or null for a path that isn't in the docs. */
+function docsPart(path: string): string | null {
+  return path.match(/^\/docs(?=[/?#]|$)(.*)$/)?.[1] ?? null;
+}
+
+/**
+ * The full address of a path on this site. The source and the docs write a docs
+ * page as /docs/guides/x, whatever host it is on; this turns it into its address.
+ */
 export function siteUrl(path: string): string {
-  const docs = path.match(/^\/docs(?=[/?#]|$)(.*)$/);
-  return docs ? `${DOCS_URL}${docs[1]}` : `${SITE_URL}${path}`;
+  const docs = docsPart(path);
+  return docs === null ? `${SITE_URL}${path}` : `${DOCS_URL}${docs}`;
+}
+
+/** A docs path as it is on the docs host itself: /docs/guides/x is /guides/x there, and /docs is /. */
+export function docsHostPath(path: string): string {
+  const docs = docsPart(path) ?? path;
+  return docs.startsWith("/") ? docs : `/${docs}`;
 }
 
 export const GITHUB_ORG = "https://github.com/bulwarkmail";

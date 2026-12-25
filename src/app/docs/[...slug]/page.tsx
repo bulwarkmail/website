@@ -1,12 +1,14 @@
 import { notFound } from "next/navigation";
-import Link from "next/link";
+import Link from "@/components/site-link";
 import { getDocBySlug, getAllDocs, getDocSections, getReadingOrder, questionsOf, type DocSection } from "@/lib/docs";
 import { CopyPage } from "@/components/docs/copy-page";
+import { MovedHeading } from "@/components/docs/moved-heading";
 import { CopyableCode } from "@/components/docs/copyable-code";
 import { Tile } from "@/components/ui";
 import { Pencil } from "@/components/icons";
 import { JsonLd } from "@/components/json-ld";
 import { ICON } from "@/lib/icon";
+import { movedHeadingsOf } from "@/lib/docs-moves";
 import { pageMetadata } from "@/lib/og";
 import { docsPageData } from "@/lib/structured-data";
 import { docUpdated, formatDocDate } from "@/lib/doc-dates";
@@ -99,10 +101,11 @@ export default async function DocPage({ params }: PageProps) {
   return (
     <article className="bw-docs-article">
       <JsonLd data={structuredData} />
+      <MovedHeading moved={movedHeadingsOf(slugStr)} />
       {/* The breadcrumb is the only label on a docs page */}
       <div className="bw-crumb">
         <span>
-          <Link href="/docs">Docs</Link> / <Link href={`/docs/${doc.section}`}>{sectionLabel}</Link>
+          <Link docs href="/docs">Docs</Link> / <Link docs href={`/docs/${doc.section}`}>{sectionLabel}</Link>
         </span>
         <span className="bw-crumb-actions">
           {/* The last commit that changed the page, so a reader can tell how current it is. */}
@@ -137,13 +140,13 @@ export default async function DocPage({ params }: PageProps) {
       {prev || next ? (
         <nav className="bw-pager" aria-label="Previous and next page">
           {prev ? (
-            <Link href={`/docs/${prev.slug}`}>
+            <Link docs href={`/docs/${prev.slug}`}>
               <span>{pagerLabel("Previous", prev)}</span>
               {prev.title}
             </Link>
           ) : null}
           {next ? (
-            <Link href={`/docs/${next.slug}`} className="bw-pager-next">
+            <Link docs href={`/docs/${next.slug}`} className="bw-pager-next">
               <span>{pagerLabel("Next", next)}</span>
               {next.title}
             </Link>
@@ -159,7 +162,7 @@ function SectionPage({ section }: { section: DocSection }) {
     <article className="bw-docs-article">
       <div className="bw-crumb">
         <span>
-          <Link href="/docs">Docs</Link>
+          <Link docs href="/docs">Docs</Link>
         </span>
         <span className="bw-crumb-actions">
           <CopyPage slug={section.slug} />

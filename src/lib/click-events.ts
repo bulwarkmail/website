@@ -6,7 +6,7 @@
 // Umami's script applies Do Not Track itself, in window.umami.track too. With
 // Do Not Track on, or the script blocked, nothing leaves the browser.
 
-import { DOCS_URL } from "./site.ts";
+import { DOCS_HOST } from "./site.ts";
 
 export type ClickEvent = { name: string; data?: Record<string, string> };
 
@@ -34,7 +34,10 @@ const INSTALL_PAGES = new Set([
   "/docs/getting-started/lite",
 ]);
 
-const inDocs = (url: URL) => url.href.startsWith(DOCS_URL) || url.pathname.startsWith("/docs");
+const inDocs = (url: URL) => url.hostname === DOCS_HOST || /^\/docs(\/|$)/.test(url.pathname);
+/** A docs page counts as /docs/..., whichever host it is on, so the numbers go on from before the docs had their own. */
+const pagePath = (url: URL) =>
+  url.hostname === DOCS_HOST && !/^\/docs(\/|$)/.test(url.pathname) ? `/docs${url.pathname}`.replace(/\/$/, "") : url.pathname;
 
 /**
  * The event for a link, or null for a link that isn't counted. `href` is the
@@ -51,7 +54,7 @@ export function linkEvent(href: string, from: string): ClickEvent | null {
     return null;
   }
   if (url.host === page.host || inDocs(url)) {
-    const path = (inDocs(url) ? url.href.replace(DOCS_URL, "/docs").replace(/[?#].*/, "") : url.pathname) + (url.hash === "#install" ? url.hash : "");
+    const path = pagePath(url) + (url.hash === "#install" ? url.hash : "");
     if (!INSTALL_PAGES.has(path) || inDocs(page)) return null;
     return { name: "open-install", data: { to: path } };
   }
@@ -97,7 +100,8 @@ export function copyEvent(text: string): ClickEvent | null {
  * Runs in the browser before each page view and event is sent (Umami's
  * data-before-send, set in the layout). It keeps the path and the utm_ tags of
  * an address and drops the rest of its query: the link that confirms a support
- * sign-up carries its secret there. A string, because the layout puts it in
- * front of Umami's script as an inline script.
+ * sign-up carries its secret there. A page on the docs host is sent as
+ * /docs/..., like linkEvent does. A string, because the layout puts it in front
+ * of Umami's script as an inline script.
  */
-export const CLEAN_VISIT = `window.bwCleanVisit=function(t,p){function c(a){if(!a)return a;try{var r=a.charAt(0)==='/',u=new URL(a,location.origin),k=new URLSearchParams();u.searchParams.forEach(function(v,n){if(/^utm_(source|medium|campaign|content|term)$/.test(n))k.set(n,v)});var q=k.toString();return(r?'':u.origin)+u.pathname+(q?'?'+q:'')+u.hash}catch(e){return'/'}}p.url=c(p.url);p.referrer=c(p.referrer);return p};`;
+export const CLEAN_VISIT = `window.bwCleanVisit=function(t,p){function c(a){if(!a)return a;try{var r=a.charAt(0)==='/',u=new URL(a,location.origin),k=new URLSearchParams();u.searchParams.forEach(function(v,n){if(/^utm_(source|medium|campaign|content|term)$/.test(n))k.set(n,v)});var q=k.toString();return(r?'':u.origin)+u.pathname+(q?'?'+q:'')+u.hash}catch(e){return'/'}}p.url=c(p.url);if(location.hostname===${JSON.stringify(DOCS_HOST)}&&p.url)p.url=p.url.replace(/^(https?:\\/\\/[^\\/]+)?\\/(?!docs(?:[\\/?#]|$))/,'$1/docs/').replace(/\\/docs\\/(?=[?#]|$)/,'/docs');p.referrer=c(p.referrer);return p};`;

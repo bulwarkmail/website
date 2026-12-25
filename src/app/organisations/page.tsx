@@ -6,7 +6,7 @@ import { BULWARK_FOR_OLDER_STALWART, STALWART_MIN, STALWART_UPGRADE_PATH } from 
 import { pageMetadata } from "@/lib/og";
 import { EDITIONS_NOTE, FullEdition } from "@/components/edition-link";
 import { FeatureRow, PageHero, TableSection, TextSection, TileSection } from "@/components/sections";
-import Link from "next/link";
+import Link from "@/components/site-link";
 import { ArrowRight } from "@/components/icons";
 import { ICON } from "@/lib/icon";
 import { PLANS_PAGE, SIGNUP_PATH } from "@/lib/licensing-plans";

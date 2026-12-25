@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import NextLink from "next/link";
+import SiteLink from "@/components/site-link";
 import { Plus } from "@/components/icons";
 import { ICON } from "@/lib/icon";
 import { track } from "@/lib/click-events";
@@ -108,7 +108,7 @@ export function SupportSignupForm() {
       ) : null}
       <p className="bw-help" id="signup-help">
         We send a link to confirm your address and write when the plans go on sale, nothing else.{" "}
-        <NextLink href="/docs/legal/privacy">Privacy policy</NextLink>
+        <SiteLink href="/docs/legal/privacy">Privacy policy</SiteLink>
       </p>
     </form>
   );
@@ -266,9 +266,9 @@ export function SignupLinkGone() {
         list. Otherwise ask for a new link.
       </p>
       <div className="bw-btns">
-        <NextLink href="/support" className="bw-btn">
+        <SiteLink href="/support" className="bw-btn">
           Get a new link
-        </NextLink>
+        </SiteLink>
       </div>
     </div>
   );

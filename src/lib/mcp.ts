@@ -34,7 +34,7 @@ const failure = (text: string) => ({ ...answer(text), isError: true });
 export function resolvePage(page: string): string | null {
   const slug = page
     .trim()
-    .replace(/^https?:\/\/(www\.|beta\.|docs\.)?bulwarkmail\.org/i, "")
+    .replace(/^https?:\/\/((www|beta|docs|docs\.beta)\.)?bulwarkmail\.org/i, "")
     .replace(/[?#].*$/, "")
     .replace(/^\/+/, "")
     .replace(/^docs(\/|$)/, "")

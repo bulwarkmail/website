@@ -35,7 +35,7 @@ export default function DocsLayout({ children }: { children: React.ReactNode }) 
         />
         <main className="bw-docs-main">{children}</main>
       </div>
-      <Footer />
+      <Footer docs />
     </div>
   );
 }

@@ -4,7 +4,7 @@ import { Footer } from "@/components/footer";
 import { ANDROID_RELEASES, AUDIENCE_PAGES, TESTFLIGHT_URL } from "@/lib/site";
 import { pageMetadata } from "@/lib/og";
 import { EDITIONS_NOTE, FullEdition } from "@/components/edition-link";
-import Link from "next/link";
+import Link from "@/components/site-link";
 import { DockerSteps } from "@/components/install-steps";
 import { FeatureRow, PageHero, TableSection, TextSection, TileSection } from "@/components/sections";
 

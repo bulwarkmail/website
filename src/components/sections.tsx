@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import Link from "next/link";
+import Link from "@/components/site-link";
 import { ArrowRight, ArrowUpRight, type AppIcon } from "@/components/icons";
 import { CodeBlock } from "@/components/code-block";
 import { Shot, Tile } from "@/components/ui";

@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/site-link";
 import type { Metadata } from "next";
 import { InstallQuickstart } from "@/components/docs/install-quickstart";
 import { Tile } from "@/components/ui";
@@ -19,8 +19,8 @@ export default function DocsPage() {
       <p>
         Three steps take you from a Stalwart server to a working inbox. The rest of the manual is
         reference: configuration, features, deployment and the extension API. If you are deciding whether Bulwark
-        fits, start with the page written for <Link href="/organisations">organisations</Link>,{" "}
-        <Link href="/small-business">small businesses</Link> or <Link href="/homelab">homelabs</Link>.
+        fits, start with the page written for <Link docs href="/organisations">organisations</Link>,{" "}
+        <Link docs href="/small-business">small businesses</Link> or <Link docs href="/homelab">homelabs</Link>.
       </p>
 
       {/* The numbers are a real sequence. */}
@@ -30,7 +30,7 @@ export default function DocsPage() {
           <span className="bw-steps-n">1</span>
           <div>
             <strong>Have Stalwart running.</strong> Stalwart is the mail server. The{" "}
-            <Link href="/docs/getting-started/stalwart-setup">Stalwart setup</Link> page covers installing it
+            <Link docs href="/docs/getting-started/stalwart-setup">Stalwart setup</Link> page covers installing it
             first. Which versions work together:
             <VersionTable />
           </div>
@@ -49,8 +49,8 @@ export default function DocsPage() {
             <strong>Open the setup link.</strong> <code>docker logs bulwark</code> prints a link with a one-time
             setup token, valid for an hour. The setup wizard checks your JMAP server, chooses OAuth or password
             sign-in, generates a session secret and sets the admin password. The{" "}
-            <Link href="/docs/getting-started/configuration">configuration</Link> and{" "}
-            <Link href="/docs/getting-started/configuration/authentication">authentication</Link> pages cover each
+            <Link docs href="/docs/getting-started/configuration">configuration</Link> and{" "}
+            <Link docs href="/docs/getting-started/configuration/authentication">authentication</Link> pages cover each
             screen.
           </div>
         </li>
@@ -59,7 +59,7 @@ export default function DocsPage() {
         Bulwark Lite has no container and no wizard: download the zip from a{" "}
         <a href="https://github.com/bulwarkmail/webmail/releases/latest">release</a>, set <code>jmapServerUrl</code> in{" "}
         <code>config.json</code>, upload the folder to any web host and allow CORS in Stalwart. The{" "}
-        <Link href="/docs/getting-started/lite">Lite guide</Link> has the details.
+        <Link docs href="/docs/getting-started/lite">Lite guide</Link> has the details.
       </p>
 
       <h2 id="install-paths">Choose how to install</h2>
@@ -98,10 +98,10 @@ export default function DocsPage() {
 
       <h2 id="help">When something doesn&apos;t work</h2>
       <p>
-        <Link href="/docs/guides/troubleshooting">Troubleshooting</Link> collects the problems people run into most:
+        <Link docs href="/docs/guides/troubleshooting">Troubleshooting</Link> collects the problems people run into most:
         sign-in failures, an empty mailbox tree, sending limits, push, a setup wizard that comes back, and plugins
         that do nothing. The{" "}
-        <Link href="/docs/guides">guides</Link> walk through the admin console, sign-in, plugins and the
+        <Link docs href="/docs/guides">guides</Link> walk through the admin console, sign-in, plugins and the
         organisation settings step by step.
       </p>
     </div>

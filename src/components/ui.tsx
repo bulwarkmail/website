@@ -1,7 +1,7 @@
 import type { CSSProperties, ReactNode } from "react";
 import { ArrowRight, ArrowUpRight, type AppIcon } from "@/components/icons";
 import { ThemeImage } from "@/components/theme-image";
-import Link from "next/link";
+import Link from "@/components/site-link";
 import { ICON } from "@/lib/icon";
 
 type ShotProps = {

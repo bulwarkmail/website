@@ -10,7 +10,9 @@ test("links are counted by where they lead", () => {
   assert.deepEqual(linkEvent("https://extensions.bulwarkmail.org/plugins", HOME), { name: "open-extensions" });
   assert.deepEqual(linkEvent("https://bulwarkmail.org/#install", HOME), { name: "open-install", data: { to: "/#install" } });
   assert.deepEqual(linkEvent("https://bulwarkmail.org/download", `${HOME}homelab`), { name: "open-install", data: { to: "/download" } });
-  assert.equal(linkEvent("https://bulwarkmail.org/docs/getting-started/lite", `${HOME}docs/deployment/static`), null);
+  assert.deepEqual(linkEvent("https://docs.bulwarkmail.org/getting-started/lite", HOME), { name: "open-install", data: { to: "/docs/getting-started/lite" } });
+  assert.equal(linkEvent("https://docs.bulwarkmail.org/getting-started/lite", "https://docs.bulwarkmail.org/deployment/static"), null);
+  assert.equal(linkEvent("https://docs.bulwarkmail.org/guides/admin", HOME), null);
   assert.equal(linkEvent("https://bulwarkmail.org/#faq", HOME), null);
   assert.equal(linkEvent("mailto:dev@bulwarkmail.org", HOME), null);
 });
@@ -54,4 +56,13 @@ test("an address loses its query except utm_ tags before it is sent", () => {
   assert.equal(clean("https://bulwarkmail.org/", "/support/confirm?t=secret").referrer, "/support/confirm");
   assert.equal(clean("https://bulwarkmail.org/", "https://example.org/a?q=ada").referrer, "https://example.org/a");
   assert.equal(clean("https://bulwarkmail.org/").referrer, "");
+});
+
+test("a page on the docs host is counted under /docs, as before it had its own host", () => {
+  const win = {};
+  new Function("window", "location", CLEAN_VISIT)(win, { origin: "https://docs.bulwarkmail.org", hostname: "docs.bulwarkmail.org" });
+  const sent = (url) => win.bwCleanVisit("event", { url, referrer: "" }).url;
+  assert.equal(sent("/"), "/docs");
+  assert.equal(sent("/guides/admin?q=ada#roles"), "/docs/guides/admin#roles");
+  assert.equal(sent("https://docs.bulwarkmail.org/guides"), "https://docs.bulwarkmail.org/docs/guides");
 });

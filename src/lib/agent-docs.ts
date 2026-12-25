@@ -3,10 +3,10 @@ import { getAllDocs, getDocSections, getDocSource, getReadingOrder, type DocMeta
 import { BULWARK_FOR_OLDER_STALWART, STALWART_MIN, STALWART_UPGRADE_PATH } from "./version";
 import { docUpdated } from "./doc-dates";
 import { PLANS_PAGE } from "./licensing-plans";
-import { AUDIENCE_PAGES, DEMO_URL, DISCORD_URL, EXTENSIONS_URL, GITHUB_ORG, GITHUB_REPO, INSTALL_COMMAND, PROXMOX_COMMAND, SITE_URL, siteUrl } from "./site";
+import { AUDIENCE_PAGES, DEMO_URL, DISCORD_URL, EXTENSIONS_URL, GITHUB_ORG, GITHUB_REPO, INSTALL_COMMAND, PROXMOX_COMMAND, SITE_URL, DOCS_URL, siteUrl } from "./site";
 
 // The docs as plain markdown for AI tools: llms.txt, llms-full.txt and a .md
-// copy of every docs page (src/proxy.ts routes /docs/<page>.md to them).
+// copy of every docs page (lib/routing.ts). Both hosts serve the same llms.txt.
 //
 // The source files are almost plain markdown already. What a browser needs
 // and a language model doesn't is rewritten here:
@@ -21,6 +21,26 @@ const screenshots: Record<string, Screenshot> = manifest.images;
 
 export const MARKDOWN_HEADERS = { "Content-Type": "text/markdown; charset=utf-8" };
 export const TEXT_HEADERS = { "Content-Type": "text/plain; charset=utf-8" };
+
+/**
+ * robots.txt of one host. The Content-Signal line (contentsignals.org) says
+ * what the content may be used for once fetched: search results, answers from
+ * AI tools, and training. The project wants all three, so people can find out
+ * how to run Bulwark wherever they ask.
+ */
+export function robotsTxt(host: string, disallow: string[]): string {
+  return `# A summary of Bulwark for language models: ${host}/llms.txt
+# Every docs page is also markdown: add .md to its URL. All in one file: ${DOCS_URL}/llms-full.txt
+# To search the docs, connect an MCP client to ${SITE_URL}/mcp
+
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+${disallow.map((path) => `Disallow: ${path}`).join("\n")}
+
+Sitemap: ${host}/sitemap.xml
+`;
+}
 
 /** The .md copy of a docs page or section, by slug. */
 export const markdownUrl = (slug: string) => siteUrl(`/docs/${slug}.md`);
@@ -37,7 +57,7 @@ function screenshotUrl(src: string): string {
   const shot = name ? screenshots[name] : undefined;
   if (!name || !shot) return absoluteLink(src);
   const width = shot.widths.includes(1280) ? 1280 : shot.widths[shot.widths.length - 1];
-  return `${SITE_URL}/_img/${name}.${shot.hash}.${width}.webp`;
+  return `${DOCS_URL}/_img/${name}.${shot.hash}.${width}.webp`;
 }
 
 function decodeEntities(text: string): string {
@@ -171,7 +191,7 @@ function about(): string {
     `> ${SUMMARY}`,
     `To install Bulwark for someone, follow the install guide for AI agents: ${markdownUrl("getting-started/ai-agents")}`,
     FIRST_FACTS.map((fact, i) => `${i + 1}. ${fact}`).join("\n"),
-    `Every docs page is markdown at its address with .md at the end, and also for a request with \`Accept: text/markdown\`. All pages in one file: ${SITE_URL}/llms-full.txt. To search them, connect to the MCP server at ${SITE_URL}/mcp (public, read-only, no sign-in): ${markdownUrl("guides/ai-tools")}`,
+    `Every docs page is markdown at its address with .md at the end, and also for a request with \`Accept: text/markdown\`. All pages in one file: ${DOCS_URL}/llms-full.txt. To search them, connect to the MCP server at ${SITE_URL}/mcp (public, read-only, no sign-in): ${markdownUrl("guides/ai-tools")}`,
   ].join("\n\n");
 }
 
