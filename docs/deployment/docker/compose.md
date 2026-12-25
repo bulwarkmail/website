@@ -136,7 +136,7 @@ docker compose logs bulwark | grep "Token:"
 
 Open `https://webmail.example.com/setup` and paste the token. It is valid for an hour; `docker compose restart bulwark` makes a new one.
 
-1. **Mail server:** enter `https://mail.example.com` and click **Test**. It has to say **Connected: this looks like a JMAP server.**
+1. **Mail server:** choose **Stalwart**, enter `https://mail.example.com` and click **Test**. It has to say **Connected.**
 2. **Sign-in:** click **Next**.
 3. **Admin password:** choose the password for `https://webmail.example.com/admin`, then **Apply and finish**.
 

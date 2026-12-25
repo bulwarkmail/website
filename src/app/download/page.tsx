@@ -44,8 +44,9 @@ const SETS_UP: [React.ReactNode, React.ReactNode][] = [
 ];
 
 const QUESTIONS: [React.ReactNode, React.ReactNode][] = [
-  ["Hostname for the webmail", "mail.example.com"],
-  ["Your mail server's JMAP URL", "https://mail.example.com"],
+  ["Which mail server you have: 1 for Stalwart, 2 for another one with IMAP", "1"],
+  ["Hostname for the webmail", "webmail.example.com"],
+  ["Your mail server's JMAP URL (Stalwart only)", "https://mail.example.com"],
 ];
 
 const SYSTEMS: [React.ReactNode, React.ReactNode][] = [
@@ -121,7 +122,7 @@ export default function DownloadPage() {
           heading="Or start from a VM image."
           text={
             <>
-              Debian 13 with Bulwark set up by the same installer, from 1.25 on. The first start asks the two questions
+              Debian 13 with Bulwark set up by the same installer, from 1.25 on. The first start asks for the answers
               on the console, or takes the answers from cloud-init. {link("/docs/deployment/installer/vm-image", "The VM image")}{" "}
               says how to import and start it.
             </>

@@ -17,7 +17,7 @@ API keys and app passwords are not here. Each user manages their own under **Set
 
 ## First-time setup
 
-The web setup wizard runs on first launch and sets the initial admin password along with JMAP, OAuth, branding, and the session secret. Point a browser at the running container and follow the steps; nothing needs to be in `.env.local` beforehand.
+The web setup wizard runs on first launch. It asks for the mail server, the kind of sign-in and the admin password; branding, the session secret and the rest are under **More settings**. Point a browser at the running container and follow the steps; nothing needs to be in `.env.local` beforehand.
 
 `ADMIN_PASSWORD` in the environment is a bootstrap value for env-driven deployments: it is read only while `admin.json` does not exist yet, then hashed and written there. Once a password exists, change it from the admin console.
 
@@ -85,6 +85,10 @@ Override runtime config without redeploying. These pages write to `ADMIN_CONFIG_
 - `searchEngineIndexing` - allow search engines to index the webmail. Off by default (emits `noindex`/`nofollow` in the page head); recommended off for private deployments. Env override: `SEARCH_ENGINE_INDEXING`.
 
 Order of precedence: **admin config > env var > legacy build-time fallback > built-in default**. A value saved here wins over the same key in `.env.local`; the admin console shows where each value currently comes from (admin, environment, or default). Changes from the admin console take effect on the next user session without a restart.
+
+#### IMAP mail servers
+
+With the [Legacy Proxy](/docs/imap-proxy), **Server** also has **IMAP mail servers**: the mail servers behind the proxy, to add, change, test and remove. **Use it for sign-in** makes the proxy the server everyone signs in to, after a question that names what it replaces.
 
 #### Fonts
 

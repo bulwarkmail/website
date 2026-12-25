@@ -6,11 +6,12 @@ edition: both
 
 # Troubleshooting
 
-Look for the message on your screen, or for what doesn't work. Most first installs fail at one of these three:
+Look for the message on your screen, or for what doesn't work. Most first installs fail at one of these:
 
 | What you see | Go to |
 | --- | --- |
 | The sign-in page says the server is blocking cross-origin requests | [Login fails](#login-fails): Stalwart has to allow the webmail's address |
+| The setup wizard doesn't say **Connected.** for your mail server | [Installation, Mail server](/docs/getting-started/installation#mail-server) has each message |
 | The webmail's address shows 502, or doesn't open | [Is Bulwark running?](#is-bulwark-running) |
 | The setup wizard asks for a token, or comes back | [The setup wizard](#the-setup-wizard-comes-back-after-every-restart) |
 

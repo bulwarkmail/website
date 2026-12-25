@@ -10,7 +10,7 @@ Bulwark is the webmail for a mail server you already have, Stalwart or [another 
 
 | You have | Use | What you do yourself |
 | --- | --- | --- |
-| A Debian or Ubuntu server for the webmail | [The installer](/docs/deployment/installer): one command, with HTTPS and automatic updates | answer two questions |
+| A Debian or Ubuntu server for the webmail | [The installer](/docs/deployment/installer): one command, with HTTPS and automatic updates, also with an IMAP server | answer its questions |
 | Proxmox VE, or another place for virtual machines | [Proxmox VE](/docs/deployment/installer/proxmox) or [the VM image](/docs/deployment/installer/vm-image), with the installer inside | answer two questions |
 | Docker, and a Stalwart that runs | [Docker](/docs/deployment/docker) | HTTPS with a reverse proxy, and updates |
 | Docker, and no mail server yet | [Docker Compose](/docs/deployment/docker/compose): Stalwart, Bulwark and HTTPS from one file | updates |
@@ -48,20 +48,22 @@ width: 668
 
 ### Mail server
 
-Enter Stalwart's address, `https://mail.example.com`, and click **Test**. It has to say **Connected: this looks like a JMAP server.** Any other message says what is wrong.
+Choose **Stalwart** or **Another mail server**. For any other mail server, go on with [Use Bulwark with an IMAP server](/docs/imap-proxy#2-connect-your-mail-server).
 
-```picture
-name: setup-mail-server
-alt: The wizard's Mail server step: the address https://mail.example.com is filled in, the test has passed and the Stalwart features are on
-width: 668
-1 | 3 | 43.7 | The address of your mail server
-2 | 3 | 54.3 | Test says whether Bulwark reaches it
-3 | 2.7 | 76.9 | On when the server is Stalwart
-```
+For Stalwart, enter its address, `https://mail.example.com`, and click **Test**. It has to say **Connected.** Bulwark's server and your browser both try the address, because mail goes straight from the mail server to the browser. Any other message says what stands in the way and how to fix it:
+
+| The setup says | What to do |
+| --- | --- |
+| … works, but browsers can't use it from here | Turn on [CORS in Stalwart](/docs/getting-started/stalwart-setup#2-allow-the-webmails-address), or give the mail server HTTPS. The message says which |
+| Bulwark's server reaches …, but your browser doesn't | The name works only inside the server's network, or the browser doesn't trust the certificate |
+| Your browser reaches …, but Bulwark's own server doesn't | Set [`JMAP_INTERNAL_SERVER_URL`](/docs/getting-started/configuration/environment-reference#jmap_internal_server_url-from-122) to an address that works from there, and restart Bulwark |
+| Bulwark finds no mail server at …, the address in `JMAP_INTERNAL_SERVER_URL` | That variable is wrong. Correct or remove it and restart Bulwark |
+| A web server asks for a password before … answers | Turn that prompt off for `/.well-known/jmap` and `/jmap` |
+| This Stalwart is older than 1.0.3 | Update Stalwart, or [use Bulwark 1.22.3](/docs/deployment/updating/stalwart-1-0) until then |
 
 ### Sign-in
 
-Click **Next** without changing anything if people sign in with their mail password. Single sign-on can be added at any time, see [Authentication](/docs/getting-started/configuration/authentication).
+Click **Next** without changing anything if people sign in with their mail password. Single sign-on can be added at any time, see [Authentication](/docs/getting-started/configuration/authentication). With an IMAP server, this step isn't there.
 
 ```picture
 name: setup-sign-in
@@ -82,12 +84,12 @@ alt: The wizard's last step with the admin password typed twice, More settings f
 width: 668
 1 | 3 | 44.2 | The password for the admin console at /admin
 2 | 2.7 | 76.5 | Optional settings. The defaults are fine
-3 | 69.2 | 92.5 | Saves everything and opens the login page
+3 | 69.2 | 92.5 | Saves everything. Then **Sign in to your mailbox** opens the login page, and the admin console is one click away
 ```
 
 **More settings** has the session secret (generated for you), settings sync, usage stats (off), logs, branding and **Lock the configuration after setup**. If a part can't be saved, More settings opens and names the part and the reason.
 
-After that, people sign in at `https://webmail.example.com` with their Stalwart address and password.
+After that, people sign in at `https://webmail.example.com` with their email address and mail password.
 
 To configure Bulwark from a file or your deployment tool instead, set `JMAP_SERVER_URL` in its environment. That skips the wizard; [Configuration](/docs/getting-started/configuration) has the rest.
 

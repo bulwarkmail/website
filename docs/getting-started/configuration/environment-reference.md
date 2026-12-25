@@ -67,7 +67,21 @@ A value saved by the setup wizard or the admin console (in `ADMIN_CONFIG_DIR/con
 - **Required:** no.
 - **Default:** empty, which uses `JMAP_SERVER_URL`.
 - **Example:** `http://stalwart:8080`
-- **When to set it:** in Docker or Kubernetes, when the container can't reach the public name (no NAT hairpin, a firewall or CDN in front). In the admin console it is **Internal JMAP server URL**. For an entry of `JMAP_SERVERS`, set `internalUrl` on the entry.
+- **When to set it:** in Docker or Kubernetes, when the container can't reach the public name (no NAT hairpin, a firewall or CDN in front). In the admin console it is **Internal JMAP server URL**. For an entry of `JMAP_SERVERS`, set `internalUrl` on the entry. The setup wizard tests this address when it is set, and names it when it is wrong.
+
+### `LEGACY_PROXY_URL` _(from 1.26)_
+
+- **Purpose:** where Bulwark's server reaches the [Legacy Proxy](/docs/imap-proxy) for a mail server with IMAP. With this and `LEGACY_PROXY_TOKEN_FILE` set, the setup wizard and the admin console manage the proxy's mail servers.
+- **Required:** no.
+- **Example:** `http://legacy-proxy:8080`
+- **Needs:** Legacy Proxy 1.2.0 or newer.
+
+### `LEGACY_PROXY_TOKEN_FILE` _(from 1.26)_
+
+- **Purpose:** the file with the token of the proxy's [admin API](/docs/imap-proxy/admin-api), on a volume both containers mount (`ADMIN_API_TOKEN_FILE` in the proxy). Bulwark reads it at each use.
+- **Required:** with `LEGACY_PROXY_URL`.
+- **Example:** `/run/legacy-proxy/token`
+- **Keep it private:** the token is worth as much as the proxy's admin password. Mount the volume nowhere else.
 
 ### `ALLOW_CUSTOM_JMAP_ENDPOINT`
 

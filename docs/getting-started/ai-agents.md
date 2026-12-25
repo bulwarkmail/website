@@ -186,14 +186,14 @@ Tell the person, in a few lines:
 
 ## IMAP server
 
-For Dovecot, mailcow, a hosting provider or any other IMAP server. One Compose file starts Bulwark, the Legacy Proxy, which translates to IMAP, and a web server with HTTPS. The person connects the mail server in the browser, so you never need a mail password. These steps were run with Legacy Proxy 1.2.0 and Bulwark 1.25.1 against Dovecot, Postfix and Radicale on 25 December 2026, not against a real mailcow or hosting provider.
+For Dovecot, mailcow, a hosting provider or any other IMAP server. One Compose file starts Bulwark, the Legacy Proxy, which translates to IMAP, and a web server with HTTPS. On Debian or Ubuntu with nothing on ports 80 and 443, the installer is the shorter way and brings automatic updates: do [3a](#3a-the-installer) with `--mail-server other` in place of `--jmap-url https://mail.example.com`, then go on with [Hand over the setup](#hand-over-the-setup). The person connects the mail server in the browser, so you never need a mail password. These steps were run with Legacy Proxy 1.2.0 and Bulwark 1.26.0 against Dovecot, Postfix and Radicale on 25 December 2026, not against a real mailcow or hosting provider.
 
 ### Tell the person first
 
 - There are no files and no single sign-on this way. Filters and out-of-office replies need ManageSieve on the mail server, contacts CardDAV, calendars CalDAV.
 - Microsoft 365 and Outlook.com don't work. Gmail and mailboxes with two-factor sign-in need an app password.
 - The proxy stores the mail passwords of the people who sign in, encrypted, on this server. No third party has audited it.
-- This way has no automatic updates.
+- The Compose file has no automatic updates; the installer does.
 
 Go on when they agree. Then ask for the name the webmail should have, and make sure they have an email address and password of one mailbox at hand for a test. They keep the password to themselves.
 
@@ -229,11 +229,10 @@ Check it:
 
 ```bash
 curl -s https://webmail.example.com/api/health; echo
-curl -s -o /dev/null -w '%{http_code}\n' https://webmail.example.com/proxy/
 curl -sL -o /dev/null -w '%{http_code}\n' https://webmail.example.com/.well-known/jmap
 ```
 
-Right: `{"status":"healthy",…}`, then `200`, then `401`. The `401` is the proxy asking for a login.
+Right: `{"status":"healthy",…}`, then `401`. The `401` is the proxy asking for a login.
 
 If not:
 
@@ -242,16 +241,15 @@ If not:
 
 ### Hand over the setup
 
-Tell the person to do this, in this order. Don't open the pages yourself, and don't copy the codes into the chat. The person reads them on the server with `docker compose logs legacy-proxy webmail`. If only you can reach the server, give the codes once, only to that person. They stop working when the setup is done.
+Tell the person to do this, in this order. Don't open the page yourself, and don't copy the token into the chat. The person reads it on the server with `docker compose logs webmail`; the installer prints a link with the token in it. If only you can reach the server, give the token once, only to that person. It stops working when the setup is done.
 
-1. Open `https://webmail.example.com/proxy/`, enter the **Setup code** and choose an admin password.
-2. Enter their email address and click **Find**, then **Next**. Enter the mailbox's password and click **Test**. When every line says **Works**, click **Save** and enter the admin password once more.
-3. Open `https://webmail.example.com/setup` and enter the **Token**. It works for an hour; `docker compose restart webmail` makes a new one.
-4. As **JMAP server URL**, enter `https://webmail.example.com` and click **Test**. Bulwark 1.25 answers that it "doesn't look like a JMAP endpoint". That is expected with the proxy: tick **I'm sure this is the right URL, continue anyway**.
-5. Turn off **Enable Stalwart-specific features**, go on to the last step, choose a password for Bulwark's admin page and click **Apply and finish**.
-6. Open `https://webmail.example.com` and sign in with their email address and mail password.
+1. Open `https://webmail.example.com/setup` and enter the **Token**. It works for an hour; `docker compose restart webmail` makes a new one.
+2. Enter their email address, click **Next**, check that **Domains** has every domain of the mail server, and click **Next** again.
+3. Enter the mailbox's password and click **Test**. When every line says **Works**, click **Save**.
+4. Choose a password for Bulwark's admin page and click **Apply and finish**.
+5. Click **Sign in to your mailbox** and sign in with the email address and mail password.
 
-If the test in step 2 fails, the page says what is wrong and how to fix it. Ask the person for that text, not for the password.
+If the test in step 3 fails, the page says what is wrong and how to fix it. Ask the person for that text, not for the password.
 
 ### Check the result
 
@@ -261,11 +259,13 @@ This asks the proxy for its state. The token stays inside the container:
 docker compose exec -T legacy-proxy sh -c 'wget -qO- --header "Authorization: Bearer $(cat /run/legacy-proxy/token)" --header "Content-Type: application/json" --post-data "{}" http://127.0.0.1:8080/api/admin/v1/check'
 ```
 
-Right: every service has `"reachable":true`. An empty list means step 2 isn't finished. For a service that isn't reachable, the answer says why and what to do.
+Right: every service has `"reachable":true`. An empty list means that no mail server is saved yet. For a service that isn't reachable, the answer says why and what to do.
+
+On an install made by the installer, run `sudo bulwark status` instead. Right: a line that starts with `Mail proxy` and ends with `healthy`.
 
 Then [report](#6-report) as above, with these differences:
 
-- The mail server's settings are at `https://webmail.example.com/proxy/`, with a password of their own.
-- Updates are by hand, in the folder `bulwark`: `docker compose pull && docker compose up -d`.
-- The data is in the Docker volumes `bulwark_bulwark-data` and `bulwark_proxy-data`. The second one holds the key to the stored mail passwords, so keep its backup as safe as the passwords.
-- `docker compose down` stops everything and keeps the data. Never add `-v`: that deletes it.
+- The mail server's settings are in the admin console, under **Server > IMAP mail servers**.
+- With the Compose file, updates are by hand, in the folder `bulwark`: `docker compose pull && docker compose up -d`.
+- With the Compose file, the data is in the Docker volumes `bulwark_bulwark-data` and `bulwark_proxy-data`. The second one holds the key to the stored mail passwords, so keep its backup as safe as the passwords. With the installer, they are `bulwark-data` and `bulwark-legacy-proxy-data`, and the key is in `/etc/bulwark/legacy-proxy.env`.
+- With the Compose file, `docker compose down` stops everything and keeps the data. Never add `-v`: that deletes it.

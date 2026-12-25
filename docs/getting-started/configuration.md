@@ -61,6 +61,8 @@ JMAP_SERVER_URL=https://mail.example.com
 | `JMAP_SERVER_URL`             | Yes¹            | -                                         | URL of your JMAP-compatible mail server                                                    |
 | `JMAP_SERVERS`                | No              | empty                                     | JSON array of servers to offer on the login form (`id`, `label`, `url`, optional `domains` and `oauth`) |
 | `JMAP_SERVER_AUTO_PICK_BY_DOMAIN` | No          | `false`                                   | Pick a server from `JMAP_SERVERS` by the domain the user types                             |
+| `LEGACY_PROXY_URL`            | No              | -                                         | Where Bulwark's server reaches the [Legacy Proxy](/docs/imap-proxy) for a mail server with IMAP |
+| `LEGACY_PROXY_TOKEN_FILE`     | With `LEGACY_PROXY_URL` | -                                 | File with the token of the proxy's admin API                                               |
 | `ALLOW_CUSTOM_JMAP_ENDPOINT`  | No              | `false`                                   | Show a "JMAP Server" field on the login form so users can specify their own server         |
 | `STALWART_FEATURES`           | No              | `true`                                    | Enables the Stalwart-only parts: the account page Password & sign-in (password, two-factor, app passwords, API keys) and deleted-mail recovery |
 | `STALWART_JMAP_PASSTHROUGH_ENABLED` | No        | `true`                                    | Server-side switch for the credential-bearing Stalwart JMAP passthrough, independent of the UI flag above |

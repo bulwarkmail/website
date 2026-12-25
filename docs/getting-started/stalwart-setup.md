@@ -147,7 +147,9 @@ Bulwark only talks to the JMAP endpoint. The old `STALWART_API_URL` variable has
 
 ## How the setup wizard finds the server
 
-Enter the server's URL, and the wizard requests `/.well-known/jmap`, `/jmap/session` and `/jmap` without credentials and looks for a JMAP session in the answer. When it finds none, it asks you to confirm the URL.
+The setup wizard tests the server's address from two sides. First Bulwark's server requests `/.well-known/jmap`, `/jmap/session` and `/jmap` without credentials and looks for a JMAP session or a request to sign in (401 with `WWW-Authenticate`). Then the browser asks the same address, which shows a missing CORS setting or a certificate it doesn't trust before the first sign-in.
+
+When something isn't right, the wizard says what to change and lets you go on after you confirm. It doesn't when Bulwark's server can't reach the address at all.
 
 With `JMAP_SERVER_URL` set in the environment, Bulwark skips the wizard.
 

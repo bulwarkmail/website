@@ -72,6 +72,10 @@ A Bulwark that ran with a volume (the HelmForge chart, Docker) moves over withou
 
 Change `newTag` to the new release and apply again. The Deployment replaces one pod at a time and waits for each new one to be ready, so users stay signed in. While two versions run side by side a page may need a reload.
 
+### A mail server with IMAP
+
+Run the [Legacy Proxy](/docs/imap-proxy) as a second Deployment, mount one token file into both and set [`LEGACY_PROXY_URL` and `LEGACY_PROXY_TOKEN_FILE`](/docs/getting-started/configuration/environment-reference#legacy_proxy_url-from-126) in Bulwark. Route `/.well-known/jmap`, `/jmap` and `/jmap/*` to the proxy. This was not tried on a cluster.
+
 ## The HelmForge chart
 
 ```sh
