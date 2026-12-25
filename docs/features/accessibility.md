@@ -157,7 +157,7 @@ Mail comes from other people, and many messages are built with small text, fixed
 ## Timing, mistakes and alerts
 
 - **Notification duration**: how long messages such as "Moved to Archive" with their Undo button stay: 5, 10, 20 or 60 seconds, or until you close them. Errors and reminders follow it too.
-- **Confirm before deleting** and **Confirm before archiving**: ask first, also for a single message.
+- **Confirm before deleting** and **Confirm before archiving**: ask first, also for a single message. The question shows in the page, where you clicked. **Confirm before deleting several messages** under Settings > Message list asks only for selections and is off by default from 1.26. Deleting for good always asks.
 - **Visual alerts**: flashes the tab title slowly (never faster than once a second) when new mail or a reminder arrives, and keeps reminders on screen until you close them.
 - **Unread counts**: a number, a dot, or hidden.
 - **Do not disturb**: no sounds or spoken announcements for new mail until you turn it off. Push notifications still show, but silently.

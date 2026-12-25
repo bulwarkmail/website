@@ -183,7 +183,7 @@ The label's prefix, such as `[Confidential]`, goes in front of the subject when 
 <img class="theme-light-only" src="/screenshots/light-scheduled.webp" alt="The Scheduled folder with a message waiting to be sent" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-scheduled.webp" alt="The Scheduled folder with a message waiting to be sent" width="5120" height="2880" />
 
-Drafts save themselves two seconds after you stop typing. They sync across devices over JMAP, and closing an unsaved draft asks for confirmation first.
+Drafts save themselves two seconds after you stop typing. They sync across devices over JMAP, and closing a message keeps it in Drafts, with **Discard** in the notice at the bottom. So does leaving it for another page or message. Bulwark asks only when the draft can't be saved.
 
 Click a draft in the Drafts folder to resume it: content, recipients, attachments, and the identity you had selected all come back.
 

@@ -30,7 +30,7 @@ Related pages: [Email](/docs/features/email), [Composing](/docs/features/email/c
 - **Subject check**: sending without a subject asks first instead of refusing; the question can be switched off
 - **Read receipts**: ask for and answer them (MDN, RFC 8098)
 - **Quoted text**: lands in an editable block that keeps the original layout
-- **Batch actions**: select several messages to archive, delete, move or tag them
+- **Batch actions**: select several messages to archive, delete, move or tag them, with Undo
 - **Archive**: directly, by year or by month
 - **Tags**: colours, drag to reorder, drop a message on a tag to assign it, optional nesting, and each tag shown always, only with unread mail, or never
 - **Tags in other clients**: tags are JMAP keywords on the message, names and colours are kept in the browser, and a scan adds back keywords no local tag explains

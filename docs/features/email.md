@@ -27,7 +27,7 @@ On a computer, the installed app can open a message in a new window when you dou
 
 The order of the list is yours to set. Presets put unread, starred or tagged mail first; or define up to three custom sort levels. The order is applied through the JMAP sort, so the whole folder obeys it rather than the page you have loaded, and it can apply to the Inbox only or to every folder.
 
-Folders can be shared with other users on the same server (`mail:share`). On Stalwart 1.0, picking whom to share with needs directory queries, which an administrator turns on with **Allow Directory Queries** under **Settings > Files & Sharing > Sharing**. The roles are **Read only** (read mail, mark it as read and flag it), **Read & write** (also add, move and delete mail) and **Manager** (also add subfolders, rename, delete and share the folder, and send as it). When someone shares a folder with you, a toast says so and the folder appears under their account in your sidebar. Deleting a folder that still holds mail offers to delete the messages with it.
+Folders can be shared with other users on the same server (`mail:share`). On Stalwart 1.0, picking whom to share with needs directory queries, which an administrator turns on with **Allow Directory Queries** under **Settings > Files & Sharing > Sharing**. The roles are **Read only** (read mail, mark it as read and flag it), **Read & write** (also add, move and delete mail) and **Manager** (also add subfolders, rename, delete and share the folder, and send as it). When someone shares a folder with you, a toast says so and the folder appears under their account in your sidebar. Deleting a folder deletes the mail in it too, after a question that says how many messages go. A folder with subfolders can't be deleted.
 
 Turn on **Hide unsubscribed folders** in Settings > Folders & tags to hide folders you unsubscribed from there or in another app (Thunderbird, Roundcube). Use the eye button there, or **Hide from sidebar** in the folder's menu, to hide one. The mail stays on the server. Folders with a role and shared folders always show. The setting is off by default, because folders that older versions created through JMAP may be unsubscribed.
 
@@ -41,7 +41,7 @@ The rest is the ordinary furniture:
 
 - Archive into a single folder, into year folders, or into year/month folders
 - Empty Junk and Trash, with a confirmation first. When your organisation set it up, a line in Trash and Junk says how long mail stays there before the server deletes it ([retention notice](/docs/guides/organisation/announcements#how-long-trash-and-junk-keep-mail))
-- Right-click a folder you created and choose Empty folder… to move all its messages to the Trash, or to delete them if you turned on permanent deletion. Trash and Spam have Empty Trash and Empty Spam instead
+- Right-click a folder you created and choose Empty folder… to move all its messages to the Trash, or to delete them if you turned on permanent deletion. The folder opens and asks above its list. Trash and Spam have Empty Trash and Empty Spam instead
 - Hover buttons you can [choose and put in order](/docs/guides/customization#appearance-and-layout), and attachments shown next to the sender or below the message header
 - Answered and forwarded status icons in the list
 - Swipe a row left or right on a touch screen for the actions set under **Swipe left action (mobile)** and **Swipe right action (mobile)** in Settings > Message list. This works on any touch screen, tablets in landscape included
