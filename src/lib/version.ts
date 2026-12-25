@@ -19,3 +19,12 @@ export const STALWART_UPGRADE_PATH = "/docs/deployment/updating/stalwart-1-0";
  * value.
  */
 export const FIRST_BULWARK_FOR_STALWART_1 = "1.18.0";
+
+/**
+ * Sorts version numbers newest first, by number and not by date: a fix for an
+ * older line (1.22.3) can come out after a newer release (1.25.1).
+ */
+export function newestVersionFirst(a: string, b: string): number {
+  const [x, y] = [a, b].map((v) => v.split(/[.+-]/).slice(0, 3).map(Number));
+  return y[0] - x[0] || y[1] - x[1] || y[2] - x[2];
+}

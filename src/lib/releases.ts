@@ -5,6 +5,7 @@ import remarkRehype from "remark-rehype";
 import rehypeStringify from "rehype-stringify";
 import type { Element, Root, RootContent } from "hast";
 import { GITHUB_REPO } from "./site";
+import { newestVersionFirst } from "./version";
 
 // The webmail's releases from GitHub, for /changelog and its markdown copy.
 // Fetched at most once an hour, like the version on the home page.
@@ -29,7 +30,7 @@ type GitHubRelease = {
   prerelease: boolean;
 };
 
-/** Published, non-beta releases, newest first. Empty when GitHub can't be reached. */
+/** Published, non-beta releases, highest version first. Empty when GitHub can't be reached. */
 export async function fetchReleases(): Promise<Release[]> {
   try {
     const res = await fetch(API, {
@@ -50,7 +51,8 @@ export async function fetchReleases(): Promise<Release[]> {
           // The notes open with "## 1.19.1 (2026-10-31)", which the page already shows.
           body: (r.body ?? "").replace(/\r\n/g, "\n").replace(new RegExp(`^#{1,3} v?${escape(version)}\\b.*\\n+`), "").trim(),
         };
-      });
+      })
+      .sort((a, b) => newestVersionFirst(a.version, b.version));
   } catch {
     return [];
   }

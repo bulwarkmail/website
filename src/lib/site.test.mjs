@@ -1,6 +1,7 @@
 // Run with: node --test src/lib/site.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { newestVersionFirst } from "./version.ts";
 import { readdirSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { DOCS_URL, SITE_URL, siteUrl } from "./site.ts";
@@ -26,4 +27,8 @@ test("no source file or docs page writes the address of a docs page itself", () 
     }
   }
   assert.deepEqual(found, []);
+});
+
+test("a fix for an older line doesn't become the current release", () => {
+  assert.deepEqual(["1.22.3", "1.9.2", "1.25.1", "1.25.0", "1.10.0"].sort(newestVersionFirst), ["1.25.1", "1.25.0", "1.22.3", "1.10.0", "1.9.2"]);
 });
