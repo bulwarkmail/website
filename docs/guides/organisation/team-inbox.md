@@ -14,12 +14,11 @@ The official **Team inbox** plugin lets the members of a shared mailbox (a Stalw
 
 ## Set it up
 
-Team inbox is coming to the extension directory; it isn't listed there yet. Until then you install it from its ZIP:
+Team inbox is in the [extension directory](https://extensions.bulwarkmail.org/extension/team-inbox).
 
-1. Download `team-inbox.zip` from the [plugins repository](https://github.com/bulwarkmail/plugins/tree/main/team-inbox).
-2. In **Admin > Extensions > Plugins**, make sure **Plugins** is on under **Plugin policy**. Plugins are off until an admin turns them on.
-3. Click **Upload plugin** and pick the ZIP.
-4. Open **Team inbox** in the plugin list and turn on **Force on for everyone** under **Availability**, so every user gets it without being asked and can't turn it off. The plugin has no settings.
+1. In **Admin > Extensions > Plugins**, make sure **Plugins** is on under **Plugin policy**. Plugins are off until an admin turns them on.
+2. Open **Marketplace** under Extensions, find **Team inbox** and install it. Without access to the directory, download `team-inbox.zip` from the [plugins repository](https://github.com/bulwarkmail/plugins/tree/main/team-inbox) and upload it with **Upload plugin**.
+3. Open **Team inbox** in the plugin list and turn on **Force on for everyone** under **Availability**, so every user gets it without being asked and can't turn it off. The plugin has no settings.
 
 Version 1.1 needs Bulwark 1.24 or later. On Bulwark 1.19 to 1.23, install version 1.0.
 

@@ -10,8 +10,7 @@ import { FeatureRow, PageHero, TableSection, TextSection, TileSection } from "@/
 
 // =============================================================================
 // For two to fifty people with one person doing the IT. Two rows show
-// plugins that are not released yet; they say "coming" in the heading and
-// never present the plugin as available.
+// plugins; each says where an admin gets it.
 // =============================================================================
 
 const { title: TITLE, description: DESCRIPTION } = AUDIENCE_PAGES.smallBusiness;
@@ -74,15 +73,15 @@ export default function SmallBusinessPage() {
           links={[{ label: "Moving from another webmail", href: "/docs/guides/migration" }]}
         />
         <FeatureRow
-          heading="Coming soon: assign a conversation to a colleague."
-          text="The team inbox plugin lets members assign a conversation, mark it done and filter for Assigned to me. It is coming to the extension directory; today an admin downloads team-inbox.zip from the plugins repository and uploads it in the admin console. It needs the full edition."
+          heading="Assign a conversation to a colleague."
+          text="The team inbox plugin lets members assign a conversation, mark it done and filter for Assigned to me. An admin installs it from the extension directory. It needs the full edition."
           link={{ label: "Team inbox", href: "/docs/guides/organisation/team-inbox" }}
           shot={{ name: "team-inbox", alt: "The shared Support mailbox with conversations assigned to colleagues and one marked done" }}
         />
         <FeatureRow
           flip
-          heading="Coming with Bulwark 1.20: e-invoices you can read."
-          text="The e-invoice plugin shows XRechnung and ZUGFeRD invoices as a readable invoice, checks the sums, and forwards them to accounting. It needs Bulwark 1.20, which is not released yet."
+          heading="E-invoices you can read."
+          text="The e-invoice plugin shows XRechnung and ZUGFeRD invoices as a readable invoice, checks the sums, and forwards them to accounting. It isn't in the extension directory yet: an admin downloads e-invoice.zip from the plugins repository and uploads it in the admin console."
           shot={{ name: "e-invoice", alt: "An invoice mail with the e-invoice plugin showing the supplier, line items and checked totals" }}
         />
 

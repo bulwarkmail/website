@@ -69,7 +69,7 @@ Turn on **Suggest recipients from shared mailboxes** in Settings > Composing to 
 
 For teams that answer a shared mailbox together:
 
-- Assigning a message to a member and marking it done comes from the [team inbox](/docs/guides/organisation/team-inbox) plugin. It is coming to the extension directory; until then an admin uploads its ZIP. Plugins need Bulwark (not Lite).
+- Assigning a message to a member and marking it done comes from the [team inbox](/docs/guides/organisation/team-inbox) plugin. An admin installs it from the extension directory. Plugins need Bulwark (not Lite).
 - The same tag names and colours for every member ([shared tags](/docs/guides/organisation/shared-tags)) and team templates ([templates](/docs/guides/organisation/templates#team-templates)) need Stalwart 1.0.
 
 ## Composing
