@@ -130,6 +130,10 @@ jobs:
             echo "$path $code"
             if [ "$path" = /this-page-does-not-exist ]; then [ "$code" = 404 ]; else [ "$code" = 200 ]; fi
           done
+          # The MCP server for the docs answers a search from the docs folder.
+          grep -q 'deployment/docker/reverse-proxy.md' <(curl -fsS http://127.0.0.1:3100/mcp \
+            -H 'Content-Type: application/json' -H 'Accept: application/json, text/event-stream' \
+            -d '{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"search_docs","arguments":{"query":"reverse proxy"}}}')
           grep -q 'bw-field' <(curl -s http://127.0.0.1:3100/)
           # Files from public/, and the built screenshot sizes the pages use.
           hash=$(node -p 'require("./src/generated/screenshots.json").images["light-inbox"].hash')

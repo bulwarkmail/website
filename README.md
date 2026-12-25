@@ -51,6 +51,7 @@ src/
 │   ├── docs/                 # Documentation index and [...slug] pages
 │   ├── install/              # curl-able install script redirect
 │   ├── api/docs-search/      # Docs search endpoint
+│   ├── mcp/                  # MCP server for the docs (lib/mcp.ts), public and read-only
 │   ├── api/support-signup/   # The sign-up and its confirmation
 │   ├── sitemap.ts, robots.ts
 │   └── globals.css           # Tokens (raspberry, light and dark), editorial styles
@@ -62,6 +63,7 @@ src/
 │   └── docs/                 # Sidebar, search, navbar, quickstart
 └── lib/
     ├── docs.ts               # Markdown loading, front matter, search
+    ├── click-events.ts       # The clicks the site counts, listed in docs/legal/privacy.md
     ├── editions.ts           # Front matter `edition:` for the page note and search tag
     └── og.ts                 # Open Graph card paths
 docs/                         # Documentation content (Markdown with front matter)

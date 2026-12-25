@@ -18,16 +18,30 @@ import { rehypeScreenshots } from "./docs-screenshots";
 
 const docsDirectory = path.join(process.cwd(), "docs");
 
+type DocFile = { data: Record<string, unknown>; content: string };
+
+// A running release never changes its docs, and a search reads all of them.
+// In development the files are read each time, so an edit shows on reload.
+const files = process.env.NODE_ENV === "production" ? new Map<string, DocFile>() : null;
+
 /** Reads a docs file. {{BULWARK_VERSION}} becomes the constant in the body, title and description. */
-function readDocFile(filePath: string) {
+function readDocFile(filePath: string): DocFile {
+  const known = files?.get(filePath);
+  if (known) return known;
   const expand = (text: string) => text.replaceAll("{{BULWARK_VERSION}}", FIRST_BULWARK_FOR_STALWART_1);
   const { data: raw, content } = matter(fs.readFileSync(filePath, "utf-8"));
-  const data = { ...raw };
+  const data: Record<string, unknown> = { ...raw };
   for (const key of ["title", "description"]) {
     if (typeof data[key] === "string") data[key] = expand(data[key]);
   }
-  return { data, content: expand(content) };
+  const file = { data, content: expand(content) };
+  files?.set(filePath, file);
+  return file;
 }
+
+/** A front matter field that has to be text, or the fallback. */
+const text = (value: unknown, fallback: string) => (typeof value === "string" ? value : fallback);
+const orderOf = (value: unknown) => (typeof value === "number" ? value : 99);
 
 export interface DocHeading {
   text: string;
@@ -158,9 +172,9 @@ export function getAllDocs(): DocMeta[] {
         const { data, content } = readDocFile(path.join(sectionPath, entry.name));
 
         docs.push({
-          title: data.title ?? entry.name.replace(".md", ""),
-          description: data.description ?? "",
-          order: data.order ?? 99,
+          title: text(data.title, entry.name.replace(".md", "")),
+          description: text(data.description, ""),
+          order: orderOf(data.order),
           slug: `${section.name}/${entry.name.replace(".md", "")}`,
           section: section.name,
           edition: parseEdition(data.edition),
@@ -178,9 +192,9 @@ export function getAllDocs(): DocMeta[] {
           const { data, content: subContent } = readDocFile(path.join(subPath, subFile));
 
           docs.push({
-            title: data.title ?? subFile.replace(".md", ""),
-            description: data.description ?? "",
-            order: data.order ?? 99,
+            title: text(data.title, subFile.replace(".md", "")),
+            description: text(data.description, ""),
+            order: orderOf(data.order),
             slug: `${section.name}/${entry.name}/${subFile.replace(".md", "")}`,
             section: section.name,
             parent: parentSlug,
@@ -274,9 +288,9 @@ export async function getDocBySlug(slug: string): Promise<Doc | null> {
   const section = parts[0];
 
   return {
-    title: data.title ?? "",
-    description: data.description ?? "",
-    order: data.order ?? 99,
+    title: text(data.title, ""),
+    description: text(data.description, ""),
+    order: orderOf(data.order),
     slug,
     section,
     parent: parts.length === 3 ? `${parts[0]}/${parts[1]}` : undefined,
@@ -306,6 +320,18 @@ function tokenize(text: string): string[] {
 /** Strip markdown syntax for cleaner excerpt display */
 function stripMarkdown(text: string): string {
   return text
+// Words of a question that say nothing about its subject.
+const FILLER = new Set(
+  "an and are as at be by can could do does for from get has have how if in is it its me my of on or our please should that the their there this to was we what when where which who why will with would you your bulwark".split(" "),
+);
+
+/** The words of a query to look for. A query of filler words only keeps them. */
+function searchTerms(query: string): string[] {
+  const words = [...new Set(tokenize(query).filter((t) => t.length > 1))];
+  const telling = words.filter((t) => !FILLER.has(t));
+  return telling.length > 0 ? telling : words;
+}
+
     .replace(/^#{1,6}\s+/gm, "")
     .replace(/\*\*(.+?)\*\*/g, "$1")
     .replace(/\*(.+?)\*/g, "$1")
@@ -426,7 +452,7 @@ export function searchDocs(query: string): SearchResult[] {
   const trimmed = query.trim();
   if (!trimmed) return [];
 
-  const terms = tokenize(trimmed).filter((t) => t.length > 1);
+  const terms = searchTerms(trimmed);
   if (terms.length === 0) return [];
 
   const docs = getAllDocs();
@@ -439,8 +465,18 @@ export function searchDocs(query: string): SearchResult[] {
     const descText = doc.description;
     const fullText = `${titleText} ${descText} ${content}`;
 
-    // Check if all terms appear somewhere in the full document
-    if (!allTermsMatch(fullText, terms)) continue;
+  // Pages with every word, or, when there are none, those with the most words.
+  for (let needed = terms.length; needed >= Math.max(1, Math.ceil(terms.length / 2)); needed--) {
+    const results = searchWith(trimmed, terms, needed);
+    if (results.length > 0) return results;
+  }
+  return [];
+}
+
+/** The pages that hold at least `needed` of the terms, best first. */
+function searchWith(trimmed: string, terms: string[], needed: number): SearchResult[] {
+    const lower = fullText.toLowerCase();
+    if (terms.filter((t) => lower.includes(t)).length < needed) continue;
 
     // Score the document overall
     let docScore = 0;
