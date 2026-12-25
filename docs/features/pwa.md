@@ -6,7 +6,17 @@ edition: both
 
 # Progressive Web App
 
-Bulwark ships as a Progressive Web App (PWA). Users can install it to their home screen on Android, iOS, and desktop.
+Bulwark can be installed from the browser, on a phone and on a computer. It then has its own icon and window and shows notifications like an app. There is nothing to download from a store.
+
+You need Bulwark at an HTTPS address. Bulwark Lite can go on a home screen too, but without notifications.
+
+## Install it
+
+- **iPhone and iPad:** open the webmail in Safari, tap **Share**, then **Add to Home Screen**. Open it from the new icon.
+- **Android:** open the webmail in Chrome and tap **Install** when it offers it, or **Add to Home screen** in the browser's menu.
+- **Chrome and Edge on a computer:** click the install icon at the right end of the address bar.
+
+Then turn on notifications: **Settings > Notifications > Turn on for this device**. The page says **Active on this device** when it worked. [Mobile apps and push](/docs/features/mobile#the-webmail-on-your-home-screen) has the steps in full and what to check when nothing arrives.
 
 <img class="theme-light-only" src="/screenshots/light-phone-inbox.webp" alt="Bulwark installed on a phone, showing the inbox" width="390" height="844" />
 <img class="theme-dark-only" src="/screenshots/dark-phone-inbox.webp" alt="Bulwark installed on a phone, showing the inbox" width="390" height="844" />
@@ -24,19 +34,7 @@ Bulwark ships as a Progressive Web App (PWA). Users can install it to their home
 - **Unread badge:** where the Badging API exists, the installed app's icon shows the unread count.
 - **Update notice:** the server checks for new Bulwark releases shortly after start and then hourly. When one is out, admins see a dot on the admin button, and the version in the settings About card and on the sign-in page is marked, so admins know to upgrade.
 
-## Desktop app
-
-Bulwark also has a [desktop app](https://github.com/bulwarkmail/desktop/releases) for Windows, macOS and Linux. It is a program of its own, not the installed web app. On its first start it asks one thing per page:
-
-1. **How do you want to use Bulwark?** **Connect to a Bulwark server**, your organisation's or your own, or **Use the app on its own** and sign in directly with an email account, such as one at Fastmail or on a Stalwart server. Gmail, Outlook.com and iCloud don't work that way yet.
-2. For a server, its **Web address**, the one you open Bulwark with in the browser. On its own, your **Email address**.
-3. **Help improve Bulwark?** **Send usage info** and **Send crash reports** are both off unless you tick them.
-4. After the first sign-in, **Light or dark**: **Light**, **Dark** or **System**.
-5. Then **Choose a layout**: **Default**, **Full width** or [**Tabs**](/docs/features/tabs).
-
-A page is left out when there is nothing to ask, for instance when your organisation has set the server. An account that has used Bulwark before isn't asked for light or dark. The last two can be changed later in Settings → Appearance. **Change connection…** in the **File** menu changes the server.
-
-## Configuration
+## Branding the installed app
 
 Bulwark builds the whole manifest at request time from configuration, so you can rebrand the installed app without rebuilding the image. Set the values below as environment variables or in the admin console under Branding → Progressive web app; the admin console wins over environment variables, and per-domain branding wins over both.
 
@@ -78,7 +76,7 @@ Both can also be set from the admin console, and overridden **per-domain** throu
 
 If you don't set `PWA_THEME_COLOR` and `PWA_BACKGROUND_COLOR`, both default to `#ffffff`. Match `PWA_BACKGROUND_COLOR` to your app's main background to avoid a visible color flash during launch.
 
-## Install prompt
+## The install prompt
 
 When the browser fires the `beforeinstallprompt` event, Bulwark shows an in-app prompt:
 
@@ -111,6 +109,18 @@ Your organisation can keep sender and subject out of notifications ([device poli
 Push needs two things: Stalwart must be able to reach the push relay over HTTPS, and the browser must reach the relay and Bulwark's `/api/push/preview` (the service worker calls it to fill in sender and subject). Keep `/sw.js` reachable and uncached.
 
 <div class="bw-note"><b>Note.</b> Bulwark Lite ships a web app manifest, so it can be added to a home screen, but it registers no service worker, so there is no web push and no offline mode. Push previews and generated icons are server routes that a static host cannot serve.</div>
+
+## Desktop app
+
+Bulwark also has a [desktop app](https://github.com/bulwarkmail/desktop/releases) for Windows, macOS and Linux. It is a program of its own, not the installed web app. On its first start it asks one thing per page:
+
+1. **How do you want to use Bulwark?** **Connect to a Bulwark server**, your organisation's or your own, or **Use the app on its own** and sign in directly with an email account, such as one at Fastmail or on a Stalwart server. Gmail, Outlook.com and iCloud don't work that way yet.
+2. For a server, its **Web address**, the one you open Bulwark with in the browser. On its own, your **Email address**.
+3. **Help improve Bulwark?** **Send usage info** and **Send crash reports** are both off unless you tick them.
+4. After the first sign-in, **Light or dark**: **Light**, **Dark** or **System**.
+5. Then **Choose a layout**: **Default**, **Full width** or [**Tabs**](/docs/features/tabs).
+
+A page is left out when there is nothing to ask, for instance when your organisation has set the server. An account that has used Bulwark before isn't asked for light or dark. The last two can be changed later in Settings → Appearance. **Change connection…** in the **File** menu changes the server.
 
 ## Reverse proxy notes
 

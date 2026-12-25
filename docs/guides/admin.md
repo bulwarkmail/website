@@ -7,7 +7,7 @@ editionNote: "The admin console is part of Bulwark (not Lite). Lite reads its se
 
 # Admin console
 
-The admin console runs inside the same process as the user-facing app. It holds the server and sign-in settings, branding, the features and settings users get, the Organisation pages, plugins, themes, the marketplace, updates, usage stats and the audit log. Each page has its own address under `/admin`.
+The admin console runs inside the same process as the user-facing app. It holds the server and sign-in settings, branding, the features and settings users get, the pages under Users for an organisation, plugins, themes, the marketplace, updates, usage stats and the audit log. Each page has its own address under `/admin`.
 
 The console is in the language of the webmail in the same browser, and in the browser's language where none was picked (from 1.25). Error messages from the admin API stay in English.
 
@@ -117,7 +117,7 @@ An inline app can show a count on its rail icon. From inside the app, post this 
 ```js
 window.parent.postMessage(
   { type: "bulwark:app-badge", version: 1, state: "ok", count: 4, mentions: 1 },
-  "https://mail.example.com"
+  "https://webmail.example.com"
 );
 ```
 

@@ -7,15 +7,27 @@ editionNote: "These examples put a proxy in front of Bulwark (not Lite). The ser
 
 # Reverse proxy
 
-For production deployments, place Bulwark behind a reverse proxy for TLS termination and custom domains.
+A reverse proxy gives Bulwark HTTPS and its own name. Browsers need HTTPS for notifications and for installing the webmail, and passwords must not travel without it. This page has the example for your proxy, then what every proxy has to do.
+
+The examples serve `webmail.example.com`. Stalwart keeps its own name, `mail.example.com`, and the browser talks to it directly, so it needs HTTPS too.
+
+Which address the proxy uses for Bulwark depends on where the proxy runs:
+
+| The proxy | Publish Bulwark's port as | Address of Bulwark |
+| --- | --- | --- |
+| runs on the machine itself | `127.0.0.1:3000:3000` | `127.0.0.1:3000` |
+| is a container on the same Docker network | not at all | `bulwark:3000` |
+| runs on another machine | `10.0.0.5:3000:3000`, with the machine's private address and a firewall that lets only the proxy in | `10.0.0.5:3000` |
+
+Don't publish the port as `3000:3000` on a server on the internet. Anyone could then use Bulwark without HTTPS and claim any client address.
 
 ## Caddy
 
-The simplest option, with automatic HTTPS from Let's Encrypt:
+The simplest option, with automatic certificates from Let's Encrypt. In `/etc/caddy/Caddyfile`:
 
 ```caddy
-mail.example.com {
-    reverse_proxy bulwark:3000
+webmail.example.com {
+	reverse_proxy 127.0.0.1:3000
 }
 ```
 
@@ -25,42 +37,76 @@ mail.example.com {
 server {
     listen 443 ssl;
     http2 on; # nginx 1.25.1+; older versions: listen 443 ssl http2;
-    server_name mail.example.com;
+    server_name webmail.example.com;
 
-    ssl_certificate /etc/ssl/cert.pem;
-    ssl_certificate_key /etc/ssl/key.pem;
+    ssl_certificate /etc/letsencrypt/live/webmail.example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/webmail.example.com/privkey.pem;
 
     client_max_body_size 100m;
 
     location / {
-        proxy_pass http://localhost:3000;
+        proxy_pass http://127.0.0.1:3000;
         proxy_http_version 1.1;
-        proxy_set_header Upgrade $http_upgrade;
-        proxy_set_header Connection 'upgrade';
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
         proxy_cache_bypass $http_upgrade;
     }
 }
 ```
 
-Plugin uploads to Nextcloud and saves from ONLYOFFICE or Collabora send up to 100 MB per request through Bulwark. nginx refuses bodies over 1 MB by default, hence `client_max_body_size`.
+The certificate paths are certbot's. Plugin uploads to Nextcloud and saves from ONLYOFFICE or Collabora send up to 100 MB per request through Bulwark. nginx refuses bodies over 1 MB by default, hence `client_max_body_size`.
 
 ## Traefik
 
-Using Docker labels:
+With Docker labels, on a network Traefik shares with Bulwark:
 
 ```yaml
-bulwark:
-  image: ghcr.io/bulwarkmail/webmail:latest
-  labels:
-    - "traefik.enable=true"
-    - "traefik.http.routers.bulwark.rule=Host(`mail.example.com`)"
-    - "traefik.http.routers.bulwark.tls.certresolver=letsencrypt"
-    - "traefik.http.services.bulwark.loadbalancer.server.port=3000"
+services:
+  bulwark:
+    image: ghcr.io/bulwarkmail/webmail:1
+    volumes:
+      - bulwark-data:/app/data
+    networks: [proxy]
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.bulwark.rule=Host(`webmail.example.com`)"
+      - "traefik.http.routers.bulwark.tls.certresolver=letsencrypt"
+      - "traefik.http.services.bulwark.loadbalancer.server.port=3000"
+
+networks:
+  proxy:
+    external: true
+
+volumes:
+  bulwark-data:
 ```
+
+`proxy` and `letsencrypt` are the names of the network and the certificate resolver in your Traefik.
+
+## A proxy in a container
+
+Put the proxy and Bulwark on one Docker network. The proxy then reaches Bulwark by its container name, and no port of Bulwark is published. For a Bulwark started with `docker run`:
+
+```bash
+docker network create proxy
+docker network connect proxy bulwark
+docker network connect proxy your-proxy-container
+```
+
+In the proxy, use `bulwark:3000` in place of `127.0.0.1:3000`. With one Compose file for everything the network is there already, as on [Docker Compose](/docs/deployment/docker/compose).
+
+## Check it
+
+```bash
+curl -sI https://webmail.example.com | head -1
+curl -s https://webmail.example.com/api/health
+```
+
+The first line shows a 200 or a redirect, not a 502, and the second command answers `{"status":"healthy"}` with the time. A 502 means the proxy doesn't reach Bulwark: check the address in the table above and that the container runs.
 
 ## Proxy requirements
 

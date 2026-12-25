@@ -52,7 +52,7 @@ A backup restores only into the install it was made for: a backup of another lay
 The backups live on the same disk as the data, so they protect against a bad update, not against losing the machine. Copy them somewhere else with the tool you already use, for example:
 
 ```bash
-rsync -a --delete root@mail.example.com:/var/lib/bulwark/backups/ /srv/backup/bulwark/
+rsync -a --delete root@webmail.example.com:/var/lib/bulwark/backups/ /srv/backup/bulwark/
 ```
 
 Restic, Borg or your hoster's snapshots work as well. Copy `/etc/bulwark` too: `webmail.env` holds the session secret and every setting from the environment, and without it the restored data needs a new configuration. Both are readable by root only; keep the copies as private.

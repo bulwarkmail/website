@@ -1,11 +1,11 @@
 ---
-title: Automatic updates
+title: Automatic updates (installer)
 description: "How the updater installs new releases without dropping sessions: channels, the maintenance window, security releases, OS updates, rollback and the settings in the admin console."
 edition: full
 editionNote: "The updater belongs to a Bulwark installed with the installer or the VM image. Lite is updated by uploading a new zip."
 ---
 
-# Automatic updates
+# Automatic updates (installer)
 
 An install made with the [installer](/docs/deployment/installer), or from the [VM image](/docs/deployment/installer/vm-image), keeps itself up to date. Its updater, the `bulwark-agent` service on the host, installs new releases in a nightly maintenance window, backs up the data first, keeps open sessions working and goes back to the previous version by itself when a new one doesn't come up. It also installs the operating system's security updates and updates itself. All of it is free, like the rest of Bulwark.
 

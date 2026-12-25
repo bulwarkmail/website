@@ -8,9 +8,6 @@ edition: both
 
 The mail client talks JMAP. Threading, search and flag changes are all resolved on the server, and the browser hears about the result rather than going looking for it.
 
-<img class="theme-light-only" src="/screenshots/light-viewer.webp" alt="Bulwark mail reading view" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-viewer.webp" alt="Bulwark mail reading view" width="5120" height="2880" />
-
 ## Inbox and folders
 
 <img class="theme-light-only" src="/screenshots/light-inbox.webp" alt="The Bulwark inbox with tagged messages" width="5120" height="2880" />
@@ -73,9 +70,6 @@ For teams that answer a shared mailbox together:
 
 ## Composing
 
-<img class="theme-light-only" src="/screenshots/light-composer-mention.webp" alt="The composer with an @mention chip and the contact card it opens" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-composer-mention.webp" alt="The composer with an @mention chip and the contact card it opens" width="5120" height="2880" />
-
 The editor is Tiptap: bold, italic, underline, strikethrough, ordered and unordered lists, links, tables, block quotes, and code blocks. Images can be pasted or dragged in. They go out as inline images in the message, not as separate attachments, and each one can be resized in place. There is a plain-text mode for people who want one.
 
 With "Reply from the address it was sent to" turned on in Settings > Composing, a reply picks the identity the original was addressed to, either by exact address or, with "Any address on my domains", any address on your domains. On a catch-all domain that reply then comes back from the alias even though no identity exists for it. The From header can also be overridden by hand. Each identity has its own signature, and one setting decides whether signatures go before or after the quoted text.
@@ -128,9 +122,6 @@ From the release after 1.25.1, the BIMI logo and the verified check mark come fr
 <div class="bw-note"><b>Note.</b> In Bulwark Lite, BIMI logos and website icons are off, since both are fetched by the Node.js server, which Lite doesn't have. The photo from the identity provider needs that server too. Contact photos still show.</div>
 
 ## Search
-
-<img class="theme-light-only" src="/screenshots/light-search.webp" alt="Search results across folders, each row showing the folder it came from" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-search.webp" alt="Search results across folders, each row showing the folder it came from" width="5120" height="2880" />
 
 The advanced panel builds the query from fields (text, from, to, subject, body, has-attachment, message size, date before and after, read status, starred) and each one you fill in becomes a removable chip above the message list. Matching text in the results is highlighted with the server's own snippets.
 

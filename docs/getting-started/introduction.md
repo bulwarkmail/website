@@ -6,13 +6,15 @@ edition: both
 
 # Introduction
 
-Bulwark is an open-source webmail client for [Stalwart](https://stalw.art). Stalwart is the mail server: it stores the mail, calendars, contacts and files, and checks who signs in. Bulwark is what people use in the browser to read and write mail, plan their week, keep their contacts and open their files, all behind one login. The license is AGPL v3.
+Bulwark is a webmail you run yourself: mail, calendar, contacts and files in the browser, behind one sign-in. It is a client, not a mail server. The mail stays on your mail server, [Stalwart](https://stalw.art), and Bulwark is what people open to read and write it. It is free and open source under the AGPL v3.
 
-Bulwark talks to Stalwart over [JMAP](https://jmap.io). With JMAP the server does the threading and search and pushes changes, so the inbox updates without reloading. Bulwark also calls Stalwart's own JMAP methods, so Sieve filters, the vacation responder, account security, file storage and branding are all reachable from the same session.
+- **To see it:** open the [demo](https://demo.bulwarkmail.org). It runs on sample data, and nothing you do there is saved or sent.
+- **To install it:** [pick the way that fits your server](/docs/getting-started/installation). On Debian or Ubuntu it is one command.
+- **To use one that is there already:** start with [Email](/docs/features/email).
 
 ## Two ways to run it
 
-**Bulwark** runs as a Node.js service, usually one Docker container, with a setup wizard, an admin console, plugins and settings sync. **Bulwark Lite** is the same client as static files: the browser talks to Stalwart directly, and there is no admin console and no plugins. [Bulwark and Bulwark Lite compared](/docs/getting-started/editions) lists the differences; most of this manual applies to both.
+**Bulwark** runs as a service, usually one Docker container, with a setup wizard, an admin console, plugins and settings sync. **Bulwark Lite** is the same client as static files: there is no server process, no admin console and no plugins. [Editions](/docs/getting-started/editions) compares them. Most of these docs apply to both.
 
 ## Who it is for
 
@@ -32,11 +34,15 @@ Every feature, with what it needs, is in [All features](/docs/features/overview)
 
 ## What you need
 
-- **Stalwart** 1.0.3 or newer ([supported versions](/docs/getting-started/stalwart-setup#supported-versions)). A few features need a Stalwart Enterprise licence; All features marks them.
-- **For Bulwark**: Docker, or Node.js for a manual install.
-- **For Bulwark Lite**: a web host for static files, or Stalwart itself.
+- **Stalwart** 1.0.3 or newer ([supported versions](/docs/getting-started/stalwart-setup#supported-versions)). A few features need a Stalwart Enterprise licence; [All features](/docs/features/overview) marks them. Other mail servers with IMAP and SMTP work through the [Legacy Proxy](https://github.com/bulwarkmail/legacy-proxy).
+- **For Bulwark:** Docker, or Node.js for a manual install.
+- **For Bulwark Lite:** a web host for static files, or Stalwart itself.
 
 [Requirements and sizing](/docs/deployment/requirements) has the details, including memory and the architectures the images are built for.
+
+## How it works
+
+Your browser loads the mail straight from Stalwart over [JMAP](https://jmap.io). The mail server does the threading and the search and reports changes, so the inbox updates without reloading. Bulwark also uses Stalwart's own JMAP methods, so filters, the out-of-office reply, account security, files and branding all work in the same session.
 
 ## Words used in these docs
 
@@ -48,11 +54,9 @@ Every feature, with what it needs, is in [All features](/docs/features/overview)
 - **Policy** (user policy): what admins decide for users, such as features switched off and settings preset or locked, for everyone or per domain or group. It is stored in `policy.json`.
 - **Identity**: an address a user sends from, with its name and signature. One account can have several.
 - **Shared mailbox**: a Stalwart group with its own address and mailbox, such as `support@example.com`. Its members see it under **Shared**. A folder one person shares with another is a shared folder, not a shared mailbox.
-- **Team inbox**: the Team inbox plugin, which lets members of a shared mailbox assign messages and mark them done.
+- **Team mailbox**: a shared mailbox whose members can write notes, assign messages and mark them done.
 - **Extension directory** and **marketplace**: the directory at [extensions.bulwarkmail.org](https://extensions.bulwarkmail.org) lists plugins and themes; the marketplace is the page in the admin console that installs them from it.
 
-## Where to go next
+## Getting help
 
-If Stalwart isn't running yet, [set it up](/docs/getting-started/stalwart-setup) first: Bulwark is a client and has nothing to talk to without it. Then [install Bulwark](/docs/getting-started/installation), a container and a wizard, or put [Bulwark Lite](/docs/getting-started/lite) on a web host.
-
-Questions the docs don't answer belong on the [issue tracker](https://github.com/bulwarkmail/webmail/issues). Anything about the mail server itself is covered better in [Stalwart's own documentation](https://stalw.art/docs).
+Questions these docs don't answer belong on the [issue tracker](https://github.com/bulwarkmail/webmail/issues). For the mail server itself, use [Stalwart's documentation](https://stalw.art/docs).

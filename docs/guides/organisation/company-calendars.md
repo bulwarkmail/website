@@ -60,7 +60,7 @@ Only that host, on that port, gets the exception: not a redirect to another port
 
 A feed that can't be fetched keeps showing what it had. A feed that failed and was never fetched answers with its error for a minute before Bulwark asks again. Users whose scope no longer has the feed lose its events the next time their calendar checks it.
 
-The hosts stay reachable with [No third-party traffic](/docs/guides/organisation/third-party-traffic) on, and **Organisation > Security** lists each one under **Still reachable** as "Company calendar".
+The hosts stay reachable with [No third-party traffic](/docs/guides/organisation/third-party-traffic) on, and **Users > Security** lists each one under **Still reachable** as "Company calendar".
 
 ## The upload limit
 

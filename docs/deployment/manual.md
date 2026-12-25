@@ -42,7 +42,7 @@ cp -r .next/static .next/standalone/.next/static
 cp -r public .next/standalone/public
 ```
 
-`npm start` (the PM2 route) runs `next start` from the checkout and doesn't need the copy.
+`npm start` (the PM2 route) runs `next start` from the checkout and doesn't need the copy. It listens on port 3000; `PORT=8080 npm start` changes that.
 
 ### 2. Configure the environment (optional)
 

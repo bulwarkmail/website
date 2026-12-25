@@ -24,14 +24,15 @@ Export from SnappyMail:
 1. Open the Contacts window.
 2. Open its menu (☰) and choose **Export (vcf, vCard)**. SnappyMail saves your whole address book as `contacts.vcf`.
 
-The file is vCard 4.0 with a UID for each contact. **Export (csv)** in the same menu saves a CSV file, which Bulwark doesn't import.
+The file is vCard 4.0 with a UID for each contact. **Export (csv)** in the same menu saves a CSV file. Bulwark imports that too.
 
 Import in Bulwark:
 
 1. Open Contacts, click **+** next to the Contacts heading at the top of the sidebar and choose **Import contacts**. **Import contacts** in Settings > Contacts opens the same dialog.
-2. Click **Click to select a vCard file** and choose `contacts.vcf`. The file can be up to 5 MB.
-3. Bulwark lists the contacts it found. A contact whose email address is already in your contacts is marked **Duplicate** and left unticked.
-4. Click **Import**.
+2. Click **Click to select a vCard or CSV file** and choose `contacts.vcf`. It can be up to 5 MB.
+3. If you have more than one address book, **Import into** picks the one the contacts go to. It starts with the address book that is open in Contacts.
+4. Bulwark lists the contacts it found. A contact whose email address is already in your contacts is marked **Duplicate**. Above the list, choose **Skip them** or **Update the existing contacts**.
+5. Click **Import**. Bulwark says how many contacts it imported.
 
 <img class="theme-light-only" src="/screenshots/light-contacts-import.webp" alt="Bulwark's Import contacts dialog with the contacts found in a vCard file, each with a checkbox" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-contacts-import.webp" alt="Bulwark's Import contacts dialog with the contacts found in a vCard file, each with a checkbox" width="5120" height="2880" />
@@ -40,7 +41,6 @@ What to expect:
 
 - In the test every field arrived in Stalwart, the department included. SnappyMail adds an `X-CRYPTO` line to each contact; Bulwark ignores it.
 - The test used a contact SnappyMail had imported from a vCard. A contact created in SnappyMail's own editor was not exported. Not tested.
-- Bulwark imports into your default address book, whichever address book is selected.
 - Stalwart refuses a contact whose UID is already in your account, so importing the same file twice doesn't create copies. Bulwark counts those contacts as not imported.
 
 If your address book synced with a CardDAV server (Settings > Contacts > **Remote Synchronization (CardDAV)** in SnappyMail), the contacts are on that server too, and Vandelay can copy them from there over CardDAV ([Stalwart's CardDAV importer](https://stalw.art/docs/migration/import-export/import/carddav/)). Not tested.

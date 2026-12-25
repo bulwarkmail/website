@@ -6,9 +6,9 @@ edition: both
 
 # Organisation settings
 
-The admin console's **Organisation** section holds the settings a company or a hoster makes for its users: what every message carries, what warns them, when they are signed out, and what teams share. Each page explains in one sentence what it does for users.
+The settings a company or a hoster makes for its users: what every message carries, what warns them, when they are signed out, and what teams share. They are in the admin console under **Users**. For a new installation, start with [Roll Bulwark out to an organisation](/docs/guides/organisation/rollout), which has the order.
 
-| Page | What it sets |
+| Page under **Users** | What it sets |
 | --- | --- |
 | [Domains and groups](/docs/guides/organisation/domains-and-groups) | Different settings for some domains or groups, the effective policy of a user, the policy file |
 | [Signatures](/docs/guides/organisation/signatures) | The organisation signature with each user's details, and the legal disclaimer |
@@ -23,7 +23,7 @@ The admin console's **Organisation** section holds the settings a company or a h
 | [Mail import and export](/docs/guides/organisation/mail-import-export) | Stalwart's upload limit for migrations from mbox, PST and EML files, and turning export off |
 | [Team mailboxes](/docs/guides/organisation/team-mailboxes) | Notes beside messages, @ mentions, assigning messages and marking them done in shared group mailboxes |
 
-Assigning messages in a shared mailbox and marking them done is part of [Team mailboxes](/docs/guides/organisation/team-mailboxes) from Bulwark 1.22 on. Older versions get it from the [Team inbox plugin](/docs/guides/organisation/team-mailboxes).
+Assigning messages in a shared mailbox and marking them done is part of [Team mailboxes](/docs/guides/organisation/team-mailboxes) from Bulwark 1.22 on. Older versions get it from the [Team inbox plugin](/docs/guides/organisation/team-mailboxes#moving-from-the-team-inbox-plugin).
 
 Two official plugins add checks an organisation sets up under **Extensions > Plugins**, not on these pages: the [link check](/docs/guides/organisation/link-check) of links when users click them (company service or Google Safe Browsing), and [send checks](/docs/guides/organisation/send-checks) for IBANs, card numbers, keywords and attachment types before mail goes out.
 
@@ -31,7 +31,7 @@ Every setting has a default that works without configuration. An admin who does 
 
 ## Locking a setting
 
-For 26 settings the admin can lock the value users get or hide the option, and each setting offers only what fits it. Users then see the admin's value with **Set by your organisation** next to a locked setting, instead of a control that does nothing. Two settings have a limit of their own: Notification duration takes a minimum, and Rights users can give can be limited to read access. Most of the 26 are on the Features and settings page; the Organisation pages list theirs next to the settings they belong to.
+For 26 settings the admin can lock the value users get or hide the option, and each setting offers only what fits it. Users then see the admin's value with **Set by your organisation** next to a locked setting, instead of a control that does nothing. Two settings have a limit of their own: Notification duration takes a minimum, and Rights users can give can be limited to read access. Most of the 26 are on the Features and settings page; the other pages under **Users** list theirs next to the settings they belong to.
 
 Many more settings can be preset: users start with the admin's value and can change it. The accessibility reading aids, such as text size, contrast and motion, are among them. They can be preset but never locked or hidden.
 

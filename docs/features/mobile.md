@@ -1,60 +1,61 @@
 ---
 title: Mobile apps and push
-description: The Bulwark Mobile beta for Android and iOS, linking it to the webmail, and push through the relay or UnifiedPush.
+description: Bulwark on Android and iPhone, as an app or from the home screen, signing in with a QR code, and getting notifications.
 ---
 
 # Mobile apps and push
 
-On a phone you have two choices. **Bulwark Mobile** is a separate app for Android and iOS, still a beta. The **webmail** itself runs in the phone's browser and can be installed to the home screen as a web app. Both get new-mail notifications through the same push relay, described further down.
+There are two ways to use Bulwark on a phone, and both show notifications for new mail.
 
-## Bulwark Mobile
+- **The app**, for Android and iPhone. It is a beta: expect bugs, and don't make it the only way to your mail yet.
+- **The webmail on your home screen.** It is the same webmail as on the computer, without a store and without a beta.
 
-<div class="bw-note bw-note-warning"><b>Beta.</b> Bulwark Mobile is a pre-1.0 beta. Expect bugs, missing features and breaking changes between releases, and do not rely on it for your primary email yet.</div>
+## Android app
 
-Where to get it:
+1. On the phone, open the [releases page](https://github.com/bulwarkmail/native/releases), download the newest `.apk` file and open it. Android asks once whether the browser may install apps.
+2. Open **Bulwark Mobile** and sign in: [with the QR code](#link-the-app-from-the-webmail) from the webmail, or with your mail server's address, your email address and your password.
+3. Allow notifications when the app asks.
 
-- **Android**: the APK on [GitHub releases](https://github.com/bulwarkmail/native/releases), with a `.sha256` file next to it. It is built for 64-bit ARM phones (arm64-v8a) only, so it doesn't run on 32-bit phones or x86 emulators. The app updates itself from GitHub releases.
-- **Google Play**: the app is in a closed test there. There is no public store listing yet.
-- **iPhone and iPad**: the public beta on [TestFlight](https://testflight.apple.com/join/rumcjNSp). It isn't in the App Store.
+It needs a phone with 64-bit ARM (arm64-v8a), which nearly every phone of the last years has. The app updates itself from the releases page, and a `.sha256` file next to each download has its checksum. There is no public Google Play listing yet, only a closed test.
 
-The source is at [github.com/bulwarkmail/native](https://github.com/bulwarkmail/native).
+## iPhone app
 
-The app signs in to any JMAP server, such as Stalwart, and handles several accounts with a unified inbox. It matches the webmail's standard light and dark themes and covers mail with threads, composing and a docked reply pane, calendar (with a phone week strip, agenda list, and event status, show-as and visibility fields), contacts (including address-only group members and reverse group listings), files (with live updates and an Actions menu), and server-side filters, out of office, templates and identities. Settings sync across Bulwark Webmail and Bulwark Mobile through the same metadata format. On Android it also syncs contacts and calendars both ways with the phone's own apps (Settings → Contacts or Calendar → Sync to this device) and has home-screen widgets, including a 1x1 Calendar shortcut and transparency options.
+1. Open the [TestFlight link](https://testflight.apple.com/join/rumcjNSp) on the iPhone or iPad. It installs Apple's TestFlight first if you don't have it.
+2. Tap **Install** next to Bulwark, open the app and sign in like on Android.
+3. Allow notifications when the app asks.
 
-Controls on `main` for the next release also include:
+The app isn't in the App Store yet.
 
-- Screen unlock with device credentials (fingerprint, face unlock or PIN).
-- Independent mobile font scaling and message content zoom.
-- Choosing which tab opens at launch (Mail, Calendar, Contacts or Tasks), and hiding Calendar, Contacts or Files.
-- Printing a message: **Print** in the message's menu opens the phone's print dialog. It prints the subject, sender, recipients, date and the message on white, and pictures you didn't load stay out. The app follows your organisation's **No printing** switch.
-- Holding a link in a message: a menu shows its whole address with **Open link**, **Share link**, **Copy link** and **Copy text**. For a mail address or a phone number it offers a new message or a call, and copying it.
-- Calendar reminders at their exact time on Android. The APK from GitHub does this by itself. The Google Play build may need **Alarms & reminders** allowed for the app: while it isn't, **Reminders on time** in the app's notification settings has an **Allow** button.
-- Marking replied or forwarded messages as read automatically (configurable under Reading settings).
-- A **Copy code** action on new-mail notifications that carry a sign-in code (FCM and UnifiedPush on Android, marked sensitive so the clipboard preview hides the code; implemented for iOS in the notification service extension as well).
+## The webmail on your home screen
 
-All inboxes and the other unified views have the compose button at the bottom right, like a folder. A new message is sent from the active account.
+**iPhone and iPad.** Notifications only work once the webmail is on the home screen.
 
-What it doesn't do yet:
+1. Open your webmail's address in Safari and sign in.
+2. Tap **Share**, then **Add to Home Screen**, then **Add**.
+3. Close Safari and open the webmail from its new icon. Sign in once more.
+4. Go on with the notifications below.
 
-- S/MIME, PGP and plugins are not implemented, and custom theme packages are managed in the webmail.
-- Team mailboxes, remote image proxying, room booking, booking pages and meeting polls, delegated organizers and event attachments are webmail-only for now.
-- Offline mode caches recent mail and queues actions until the connection is back.
-- On iPhone and iPad, client certificates and syncing with the phone's contacts and calendars are missing; they are Android only so far.
+**Android.** Open your webmail in Chrome and tap **Install** when it offers it, or **Add to Home screen** in the browser's menu.
 
-## Sign in through your identity provider
+**Turn on notifications,** on the phone and on every computer where you want them:
 
-When Stalwart leaves sign-in to an outside provider (an OpenID Connect directory such as authentik or Keycloak), the app can sign in there directly. Type your email address: the app asks Stalwart which provider signs that address in, and opens the provider's page. This is on `main` for the next release.
+1. Open **Settings > Notifications**.
+2. Under **Notifications when Bulwark Webmail is closed** (your server may use another name), tap **Turn on for this device**.
+3. Allow notifications when the phone or browser asks.
+4. The page now says **Active on this device**.
 
-- **For the admin:** add `bulwarkmobile://auth/callback` as a redirect URI to the client at the provider. The client has to be public, because the app sends no client secret.
-- **Client ID:** the app takes the one [Bulwark Lite](/docs/getting-started/lite) on that server names, and `bulwark-webmail` where there is none. To use another, tap **Use a specific OAuth client ID** before you continue and type it under **OAuth client ID**. The app doesn't remember it for the next sign-in.
-- The mail server and the provider both need HTTPS.
+<img class="theme-light-only" src="/screenshots/light-settings-notifications.webp" alt="Settings, Notifications: background notifications turned on for this device, with the push relay to use" width="5120" height="2880" />
+<img class="theme-dark-only" src="/screenshots/dark-settings-notifications.webp" alt="Settings, Notifications: background notifications turned on for this device, with the push relay to use" width="5120" height="2880" />
 
-When Stalwart signs users in itself, the app uses the `bulwark-mobile` client instead, see [OAuth auto-setup](/docs/guides/admin#oauth-auto-setup).
+Check it: close the webmail and send yourself a mail from another address. The notification arrives within a few seconds. Mail you send to yourself from the same account, spam, and mail in mailboxes others share with you don't notify.
+
+With several accounts, each one has its own switch: change the account and turn it on there too, or turn several on at once in the same place. Calendar reminders show inside the app only.
+
+This needs Bulwark (not Lite) and HTTPS.
 
 ## Link the app from the webmail
 
 Instead of typing a password on the phone, you can sign the app in from the webmail with a QR code. In the webmail, open **Settings > Security**. Under **Other apps and devices**, **Link the mobile app** has a **Show QR code** button. Bulwark asks for your password first, and your two-factor code if you use one. Where single sign-on is set up, **Use single sign-on instead** confirms it through the identity provider. Where single sign-on is the only way to sign in, linking a phone goes through the provider. In the app, tap **Scan a sign-in code** on the sign-in screen, or **Add account** → **Scan a sign-in code** if you're already signed in, and point the camera at the code. Without a camera, **Copy sign-in link** and paste it in the app with **Paste sign-in link**.
-
 
 The code works once and expires after a short time; **Show a new code** makes another. The phone gets its own sign-in, so signing out in the browser doesn't sign the phone out.
 
@@ -66,7 +67,53 @@ What it needs:
 - On Stalwart 1.0, the app signs in through the `bulwark-mobile` client that [Set up with Stalwart](/docs/guides/admin#oauth-auto-setup) registers.
 - With several Bulwark replicas, a shared store (`REDIS_URL`), so a code made on one replica can be redeemed on another; see [Running several instances](/docs/deployment/multi-instance).
 
-## Push notifications
+## When no notification comes
+
+1. **Does the page say Active on this device?** If not, turn it on again. The message under the switch says why it failed.
+2. **Is it blocked?** Look at the notification settings of the phone and of the browser for this site, and at do-not-disturb.
+3. **iPhone:** open the webmail from the home screen icon, not in Safari.
+4. **Was it spam, or a shared mailbox?** Neither notifies.
+5. **Still nothing, for anyone:** ask your administrator to check that [Stalwart reaches the relay](#what-stalwart-has-to-reach).
+
+## What the app can do
+
+The app signs in to any JMAP server, such as Stalwart, and handles several accounts with a unified inbox. It matches the webmail's standard light and dark themes and covers mail with threads, composing and a docked reply pane, calendar (with a phone week strip, agenda list, and event status, show-as and visibility fields), contacts (including address-only group members and reverse group listings), files (with live updates and an Actions menu), and server-side filters, out of office, templates and identities. Settings sync across Bulwark Webmail and Bulwark Mobile through the same metadata format. On Android it also syncs contacts and calendars both ways with the phone's own apps (Settings → Contacts or Calendar → Sync to this device) and has home-screen widgets, including a 1x1 Calendar shortcut and transparency options.
+
+All inboxes and the other unified views have the compose button at the bottom right, like a folder. A new message is sent from the active account.
+
+What it doesn't do yet:
+
+- S/MIME, PGP and plugins are not implemented, and custom theme packages are managed in the webmail.
+- Team mailboxes, remote image proxying, room booking, booking pages and meeting polls, delegated organizers and event attachments are webmail-only for now.
+- Offline mode caches recent mail and queues actions until the connection is back.
+- On iPhone and iPad, client certificates and syncing with the phone's contacts and calendars are missing; they are Android only so far.
+
+The source is at [github.com/bulwarkmail/native](https://github.com/bulwarkmail/native).
+
+### In the next release
+
+These are on `main` and not in a release yet:
+
+- Screen unlock with device credentials (fingerprint, face unlock or PIN).
+- Independent mobile font scaling and message content zoom.
+- Choosing which tab opens at launch (Mail, Calendar, Contacts or Tasks), and hiding Calendar, Contacts or Files.
+- Printing a message: **Print** in the message's menu opens the phone's print dialog. It prints the subject, sender, recipients, date and the message on white, and pictures you didn't load stay out. The app follows your organisation's **No printing** switch.
+- Holding a link in a message: a menu shows its whole address with **Open link**, **Share link**, **Copy link** and **Copy text**. For a mail address or a phone number it offers a new message or a call, and copying it.
+- Calendar reminders at their exact time on Android. The APK from GitHub does this by itself. The Google Play build may need **Alarms & reminders** allowed for the app: while it isn't, **Reminders on time** in the app's notification settings has an **Allow** button.
+- Marking replied or forwarded messages as read automatically (configurable under Reading settings).
+- A **Copy code** action on new-mail notifications that carry a sign-in code (FCM and UnifiedPush on Android, marked sensitive so the clipboard preview hides the code; implemented for iOS in the notification service extension as well).
+
+## Sign in through your identity provider
+
+When Stalwart leaves sign-in to an outside provider (an OpenID Connect directory such as authentik or Keycloak), the app can sign in there directly. Type your email address: the app asks Stalwart which provider signs that address in, and opens the provider's page. This is on `main` for the next release.
+
+- **For the admin:** add `bulwarkmobile://auth/callback` as a redirect URI to the client at the provider. The client has to be public, because the app sends no client secret.
+- **Client ID:** the app takes the one [Bulwark Lite](/docs/getting-started/lite) on that server names, and `bulwark-webmail` where there is none. To use another, tap **Use a specific OAuth client ID** before you continue and type it under **OAuth client ID**. The app doesn't remember it for the next sign-in.
+- The mail server and the provider both need HTTPS.
+
+When Stalwart signs users in itself, the app uses the `bulwark-mobile` client instead, see [OAuth auto-setup](/docs/guides/admin#oauth-auto-setup).
+
+## How push works
 
 A phone can't keep a connection to the mail server open all day without draining the battery, so the platform push services wake it instead: Firebase Cloud Messaging on Android, Apple's push service on iOS, Web Push in browsers, or UnifiedPush on Android without Google services. Talking to those services needs keys that a self-hoster doesn't have, so Bulwark uses a relay in between.
 
@@ -121,19 +168,10 @@ To offer your relay in the webmail, add it in the admin console under **Features
 
 For phones without Google Play services, the Android app can push through UnifiedPush. Install a distributor app such as [ntfy](https://ntfy.sh), then pick it as the UnifiedPush distributor in the app's notification settings. It works with the hosted relay and with a relay you run. UnifiedPush is Android only and as much a beta as the app.
 
-## In the browser
-
-Bulwark (not Lite) can show a system notification with the sender and subject of new mail while the tab is closed. Turn it on in **Settings > Notifications** under **Notifications when Bulwark Webmail is closed** (your server may use another name than Bulwark Webmail) with **Turn on for this device**, and with advanced settings on choose the **Notification service** there if your admin offers more than one. Mailboxes others share with you don't send these notifications. Calendar reminders show inside the app only.
-
-<img class="theme-light-only" src="/screenshots/light-settings-notifications.webp" alt="Settings, Notifications: background notifications turned on for this device, with the push relay to use" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-settings-notifications.webp" alt="Settings, Notifications: background notifications turned on for this device, with the push relay to use" width="5120" height="2880" />
-
-Web push needs:
-
-- HTTPS. Browsers only allow it on secure pages (`http://localhost` excepted).
-- On iPhone and iPad, the webmail installed to the home screen first (Share → Add to Home Screen). Safari only delivers web push to installed web apps.
-- Bulwark (not Lite). Lite registers no service worker, so it gets no web push and no unread badge.
+## The installed webmail
 
 Installed to the home screen, the webmail opens without browser chrome and shows the unread count on its icon where the browser supports it. With [offline mode](/docs/features/email/offline) turned on, it keeps your recent mail on the phone, so you can read and write without a connection; without it, every page and all mail come from the server. On a phone the mail list has a search-first header, and swiping a row left or right runs a quick action (archive, delete, read, star or spam, set per direction).
+
+With advanced settings on, **Notification service** in the notification settings offers a choice when your admin set up more than one.
 
 [Progressive Web App](/docs/features/pwa) covers the install, the branding of the installed app and the reverse-proxy paths push needs.

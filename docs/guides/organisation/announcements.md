@@ -116,7 +116,7 @@ Both work in Lite, from the `policy.json` next to `index.html`. Two things diffe
 
 ## Preview retention rules
 
-On the full server, set `ADMIN_RETENTION_PREVIEW=true` on each replica. Sign in as a full administrator and open **Organisation > Notices > Retention preview**. This tool evaluates metadata you supply. It never queries or modifies a mailbox. It has no effect on existing Stalwart retention settings or the notices above.
+On the full server, set `ADMIN_RETENTION_PREVIEW=true` on each replica. Sign in as a full administrator and open **Users > Notices > Retention preview**. This tool evaluates metadata you supply. It never queries or modifies a mailbox. It has no effect on existing Stalwart retention settings or the notices above.
 
 1. Add up to 100 named rules. Choose an organization-wide rule or match a server, domain, group, user, mailbox, folder or classification. Domain patterns accept `*.example.org` for subdomains. Classification IDs are case sensitive.
 2. Enter whole days for time-based actions. A minimum retention period protects the item until the stated age. Archive, deletion and disposition review become candidates at that age.
@@ -148,7 +148,7 @@ The audit log records counts. No sample values are saved. The API reports `enfor
 
 Set `ADMIN_DISCOVERY_CASES=true` on every full-server replica. Sign in again through a named mail account with full administrative access in automatic sign-in mode. A shared administrator password or a delegated dashboard role cannot identify an authorized case member. The JMAP session must supply a username. The account and configured server together identify each member. Do not reuse usernames while they retain case access.
 
-1. In **Organisation > Notices > Discovery cases**, create a record with a concise title. The creator becomes the owner.
+1. In **Users > Notices > Discovery cases**, create a record with a concise title. The creator becomes the owner.
 2. Add other full administrators by their exact JMAP username on the same server. Members can read the entire case history and add notes. Only the owner can change membership, manage custodians, draft or withdraw requests, and close the record.
 3. List custodians. Draft a request for one custodian, all case custodians, a group or a domain. Start and end dates are optional. Record external preservation references in notes. Keep message bodies and secrets out of the case.
 4. To close the record, withdraw outstanding drafts and confirm closure. Withdrawing a draft never releases an external hold. After closure, the owner can still remove members. All other changes are disabled.

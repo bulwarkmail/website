@@ -103,7 +103,7 @@ What the host does with the answer:
 
 When the host sends nothing:
 
-- Proofreading is off for the user, for that message, or locked off by the admin ([Organisation > Proofreading](/docs/guides/organisation/proofreading)). The admin can lock it per plugin id.
+- Proofreading is off for the user, for that message, or locked off by the admin ([Users > Proofreading](/docs/guides/organisation/proofreading)). The admin can lock it per plugin id.
 - The message is set to be signed or encrypted. A crypto plugin tells the host by publishing its Sign and Encrypt entries in the composer's Options menu with `protects: 'sign'` or `protects: 'encrypt'` (plugins with `crypto:full` or `email:raw-send` only). While a `crypto:full` plugin runs that publishes no such entries, or is still starting, nothing is checked anywhere. Text typed before the user ticked Sign or Encrypt may already have been checked.
 - The composer opened less than a second ago, or the policy hasn't loaded from the server (or a copy of it the browser kept).
 - No plugin can hold up the user turning proofreading off (`onBeforeSettingChange` isn't asked).

@@ -46,7 +46,7 @@ Disable it in one of four ways:
 
 - In the admin console: Usage stats → turn off Send anonymous heartbeats, then Save.
 - By setting `BULWARK_TELEMETRY=off` (or the legacy `BULWARK_TELEMETRY_DISABLED=1`) in the environment. Either environment variable wins over the admin switch and greys it out.
-- With the no-third-party switch (`NO_THIRD_PARTY_TRAFFIC=true`, or Organisation → Security → Third-party traffic), which wins over every other setting, `BULWARK_TELEMETRY=on` included.
+- With the no-third-party switch (`NO_THIRD_PARTY_TRAFFIC=true`, or Users → Security → Third-party traffic), which wins over every other setting, `BULWARK_TELEMETRY=on` included.
 - By blocking `telemetry.bulwarkmail.org` at the network level.
 
 Error counts (schema v2) have their own consent, off by default: Usage stats → Also send anonymous error counts, or `BULWARK_TELEMETRY_ERRORS=on`. They are off whenever the heartbeat is off or the no-third-party switch is on, and switching the heartbeat off in the admin console switches them off too. `BULWARK_TELEMETRY_ERRORS=off` locks them off.
@@ -224,7 +224,7 @@ The receiving service is open source at [github.com/bulwarkmail/dashboard](https
 
 - **In the admin console:** Usage stats → turn off Send anonymous heartbeats, then Save.
 - **By environment variable:** `BULWARK_TELEMETRY=off` (or the legacy `BULWARK_TELEMETRY_DISABLED=1`). Either wins over the admin switch.
-- **With the no-third-party switch:** `NO_THIRD_PARTY_TRAFFIC=true`, or Organisation → Security → Third-party traffic. It wins over every other setting.
+- **With the no-third-party switch:** `NO_THIRD_PARTY_TRAFFIC=true`, or Users → Security → Third-party traffic. It wins over every other setting.
 - **At the network:** block `telemetry.bulwarkmail.org` at your firewall. Each failed heartbeat logs one warning, and Bulwark otherwise works as before.
 
 Clearing the **Collector URL** also stops sending. To stop only the error counts, turn off **Also send anonymous error counts** or set `BULWARK_TELEMETRY_ERRORS=off`; the heartbeat goes on as schema 1. To go back from instant to daily counts, turn off **Send error counts right away** or set `BULWARK_TELEMETRY_ERRORS=on`.

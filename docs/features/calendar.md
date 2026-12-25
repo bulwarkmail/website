@@ -13,9 +13,6 @@ The calendar speaks JMAP for Calendars (an IETF draft) and stores events as JSCa
 
 ## Views
 
-<img class="theme-light-only" src="/screenshots/light-calendar-week.webp" alt="The week view with events from several calendars and the day's tasks" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-calendar-week.webp" alt="The week view with events from several calendars and the day's tasks" width="5120" height="2880" />
-
 - **Month view:** the whole month, with multi-day events drawn across the days they span
 - **Week view:** the week's schedule, with overlapping events laid out in columns and sorted by time
 - **Day view:** hour-by-hour agenda for one day

@@ -6,7 +6,8 @@ edition: both
 
 # All features
 
-One line per feature, grouped by area, with links to the pages that explain them. The note in parentheses says what a feature needs beyond Bulwark and a supported Stalwart server, when it needs anything:
+This list is for looking up whether Bulwark can do something. It has one line per feature, grouped by area, with links to the pages that explain them. To compare Bulwark with other webmail, see [Bulwark and other webmail](/docs/getting-started/comparison).
+ The note in parentheses says what a feature needs beyond Bulwark and a supported Stalwart server, when it needs anything:
 
 - **not in Lite**: Bulwark Lite leaves it out, because it needs the Node.js server. The full list is under [what Lite leaves out](/docs/getting-started/lite#what-is-off).
 - **Stalwart 1.0**: it needs a feature of Stalwart 1.0. Every Stalwart Bulwark supports has it.

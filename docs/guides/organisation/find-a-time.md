@@ -35,7 +35,7 @@ When a user signs in, Bulwark shares their default calendar with that group, fre
 
 Users who never sign in to Bulwark, because they only use phone or desktop calendar apps, aren't covered. Share their calendars in Stalwart, or ask them to sign in once.
 
-Like every Organisation setting it can differ per domain or group: pick one in the **Applies to** bar first.
+Like every setting under **Users** it can differ per domain or group: pick one in the **Applies to** bar first.
 
 ### Users can share themselves
 

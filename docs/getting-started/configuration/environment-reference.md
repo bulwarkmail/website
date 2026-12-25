@@ -16,7 +16,7 @@ A value saved by the setup wizard or the admin console (in `ADMIN_CONFIG_DIR/con
 <div class="bw-note"><b>Note.</b> None of this applies to Bulwark Lite, which has no server to read an environment. Lite is configured by the <code>LITE_*</code> build inputs and the shipped <code>config.json</code>; both are on the <a href="/docs/deployment/static">static hosting</a> page.</div>
 
 > **First-launch tip**
-> Most new installs don't need to set environment variables by hand. Launch the container without `JMAP_SERVER_URL` and the [web setup wizard](/docs/getting-started/installation#quickest-path-docker--setup-wizard) writes the equivalent values to `ADMIN_CONFIG_DIR`. Use env vars when you want env-driven, immutable, or read-only configuration.
+> Most new installs don't need to set environment variables by hand. Launch the container without `JMAP_SERVER_URL` and the [web setup wizard](/docs/getting-started/installation#the-setup-wizard) writes the equivalent values to `ADMIN_CONFIG_DIR`. Use env vars when you want env-driven, immutable, or read-only configuration.
 
 ## Server listen address
 
@@ -360,7 +360,7 @@ Set to `true` on all full-server replicas to enable restricted case records and 
 
 ### `ADMIN_RETENTION_PREVIEW`
 
-Set to `true` on all full-server replicas to let full administrators save retention drafts and run metadata previews under **Organisation > Notices**. Off by default. Back up `retention-preview.json` with the administrator configuration. No mailbox processing runs. Supplied metadata is not stored in the draft or audit log.
+Set to `true` on all full-server replicas to let full administrators save retention drafts and run metadata previews under **Users > Notices**. Off by default. Back up `retention-preview.json` with the administrator configuration. No mailbox processing runs. Supplied metadata is not stored in the draft or audit log.
 
 ### `ADMIN_POLICY_HISTORY`
 
@@ -372,7 +372,7 @@ Set to `true` to let full administrators grant installation-wide access to the a
 
 ### `ADMIN_SESSION_INVENTORY`
 
-Set to `true` on all replicas to list and end Bulwark administrator sessions under **Organisation > Devices**. The default is `false`. Requires the full server. The inventory uses the existing writable admin state and shares it through Redis in multi-instance deployments. No data migration is needed. Disabling tracking hides the panel and stops new activity records. It leaves existing records in admin state.
+Set to `true` on all replicas to list and end Bulwark administrator sessions under **Users > Devices**. The default is `false`. Requires the full server. The inventory uses the existing writable admin state and shares it through Redis in multi-instance deployments. No data migration is needed. Disabling tracking hides the panel and stops new activity records. It leaves existing records in admin state.
 
 ### `STALWART_ADMIN_ACCESS`
 

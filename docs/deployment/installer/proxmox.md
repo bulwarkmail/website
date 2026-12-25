@@ -42,7 +42,7 @@ Pass the answers as flags after `proxmox.sh`:
 
 ```bash
 bash -c "$(curl -fsSL https://bulwarkmail.org/proxmox.sh)" proxmox.sh \
-  --vmid 120 --hostname mail.example.com --jmap-url https://mail.example.com \
+  --vmid 120 --hostname webmail.example.com --jmap-url https://mail.example.com \
   --ssh-key /root/.ssh/id_ed25519.pub --yes
 ```
 
@@ -84,7 +84,7 @@ The hostname reaches the VM as the VM's name: Proxmox's cloud-init passes the VM
 On a bridge without DHCP, give the address:
 
 ```bash
-bash -c "$(curl -fsSL https://bulwarkmail.org/proxmox.sh)" proxmox.sh --hostname mail.example.com --ip 192.0.2.10/24 --gateway 192.0.2.1 --yes
+bash -c "$(curl -fsSL https://bulwarkmail.org/proxmox.sh)" proxmox.sh --hostname webmail.example.com --ip 192.0.2.10/24 --gateway 192.0.2.1 --yes
 ```
 
 Without `--ip` the VM's console asks for the address on the first start.
@@ -92,11 +92,11 @@ Without `--ip` the VM's console asks for the address on the first start.
 At the end it prints the VM's address, which the guest agent reports once the VM is up:
 
 ```text
-VM 120 (mail.example.com) is ready.
+VM 120 (webmail.example.com) is ready.
 Its console shows the first start: the web UI > VM 120 > Console, or `qm terminal 120` (Ctrl+O leaves it).
-The first start installs updates and the webmail; then point mail.example.com at the VM's address.
+The first start installs updates and the webmail; then point webmail.example.com at the VM's address.
 The VM's address: 192.0.2.10
-The webmail will be at https://mail.example.com once that name points at 192.0.2.10.
+The webmail will be at https://webmail.example.com once that name points at 192.0.2.10.
 ```
 
 Follow the [first start](/docs/deployment/installer/vm-image#the-first-start) on the console. It ends with the setup link, which also stays above the console's login prompt.
@@ -170,7 +170,7 @@ sha256sum -c --ignore-missing SHA256SUMS
 Create the VM, import the disk and grow it:
 
 ```bash
-qm create 120 --name mail.example.com --ostype l26 --cores 2 --memory 2048 \
+qm create 120 --name webmail.example.com --ostype l26 --cores 2 --memory 2048 \
   --machine q35 --bios seabios --cpu x86-64-v2-AES \
   --scsihw virtio-scsi-single --net0 virtio,bridge=vmbr0 \
   --serial0 socket --vga serial0 --agent enabled=1 --onboot 1 --tags bulwark

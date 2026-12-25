@@ -5,9 +5,13 @@ description: "Stalwart and Bulwark on a home server, NAS or ARM board: Compose, 
 
 # Run Bulwark at home
 
-This page is for a home server, a NAS, a Proxmox VM or an ARM board that runs Stalwart for you, your family or a club. Stalwart is the mail server. Bulwark is the webmail next to it. The page shows the usual layout and what to change from the standard Compose file. It has no step-by-step guide per NAS or platform; the [packages other people maintain](#packages-other-people-maintain) come closest to that.
+For a home server, a NAS, a Proxmox VM or an ARM board that runs mail for you, your family or a club. Stalwart is the mail server and Bulwark the webmail next to it.
 
-Check [Requirements and sizing](/docs/deployment/requirements) first for the Stalwart version, the architectures and the memory Bulwark used.
+1. Check [Requirements and sizing](/docs/deployment/requirements) for the memory and the architectures.
+2. Follow [Docker Compose](/docs/deployment/docker/compose). It sets up Stalwart, Bulwark and HTTPS with one file and ends at an open inbox.
+3. Come back here for what is different at home: names that only exist on your network, folders on a NAS, ARM boards and which ports to open.
+
+Already running Stalwart? Then [Docker](/docs/deployment/docker) adds only Bulwark, and on a Debian or Ubuntu machine of its own the [installer](/docs/deployment/installer) does it with one command. This page has no step-by-step guide per NAS or platform; the [packages other people maintain](#packages-other-people-maintain) come closest to that.
 
 ## The layout
 
@@ -29,49 +33,11 @@ internet or LAN
 
 Bulwark's port 3000 and Stalwart's HTTP port don't need to be published at all. The proxy reaches both over the Compose network.
 
-## Start from the Compose file
-
-The [Docker Compose](/docs/deployment/docker/compose) page has the file that runs Stalwart and Bulwark together. For the layout above, change three things in it:
-
-- Remove `443:443` and `8080:8080` from the `stalwart` ports. Keep 25, 465 and 993.
-- Remove `3000:3000` from the `bulwark` ports.
-- Add a proxy service:
-
-```yaml
-  caddy:
-    image: caddy:2
-    ports:
-      - "80:80"
-      - "443:443"
-      - "443:443/udp" # HTTP/3
-    volumes:
-      - ./Caddyfile:/etc/caddy/Caddyfile:ro
-      - caddy-data:/data # certificates
-    restart: unless-stopped
-
-volumes:
-  caddy-data:
-```
-
-And a `Caddyfile` next to it:
-
-```caddy
-mail.example.com {
-	reverse_proxy stalwart:8080
-}
-
-webmail.example.com {
-	reverse_proxy bulwark:3000
-}
-```
-
-Set `JMAP_SERVER_URL` in the `bulwark` service to `https://mail.example.com`. Bulwark and Stalwart now have different origins, so turn on Stalwart's [CORS setting](/docs/getting-started/stalwart-setup#cors-configuration).
-
-Things to know about this setup:
+## Things to know at home
 
 - Caddy gets a certificate for each name from Let's Encrypt. That needs both names in public DNS and ports 80 and 443 reachable from the internet. For names that only resolve on your LAN, use a DNS challenge (a Caddy build with your DNS provider's module) or `tls internal`, whose root certificate every device then has to trust.
 - Stalwart still needs its own certificate for SMTP and IMAP. With port 443 taken by Caddy, its ACME TLS-ALPN challenge can't reach it; pick the DNS challenge in Stalwart's ACME settings instead.
-- Port 8080 is the plain HTTP listener a default Stalwart install has. If yours listens somewhere else, change the first `reverse_proxy` line.
+- Port 8080 is the plain HTTP listener a default Stalwart install has. If yours listens somewhere else, change the first `reverse_proxy` line in the `Caddyfile`.
 - Caddy passes event streams straight through, so push needs no extra setting. With nginx, see [Reverse proxy](/docs/deployment/docker/reverse-proxy#eventsource-support).
 - Bulwark's sign-in checks now reach Stalwart through Caddy as well. Read [Client address](/docs/getting-started/stalwart-setup#client-address) before you turn on Stalwart's forwarded-header setting.
 - Some home routers don't loop a connection to your own public address back into the LAN. If Bulwark's container can't reach `https://mail.example.com`, point the name at the machine Caddy runs on:

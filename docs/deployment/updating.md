@@ -1,12 +1,12 @@
 ---
-title: Updating
+title: Updating by hand
 description: Release channels, how to upgrade a Docker, Compose or manual install, notes for particular releases, and how the update notice works.
 edition: both
 ---
 
-# Updating
+# Updating by hand
 
-An install made with the [installer](/docs/deployment/installer) updates itself: [Automatic updates](/docs/deployment/updates) describes how, and the settings. This page covers every other install, and the notes for particular releases, which apply to both.
+An install made with the [installer](/docs/deployment/installer) updates itself: [Automatic updates](/docs/deployment/updates) describes how, and the settings. This page covers every other install. What to know before particular releases is in [Notes for 1.23 to 1.25](/docs/deployment/updating/release-notes), for both.
 
 ## Release channels
 

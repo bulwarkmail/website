@@ -13,9 +13,6 @@ Stalwart stores files as JMAP FileNodes, and Bulwark browses them. Documents and
 
 ## File browser
 
-<img class="theme-light-only" src="/screenshots/light-files-grid.webp" alt="The file browser in grid view" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-files-grid.webp" alt="The file browser in grid view" width="5120" height="2880" />
-
 - Folder tree navigation with breadcrumb path over a real `FileNode` hierarchy
 - Grid and list views
 - Sorting by name, size, or date

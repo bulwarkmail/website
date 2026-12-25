@@ -6,11 +6,25 @@ edition: both
 
 # Troubleshooting
 
-Start with the health endpoint, which tells you whether the process is up:
+Look for the message on your screen, or for what doesn't work. Most first installs fail at one of these three:
+
+| What you see | Go to |
+| --- | --- |
+| The sign-in page says the server is blocking cross-origin requests | [Login fails](#login-fails): Stalwart has to allow the webmail's address |
+| The webmail's address shows 502, or doesn't open | [Is Bulwark running?](#is-bulwark-running) |
+| The setup wizard asks for a token, or comes back | [The setup wizard](#the-setup-wizard-comes-back-after-every-restart) |
+
+If you use a Bulwark somebody else runs, send them the message from your screen and a link to this page.
+
+## Is Bulwark running?
+
+On an install made with the installer, `sudo bulwark status` says so. Otherwise ask it on the server:
 
 ```bash
-curl -s http://localhost:3000/api/health | jq .
+curl -s http://127.0.0.1:3000/api/health
 ```
+
+If this answers but the address in the browser doesn't, the [reverse proxy](/docs/deployment/docker/reverse-proxy#check-it) doesn't reach Bulwark. If it doesn't answer, look at the log: `docker logs bulwark`.
 
 Without sign-in it answers `healthy` while the process runs; HTTP 503 with `unhealthy` means the check itself failed. Signed in to Bulwark or the admin console, `/api/health?detailed=true` adds uptime, version, Node version and heap usage against V8's own limit, and reports `degraded` with a warning once the heap passes 85%. That is the first thing to check when a container is being OOM-killed rather than crashing outright.
 

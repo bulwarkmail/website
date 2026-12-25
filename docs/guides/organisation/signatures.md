@@ -10,12 +10,12 @@ On **Admin > Users > Signatures** you write one signature for the organisation, 
 
 ## Set up a signature
 
-1. Pick who it is for in the **Applies to** bar: Everyone, or a domain or group from [Domains and groups](/docs/guides/organisation/domains-and-groups).
+1. Open **Admin > Users > Signatures** and look at the **Applies to** bar. For a signature the whole company uses, it has to say **Everyone**. For one domain or group, pick its entry from [Domains and groups](/docs/guides/organisation/domains-and-groups).
 2. Write the **HTML signature**. Click a placeholder to insert it at the cursor. The preview shows it with sample values; tick **For a user who filled in no details** to see what a user without a phone number gets.
 3. Optionally write a **Plain-text signature** for plain-text mail. Without one, Bulwark makes the text from the HTML.
-4. Save.
-
-Without a lock, the organisation signature is the default: an address that has no signature of its own gets it, and users can still write their own. To make it the signature of everyone, lock it (see below).
+4. Decide whether people may change it, in the **Signatures** row at the end of the section. Without a lock, the signature is a default: an address that has a signature of its own keeps it. **Lock** it when every mail has to carry it.
+5. Click **Save**. Users get it within 15 minutes, or when they reload Bulwark.
+6. Check it with two people: send a mail from each to yourself. Both carry the signature, each with their own name and address. With an entry for a group, take one person from the group and one from outside.
 
 <img class="theme-light-only" src="/screenshots/light-admin-signatures.webp" alt="The Signatures page in the admin console, with the organisation signature, its placeholders and a disclaimer" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-admin-signatures.webp" alt="The Signatures page in the admin console, with the organisation signature, its placeholders and a disclaimer" width="5120" height="2880" />
@@ -61,7 +61,7 @@ A lock without an organisation signature only stops users from changing the sign
 
 ### Which signature an address gets
 
-The signature follows the user's domain and groups, like every Organisation setting. An address of a group the user is a member of (sending as `sales@example.com`) gets the signature of the group's entry when a group entry names that group; every other address of the user, an alias in another domain included, gets the user's. With several accounts signed in, a message gets the signature of the account it is sent from.
+The signature follows the user's domain and groups, like every setting under **Users**. An address of a group the user is a member of (sending as `sales@example.com`) gets the signature of the group's entry when a group entry names that group; every other address of the user, an alias in another domain included, gets the user's. With several accounts signed in, a message gets the signature of the account it is sent from.
 
 ## Set up a disclaimer
 

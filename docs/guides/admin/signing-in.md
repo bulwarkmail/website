@@ -146,7 +146,7 @@ The example validates a one-hour assignment without changing access. Check the s
 
 ## Sign out other administrators
 
-Set `ADMIN_SESSION_INVENTORY=true` on every Bulwark server and restart them. Open **Organisation > Devices > Administrator sessions**. New sessions appear at sign-in. Older sessions appear when they next use the dashboard. Refresh the list before making a selection.
+Set `ADMIN_SESSION_INVENTORY=true` on every Bulwark server and restart them. Open **Users > Devices > Administrator sessions**. New sessions appear at sign-in. Older sessions appear when they next use the dashboard. Refresh the list before making a selection.
 
 Select up to 50 sessions on the page, choose **Sign out of admin** and check the accounts and session references before confirming. The panel lists the sessions it ended. To close your current session, use the account menu. The audit log records the references of the sessions you ended.
 

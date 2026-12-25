@@ -60,9 +60,10 @@ The file is vCard 3.0 with a UID for each contact, photos inside the file, and g
 Import in Bulwark:
 
 1. Open Contacts, click **+** next to the Contacts heading at the top of the sidebar and choose **Import contacts**. **Import contacts** in Settings > Contacts opens the same dialog.
-2. Click **Click to select a vCard file** and choose the file. It can be up to 5 MB.
-3. Bulwark lists the contacts it found. A contact whose email address is already in your contacts is marked **Duplicate** and left unticked.
-4. Click **Import**.
+2. Click **Click to select a vCard or CSV file** and choose the file. It can be up to 5 MB.
+3. If you have more than one address book, **Import into** picks the one the contacts go to. It starts with the address book that is open in Contacts.
+4. Bulwark lists the contacts it found. A contact whose email address is already in your contacts is marked **Duplicate**. Above the list, choose **Skip them** or **Update the existing contacts**.
+5. Click **Import**. Bulwark says how many contacts it imported.
 
 <img class="theme-light-only" src="/screenshots/light-contacts-import.webp" alt="Bulwark's Import contacts dialog with the contacts found in a vCard file, each with a checkbox" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-contacts-import.webp" alt="Bulwark's Import contacts dialog with the contacts found in a vCard file, each with a checkbox" width="5120" height="2880" />
@@ -71,7 +72,6 @@ What to expect:
 
 - In the test both contacts arrived in Stalwart, the photo included. The file also held Nextcloud's own sample contact.
 - A Nextcloud contact group arrives as a category on each of its contacts, not as a contact group. A contact in the group "Friends" gets the category "Friends", and you can filter by it in the sidebar.
-- Bulwark imports into your default address book, whichever address book is selected.
 - Stalwart refuses a contact whose UID is already in your account. Importing the same file a second time, or after Vandelay copied the contacts, adds nothing; Bulwark counts those contacts as not imported.
 
 ## Calendars by hand

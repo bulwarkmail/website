@@ -110,7 +110,7 @@ Each label also takes `description`. `sensitivity` is `""`, `Personal`, `Private
 
 ## Require encryption for a label
 
-Expand a label under **Organisation → Classification**, enable **Require encryption** and save. For file-based configuration, add `"requireEncryption": true` to that label in `organisation.labels.list`. Existing labels keep their current behaviour unless you enable this setting.
+Expand a label under **Users → Classification**, enable **Require encryption** and save. For file-based configuration, add `"requireEncryption": true` to that label in `organisation.labels.list`. Existing labels keep their current behaviour unless you enable this setting.
 
 Install a trusted S/MIME or OpenPGP plugin and provision keys for the sender and every recipient. Test the rule with a synthetic message before rollout. Select the label and try sending with encryption off. Bulwark should keep the message open. Then enable encryption in the composer and send to a recipient who can decrypt the test message.
 

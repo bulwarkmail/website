@@ -5,11 +5,11 @@ description: Contacts, filters, identities and settings from Roundcube to Bulwar
 
 # Moving from Roundcube
 
-Roundcube keeps your contacts, identities, signatures, responses and preferences in its own database. Your filters are a Sieve script on the mail server. The steps were run with Roundcube 1.7.5 against Stalwart 1.0.1; steps marked "Not tested." were read in Roundcube's docs or source but not run.
+Roundcube keeps your contacts, identities, signatures, responses and preferences in its own database. Your filters are a Sieve script on the mail server. The steps were run with Roundcube 1.7.5 and Stalwart 1.0.1, which is older than the 1.0.3 that current Bulwark releases need. Steps marked "Not tested." were read in Roundcube's docs or source but not run.
 
 ## Before you start
 
-- Stalwart runs and has your account. See [Setting up Stalwart](/docs/getting-started/stalwart-setup).
+- Stalwart runs and has your account. It is version 1.0.3 or newer. See [Setting up Stalwart](/docs/getting-started/stalwart-setup).
 - Your mail is on Stalwart. If Roundcube already talked to Stalwart, it's there. If it talked to another server, such as Dovecot, move the account with Stalwart's migration tool, Vandelay ([Stalwart's migration docs](https://stalw.art/docs/migration/)). Not tested.
 - You can sign in to Bulwark with that account.
 
@@ -23,16 +23,19 @@ Export from Roundcube:
 
 1. Open **Contacts** and pick an address book, or a group in it, on the left.
 2. Click **Export** in the toolbar. Roundcube saves the listed contacts as `contacts.vcf`. The arrow next to **Export** offers **Export all** and **Export selected**.
-3. Repeat for each address book you want to keep. Collected Recipients and Trusted Senders export the same way. Not tested.
+3. Rename the file after the address book, such as `personal.vcf`. Every export has the same name, and the browser calls the next one `contacts (1).vcf`.
+4. Repeat for each address book you want to keep. Collected Recipients and Trusted Senders export the same way. Not tested.
 
 The file is vCard 3.0. Groups are written into it as categories.
 
 Import in Bulwark:
 
 1. Open Contacts, click **+** next to the Contacts heading at the top of the sidebar and choose **Import contacts**. **Import contacts** in Settings > Contacts opens the same dialog.
-2. Click **Click to select a vCard file** and choose `contacts.vcf`. The file can be up to 5 MB.
-3. Bulwark lists the contacts it found. A contact whose email address is already in your contacts is marked **Duplicate** and left unticked.
-4. Click **Import**.
+2. Click **Click to select a vCard or CSV file** and choose the file. It can be up to 5 MB.
+3. If you have more than one address book, **Import into** picks the one the contacts go to. It starts with the address book that is open in Contacts.
+4. Bulwark lists the contacts it found. A contact whose email address is already in your contacts is marked **Duplicate**. Above the list, choose **Skip them** or **Update the existing contacts**.
+5. Click **Import**. Bulwark says how many contacts it imported.
+6. Check it: open the address book and compare the number with Roundcube, then open two or three contacts. Repeat with the next file.
 
 <img class="theme-light-only" src="/screenshots/light-contacts-import.webp" alt="Bulwark's Import contacts dialog with the contacts found in a vCard file, each with a checkbox" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-contacts-import.webp" alt="Bulwark's Import contacts dialog with the contacts found in a vCard file, each with a checkbox" width="5120" height="2880" />
@@ -41,27 +44,40 @@ What to expect:
 
 - In the test every field Roundcube exported arrived in Stalwart: name parts, email addresses, phone numbers, address, birthday, website, note and organisation.
 - A Roundcube group arrives as a category on each of its contacts, not as a contact group. A contact in the group "Friends" gets the category "Friends", and you can filter by it in the sidebar.
-- Bulwark imports into your default address book, whichever address book is selected.
 - Roundcube's export has no UID for each contact. The duplicate check in the dialog compares email addresses only, so a contact without an email address is imported again if you import the file twice.
 
 ## Filters
 
 Roundcube's filters are not in Roundcube. Its managesieve plugin writes them onto the mail server as a Sieve script, by default a filter set named `roundcube`. Out of Office and Forwarding set in Roundcube are rules in that same script.
 
+### If Roundcube already used Stalwart
+
+Then the script is there already, and it runs. Nothing needs to move.
+
+Bulwark opens the active script. Settings > Filters lists Roundcube's rules with "Roundcube" at the end of each row. You can't edit them in the visual builder: click one to see its script, and change or delete them with **Edit rules as code (Sieve)** there.
+
 ### If the mail server moved with Vandelay
 
 Vandelay copies the account's Sieve scripts over ManageSieve and makes the script that was active on the old server active on Stalwart. In the test, the `roundcube` script arrived and became the active script. The old server in that test was another Stalwart standing in for Dovecot; a real Dovecot server was not tested. Vandelay skips a script named `vacation`, because Stalwart keeps that name for itself: rename such a script on the old server first.
 
-If Roundcube already talked to Stalwart, the script is already there and nothing needs to move.
-
-Bulwark opens the active script. Settings > Filters lists Roundcube's rules with "Roundcube" at the end of each row. You can't edit them in the visual builder: click one to see its script, and change or delete them with **Edit rules as code (Sieve)** there.
-
 ### By copying the script
 
-1. In Roundcube, open Settings > Filters, click **Actions** and choose **Download**. Roundcube saves the script as `roundcube.txt`. **Edit filter set** in the same menu shows the script as text.
-2. In Bulwark, open Settings > Filters, turn on **Show advanced settings** at the foot of the settings menu, and click **Edit rules as code (Sieve)**.
-3. Paste the script into the text box and click **Check**.
-4. Click **Save**. If the script replaces rules you made in Bulwark's visual builder, Bulwark asks **Replace your visual rules?** first.
+First keep a copy of the filters you have in Bulwark, if there are any. **Saving makes the pasted script the active one, and it replaces the rules you made in Bulwark.**
+
+1. In Bulwark, open Settings > Filters, turn on **Show advanced settings** at the foot of the settings menu, and click **Edit rules as code (Sieve)**. If the box isn't empty, copy its text into a file on your computer.
+2. In Roundcube, open Settings > Filters, click **Actions** and choose **Download**. Roundcube saves the script as `roundcube.txt`. **Edit filter set** in the same menu shows the script as text.
+3. Paste the script into Bulwark's text box and go through these points:
+
+   - Out of office: Roundcube's Out of Office is the `vacation` rule inside the script. Bulwark's own Out of office (Settings > Out of office) is a separate script. If you keep both on, both can answer the same message (Not tested). Delete the rule from the script, or leave Bulwark's Out of office off.
+   - The script becomes active: a filter set you had switched off in Roundcube runs from now on.
+   - Folder names: each `fileinto "..."` has to name a folder that exists on Stalwart. If a folder had another name on the old server, change it in the script.
+   - Dovecot-only commands: Stalwart rejects commands that only Dovecot knows, such as `pipe` from `vnd.dovecot.pipe`. **Check** shows the line and column. Remove those rules.
+
+4. Click **Check**. It has to say that the code has no mistakes.
+5. Click **Save**. If the script replaces rules you made in Bulwark's visual builder, Bulwark asks **Replace your visual rules?** first.
+6. Check it with a real mail: send yourself one that a rule matches, for example with the sender or subject of a newsletter rule, and look whether it lands in the right folder. If it doesn't, paste the copy from step 1 back and save.
+
+[RFC 5228](https://www.rfc-editor.org/rfc/rfc5228) describes the Sieve language. Stalwart lists the extensions it knows in [its Sieve documentation](https://stalw.art/docs/sieve/user-scripts).
 
 <img class="theme-light-only" src="/screenshots/light-filters-sieve.webp" alt="Bulwark's Sieve script editor with a script from another webmail pasted in" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-filters-sieve.webp" alt="Bulwark's Sieve script editor with a script from another webmail pasted in" width="5120" height="2880" />
@@ -81,13 +97,6 @@ if allof (header :contains "from" "news@shop.example")
 	fileinto "INBOX";
 }
 ```
-
-Check these before you save:
-
-- Out of office: Roundcube's Out of Office is the `vacation` rule inside the script. Bulwark's own Out of office (Settings > Out of office) is a separate script. If you keep both on, both can answer the same message (Not tested). Delete the rule from the script, or leave Bulwark's Out of office off.
-- The script becomes active: saving makes the script you edit the active one. A filter set you had switched off in Roundcube runs from now on.
-- Folder names: each `fileinto "..."` has to name a folder that exists on Stalwart. If a folder had another name on the old server, change it in the script.
-- Dovecot-only commands: Stalwart rejects commands that only Dovecot knows, such as `pipe` from `vnd.dovecot.pipe`. **Check** shows the line and column. Remove those rules.
 
 ## Identities and signatures
 

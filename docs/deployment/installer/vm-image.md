@@ -102,14 +102,14 @@ Without internet, it tries again every 15 seconds for 10 minutes from the first 
 The console prints the address and the setup link, the same as the installer:
 
 ```text
-Bulwark Webmail 1.25.0 runs at https://mail.example.com
+Bulwark Webmail 1.25.0 runs at https://webmail.example.com
 
 Finish the setup in your browser (the link works for one hour):
 
-  https://mail.example.com/setup#token=…
+  https://webmail.example.com/setup#token=…
 ```
 
-Open the link to set the admin password in the [setup wizard](/docs/getting-started/installation#quickest-path-docker--setup-wizard). The address stays above the console's login prompt after every start, with the machine's IP address, and so does the setup link while the wizard is still open. It is refreshed every 10 minutes, so a new link shows there when the old one ran out. From the release after 1.25.1, only root can read the file behind that text.
+Open the link to set the admin password in the [setup wizard](/docs/getting-started/installation#the-setup-wizard). The address stays above the console's login prompt after every start, with the machine's IP address, and so does the setup link while the wizard is still open. It is refreshed every 10 minutes, so a new link shows there when the old one ran out. From the release after 1.25.1, only root can read the file behind that text.
 
 Point the hostname's A (and AAAA) record at the machine before the first start, or answer `s` when the DNS check fails:
 
@@ -126,7 +126,7 @@ Every cloud and most hypervisors pass cloud-init data, and the image takes its a
 ```yaml
 #cloud-config
 hostname: mail
-fqdn: mail.example.com
+fqdn: webmail.example.com
 ssh_authorized_keys:
   - ssh-ed25519 AAAA... you@laptop
 write_files:
@@ -163,7 +163,7 @@ SSH is off on a new machine, and port 22 is closed in the firewall. It turns on 
 The user is `admin`, and it may use `sudo`:
 
 ```bash
-ssh admin@mail.example.com
+ssh admin@webmail.example.com
 ```
 
 When you skip SSH on the console and cloud-init gave no key, the machine has no login at all. The webmail and its admin console work as usual, and updates run by themselves.

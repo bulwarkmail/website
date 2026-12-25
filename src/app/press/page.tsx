@@ -7,6 +7,7 @@ import { CopyButton } from "@/components/copy-button";
 import { Shot } from "@/components/ui";
 import { LogoTile, type LogoAsset } from "@/components/logo-tile";
 import { ICON } from "@/lib/icon";
+import { siteUrl } from "@/lib/site";
 import { BULWARK_FOR_OLDER_STALWART, STALWART_MIN, STALWART_UPGRADE_PATH } from "@/lib/version";
 import { pageMetadata } from "@/lib/og";
 
