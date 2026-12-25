@@ -38,9 +38,9 @@ So a plugin that needs to start early registers the hook that needs it, and one 
 
 ## What users see when something fails
 
-- **A frame that fails** (its component throws, it doesn't start within 30 seconds, `shouldShow` doesn't answer within 30 seconds, or the plugin failed to start) is replaced by one muted line, "<Plugin> could not be shown", with **Retry**. In a toolbar row it is a dimmed alert icon with that text as its title.
-- **A click on an action** drawn before the plugin started waits up to 15 seconds and then says "<Plugin> isn't ready yet. Try again in a moment."
-- **A plugin that keeps failing** is turned off for that user after repeated errors.
+- **A frame that fails** (its component throws, it doesn't start within 30 seconds, `shouldShow` doesn't answer within 30 seconds, or the plugin failed to start) is replaced by one muted line, "\<Plugin> could not be shown", with **Retry**. In a toolbar row it is a dimmed alert icon with that text as its title.
+- **A click on an action** drawn before the plugin started waits up to 15 seconds and then says "\<Plugin> isn't ready yet. Try again in a moment."
+- **A plugin that keeps failing** is turned off for that user after repeated errors. When it signs, encrypts or checks mail, sending then waits for the user: "Not sent. \<Plugin> was turned off because it kept failing." They turn it on again, or choose **Leave off** and send without it. A plugin the admin requires holds sends until it runs again.
 - **Your own errors** should say why it failed and how to fix it, in the user's language. Use the kit's `ErrorState` with **Try again** in a frame, a reader notice in the reader, and never show a raw error or a stack.
 
 ## Errors in plugin code

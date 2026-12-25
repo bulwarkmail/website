@@ -96,6 +96,10 @@ Keys, recipient certificates and trusted issuers are stored in the browser, sepa
 
 The message was encrypted to a certificate that matches none of your imported keys. Either import the correct private key, or ask the sender to re-encrypt.
 
+### "Not sent. S/MIME was turned off because it kept failing."
+
+After repeated errors Bulwark turns the plugin off, and mail waits so that nothing goes out unsigned or unencrypted by accident. Turn the plugin on again, or choose **Leave off** to send without it. When your admin requires the plugin, mail waits until it runs again.
+
 ### "Invalid signature"
 
 The notice names the reason: the message was changed after signing, the signature is damaged, the signer's certificate is missing, or the certificate has expired or isn't valid yet.

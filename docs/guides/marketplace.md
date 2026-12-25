@@ -17,6 +17,8 @@ The marketplace lets an admin browse and install plugins and themes from inside 
 EXTENSION_DIRECTORY_URL=https://extensions.example.com
 ```
 
+A directory on your own network works this way too. When its address is saved in the admin console instead, set [`EXTENSION_DIRECTORY_ALLOW_PRIVATE=true`](/docs/getting-started/configuration/environment-reference#extension_directory_allow_private).
+
 An empty value also means the official directory. The admin console has a **Marketplace** page under Extensions, next to Plugins and Themes, and it is always there. If the directory can't be reached, the page says it failed to connect and offers **Retry**; direct ZIP uploads keep working.
 
 With `NO_THIRD_PARTY_TRAFFIC` on, Bulwark doesn't contact the official directory, and the Marketplace page says so. Only a self-hosted directory works then.

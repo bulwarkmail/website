@@ -104,6 +104,8 @@ Bulwark decides which recipients are outside, with the same domains as the [exte
 
 A force-enabled send check that is still loading, failed to start or was turned off after repeated errors would let mail through. Bulwark waits a few seconds for it when the user presses Send, and then refuses to send: "Not sent. A check your organisation requires isn't running. Try again in a moment." This applies to every force-enabled plugin that checks mail before it is sent, not only Send Checks. A plugin Bulwark refuses on purpose (for example with [No third-party traffic](/docs/guides/organisation/third-party-traffic) on) doesn't hold sends; the Security page lists those.
 
+A plugin that isn't force-enabled holds sends only when it signed, encrypted or checked mail and was turned off after repeated errors. Bulwark says so when the user presses Send, and they turn it on again or choose **Leave off** to send without it.
+
 ## The policy file
 
 The rules aren't in `policy.json`; they are stored with the plugin and set on its admin page. Force-enabling it and the internal domains are in `policy.json`:

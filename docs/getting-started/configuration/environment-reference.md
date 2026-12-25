@@ -431,6 +431,7 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 - **Required:** no.
 - **Default:** `1`
 - **When to set it:** increase if Bulwark sits behind multiple reverse proxies (e.g., CDN -> ingress -> app).
+- **Other values:** Bulwark reads the whole number the value starts with, so a comment after it does no harm. Without a number above 0 it counts one proxy, and the log says so.
 
 ### `LOGIN_RATE_LIMIT_ALLOWLIST` _(from 1.22)_
 
@@ -565,7 +566,7 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 - **Purpose:** URL of the extension directory used by the admin marketplace for browsing and installing plugins and themes.
 - **Required:** no.
 - **Default:** `https://extensions.bulwarkmail.org`
-- **When to set it:** only when you run your own directory. An empty value falls back to the official one. To stop contacting the official directory, set `NO_THIRD_PARTY_TRAFFIC=true`; a self-hosted directory stays usable then.
+- **When to set it:** only when you run your own directory. An empty value falls back to the official one. To stop contacting the official directory, set `NO_THIRD_PARTY_TRAFFIC=true`; a self-hosted directory stays usable then. The address in this variable may be on your own network; one saved in the admin console needs `EXTENSION_DIRECTORY_ALLOW_PRIVATE=true` for that.
 
 ### `EXTENSION_DIRECTORY_ROOT_KEYS`
 
@@ -591,9 +592,9 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 
 ### `EXTENSION_DIRECTORY_ALLOW_PRIVATE`
 
-- **Purpose:** lets the admin console accept a directory URL on this host or on a private address. Without it, saving such a URL there is refused.
+- **Purpose:** lets Bulwark use a directory URL saved in the admin console that is on this host or on a private address. Without it, Bulwark neither saves nor uses such a URL, and doesn't follow a directory's redirect to a private address.
 - **Default:** unset.
-- **When to set it:** set to `true` for a directory on your own network.
+- **When to set it:** set to `true` for a directory on your own network whose address is saved in the admin console. The address in `EXTENSION_DIRECTORY_URL` works without it.
 
 ### `PLUGIN_SIGNING_KEY_FILE`
 
