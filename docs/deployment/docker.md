@@ -15,18 +15,18 @@ Two GHCR packages carry the images:
 | Image                                           | Channel | Built from                                          |
 | ----------------------------------------------- | ------- | --------------------------------------------------- |
 | `ghcr.io/bulwarkmail/webmail:latest`            | Stable  | each published release                              |
-| `ghcr.io/bulwarkmail/webmail:1.19.1`, `:1.19`, `:1` | Pinned  | one release, or the newest release of a minor or major line |
+| `ghcr.io/bulwarkmail/webmail:1.25.1`, `:1.25`, `:1` | Pinned  | one release, or the newest release of a minor or major line |
 | `ghcr.io/bulwarkmail/webmail-beta:latest`       | Beta    | every push to `main`, for testing                   |
 
-Every release tag also has an `-always` variant (for example `1.19.1-always` or `latest-always`), built with `NEXT_PUBLIC_LOCALE_PREFIX=always` so every URL carries the locale. The old `webmail:dev` tag is no longer built; don't use it.
+Every release tag also has an `-always` variant (for example `1.25.1-always` or `latest-always`), built with `NEXT_PUBLIC_LOCALE_PREFIX=always` so every URL carries the locale. The old `webmail:dev` tag is no longer built; don't use it.
 
 ### Which tag to run
 
 The examples on these pages use `:latest`, which moves to each release as it ships. For a server you don't watch closely, pin a line instead:
 
 - `:1` takes every 1.x release, fixes and features, and never a 2.0 with breaking changes.
-- `:1.19` takes only the fixes for 1.19 until you move it on yourself.
-- `:1.19.1` never changes, for deploys that have to be reproducible. You then upgrade by hand, so watch the [releases](/changelog) for security fixes.
+- `:1.25` takes only the fixes for 1.25 until you move it on yourself.
+- `:1.25.1` never changes, for deploys that have to be reproducible. You then upgrade by hand, so watch the [releases](/changelog) for security fixes.
 
 Bulwark (not Lite) shows a notice in the admin console when a newer release is out, whatever tag you run.
 
@@ -67,7 +67,7 @@ docker run -d \
   -p 3000:3000 \
   -v bulwark-data:/app/data \
   -e JMAP_SERVER_URL=https://mail.example.com \
-  ghcr.io/bulwarkmail/webmail:1.19.1
+  ghcr.io/bulwarkmail/webmail:1.25.1
 
 # IPv6 dual-stack
 docker run -d \
