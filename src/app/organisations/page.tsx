@@ -156,12 +156,12 @@ export default function OrganisationsPage() {
               <h2 className="bw-h2">Support plans are on the way.</h2>
               <p>
                 We are planning support subscriptions with early security notices, an LTS release line and answers to
-                support requests. The <Link href={PLANS_PAGE.path}>support plans</Link> page has the planned prices.
-                Sign up and tell us how many users you have and what your organisation needs.
+                support requests. The <Link href={PLANS_PAGE.path}>support plans</Link> page has the planned prices
+                and a free reminder for the start.
               </p>
               <div className="bw-btns" style={{ marginTop: 8 }}>
                 <Link href={SIGNUP_PATH} className="bw-btn">
-                  Sign up <ArrowRight size={16} {...ICON} />
+                  Get a free reminder <ArrowRight size={16} {...ICON} />
                 </Link>
               </div>
             </div>

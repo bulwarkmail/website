@@ -14,9 +14,7 @@ import { addonTier, standardPrice } from "./licensing-plans.ts";
 const DAY = 24 * 60 * 60 * 1000;
 
 const VALID = {
-  name: "  Ada Lovelace ",
-  email: "ada@example.org",
-  organisation: "Analytical Engines Ltd",
+  email: " ada@example.org ",
   users: "1,200",
   wishes: ["support", "lts"],
   message: "We need answers within a day.\r\nAnd an invoice.",
@@ -37,9 +35,7 @@ test("a valid sign-up is cleaned up", () => {
   assert.deepEqual(parsed, {
     ok: true,
     signup: {
-      name: "Ada Lovelace",
       email: "ada@example.org",
-      organisation: "Analytical Engines Ltd",
       users: 1200,
       // In the order the form offers them, not the order sent.
       wishes: ["lts", "support"],
@@ -48,20 +44,22 @@ test("a valid sign-up is cleaned up", () => {
   });
 });
 
-test("organisation, wishes and message are optional", () => {
-  const parsed = parseSignup({ name: "Ada", email: "ada@example.org", users: 3 });
-  assert.equal(parsed.ok, true);
-  assert.deepEqual(parsed.signup, { name: "Ada", email: "ada@example.org", organisation: "", users: 3, wishes: [], message: "" });
+test("an email address is all it takes", () => {
+  const empty = { ok: true, signup: { email: "ada@example.org", users: null, wishes: [], message: "" } };
+  assert.deepEqual(parseSignup({ email: "ada@example.org" }), empty);
+  // What the confirmation page sends when nobody opened the optional part.
+  assert.deepEqual(parseSignup({ email: "ada@example.org", users: "", wishes: [], message: "" }), empty);
 });
 
 test("missing and malformed fields are named", () => {
-  const parsed = parseSignup({ ...VALID, name: " ", email: "ada@example", users: "many" });
+  assert.deepEqual(parseSignup({}), { ok: false, fields: ["email"] });
+  const parsed = parseSignup({ ...VALID, email: "ada@example", users: "many" });
   assert.equal(parsed.ok, false);
-  assert.deepEqual([...parsed.fields].sort(), ["email", "name", "users"]);
+  assert.deepEqual([...parsed.fields].sort(), ["email", "users"]);
 });
 
 test("a user count has to be a whole number of at least one", () => {
-  for (const users of ["0", "-5", "12.5 users", "", undefined, "1e9", "9999999999"]) {
+  for (const users of ["0", "-5", "12.5 users", "1e9", "9999999999"]) {
     const parsed = parseSignup({ ...VALID, users });
     assert.deepEqual(parsed, { ok: false, fields: ["users"] }, `users: ${users}`);
   }
@@ -73,14 +71,14 @@ test("a wish the form does not offer is refused", () => {
   assert.deepEqual(parseSignup({ ...VALID, wishes: "support" }), { ok: false, fields: ["wishes"] });
 });
 
-test("a line break can't be smuggled into a one-line field", () => {
-  const parsed = parseSignup({ ...VALID, name: "Ada\r\nBcc: victim@example.org" });
-  assert.equal(parsed.signup.name, "Ada Bcc: victim@example.org");
+test("a line break can't be smuggled into the address", () => {
+  const parsed = parseSignup({ ...VALID, email: "ada@example.org\r\nBcc: victim@example.org" });
+  assert.deepEqual(parsed, { ok: false, fields: ["email"] });
 });
 
 test("too long input is refused", () => {
   assert.deepEqual(parseSignup({ ...VALID, message: "x".repeat(3001) }), { ok: false, fields: ["message"] });
-  assert.deepEqual(parseSignup({ ...VALID, organisation: "x".repeat(161) }), { ok: false, fields: ["organisation"] });
+  assert.deepEqual(parseSignup({ email: `${"x".repeat(250)}@example.org` }), { ok: false, fields: ["email"] });
 });
 
 // ---------------------------------------------------------------------------
@@ -94,22 +92,22 @@ test("the confirmation mail carries the link and nothing the sender typed", () =
   assert.ok(mail.html.includes('href="https://bulwarkmail.org/support/confirm?t=abc&#38;x=&#60;1&#62;"'));
   assert.ok(!mail.html.includes("<1>"));
   assert.ok(mail.text.includes(`${CONFIRM_DAYS} days`));
-  // The function takes the link only: no name, organisation or message can end up in the mail.
+  // The function takes the link only: no message can end up in the mail.
   assert.equal(confirmationMail.length, 1);
 });
 
 test("the mail to the project lists what was entered", () => {
   const { signup } = parseSignup(VALID);
   const mail = signupMail(signup);
-  assert.equal(mail.subject, "Support sign-up: Analytical Engines Ltd, 1,200 users");
+  assert.equal(mail.subject, "Support sign-up: ada@example.org, 1,200 users");
   assert.ok(mail.text.includes("Email: ada@example.org (confirmed)"));
   assert.ok(mail.text.includes("Users: 1,200"));
   assert.ok(mail.text.includes("Wants: The LTS release line; Support requests with a first answer on the next working day"));
   assert.ok(mail.text.includes("We need answers within a day.\nAnd an invoice."));
 
-  const alone = signupMail({ ...signup, organisation: "", users: 1, wishes: [], message: "" });
-  assert.equal(alone.subject, "Support sign-up: Ada Lovelace, 1 user");
-  assert.ok(alone.text.includes("Organisation: not given"));
+  const alone = signupMail({ ...signup, users: null, wishes: [], message: "" });
+  assert.equal(alone.subject, "Support sign-up: ada@example.org");
+  assert.ok(alone.text.includes("Users: not given"));
   assert.ok(alone.text.includes("Wants: nothing ticked"));
 });
 
@@ -297,11 +295,11 @@ test("the sign-up mail to the project keeps its copy and answers to the person",
   const { signup } = parseSignup(VALID);
   await sendSiteMail(
     CONFIG,
-    { to: { email: "dev@example.org" }, replyTo: { name: signup.name, email: signup.email }, ...signupMail(signup), keepCopy: true },
+    { to: { email: "dev@example.org" }, replyTo: { email: signup.email }, ...signupMail(signup), keepCopy: true },
     fetchImpl,
   );
   const [emailSet, submission] = calls[1].methodCalls;
-  assert.deepEqual(emailSet[1].create.e.replyTo, [{ name: "Ada Lovelace", email: "ada@example.org" }]);
+  assert.deepEqual(emailSet[1].create.e.replyTo, [{ email: "ada@example.org" }]);
   assert.equal(emailSet[1].create.e.htmlBody, undefined);
   assert.equal("onSuccessDestroyEmail" in submission[1], false);
 });

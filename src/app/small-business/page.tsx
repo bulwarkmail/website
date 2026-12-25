@@ -95,7 +95,7 @@ export default function SmallBusinessPage() {
               <Link href="/support" className="bw-link">
                 support plans
               </Link>{" "}
-              page has the planned prices and a sign-up.
+              page has the planned prices and a free reminder.
             </>
           }
         />

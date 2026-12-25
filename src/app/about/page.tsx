@@ -51,7 +51,7 @@ const CONTACTS: [React.ReactNode, React.ReactNode][] = [
   [
     "Paid support",
     <>
-      The <Link href="/support" className="bw-link">support plans</Link> page, with a sign-up for the start
+      The <Link href="/support" className="bw-link">support plans</Link> page, with a free reminder for the start
     </>,
   ],
   ["Sponsoring or anything else", mail],
@@ -104,7 +104,7 @@ export default function AboutPage() {
               work, and the release notes in the{" "}
               <Link href="/changelog" className="bw-link">changelog</Link> thank them by name. Support subscriptions are
               planned, and they will never unlock a feature: the{" "}
-              <Link href="/support" className="bw-link">support plans</Link> page has the planned prices and a sign-up.
+              <Link href="/support" className="bw-link">support plans</Link> page has the planned prices and a free reminder.
             </>
           }
         />

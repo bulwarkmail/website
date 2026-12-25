@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
-import { ArrowRight, Check } from "@/components/icons";
+import { Check, Plus } from "@/components/icons";
 import { LicenceCalculator } from "@/components/licence-calculator";
 import { SupportSignupForm } from "@/components/support-signup-form";
 import { TextSection } from "@/components/sections";
 import { ICON } from "@/lib/icon";
 import { pageMetadata } from "@/lib/og";
+import { CONTACT_EMAIL } from "@/lib/site";
 import {
   COMMUNITY,
   DISCOUNT,
@@ -24,8 +25,8 @@ import {
 } from "@/lib/licensing-plans";
 
 // =============================================================================
-// The support plans, before they are on sale: what is planned, the planned
-// prices and the sign-up for the start. Every name, price, limit and
+// The support plans, before they are on sale: the free reminder first, then
+// what is planned and the planned prices. Every name, price, limit and
 // inclusion comes from lib/licensing-plans.ts.
 //
 // A licence is a support subscription. Nothing on this page may read as if a
@@ -86,21 +87,13 @@ export default function SupportPlansPage() {
       <main>
         <section className="bw-field bw-hero bw-hero-plain">
           <div className="bw-w">
-            <div className="bw-hero-text">
-              <h1 className="bw-h1">Support plans for Bulwark are on the way.</h1>
+            <div id="sign-up" className="bw-hero-text">
+              <h1 className="bw-h1">Get a reminder when support plans start.</h1>
               <p className="bw-lead">
-                Bulwark is free software and stays free software. We are planning support subscriptions next to it:
-                early security notices, an LTS release line and answers to your support requests. Nothing is on sale
-                yet. Sign up, tell us what you need, and we write to you when it starts.
+                The reminder is free, and you don&apos;t have to buy anything. Bulwark stays free software, with or
+                without a plan.
               </p>
-              <div className="bw-btns">
-                <a href="#sign-up" className="bw-btn">
-                  Sign up <ArrowRight size={16} {...ICON} />
-                </a>
-                <a href="#plans" className="bw-btn bw-btn-ghost">
-                  Planned prices <ArrowRight size={16} {...ICON} />
-                </a>
-              </div>
+              <SupportSignupForm />
             </div>
           </div>
         </section>
@@ -110,8 +103,7 @@ export default function SupportPlansPage() {
             <div className="bw-head">
               <h2 className="bw-h2">What we plan to offer.</h2>
               <p>
-                Two plans and a support add-on. The prices are planned and can still change before sales open.
-                Standard and the add-on are net and per year; Community includes VAT.
+                Nothing is on sale yet, and prices can still change. {STANDARD.name} and the add-on are net per year.
               </p>
             </div>
             <div className="bw-plans">
@@ -135,9 +127,12 @@ export default function SupportPlansPage() {
               ))}
             </div>
             <p className="bw-help" style={{ marginTop: 20, maxWidth: 720 }}>
-              {DISCOUNT.who} get {DISCOUNT.percent} % off {STANDARD.name} and the support add-on. Above{" "}
-              {formatUsers(SPECIAL_TERMS_ABOVE)} users, for hosters and email providers and for buying with a purchase order,
-              special conditions are planned on request.
+              {DISCOUNT.who} get {DISCOUNT.percent} % off {STANDARD.name} and the add-on. Hosters, more than{" "}
+              {formatUsers(SPECIAL_TERMS_ABOVE)} users or a purchase order: write to{" "}
+              <a href={`mailto:${CONTACT_EMAIL}`} className="bw-link">
+                {CONTACT_EMAIL}
+              </a>
+              .
             </p>
           </div>
         </section>
@@ -146,65 +141,58 @@ export default function SupportPlansPage() {
           <div className="bw-w">
             <div className="bw-split bw-split-5-7">
               <div className="bw-stack" style={{ justifyItems: "stretch" }}>
-                <h2 className="bw-h2">What {STANDARD.name} would cost for your users.</h2>
-                <p className="bw-muted">
-                  The price is graduated: each user is charged at the rate of the range their number falls in.
-                </p>
-                <div className="bw-table-wrap">
-                  <table className="bw-table bw-table-num">
-                    <thead>
-                      <tr>
-                        <th scope="col">Active users</th>
-                        <th scope="col">Per user and year</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {STANDARD.tiers.map((t, i) => (
-                        <tr key={i}>
-                          <td>{tierRange(STANDARD.tiers, i)}</td>
-                          <td>{formatEur(t.perUser, true)}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-                <div className="bw-table-wrap">
-                  <table className="bw-table bw-table-num">
-                    <thead>
-                      <tr>
-                        <th scope="col">Licence size</th>
-                        <th scope="col">Support add-on per year</th>
-                        <th scope="col">Requests a year</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {SUPPORT_ADDON.tiers.map((t, i) => (
-                        <tr key={i}>
-                          <td>{addonSizeLabel(t)}</td>
-                          <td>{formatEur(t.price)}</td>
-                          <td>{t.requests === null ? "No fixed number" : t.requests}</td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                <h2 className="bw-h2">What would it cost for you?</h2>
+                <div className="bw-faq">
+                  <details>
+                    <summary>
+                      All prices
+                      <Plus size={18} {...ICON} />
+                    </summary>
+                    <div className="bw-stack bw-price-tables">
+                      <p>Each user is charged at the rate of the range their number falls in.</p>
+                      <div className="bw-table-wrap">
+                        <table className="bw-table bw-table-num">
+                          <thead>
+                            <tr>
+                              <th scope="col">Active users</th>
+                              <th scope="col">Per user and year</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {STANDARD.tiers.map((t, i) => (
+                              <tr key={i}>
+                                <td>{tierRange(STANDARD.tiers, i)}</td>
+                                <td>{formatEur(t.perUser, true)}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                      <div className="bw-table-wrap">
+                        <table className="bw-table bw-table-num">
+                          <thead>
+                            <tr>
+                              <th scope="col">Licence size</th>
+                              <th scope="col">Support add-on per year</th>
+                              <th scope="col">Requests a year</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            {SUPPORT_ADDON.tiers.map((t, i) => (
+                              <tr key={i}>
+                                <td>{addonSizeLabel(t)}</td>
+                                <td>{formatEur(t.price)}</td>
+                                <td>{t.requests === null ? "No fixed number" : t.requests}</td>
+                              </tr>
+                            ))}
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                  </details>
                 </div>
               </div>
               <LicenceCalculator />
-            </div>
-          </div>
-        </section>
-
-        <section id="sign-up" className="bw-sec">
-          <div className="bw-w">
-            <div className="bw-split bw-split-4-8">
-              <div className="bw-head">
-                <h2 className="bw-h2">Sign up for the start.</h2>
-                <p>
-                  Tell us how many users you have and what matters to you. What you write shapes the plans before
-                  they go on sale.
-                </p>
-              </div>
-              <SupportSignupForm />
             </div>
           </div>
         </section>

@@ -48,7 +48,7 @@ Hosted by us on our own server. Static content plus a thin Next.js layer for doc
   - A hashed session ID. Umami changes the salt behind it every day, so visits on the same day can be linked to each other, but not across days
   - No cookies, no fingerprinting, no `localStorage` tracking
 
-- The **sign-up for the support plans** on the [support plans](/support) page: your name, email address, organisation, number of users and what you tick and write. We send one mail with a link to confirm the address. A sign-up that is not confirmed within 7 days is deleted. A confirmed one reaches us as a mail and is kept on a list on the web server, in Germany. We use it to write to you when the plans go on sale and to answer what you wrote, and for nothing else. Write to dev@bulwarkmail.org to be taken off the list; we then delete the entry and the mail.
+- The **sign-up for the support plans** on the [support plans](/support) page: your email address and, if you fill them in when you confirm it, the number of users and what you tick and write. We send one mail with a link to confirm the address. A sign-up that is not confirmed within 7 days is deleted. A confirmed one reaches us as a mail and is kept on a list on the web server, in Germany. We use it to write to you when the plans go on sale and to answer what you wrote, and for nothing else. Write to dev@bulwarkmail.org to be taken off the list; we then delete the entry and the mail.
 
 **What is _not_ collected:**
 

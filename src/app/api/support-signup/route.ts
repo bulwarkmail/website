@@ -25,7 +25,7 @@ export async function POST(request: NextRequest) {
   let input: unknown;
   try {
     const text = await request.text();
-    if (text.length > 20_000) return NextResponse.json({ error: "invalid", fields: ["message"] }, { status: 400 });
+    if (text.length > 20_000) return NextResponse.json({ error: "invalid", fields: [] }, { status: 400 });
     input = JSON.parse(text);
   } catch {
     return NextResponse.json({ error: "invalid", fields: [] }, { status: 400 });
@@ -37,7 +37,8 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: true });
   }
 
-  const parsed = parseSignup(input);
+  // The address and nothing else: the optional answers come with the confirmation.
+  const parsed = parseSignup({ email: (input as { email?: unknown } | null)?.email });
   if (!parsed.ok) return NextResponse.json({ error: "invalid", fields: parsed.fields }, { status: 400 });
 
   const config = mailConfig();

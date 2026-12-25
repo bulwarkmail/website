@@ -2,20 +2,21 @@
 
 import { useState, type FormEvent } from "react";
 import NextLink from "next/link";
+import { Plus } from "@/components/icons";
+import { ICON } from "@/lib/icon";
 import { track } from "@/lib/click-events";
 import { CONTACT_EMAIL } from "@/lib/site";
 import { CONFIRM_DAYS, SIGNUP_LIMITS, SIGNUP_WISHES, type SignupField } from "@/lib/support-signup";
 
 // =============================================================================
-// The sign-up form on /support. It posts to /api/support-signup, which mails
-// a confirmation link; the sign-up counts once that link is confirmed. When
-// sending fails, the message names the mail address, so nobody is left
-// without a way to reach us.
+// The reminder on /support: one email address and one button. It posts to
+// /api/support-signup, which mails a confirmation link; the sign-up counts
+// once that link is confirmed. What people need is asked on the page behind
+// the link, and only if they want to say it. When sending fails, the message
+// names the mail address, so nobody is left without a way to reach us.
 // =============================================================================
 
 type State = { kind: "idle" } | { kind: "sending" } | { kind: "sent"; email: string } | { kind: "error"; text: string; mail?: boolean };
-
-const FULL_WIDTH = { gridColumn: "1 / -1" } as const;
 
 const mailLink = (
   <a href={`mailto:${CONTACT_EMAIL}`} className="bw-link">
@@ -25,38 +26,23 @@ const mailLink = (
 
 export function SupportSignupForm() {
   const [state, setState] = useState<State>({ kind: "idle" });
-  const [invalid, setInvalid] = useState<SignupField[]>([]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = new FormData(event.currentTarget);
-    const text = (name: string) => String(form.get(name) ?? "");
-    const data = {
-      name: text("name"),
-      email: text("email"),
-      organisation: text("organisation"),
-      users: text("users"),
-      wishes: form.getAll("wishes").map(String),
-      message: text("message"),
-      website: text("website"),
-    };
+    const email = String(form.get("email") ?? "").trim();
     setState({ kind: "sending" });
-    setInvalid([]);
     try {
       const res = await fetch("/api/support-signup", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data),
+        body: JSON.stringify({ email, website: String(form.get("website") ?? "") }),
       });
       if (res.ok) {
         track({ name: "support-signup", data: { step: "sent" } });
-        setState({ kind: "sent", email: data.email.trim() });
-        return;
-      }
-      const answer = (await res.json().catch(() => ({}))) as { fields?: SignupField[] };
-      if (res.status === 400 && answer.fields?.length) {
-        setInvalid(answer.fields);
-        setState({ kind: "error", text: "Check the marked fields and send again." });
+        setState({ kind: "sent", email });
+      } else if (res.status === 400) {
+        setState({ kind: "error", text: "This doesn't look like an email address. Check it and send it again." });
       } else if (res.status === 429) {
         setState({ kind: "error", text: "Too many sign-ups from your network or for this address just now. Try again later, or write to", mail: true });
       } else {
@@ -67,151 +53,99 @@ export function SupportSignupForm() {
     }
   }
 
-  /** A correction takes the marks and the message away; the next send checks again. */
-  function edited() {
-    if (invalid.length) setInvalid([]);
-    if (state.kind === "error") setState({ kind: "idle" });
-  }
-
   if (state.kind === "sent") {
     return (
-      <div className="bw-stack" role="status">
-        <h3 className="bw-h3">Check your inbox.</h3>
-        <p className="bw-muted">
-          We sent a link to {state.email}. Your sign-up counts once you open it and confirm. The link works for{" "}
+      <div className="bw-remind" role="status">
+        <h2 className="bw-h3">Check your inbox.</h2>
+        <p>
+          We sent a link to {state.email}. Open it and confirm, and you are on the list. The link works for{" "}
           {CONFIRM_DAYS} days.
         </p>
       </div>
     );
   }
 
-  const field = (name: SignupField) => ({
-    id: `signup-${name}`,
-    name,
-    className: "bw-input",
-    "aria-invalid": invalid.includes(name) || undefined,
-  });
-
   return (
-    <form className="bw-form" onSubmit={submit} onInput={edited}>
-      <div className="bw-form-field">
-        <label className="bw-label" htmlFor="signup-name">
-          Name
-        </label>
-        <input {...field("name")} type="text" autoComplete="name" maxLength={SIGNUP_LIMITS.name} required />
-      </div>
-      <div className="bw-form-field">
-        <label className="bw-label" htmlFor="signup-email">
-          Email
-        </label>
+    <form
+      className="bw-remind"
+      onSubmit={submit}
+      onInput={() => {
+        if (state.kind === "error") setState({ kind: "idle" });
+      }}
+    >
+      <label className="bw-label" htmlFor="signup-email">
+        Email address
+      </label>
+      <div className="bw-remind-row">
         <input
-          {...field("email")}
+          id="signup-email"
+          name="email"
+          className="bw-input"
           type="email"
           autoComplete="email"
           placeholder="you@example.org"
           maxLength={SIGNUP_LIMITS.email}
           required
+          aria-describedby="signup-help"
+          aria-invalid={(state.kind === "error" && !state.mail) || undefined}
         />
-      </div>
-      <div className="bw-form-field">
-        <label className="bw-label" htmlFor="signup-organisation">
-          Organisation
-        </label>
-        <input
-          {...field("organisation")}
-          type="text"
-          autoComplete="organization"
-          placeholder="Leave empty if it is just you"
-          maxLength={SIGNUP_LIMITS.organisation}
-        />
-      </div>
-      <div className="bw-form-field">
-        <label className="bw-label" htmlFor="signup-users">
-          Users
-        </label>
-        <input
-          {...field("users")}
-          type="text"
-          inputMode="numeric"
-          autoComplete="off"
-          placeholder="250"
-          maxLength={12}
-          required
-          aria-describedby="signup-users-help"
-        />
-        <p className="bw-help" id="signup-users-help">
-          How many people sign in to your webmail. A rough number is fine.
-        </p>
-      </div>
-      <fieldset className="bw-checks" style={FULL_WIDTH} aria-invalid={invalid.includes("wishes") || undefined}>
-        <legend className="bw-label">What would you want?</legend>
-        {SIGNUP_WISHES.map((wish) => (
-          <label key={wish.value} className="bw-check">
-            <input type="checkbox" name="wishes" value={wish.value} />
-            <span>{wish.label}</span>
-          </label>
-        ))}
-      </fieldset>
-      <div className="bw-form-field" style={FULL_WIDTH}>
-        <label className="bw-label" htmlFor="signup-message">
-          What else matters to you?
-        </label>
-        <textarea
-          {...field("message")}
-          rows={5}
-          maxLength={SIGNUP_LIMITS.message}
-          placeholder="For example response times, contract terms, or what the planned prices would mean for you."
-        />
+        <button type="submit" className="bw-btn" disabled={state.kind === "sending"}>
+          {state.kind === "sending" ? "Sending…" : "Remind me"}
+        </button>
       </div>
       {/* Only scripts fill this in; the API drops sign-ups that carry it. */}
       <div aria-hidden="true" style={{ position: "absolute", left: -10000, width: 1, height: 1, overflow: "hidden" }}>
         <label htmlFor="signup-website">Website</label>
         <input id="signup-website" name="website" type="text" tabIndex={-1} autoComplete="off" />
       </div>
-      <div className="bw-stack" style={FULL_WIDTH}>
-        {state.kind === "error" ? (
-          <p className="bw-help bw-help-error" role="alert">
-            <span>
-              {state.text}
-              {state.mail ? <> {mailLink}.</> : null}
-            </span>
-          </p>
-        ) : null}
-        <div>
-          <button type="submit" className="bw-btn" disabled={state.kind === "sending"}>
-            {state.kind === "sending" ? "Sending…" : "Sign up"}
-          </button>
-        </div>
-        <p className="bw-help">
-          We send a link to confirm your address. We write to you when the plans go on sale, or about what you wrote
-          here, and for nothing else. See the{" "}
-          <NextLink href="/docs/legal/privacy" className="bw-link">
-            privacy policy
-          </NextLink>
-          .
+      {state.kind === "error" ? (
+        <p role="alert">
+          {state.text}
+          {state.mail ? <> {mailLink}.</> : null}
         </p>
-      </div>
+      ) : null}
+      <p className="bw-help" id="signup-help">
+        We send a link to confirm your address and write when the plans go on sale, nothing else.{" "}
+        <NextLink href="/docs/legal/privacy">Privacy policy</NextLink>
+      </p>
     </form>
   );
 }
 
 // -----------------------------------------------------------------------------
-// The button on /support/confirm, the second step of the sign-up.
+// /support/confirm, the second step: one button, and the optional questions.
 // -----------------------------------------------------------------------------
 
 type ConfirmState = "idle" | "sending" | "done" | "gone" | "failed";
 
 export function SupportSignupConfirm({ id, email }: { id: string; email: string }) {
   const [state, setState] = useState<ConfirmState>("idle");
+  const [invalid, setInvalid] = useState<SignupField[]>([]);
 
-  async function confirm() {
+  async function confirm(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    const form = new FormData(event.currentTarget);
     setState("sending");
+    setInvalid([]);
     try {
       const res = await fetch("/api/support-signup/confirm", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ id }),
+        body: JSON.stringify({
+          id,
+          answers: {
+            users: String(form.get("users") ?? ""),
+            wishes: form.getAll("wishes").map(String),
+            message: String(form.get("message") ?? ""),
+          },
+        }),
       });
+      if (res.status === 400) {
+        const answer = (await res.json().catch(() => ({}))) as { fields?: SignupField[] };
+        setInvalid(answer.fields ?? []);
+        setState(answer.fields?.length ? "idle" : "failed");
+        return;
+      }
       if (res.ok) track({ name: "support-signup", data: { step: "confirmed" } });
       setState(res.ok ? "done" : res.status === 404 ? "gone" : "failed");
     } catch {
@@ -233,21 +167,84 @@ export function SupportSignupConfirm({ id, email }: { id: string; email: string 
   if (state === "gone") return <SignupLinkGone />;
 
   return (
-    <div className="bw-hero-text">
-      <h1 className="bw-h1">Confirm your sign-up.</h1>
-      <p className="bw-lead">We will write to {email} when the support plans for Bulwark go on sale.</p>
+    <form
+      className="bw-hero-text"
+      onSubmit={confirm}
+      onInput={() => {
+        if (invalid.length) setInvalid([]);
+      }}
+    >
+      <h1 className="bw-h1">Confirm your address.</h1>
+      <p className="bw-lead">
+        We will write to {email} when the support plans for Bulwark go on sale. The reminder is free.
+      </p>
       {state === "failed" ? (
         <p role="alert">
           That did not work. Try again in a moment, or write to{" "}
           <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>.
         </p>
       ) : null}
+      {invalid.length ? (
+        <p role="alert">
+          {invalid.includes("users")
+            ? "Enter the number of users as a whole number, or leave it empty."
+            : "Your message is too long. Shorten it and confirm again."}
+        </p>
+      ) : null}
       <div className="bw-btns">
-        <button type="button" className="bw-btn" onClick={confirm} disabled={state === "sending"}>
+        <button type="submit" className="bw-btn" disabled={state === "sending"}>
           {state === "sending" ? "Confirming…" : "Confirm"}
         </button>
       </div>
-    </div>
+      <div className="bw-faq bw-remind-more">
+        <details>
+          <summary>
+            Tell us what you need (optional)
+            <Plus size={18} {...ICON} />
+          </summary>
+          <div className="bw-remind-fields">
+            <div className="bw-form-field">
+              <label className="bw-label" htmlFor="signup-users">
+                How many people use your webmail?
+              </label>
+              <input
+                id="signup-users"
+                name="users"
+                className="bw-input"
+                type="text"
+                inputMode="numeric"
+                autoComplete="off"
+                placeholder="250"
+                maxLength={12}
+                aria-invalid={invalid.includes("users") || undefined}
+              />
+            </div>
+            <fieldset className="bw-checks">
+              <legend className="bw-label">What would you want?</legend>
+              {SIGNUP_WISHES.map((wish) => (
+                <label key={wish.value} className="bw-check">
+                  <input type="checkbox" name="wishes" value={wish.value} />
+                  <span>{wish.label}</span>
+                </label>
+              ))}
+            </fieldset>
+            <div className="bw-form-field">
+              <label className="bw-label" htmlFor="signup-message">
+                Anything else?
+              </label>
+              <textarea
+                id="signup-message"
+                name="message"
+                className="bw-input"
+                rows={4}
+                maxLength={SIGNUP_LIMITS.message}
+                aria-invalid={invalid.includes("message") || undefined}
+              />
+            </div>
+          </div>
+        </details>
+      </div>
+    </form>
   );
 }
 
@@ -257,11 +254,11 @@ export function SignupLinkGone() {
       <h1 className="bw-h1">This link no longer works.</h1>
       <p className="bw-lead">
         It was already used, or it is older than {CONFIRM_DAYS} days. If you have confirmed before, you are on the
-        list. Otherwise sign up again.
+        list. Otherwise ask for a new link.
       </p>
       <div className="bw-btns">
-        <NextLink href="/support#sign-up" className="bw-btn">
-          Sign up again
+        <NextLink href="/support" className="bw-btn">
+          Get a new link
         </NextLink>
       </div>
     </div>
