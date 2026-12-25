@@ -48,6 +48,7 @@ export const DOCS_NAV: NavGroup[] = [
       "deployment/static",
       "deployment/stalwart-app",
       "deployment/manual",
+      under("imap-proxy", ["configuration", "gmail", "reference", "security", "upgrading", "admin-api", "development"]),
       "deployment/kubernetes",
       "deployment/multi-instance",
       "deployment/hosting-providers",

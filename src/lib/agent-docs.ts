@@ -193,7 +193,7 @@ const SUMMARY =
 const FIRST_FACTS = [
   `Bulwark is a client, not a mail server. The mail stays on the server the person already has.`,
   `With Stalwart it needs ${STALWART_MIN} or newer. For an older Stalwart, use Bulwark ${BULWARK_FOR_OLDER_STALWART} until the server is updated: ${siteUrl(STALWART_UPGRADE_PATH)}.md`,
-  `With any other server that speaks IMAP and SMTP (Dovecot, mailcow, Gmail with an app password), it needs the Legacy Proxy next to it, because Bulwark itself speaks only JMAP: ${GITHUB_ORG}/legacy-proxy`,
+  `With any other server that speaks IMAP and SMTP (Dovecot, mailcow, Gmail with an app password), it needs the Legacy Proxy next to it, because Bulwark itself speaks only JMAP. One Compose file starts both, and the mail server is set up in the browser: ${markdownUrl("imap-proxy")}`,
   `To install on a Debian 12 or 13 or Ubuntu 22.04 or 24.04 server, with HTTPS and automatic updates, run as root: \`${INSTALL_COMMAND}\`. Details: ${markdownUrl("deployment/installer")}`,
   `With Docker, the image is \`ghcr.io/bulwarkmail/webmail\`, for amd64 and arm64. The first start prints a setup link to the log: ${markdownUrl("getting-started/installation")}`,
   `Bulwark Lite is the same client as static files for any web host, without admin console, plugins and notifications. It works with Stalwart only: ${markdownUrl("getting-started/lite")}`,

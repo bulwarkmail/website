@@ -21,7 +21,7 @@ const MAX_REQUEST_BYTES = 32 * 1024;
 const PART_LENGTH = 24_000;
 const RELEASE_LOOKUP_MS = 10 * 60 * 1000;
 
-const INSTRUCTIONS = `The documentation of Bulwark, an open-source webmail (mail, calendar, contacts, files) for Stalwart Mail Server. It also works with other IMAP servers through Bulwark's Legacy Proxy. Use search_docs to find a page, then read_page to read it. Before you name a version or a requirement, call get_version. Quote the page's address so the person can check it.`;
+const INSTRUCTIONS = `The documentation of Bulwark, an open-source webmail (mail, calendar, contacts, files) for Stalwart Mail Server. It also works with other IMAP servers through Bulwark's Legacy Proxy; for those, start with the page imap-proxy. Use search_docs to find a page, then read_page to read it. Before you name a version or a requirement, call get_version. Quote the page's address so the person can check it.`;
 
 const answer = (text: string) => ({ content: [{ type: "text" as const, text }] });
 const failure = (text: string) => ({ ...answer(text), isError: true });
@@ -181,7 +181,7 @@ function buildServer(): McpServer {
               ? `Current release: Bulwark ${latest.version}, published ${formatReleaseDate(latest.date)}. Notes: ${latest.url}`
               : `The current release could not be looked up just now. It is on ${GITHUB_REPO}/releases/latest.`,
             `Mail server: Stalwart ${STALWART_MIN} or newer. For an older Stalwart, Bulwark ${BULWARK_FOR_OLDER_STALWART} until the server is updated: ${siteUrl(STALWART_UPGRADE_PATH)}.md`,
-            `Other IMAP servers: through the Legacy Proxy, https://github.com/bulwarkmail/legacy-proxy`,
+            `Other mail servers with IMAP and SMTP (Dovecot, mailcow, a hosting provider): through the Legacy Proxy, which one Compose file starts together with Bulwark. Needs Docker with Compose 2.24. Steps: ${markdownUrl("imap-proxy")}`,
             `Installer (${INSTALL_COMMAND}): Debian 12 or 13, Ubuntu 22.04 or 24.04, amd64 or arm64, 1 GB of memory, 4 GB of free disk. Details: ${markdownUrl("deployment/installer")}`,
             `Docker image: ghcr.io/bulwarkmail/webmail, amd64 and arm64. Details: ${markdownUrl("deployment/requirements")}`,
           ].join("\n"),

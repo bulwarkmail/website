@@ -1,0 +1,43 @@
+---
+title: Upgrading
+description: What changes for existing installs of the Legacy Proxy, release by release.
+---
+
+# Upgrading
+
+## 1.2.0
+
+An install with `VAULT_KEY`, `SESSION_HMAC_KEY` and a `providers.json` keeps working without changes.
+
+- The proxy has a page of its own at `/proxy/`, and `/` leads there. As long as no admin password is set, each start prints a setup code to the log. With a `providers.json` the page only shows and tests the servers. If you don't want it, set `ADMIN_PAGE=off`.
+- If your reverse proxy sends only certain paths to the proxy, add `/proxy/*` to use the page.
+- `compose.prod.yml` no longer mounts `providers.json`. If you replace your Compose file with the new one, remove the `#` in front of that line, or enter your servers on the page. Accounts belong to the server's key in `providers.json`, so people sign in once more when you move to the page.
+- `PUBLIC_URL` is optional now. When it is set, nothing changes.
+- `npm run setup` is gone, since there is nothing left for it to do.
+- Rolling back to 1.1.0 works as long as the keys come from the environment. Servers saved on the page are not read by 1.1.0.
+- Node.js 22.12 or later is needed when you run it without Docker.
+
+## 1.0.0, from 0.2.0
+
+- Some settings 0.2.0 accepted now stop the proxy at start, with one line that
+  says what to change: plain connections to the mail server (see
+  [Encryption to the mail server](/docs/imap-proxy/configuration#encryption-to-the-mail-server)), and
+  `TRUST_PROXY=1` or `true` (see [Client addresses](/docs/imap-proxy/configuration#client-addresses)). Push relays
+  on `http` or a private network need `PUSH_ALLOW_PRIVATE_URLS=1` (see
+  [What works](/docs/imap-proxy/reference#what-works)).
+- The first start of 1.0.0 rewrites what earlier versions sealed and keys
+  the hashes of bridge passwords and sign-in tokens (see
+  [Data at rest](/docs/imap-proxy/security#data-at-rest)); nothing else to do.
+- Gmail bridge sign-ins made before the upgrade are dated at the upgrade, so all
+  of them end in the same minute one year after it; those users then sign in
+  again.
+- Rolling back to 0.2.0: it can't open what 1.0.0 sealed, so
+  IMAP users sign in again, Gmail accounts reconnect, the cache refills, and
+  uploads from the last day are attached again. It doesn't find 1.0.0's
+  keyed hashes either: bridge passwords must be issued again and bridge
+  sign-ins sign in again. (The retired refresh tokens 1.0.0 keeps, up to
+  180 days so that a copy can be recognised, are among them: 0.2.0
+  doesn't rotate refresh tokens and would accept them again if it could find
+  them.) Coming back to 1.0.0 after that: what 0.2.0 sealed
+  or issued in the meantime doesn't open (sign in, reconnect, issue a bridge
+  password, attach again).
