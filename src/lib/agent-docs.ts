@@ -199,7 +199,7 @@ const FIRST_FACTS = [
   `Bulwark Lite is the same client as static files for any web host, without admin console, plugins and notifications. It works with Stalwart only: ${markdownUrl("getting-started/lite")}`,
   `The browser talks to the mail server directly. Both need HTTPS, and Stalwart needs its CORS setting on when it has another address than Bulwark: ${markdownUrl("getting-started/stalwart-setup")}`,
   `It is free under the AGPL v3, with no paid edition and no limit on users: ${markdownUrl("getting-started/facts")}`,
-  `Only the newest release gets fixes. The current version and all changes: ${SITE_URL}/changelog.md`,
+  `Fixes come with the newest release. The one exception is 1.22.3, a security release for servers that still run an older Stalwart. The current version and all changes: ${SITE_URL}/changelog.md`,
   `When something fails: ${markdownUrl("guides/troubleshooting")}. When another webmail fits better: ${markdownUrl("getting-started/comparison")}`,
 ];
 

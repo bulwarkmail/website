@@ -20,7 +20,7 @@ What works and what is off is the same as for any [Bulwark Lite](/docs/getting-s
 
 ## Requirements
 
-- Stalwart **1.0.3** or later. Lite 1.22 is the last release for Stalwart 0.16 and 1.0.0 to 1.0.2 (see [Upgrading to Stalwart 1.0](/docs/deployment/updating/stalwart-1-0)).
+- Stalwart **1.0.3** or later. Lite 1.22.3 is the last release for Stalwart 0.16 and 1.0.0 to 1.0.2 (see [Upgrading to Stalwart 1.0](/docs/deployment/updating/stalwart-1-0)).
 - Stalwart only installs a bundle that contains a `stalwart-app.json` manifest. `bulwark-lite-stalwart.zip` carries it from {{BULWARK_VERSION}} on; with an older zip, Stalwart logs "Application bundle does not contain a manifest" and serves nothing.
 - An administrator account with `sysApplicationCreate` and `actionUpdateApps`. Managing the Application later also needs `sysApplicationGet`, `sysApplicationQuery`, `sysApplicationUpdate` and `sysApplicationDestroy`.
 - Stalwart must be able to fetch the zip from `resourceUrl` (GitHub, or wherever you host your own build).

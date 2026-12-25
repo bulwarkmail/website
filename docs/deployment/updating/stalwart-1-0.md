@@ -14,11 +14,14 @@ A Bulwark release after 1.22 stops at sign-in on Stalwart 0.16 and says: "Bulwar
 
 Stalwart 1.0.0 to 1.0.2 look like 1.0.3 at sign-in. Bulwark names them where Stalwart's own answers show the version: a sign-in with a two-factor code, and **Set up with Stalwart** on the admin **Authentication** page. Other features may fail on them without that message.
 
-Bulwark 1.22 is the last release that works with Stalwart 0.16 (0.16.6 or newer) and with Stalwart 1.0.0 to 1.0.2. Keep it until the server runs Stalwart 1.0.3 or newer, then update Bulwark.
+Bulwark 1.22 is the last line that works with Stalwart 0.16 (0.16.6 or newer) and with Stalwart 1.0.0 to 1.0.2. Until the server runs Stalwart 1.0.3 or newer, run **1.22.3**: it is 1.22.2 with security fixes, published on 25 December 2026 for exactly these servers. With Docker, use the tag `1.22.3` or `1.22`; `latest` and `1` are the current release, which refuses the sign-in there.
+
+- 1.22.3 is a one-time release. Nothing is promised about further 1.22 releases, so don't put the move off.
+- The admin console still offers the current release as an update. Leave it until the server runs Stalwart 1.0.3.
 
 ## Order of the move
 
-1. If Bulwark is older than {{BULWARK_VERSION}}, update it to 1.22 first. Releases before {{BULWARK_VERSION}} don't work with Stalwart 1.0: sign-in with a two-factor code fails, Lite can't be installed as a Stalwart Application, the calendar stays empty, creating an event reports a failure after the server saved it, contacts lose their photos when they are saved, and sending stops after about 500 messages per account. Bulwark 1.22 works with 0.16 and 1.0 alike, so it can go first.
+1. If Bulwark is older than {{BULWARK_VERSION}}, update it to 1.22.3 first. Releases before {{BULWARK_VERSION}} don't work with Stalwart 1.0: sign-in with a two-factor code fails, Lite can't be installed as a Stalwart Application, the calendar stays empty, creating an event reports a failure after the server saved it, contacts lose their photos when they are saved, and sending stops after about 500 messages per account. Bulwark 1.22.3 works with 0.16 and 1.0 alike, so it can go first.
 2. Move Stalwart to 1.0.3 or newer, as in the next section.
 3. Register Bulwark with Stalwart.
 4. Update Bulwark to the current release. [Updating](/docs/deployment/updating) has the steps for each install type.
@@ -28,7 +31,7 @@ Bulwark 1.22 is the last release that works with Stalwart 0.16 (0.16.6 or newer)
 Stalwart 1.0 can't be installed over 0.16. Its migration tool, `stalwart-migrate`, copies the data of a 0.16 server into a new 1.0 data store, and you then start 1.0 on that store. Stalwart's own upgrade guide has the commands. For Bulwark, keep these in mind:
 
 - **Don't start 1.0 on the 0.16 data store.** It refuses with "The data store was created by a Stalwart version prior to 1.0 and cannot be opened by this version", and before it refuses it may already have changed the RocksDB files, which 0.16 may then not open again. Take a snapshot of the volume or filesystem that holds the data directory (`/var/lib/stalwart` in the Docker image), or a backup of the database if the data store is external. `stalwart-cli snapshot` exports settings only, not mail.
-- **Pin the image until you migrate.** `stalwartlabs/stalwart:latest` follows the newest release, so a `docker compose pull` on `latest` starts 1.x on the 0.16 store. Use the release line `stalwartlabs/stalwart:v0.16` until the move, and `v1.0` (1.0.3) or a newer line such as `v1.2` after it.
+- **Pin the image until you migrate.** `stalwartlabs/stalwart:latest` follows the newest release, so a `docker compose pull` on `latest` starts 1.x on the 0.16 store. Use the release line `stalwartlabs/stalwart:v0.16` until the move, and a line of 1.x after it, such as `v1.3`. Don't start a new server on `v1.0`: its web admin no longer loads there, because the bundle Stalwart downloads for it needs 1.2.4 or later.
 - **Keep the same public URL.** Bulwark keys accounts, the cached mailbox, settings sync and push subscriptions on the server URL. The migration keeps ids and the change history, so with the same URL Bulwark carries on where it was, open tabs included, and only shows "Connection lost" while the server is down. With a new URL everyone signs in again, and the old accounts stay in the account list, pointing at a server that is gone.
 - **Sign-ins with tokens end.** OAuth tokens are not migrated. Everyone who signed in with single sign-on, or with a password and a two-factor code, has to sign in again. If such an account was one of several in the account list, it disappears from the list without a message; add it again. Accounts that signed in with a password alone carry on.
 - **Answer the migration's proxy question with the real count.** `stalwart-migrate` turns 0.16's `useXForwarded` into `clientIpSource: xForwardedFor` and asks how many proxies sit in front of Stalwart. [Client address](/docs/getting-started/stalwart-setup#client-address) explains the setting and the one setup where it locks Bulwark out.

@@ -15,7 +15,7 @@ A webmail you run on your own server: mail, calendar, contacts and files in the 
 
 ## Which mail servers does it work with?
 
-Stalwart Mail Server 1.0.3 or newer, directly. For an older Stalwart, use Bulwark 1.22 until the server is [updated](/docs/deployment/updating/stalwart-1-0). Other mail servers work if they speak IMAP and SMTP, with the [Legacy Proxy](https://github.com/bulwarkmail/legacy-proxy) in between. Bulwark itself speaks only JMAP, a newer mail protocol, and the proxy translates.
+Stalwart Mail Server 1.0.3 or newer, directly. For an older one (0.16.6 or newer, or 1.0.0 to 1.0.2), use Bulwark 1.22.3 until the server is [updated](/docs/deployment/updating/stalwart-1-0). Other mail servers work if they speak IMAP and SMTP, with the [Legacy Proxy](https://github.com/bulwarkmail/legacy-proxy) in between. Bulwark itself speaks only JMAP, a newer mail protocol, and the proxy translates.
 
 ## Does it work with Dovecot or Postfix?
 
@@ -71,7 +71,7 @@ Your browser talks to your own mail server, and Bulwark keeps no copy of the mai
 
 ## What about security?
 
-Reports and fixes are public: the project lists its [security advisories](https://github.com/bulwarkmail/webmail/security/advisories) on GitHub. Only the newest release gets fixes. An install made with the installer updates itself. The Legacy Proxy says of itself that no third party has audited it. [Security fixes and updates](/docs/deployment/security-updates) has the rest.
+Reports and fixes are public: the project lists its [security advisories](https://github.com/bulwarkmail/webmail/security/advisories) on GitHub. Fixes come with the newest release; 1.22.3 was a one-time exception for older Stalwart servers. An install made with the installer updates itself. The Legacy Proxy says of itself that no third party has audited it. [Security fixes and updates](/docs/deployment/security-updates) has the rest.
 
 ## What can't it do?
 
@@ -82,7 +82,7 @@ Reports and fixes are public: the project lists its [security advisories](https:
 - Bulwark Lite has no admin console, no plugins, no office editing and no notifications for a closed tab.
 - The phone apps have no S/MIME, no plugins and no team mailboxes.
 - Through the Legacy Proxy there are no files, no shared calendars and no single sign-on. Moving a calendar event to another calendar doesn't work there either.
-- There is no long-term support release. Fixes come only with the newest version.
+- There is no long-term support release. Fixes come with the newest version. Bulwark 1.22.3 brought the security fixes to servers with an older Stalwart once, and nothing is promised about another 1.22 release.
 
 ## How does it compare with other webmail?
 

@@ -5,13 +5,19 @@ description: Where fixes are announced, how Bulwark tells you about a new releas
 
 # Security fixes and updates
 
-Security fixes ship in the next Bulwark release, and only the latest release gets them. To stay safe, follow the releases and upgrade. An install made with the [installer](/docs/deployment/installer) installs security releases by itself, see [Automatic updates](/docs/deployment/updates#security-releases). This page says where fixes are announced, how Bulwark itself tells you about a new release, how to check that a download or image is the one the project built, and how to report a vulnerability.
+Security fixes come with the newest Bulwark release. To stay safe, follow the releases and update. An install made with the [installer](/docs/deployment/installer) installs security releases by itself, see [Automatic updates](/docs/deployment/updates#security-releases). This page says where fixes are announced, how Bulwark itself tells you about a new release, how to check that a download or image is the one the project built, and how to report a vulnerability.
 
 ## What gets fixed
 
-Fixes land on `main` first and go out with the next release, whether that is a patch or a minor version. There are no maintenance branches and no backports. An older release stays as it is, so the fix for any version is to [update](/docs/deployment/updating) to the latest release. The [security policy](https://github.com/bulwarkmail/.github/blob/main/SECURITY.md) says the same.
+Fixes land on `main` first and go out with the next release, whether that is a patch or a minor version. An older release stays as it is, so the way to get a fix is to [update](/docs/deployment/updating) to the newest release. The [security policy](https://github.com/bulwarkmail/.github/blob/main/SECURITY.md) says the same.
 
 Bulwark Lite has the same version numbers and gets the same fixes in the same releases.
+
+### 1.22.3 for older Stalwart servers
+
+There has been one exception. Current releases need Stalwart 1.0.3, so a server that still runs Stalwart 0.16 (0.16.6 or later) or 1.0.0 to 1.0.2 has to stay on Bulwark 1.22. For these servers the project published **1.22.3** on 25 December 2026: 1.22.2 with the security fixes known by then, and nothing else. In 1.22.2, anyone can stop the webmail for all its users without an account, so update to 1.22.3 soon. The Docker tags are `1.22.3` and `1.22`. An install without Docker needs a newer Node.js as well, see the [release notes](https://github.com/bulwarkmail/webmail/releases/tag/1.22.3).
+
+This was a one-time release. Nothing is promised about further 1.22 releases, so plan the move to Stalwart 1.0.3: [Upgrading to Stalwart 1.0](/docs/deployment/updating/stalwart-1-0).
 
 ## Where fixes are announced
 

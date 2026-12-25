@@ -16,6 +16,7 @@ Two GHCR packages, built for `linux/amd64` and `linux/arm64` on native runners:
 | ----------------------------------------------- | ------- | --------------------------------------------------- |
 | `ghcr.io/bulwarkmail/webmail:latest`            | Stable  | each published release                              |
 | `ghcr.io/bulwarkmail/webmail:1.25.1`, `:1.25`, `:1` | Pinned  | one release, or the newest release of a minor or major line |
+| `ghcr.io/bulwarkmail/webmail:1.22.3`, `:1.22` | For older Stalwart | the security release for Stalwart 0.16.6 or later and 1.0.0 to 1.0.2 |
 | `ghcr.io/bulwarkmail/webmail-beta:latest`       | Beta    | every push to `main`                                |
 
 Run `:latest` unless you have a reason not to. Pin `:1.25.1` (or `:1.25`) when you need reproducible deploys. Use `ghcr.io/bulwarkmail/webmail-beta:latest` only where breakage is acceptable; it moves with every push to `main`. Every release tag also has an `-always` variant (for example `1.25.1-always`) built with `NEXT_PUBLIC_LOCALE_PREFIX=always`. The old `webmail:dev` tag is no longer built.
@@ -53,7 +54,9 @@ Bulwark reads its configuration at runtime, so an upgrade never requires rewriti
 
 ## Moving to Stalwart 1.0
 
-Bulwark releases after 1.22 need Stalwart 1.0.3 or newer. On an older server they stop at sign-in and say why. Bulwark 1.22 is the last release that works with Stalwart 0.16 and with Stalwart 1.0.0 to 1.0.2: keep it while the server moves, click **Set up with Stalwart** under **OAuth / OpenID Connect** on the admin **Authentication** page once the server runs 1.0.3 or newer, then update Bulwark. [Upgrading to Stalwart 1.0](/docs/deployment/updating/stalwart-1-0) has the order, the settings and the differences.
+Bulwark releases after 1.22 need Stalwart 1.0.3 or newer. On an older server they stop at sign-in and say why. While the server runs Stalwart 0.16 (0.16.6 or later) or 1.0.0 to 1.0.2, run Bulwark **1.22.3**, with the Docker tag `1.22.3` or `1.22`. It is 1.22.2 with security fixes, so update to it from any earlier 1.22. The admin console goes on offering the current release; leave that update until the server runs Stalwart 1.0.3.
+
+For the move, click **Set up with Stalwart** under **OAuth / OpenID Connect** on the admin **Authentication** page once the server runs 1.0.3 or newer, then update Bulwark. [Upgrading to Stalwart 1.0](/docs/deployment/updating/stalwart-1-0) has the order, the settings and the differences.
 
 ## What survives an upgrade
 

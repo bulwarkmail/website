@@ -64,7 +64,7 @@ Ask the person for the Stalwart version, or read it where Stalwart runs in Docke
 docker exec stalwart stalwart --version
 ```
 
-Right: `1.0.3` or newer. On an older server, stop: the person either [updates Stalwart](/docs/deployment/updating/stalwart-1-0) first or uses Bulwark 1.22.
+Right: `1.0.3` or newer. On an older server, stop: the person either [updates Stalwart](/docs/deployment/updating/stalwart-1-0) first or uses Bulwark 1.22.3 (Docker tag `1.22`) until then.
 
 The browser talks to Stalwart directly, so Stalwart has to allow the webmail's address:
 
