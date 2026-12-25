@@ -2,6 +2,7 @@
 
 import { useState, type FormEvent } from "react";
 import NextLink from "next/link";
+import { track } from "@/lib/click-events";
 import { CONTACT_EMAIL } from "@/lib/site";
 import { CONFIRM_DAYS, SIGNUP_LIMITS, SIGNUP_WISHES, type SignupField } from "@/lib/support-signup";
 
@@ -48,6 +49,7 @@ export function SupportSignupForm() {
         body: JSON.stringify(data),
       });
       if (res.ok) {
+        track({ name: "support-signup", data: { step: "sent" } });
         setState({ kind: "sent", email: data.email.trim() });
         return;
       }
@@ -210,6 +212,7 @@ export function SupportSignupConfirm({ id, email }: { id: string; email: string 
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ id }),
       });
+      if (res.ok) track({ name: "support-signup", data: { step: "confirmed" } });
       setState(res.ok ? "done" : res.status === 404 ? "gone" : "failed");
     } catch {
       setState("failed");

@@ -5,6 +5,8 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { StarsProvider } from "@/components/stars-provider";
 import { fetchStars } from "@/lib/github-stars";
+import { ClickEvents } from "@/components/click-events";
+import { CLEAN_VISIT } from "@/lib/click-events";
 import { OG_IMAGES } from "@/lib/og";
 
 // One family for everything and a mono for code. Hanken Grotesk (OFL) is a
@@ -175,17 +177,22 @@ export default async function RootLayout({
             older version of the site stored. */}
         <script dangerouslySetInnerHTML={{ __html: PRE_PAINT }} />
         {process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID ? (
-          <script
-            defer
-            src={process.env.NEXT_PUBLIC_UMAMI_SCRIPT_URL ?? 'https://umami.bulwarkmail.org/script.js'}
-            data-website-id={process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID}
-            data-do-not-track="true"
-          />
+          <>
+            <script dangerouslySetInnerHTML={{ __html: CLEAN_VISIT }} />
+            <script
+              defer
+              src={process.env.NEXT_PUBLIC_UMAMI_SCRIPT_URL ?? 'https://umami.bulwarkmail.org/script.js'}
+              data-website-id={process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID}
+              data-do-not-track="true"
+              data-before-send="bwCleanVisit"
+            />
+          </>
         ) : null}
       </head>
       {/* The font variables sit on <html> because the tokens in globals.css
           resolve them on :root. */}
       <body className="antialiased">
+        <ClickEvents />
         <ThemeProvider>
           <StarsProvider stars={stars}>{children}</StarsProvider>
         </ThemeProvider>

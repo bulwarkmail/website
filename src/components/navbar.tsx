@@ -68,6 +68,7 @@ export function Navbar() {
               <div className="bw-gh-wrap">
                 <a
                   href={GITHUB_REPO}
+                  data-star=""
                   className="bw-btn bw-btn-ghost bw-btn-sm bw-gh"
                   aria-label={stars === null ? "Star Bulwark on GitHub" : `Star Bulwark on GitHub, ${stars} stars`}
                 >

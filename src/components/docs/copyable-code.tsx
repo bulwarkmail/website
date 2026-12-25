@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { copyEvent, track } from "@/lib/click-events";
 
 // The same square icon style as the rest of the site (see lib/icon.ts), as
 // markup because the buttons are attached to server-rendered <pre> elements.
@@ -44,6 +45,7 @@ export function CopyableCode({ html }: { html: string }) {
       btn.addEventListener("click", () => {
         const code = pre.querySelector("code");
         const text = code?.textContent ?? pre.textContent ?? "";
+        track(copyEvent(text));
         navigator.clipboard.writeText(text).then(() => {
           btn.innerHTML = CHECK_ICON;
           btn.classList.add("copied");

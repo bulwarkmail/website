@@ -7,7 +7,7 @@ edition: both
 
 # Privacy policy
 
-Last updated: 13 December 2026
+Last updated: 25 December 2026
 
 This page covers the services we operate at `bulwarkmail.org`, `extensions.bulwarkmail.org`, the Bulwark account (`id.bulwarkmail.org` and `license.bulwarkmail.org`), the public push relay, and the analytics we use across them. Bulwark itself is open-source software you can run on your own server; if you do that, you operate your own privacy-relevant infrastructure and this policy doesn't speak for you.
 
@@ -32,7 +32,19 @@ Hosted by us on our own server. Static content plus a thin Next.js layer for doc
 
 - Standard nginx access logs (IP, user-agent, requested path, response code). Rotated and discarded after 14 days.
 - Anonymous analytics via self-hosted **Umami**:
-  - URL path, referrer, browser, OS, country (derived from IP via a local geo lookup; the IP itself is not stored)
+  - Each page you open: its path (with a `#section`, if any), page title and time, the referring page without its query, browser, OS, device type, screen size, language and country (derived from IP via a local geo lookup; the IP itself is not stored). From the address's query we keep only `utm_` tags, which say where a link was placed: the demo's install link, for example, carries `utm_source=demo`. The rest of the query is dropped in your browser
+  - A few clicks, each with the page it happened on. Nothing you type or copy is sent:
+
+    | Event | When | What it says |
+    | --- | --- | --- |
+    | `open-demo` | You open the demo | Nothing more |
+    | `open-extensions` | You open the extension directory | Nothing more |
+    | `open-github` | You open one of our GitHub pages | Which project and part, such as `webmail/releases`, or `star` for the star button. Whether you star it, we don't see |
+    | `open-install` | Outside the docs, you follow a link to install | Which install page |
+    | `copy-install` | You press the copy button on an install command | Which way to install, such as `installer` or `docker` |
+    | `finish-quiz` | You finish the quiz on [/choose](/choose) | The result, not your answers |
+    | `support-signup` | Your sign-up for the support plans is sent or confirmed | `sent` or `confirmed`, without anything from the form |
+
   - A hashed session ID. Umami changes the salt behind it every day, so visits on the same day can be linked to each other, but not across days
   - No cookies, no fingerprinting, no `localStorage` tracking
 
