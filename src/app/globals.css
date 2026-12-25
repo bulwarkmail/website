@@ -698,9 +698,10 @@ html[data-bw-account] .bw-acct-out {
   display: inline-flex;
 }
 
-/* The menu opens over the field, so it puts the page's tokens back. Keep
-   these in step with :root and .dark. */
-.bw-acct-menu {
+/* A menu under its button: the account menu in the nav and Copy page in the
+   docs. The nav's one opens over the field, so a menu puts the page's tokens
+   back. Keep these in step with :root and .dark. */
+.bw-menu {
   --bw-text: #18181b;
   --bw-text-muted: #56565d;
   --bw-rule: #dddde1;
@@ -711,7 +712,7 @@ html[data-bw-account] .bw-acct-out {
   top: calc(100% + 8px);
   right: 0;
   z-index: 60;
-  min-width: 240px;
+  min-width: 200px;
   max-width: min(320px, calc(100vw - 2 * var(--bw-gutter)));
   display: grid;
   padding-block: 4px;
@@ -722,13 +723,36 @@ html[data-bw-account] .bw-acct-out {
   box-shadow: none;
   font-size: var(--bw-small);
 }
-.dark .bw-acct-menu {
+.dark .bw-menu {
   --bw-text: #f2f2f3;
   --bw-text-muted: #ababb2;
   --bw-rule: #36363b;
   --bw-control: #85858d;
   --bw-link: #ff91a8;
   --bw-focus: #ff91a8;
+}
+.bw-menu > :is(a, button) {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  background: transparent;
+  color: var(--bw-text);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color var(--bw-motion);
+}
+.bw-menu > :is(a, button):hover {
+  background: var(--bw-page);
+}
+.bw-menu > :is(a, button):focus-visible {
+  outline-offset: -2px;
+}
+.bw-acct-menu {
+  min-width: 240px;
 }
 .bw-acct-who {
   padding: 10px 16px 12px;
@@ -742,20 +766,6 @@ html[data-bw-account] .bw-acct-out {
 .bw-acct-rowwho span {
   color: var(--bw-text);
   font-weight: 500;
-}
-.bw-acct-menu a {
-  display: flex;
-  align-items: center;
-  min-height: 44px;
-  padding: 0 16px;
-  color: var(--bw-text);
-  transition: background-color var(--bw-motion);
-}
-.bw-acct-menu a:hover {
-  background: var(--bw-page);
-}
-.bw-acct-menu a:focus-visible {
-  outline-offset: -2px;
 }
 .bw-acct-menu a:last-child {
   margin-top: 4px;
@@ -1740,7 +1750,8 @@ a.bw-tile:hover {
   font-size: var(--bw-caption);
   color: var(--bw-text-muted);
 }
-.bw-crumb a:hover {
+.bw-crumb-edit:hover,
+.bw-crumb > span > a:hover {
   color: var(--bw-text);
   text-decoration: underline;
 }
@@ -1753,6 +1764,29 @@ a.bw-tile:hover {
   display: inline-flex;
   align-items: center;
   gap: 6px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+}
+.bw-copypage {
+  position: relative;
+}
+/* On a phone the actions wrap, so the menu opens below them at the left edge,
+   wherever its button ended up. */
+@media (max-width: 640px) {
+  .bw-crumb {
+    position: relative;
+  }
+  .bw-copypage {
+    position: static;
+  }
+  .bw-copypage .bw-menu {
+    right: auto;
+    left: 0;
+  }
 }
 
 .bw-pager {

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { getDocBySlug, getAllDocs, getDocSections, getReadingOrder, type DocSection } from "@/lib/docs";
 import { CopyableCode } from "@/components/docs/copyable-code";
 import { Tile } from "@/components/ui";
-import { Markdown, Pencil } from "@/components/icons";
+import { Pencil } from "@/components/icons";
 import { JsonLd } from "@/components/json-ld";
 import { ICON } from "@/lib/icon";
 import { pageMetadata } from "@/lib/og";
@@ -109,12 +109,7 @@ export default async function DocPage({ params }: PageProps) {
               Updated <time dateTime={updated}>{formatDocDate(updated)}</time>
             </span>
           ) : null}
-          {/* The page as plain markdown, to paste into an AI tool. A plain <a>:
-              the .md URL is a file, not a page the router knows. */}
-          <a href={`/docs/${slugStr}.md`} className="bw-crumb-edit">
-            <Markdown size={14} {...ICON} />
-            Markdown
-          </a>
+          <CopyPage slug={slugStr} />
           <a
             href={`${GITHUB_EDIT_URL}/${slugStr}.md`}
             target="_blank"
@@ -166,6 +161,9 @@ function SectionPage({ section }: { section: DocSection }) {
         </span>
       </div>
       <div className="prose-docs">
+        <span className="bw-crumb-actions">
+          <CopyPage slug={section.slug} />
+        </span>
         <h1>{section.label}</h1>
         <p>{section.intro}</p>
       </div>
