@@ -1,6 +1,7 @@
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import { getDocBySlug, getAllDocs, getDocSections, getReadingOrder, type DocSection } from "@/lib/docs";
+import { getDocBySlug, getAllDocs, getDocSections, getReadingOrder, questionsOf, type DocSection } from "@/lib/docs";
+import { CopyPage } from "@/components/docs/copy-page";
 import { CopyableCode } from "@/components/docs/copyable-code";
 import { Tile } from "@/components/ui";
 import { Pencil } from "@/components/icons";
@@ -88,6 +89,7 @@ export default async function DocPage({ params }: PageProps) {
     description: describe(doc),
     path: `/docs/${slugStr}`,
     updated,
+    questions: doc.faq ? questionsOf(doc.content) : [],
     crumbs: [
       { name: "Docs", path: "/docs" },
       { name: sectionLabel, path: `/docs/${doc.section}` },
@@ -159,11 +161,11 @@ function SectionPage({ section }: { section: DocSection }) {
         <span>
           <Link href="/docs">Docs</Link>
         </span>
-      </div>
-      <div className="prose-docs">
         <span className="bw-crumb-actions">
           <CopyPage slug={section.slug} />
         </span>
+      </div>
+      <div className="prose-docs">
         <h1>{section.label}</h1>
         <p>{section.intro}</p>
       </div>

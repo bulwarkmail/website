@@ -28,7 +28,7 @@ const GITHUB_API = "https://api.github.com/repos/bulwarkmail/webmail";
 
 // Fallbacks for when the live lookups below fail. Refresh them with each
 // release: `ls locales | wc -l` in the webmail checkout.
-const FALLBACK = { instances: 6457, langs: 34, version: "1.23.0" };
+const FALLBACK = { instances: 6457, langs: 34, version: "1.25.1" };
 
 // The latest published release, not main's VERSION file, so the JSON-LD
 // never names a version that hasn't shipped.
@@ -387,7 +387,7 @@ function ProjectsSection() {
           <Tile
             href="https://github.com/bulwarkmail/legacy-proxy"
             title="Legacy Proxy"
-            text="Lets Bulwark use an existing IMAP account: mail, out-of-office replies and contacts."
+            text="Lets Bulwark use an existing IMAP account: mail, filters, out-of-office replies, contacts and calendars."
           />
           <Tile
             href="https://github.com/bulwarkmail/homeassistant-jmap"
@@ -529,8 +529,16 @@ const FAQS: Faq[] = [
     q: "How do security fixes reach me?",
     a: (
       <>
-        Fixes ship as new releases, and the project has published 14 GitHub security advisories for fixed
-        vulnerabilities so far. Bulwark (not Lite) checks for a new release every hour and shows it on the login page
+        Fixes ship as new releases, and the project publishes{" "}
+        <a
+          href="https://github.com/bulwarkmail/webmail/security/advisories"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="bw-link"
+        >
+          security advisories
+        </a>{" "}
+        for the vulnerabilities it fixes. Bulwark (not Lite) checks for a new release every hour and shows it on the login page
         and in the admin console. Every release file has a <code className="bw-icode">.sha256</code> file, and since 1.12.0
         every image and download has a build attestation you can check with{" "}
         <code className="bw-icode">gh attestation verify</code> (it needs a GitHub login).{" "}

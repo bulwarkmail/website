@@ -61,6 +61,8 @@ export interface DocMeta {
   edition: DocEdition;
   /** One sentence for the note at the top of a page that applies to one edition. */
   editionNote?: string;
+  /** Every ## heading is a question with its answer below (front matter `faq: true`). */
+  faq?: boolean;
   headings: DocHeading[];
 }
 
@@ -296,6 +298,7 @@ export async function getDocBySlug(slug: string): Promise<Doc | null> {
     parent: parts.length === 3 ? `${parts[0]}/${parts[1]}` : undefined,
     edition: parseEdition(data.edition),
     editionNote: noteOf(data),
+    faq: data.faq === true,
     content,
     html: result.toString(),
     headings: extractHeadings(content),
@@ -317,9 +320,6 @@ function tokenize(text: string): string[] {
   return text.toLowerCase().match(/[a-z0-9]+/g) ?? [];
 }
 
-/** Strip markdown syntax for cleaner excerpt display */
-function stripMarkdown(text: string): string {
-  return text
 // Words of a question that say nothing about its subject.
 const FILLER = new Set(
   "an and are as at be by can could do does for from get has have how if in is it its me my of on or our please should that the their there this to was we what when where which who why will with would you your bulwark".split(" "),
@@ -332,6 +332,9 @@ function searchTerms(query: string): string[] {
   return telling.length > 0 ? telling : words;
 }
 
+/** Strip markdown syntax for cleaner excerpt display */
+function stripMarkdown(text: string): string {
+  return text
     .replace(/^#{1,6}\s+/gm, "")
     .replace(/\*\*(.+?)\*\*/g, "$1")
     .replace(/\*(.+?)\*/g, "$1")
@@ -379,6 +382,13 @@ function splitBySections(content: string): { heading: DocHeading | null; body: s
   }
   sections.push({ heading: currentHeading, body: currentBody.join("\n") });
   return sections;
+}
+
+/** The questions and answers of a page with `faq: true`, as plain text for its structured data. */
+export function questionsOf(content: string): { question: string; answer: string }[] {
+  return splitBySections(content.replace(/\r\n?/g, "\n")).flatMap(({ heading, body }) =>
+    heading ? [{ question: heading.text, answer: stripMarkdown(body).replace(/\s+/g, " ") }] : [],
+  );
 }
 
 /** Build a context-rich excerpt around matching terms */
@@ -455,16 +465,6 @@ export function searchDocs(query: string): SearchResult[] {
   const terms = searchTerms(trimmed);
   if (terms.length === 0) return [];
 
-  const docs = getAllDocs();
-  const results: SearchResult[] = [];
-
-  for (const doc of docs) {
-    const { content } = readDocFile(path.join(docsDirectory, `${doc.slug}.md`));
-
-    const titleText = doc.title;
-    const descText = doc.description;
-    const fullText = `${titleText} ${descText} ${content}`;
-
   // Pages with every word, or, when there are none, those with the most words.
   for (let needed = terms.length; needed >= Math.max(1, Math.ceil(terms.length / 2)); needed--) {
     const results = searchWith(trimmed, terms, needed);
@@ -475,6 +475,16 @@ export function searchDocs(query: string): SearchResult[] {
 
 /** The pages that hold at least `needed` of the terms, best first. */
 function searchWith(trimmed: string, terms: string[], needed: number): SearchResult[] {
+  const docs = getAllDocs();
+  const results: SearchResult[] = [];
+
+  for (const doc of docs) {
+    const { content } = readDocFile(path.join(docsDirectory, `${doc.slug}.md`));
+
+    const titleText = doc.title;
+    const descText = doc.description;
+    const fullText = `${titleText} ${descText} ${content}`;
+
     const lower = fullText.toLowerCase();
     if (terms.filter((t) => lower.includes(t)).length < needed) continue;
 

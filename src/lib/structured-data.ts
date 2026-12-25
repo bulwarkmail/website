@@ -34,12 +34,15 @@ export function docsPageData({
   path,
   crumbs,
   updated,
+  questions = [],
 }: {
   title: string;
   description: string;
   path: string;
   /** The ISO date the page last changed, from git. */
   updated?: string;
+  /** The questions and answers on the page, when it is made of them. */
+  questions?: { question: string; answer: string }[];
   /** Docs, then the section, as on the page. */
   crumbs: { name: string; path: string }[];
 }) {
@@ -60,6 +63,19 @@ export function docsPageData({
         about: { "@id": SOFTWARE_ID },
         ...(updated ? { dateModified: updated } : {}),
       },
+      ...(questions.length > 0
+        ? [
+            {
+              "@type": "FAQPage",
+              "@id": `${url}#questions`,
+              mainEntity: questions.map((q) => ({
+                "@type": "Question",
+                name: q.question,
+                acceptedAnswer: { "@type": "Answer", text: q.answer },
+              })),
+            },
+          ]
+        : []),
       {
         "@type": "BreadcrumbList",
         itemListElement: trail.map((c, i) => ({
