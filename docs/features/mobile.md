@@ -18,6 +18,8 @@ There are two ways to use Bulwark on a phone, and both show notifications for ne
 
 It needs a phone with 64-bit ARM (arm64-v8a), so it doesn't run on 32-bit phones or x86 emulators. The app updates itself from the releases page, and a `.sha256` file next to each download has its checksum. There is no public Google Play listing yet, only a closed test.
 
+The Android app also trusts certificate authorities you installed on the phone yourself, so it can connect to a self-hosted server whose certificate comes from your own authority. Whoever holds the key of such an authority can read and change the app's traffic if they control the network the phone is on, so install only authorities you trust.
+
 ## iPhone app
 
 1. Open the [TestFlight link](https://testflight.apple.com/join/rumcjNSp) on the iPhone or iPad. It installs Apple's TestFlight first if you don't have it.
@@ -117,12 +119,29 @@ In All inboxes and the other unified views, a new message is sent from the activ
 
 What it doesn't do yet:
 
-- S/MIME, PGP and plugins are not implemented, and custom theme packages are managed in the webmail.
+- Plugins are not implemented, and custom theme packages are managed in the webmail.
 - Team mailboxes, remote image proxying, room booking, booking pages and meeting polls, delegated organizers and event attachments are webmail-only for now.
 - Offline mode caches recent mail and queues actions until the connection is back.
 - On iPhone and iPad, client certificates and syncing with the phone's contacts and calendars are missing; they are Android only so far.
 
 The source is at [github.com/bulwarkmail/native](https://github.com/bulwarkmail/native).
+
+### Signed and encrypted mail
+
+The app signs, encrypts, decrypts and checks mail with S/MIME and PGP. Import your keys and other people's under **Settings > Encryption**. **Sign** and **Encrypt** are in the composer's options once there is a key for your From address. Private keys stay on the phone, and you enter a key's passphrase once each time the app starts.
+
+From the release after 0.1.101:
+
+- **S/MIME signers start as not verified.** The app has no built-in list of issuers, so the first message from somebody reads "Signature matches, signer not verified". Compare the fingerprint with the sender and tap **Trust**: from then on, mail signed with that certificate shows as verified.
+- **Drafts are saved encrypted to your own key while Encrypt is on.** The subject and the recipients stay readable on the server. An S/MIME draft also opens in the webmail with the [S/MIME plugin](/docs/guides/smime) and the same key. A PGP draft opens only in the app.
+- **Bcc recipients of an encrypted message get a copy of their own,** because everyone who gets an encrypted message can see which keys it is encrypted to.
+
+### Calendar reminders
+
+These are on `main` for the next release:
+
+- **Several accounts:** reminders of the accounts you aren't using keep coming. The app reads an account's calendar only while that account is open, so they are as current as the last time you opened it. An event added or moved since then counts once you open the account again.
+- **Notifications without content:** when your administrator hides sender and subject in notifications ([device policies](/docs/guides/organisation/device-policies)), a reminder says only "Reminder" and when the event starts, without its title, place or notes. Home-screen widgets still show your mail and events.
 
 ### In the next release
 
@@ -131,6 +150,7 @@ These are on `main` and not in a release yet:
 - Screen unlock with device credentials (fingerprint, face unlock or PIN).
 - Independent mobile font scaling and message content zoom.
 - Choosing which tab opens at launch (Mail, Calendar, Contacts or Tasks), and hiding Calendar, Contacts or Files.
+- Sidebar apps with **Show on mobile** turned on are listed under **Apps** in the app's menu and open in the phone's browser.
 - Printing a message: **Print** in the message's menu opens the phone's print dialog. It prints the subject, sender, recipients, date and the message on white, and pictures you didn't load stay out. The app follows your organisation's **No printing** switch.
 - Holding a link in a message: a menu shows its whole address with **Open link**, **Share link**, **Copy link** and **Copy text**. For a mail address or a phone number it offers a new message or a call, and copying it.
 - Calendar reminders at their exact time on Android. The APK from GitHub does this by itself. The Google Play build may need **Alarms & reminders** allowed for the app: while it isn't, **Reminders on time** in the app's notification settings has an **Allow** button.

@@ -78,9 +78,9 @@ Reports and fixes are public: the project lists its [security advisories](https:
 - It is not a mail server and doesn't receive or deliver mail by itself.
 - It can't connect to an IMAP or POP3 server directly. IMAP needs the Legacy Proxy, and there is no way to use POP3.
 - It doesn't move mail from one server to another.
-- It has no encryption between sender and recipient built in. S/MIME and PGP come as [plugins](/docs/guides/marketplace).
+- The webmail has no encryption between sender and recipient built in. S/MIME and PGP come as [plugins](/docs/guides/marketplace). The phone apps have both.
 - Bulwark Lite has no admin console, no plugins, no office editing and no notifications for a closed tab.
-- The phone apps have no S/MIME, no plugins and no team mailboxes.
+- The phone apps have no plugins and no team mailboxes.
 - Through the Legacy Proxy there are no files, no shared calendars and no single sign-on. Moving a calendar event to another calendar doesn't work there either.
 - There is no long-term support release. Fixes come with the newest version. Bulwark 1.22.3 brought the security fixes to servers with an older Stalwart once, and nothing is promised about another 1.22 release.
 
