@@ -12,7 +12,7 @@ The **External Link Warning** plugin asks before a link opens a domain that isn'
 ## Set it up
 
 1. Install **External Link Warning** 2.0.0 or later under **Admin > Extensions > Plugins** (from the marketplace, or upload its ZIP). It needs Bulwark 1.20.0.
-2. Open it in the plugin list and turn on **Force on for everyone** under **Availability**, so every user has it and can't turn it off.
+2. Open it in the plugin list and choose **On for everyone, always** under **For users**, so every user has it and can't turn it off.
 3. On the plugin's page, set **Check links before they open** to **Company link check service**, **Google Safe Browsing** or **Both**, and fill in the service address or the API key (see below).
 4. Leave **When a link can't be checked** on **Let users continue (fail open)** unless your security team wants links to stay closed while the service is down.
 5. Add your own domains to **Trusted domains (organisation-wide)**. Links to them open without a dialog and, with **Don't check trusted domains** on (the default), without a check.

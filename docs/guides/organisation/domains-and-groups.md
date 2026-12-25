@@ -14,17 +14,23 @@ You need the admin console, and for a group its address in Stalwart, such as `su
 
 The people in the group `support@example.com` get a question before every mail leaves, and can't switch it off. Everyone else keeps their choice.
 
-1. Open **Admin > Users > Domains and groups** and add an entry: the label **Support**, and the group address `support@example.com`. Save.
-2. Open **Users > Features and settings**. In the **Applies to** bar at the top, pick **Support**. What you change now is for this entry only.
+1. Open **Admin > Users > Domains and groups** and click **Add groups**. Name the entry **Support team**, enter `support@example.com` under **Groups**, and save.
+2. Open **Users > Features and settings**. In the **Applies to** bar at the top, pick **Support team**. What you change now is for this entry only.
 3. Under **Locked settings**, set **Confirm before sending** to on and lock it.
-4. Check it before anybody gets it: open **Policy simulation** on the same page, enter `anna@example.com` and, under **Groups**, `support@example.com`. The setting shows as locked, set by **Support**. Then take the group out: for an Anna outside the team the setting is not locked.
+4. Check it before anybody gets it: open **Policy simulation** on the same page, enter `anna@example.com` and, under **Groups**, `support@example.com`. The setting shows as locked, set by **Support team**. Then take the group out: for an Anna outside the team the setting is not locked.
 5. Click **Save policy**. Users get the change within 15 minutes, or when they reload Bulwark.
 6. **Set Applies to back to Everyone** before you change anything else. The bar keeps its choice when you go to the next page under **Users**, and a company signature you write now would reach the support team only.
 
 To see it as a user, sign in as someone from the group and write a mail: Bulwark asks before it sends, and in **Settings > Accessibility** the setting says **Set by your organisation**. For someone outside the group nothing has changed.
 
-<img class="theme-light-only" src="/screenshots/light-admin-domains.webp" alt="Domains and groups in the admin console, with an entry for the Meridian Labs domain and one for the Support group" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-admin-domains.webp" alt="Domains and groups in the admin console, with an entry for the Meridian Labs domain and one for the Support group" width="5120" height="2880" />
+```picture
+name: domains-groups
+alt: Domains and groups in the admin console with the entry Staff for the domain example.com and the entry Support team for the group support@example.com
+width: 728
+1 | 39 | 27.5 | Adds an entry for a domain or a group
+2 | 44.7 | 53.2 | Matches everyone with an address in this domain
+3 | 90.4 | 86.3 | Matches the members of this group
+```
 
 ## Entries
 
@@ -36,9 +42,6 @@ With [custom JMAP servers](/docs/getting-started/configuration/environment-refer
 The **Applies to** bar at the top of the other pages under **Users** picks whose settings you change. A value the entry doesn't set comes from **Everyone**; the page shows it as "From Everyone: …". When the entry sets its own value, the page shows Everyone's value next to it, with **Use Everyone's value** to go back to it.
 
 The Features and settings page has the same bar once an entry exists.
-
-<img class="theme-light-only" src="/screenshots/light-admin-policy.webp" alt="The Features and settings page in the admin console, with some features switched off and settings locked to a value" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-admin-policy.webp" alt="The Features and settings page in the admin console, with some features switched off and settings locked to a value" width="5120" height="2880" />
 
 ## When several apply
 
@@ -76,8 +79,14 @@ History keeps up to 20 distinct versions or 8 MiB, whichever comes first. If one
 
 **Effective policy** on the same page takes an address and the groups the user belongs to, and lists every setting that isn't at Bulwark's default with the entry that set it. It works on the settings as they are on the page, saved or not, so you can check a change before saving it.
 
-<img class="theme-light-only" src="/screenshots/light-admin-domains-effective.webp" alt="The Effective policy for nora@meridianlabs.example in the Support group, listing each setting with the entry that set it" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-admin-domains-effective.webp" alt="The Effective policy for nora@meridianlabs.example in the Support group, listing each setting with the entry that set it" width="5120" height="2880" />
+```picture
+name: effective-policy
+alt: Effective policy for nora@example.com as a member of support@example.com: each setting with its value and the entry that set it
+width: 728
+1 | 44.7 | 29.9 | The user, and the groups they are in
+2 | 51 | 40.5 | Later entries win
+3 | 91.8 | 85.2 | The entry this value comes from
+```
 
 In Settings, users see each locked value with **Set by your organisation** next to it, in place of a control they can't use.
 

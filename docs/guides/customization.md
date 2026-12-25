@@ -12,8 +12,14 @@ Branding is set in one of three places. Values saved by the wizard or the admin 
 - **Admin console:** update branding at any time after setup without restarting.
 - **Environment variables:** env-driven branding for deployments that never open the admin console.
 
-<img class="theme-light-only" src="/screenshots/light-admin-branding.webp" alt="The Branding page in the admin console, with an entry for one web address" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-admin-branding.webp" alt="The Branding page in the admin console, with an entry for one web address" width="5120" height="2880" />
+```picture
+name: branding-logos
+alt: Images and logos on the Branding page: favicon, app logo and login logo are uploaded, each with a small preview
+width: 728
+1 | 69 | 23.3 | The address of a picture, if you don't upload one
+2 | 89.8 | 11.2 | Uploads a file, up to 2 MB
+3 | 83.7 | 23.5 | The logo as users see it
+```
 
 ## Theming
 
@@ -251,7 +257,6 @@ Settings has its pages in three groups: Account, Password & sign-in, Privacy & s
 - **Group contacts by first letter:** toggle A-Z grouping with sticky section headers
 - **Sort contacts by:** first or last name
 - **Free scrolling:** continuous month, week and day views, or one period at a time
-
 
 ## Structured logging
 

@@ -121,7 +121,7 @@ Check that `resourceUrl` downloads a zip, for example with `curl -fsSLo bundle.z
 
 ## A plugin does nothing after installing it
 
-Check that plugins are switched on under Admin > Plugins > Plugin policy; they are off by default. An installed plugin is then offered to users, who turn it on in Settings > Add-ons; choose **Force on for everyone** on the plugin's page to skip that. A plugin that fails the checks is refused at install, with the reason shown.
+Check that plugins are switched on under Admin > Extensions > Plugins > Plugins for users; they are off by default. An installed plugin is then offered to users, who turn it on in Settings > Add-ons; choose **Force on for everyone** on the plugin's page to skip that. A plugin that fails the checks is refused at install, with the reason shown.
 
 ## Dark mode mangles a message
 

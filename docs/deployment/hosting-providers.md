@@ -49,6 +49,8 @@ The match is on the hostname in the browser's address bar, **not on the user's m
 <img class="theme-light-only" src="/screenshots/light-login-branded.webp" alt="A login page with a customer's name, logo and company details, opened on that customer's web address" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-login-branded.webp" alt="A login page with a customer's name, logo and company details, opened on that customer's web address" width="5120" height="2880" />
 
+The same fields are on the **Branding** page of the admin console:
+
 <img class="theme-light-only" src="/screenshots/light-admin-branding.webp" alt="The admin console's Branding page with an entry for one customer's web address" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-admin-branding.webp" alt="The admin console's Branding page with an entry for one customer's web address" width="5120" height="2880" />
 
@@ -90,7 +92,7 @@ The token format, a minting example and the checks Bulwark makes are on [Master-
 
 ## Sign-in with an access token
 
-`LOGIN_SHOW_TOKEN_LOGIN=true` (default `false`) adds **Sign in with an access token** to the login page. The user pastes an API token instead of a password. Stalwart users create API keys in Bulwark under **Settings > Security**; other JMAP servers that issue API tokens work the same way.
+`LOGIN_SHOW_TOKEN_LOGIN=true` (default `false`) adds **Sign in with an access token** to the login page. The user pastes an API token instead of a password. Stalwart users create API keys in Bulwark under **Settings > Password & sign-in**; other JMAP servers that issue API tokens work the same way.
 
 ## Embedding Bulwark in your portal
 

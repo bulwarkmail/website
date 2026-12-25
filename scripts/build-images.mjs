@@ -21,7 +21,7 @@ const srcDir = path.join(root, "public", "screenshots");
 const outDir = path.join(root, "public", "_img");
 const manifestPath = path.join(root, "src", "generated", "screenshots.json");
 
-// The screenshots are 5120 px wide. 2560 covers a large screen at 2x for the
+// Whole windows are 5120 px wide. 2560 covers a large screen at 2x for the
 // widest place one is shown (60% of the page); the rest follow common screens.
 const WIDTHS = [640, 960, 1280, 1920, 2560];
 const SETTINGS = { avif: { quality: 60, effort: 4 }, webp: { quality: 75, effort: 6 } };
@@ -55,7 +55,9 @@ async function main() {
     // New settings give new names too, so no cache hands out old encodes.
     const hash = createHash("sha256").update(JSON.stringify(SETTINGS)).update(input).digest("hex").slice(0, 10);
     const { width, height } = await sharp(input).metadata();
-    const widths = WIDTHS.filter((w) => w <= width);
+    // A crop is taken at 2x of what it shows, so its own width is one of the sizes.
+    const widths = WIDTHS.filter((w) => w < width);
+    if (width <= WIDTHS.at(-1)) widths.push(width);
     images[name] = { hash, width, height, widths };
     for (const w of widths) {
       for (const ext of Object.keys(FORMATS)) {

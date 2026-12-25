@@ -79,8 +79,14 @@ First keep a copy of the filters you have in Bulwark, if there are any. **Saving
 
 [RFC 5228](https://www.rfc-editor.org/rfc/rfc5228) describes the Sieve language. Stalwart lists the extensions it knows in [its Sieve documentation](https://stalw.art/docs/sieve/user-scripts).
 
-<img class="theme-light-only" src="/screenshots/light-filters-sieve.webp" alt="Bulwark's Sieve script editor with a script from another webmail pasted in" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-filters-sieve.webp" alt="Bulwark's Sieve script editor with a script from another webmail pasted in" width="5120" height="2880" />
+```picture
+name: sieve-check
+alt: The dialog Filter rules as code with a pasted Sieve script and the line The code has no mistakes
+width: 732
+1 | 90.3 | 50 | Paste the script here
+2 | 19.6 | 90.2 | Checks it on the mail server
+3 | 36.2 | 78.7 | Save once it says this
+```
 
 This is the script Roundcube wrote in the test for one filter and an Out of Office reply. Stalwart validated it without changes:
 

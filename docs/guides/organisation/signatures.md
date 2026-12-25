@@ -17,8 +17,13 @@ On **Admin > Users > Signatures** you write one signature for the organisation, 
 5. Click **Save**. Users get it within 15 minutes, or when they reload Bulwark.
 6. Check it with two people: send a mail from each to yourself. Both carry the signature, each with their own name and address. With an entry for a group, take one person from the group and one from outside.
 
-<img class="theme-light-only" src="/screenshots/light-admin-signatures.webp" alt="The Signatures page in the admin console, with the organisation signature, its placeholders and a disclaimer" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-admin-signatures.webp" alt="The Signatures page in the admin console, with the organisation signature, its placeholders and a disclaimer" width="5120" height="2880" />
+```picture
+name: org-signature
+alt: The Signatures page in the admin console with an HTML signature, its plain-text version and the list of placeholders
+width: 728
+1 | 91.6 | 17.5 | The signature, with placeholders for each user's details
+2 | 55.7 | 60 | Click one to insert it at the cursor
+```
 
 ### Placeholders
 
@@ -47,8 +52,13 @@ Use `{full_name}` where the signature should show titles such as "Dr." or "PhD".
 
 **User details** on the same page lists the details the signature asks for. Users fill them in once under **Settings > Account > Your details**, which shows the fields the signatures and disclaimers of any of their addresses use (a group address can have its group's), with a preview of the signature their main address sends. The details count for every address the user sends from.
 
-<img class="theme-light-only" src="/screenshots/light-composer-org-signature.webp" alt="A new message with the organisation signature filled in with the sender's name, job title, department and phone number" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-composer-org-signature.webp" alt="A new message with the organisation signature filled in with the sender's name, job title, department and phone number" width="5120" height="2880" />
+```picture
+name: composer-signature
+alt: A message being written: Nora's name, job title, company and phone number stand in the organisation signature, and the disclaimer below it is marked Added when you send
+width: 577
+1 | 49.7 | 62.9 | The organisation signature with Nora's details
+2 | 26 | 86.4 | The disclaimer, below every message
+```
 
 ### Lock or hide it
 
@@ -58,6 +68,14 @@ The **Signatures** row at the end of the section sets what users may change:
 - **Hide**: users get no signature editor at all, and the organisation signature is used as with a lock.
 
 A lock without an organisation signature only stops users from changing the signatures they have.
+
+```picture
+name: org-signature-lock
+alt: The preview of the organisation signature for Alex Example, and the Signatures row with Lock ticked
+width: 728
+1 | 13.8 | 9.9 | What a user's signature looks like
+2 | 76.8 | 76.6 | Lock: replaces every user's own signature
+```
 
 ### Which signature an address gets
 

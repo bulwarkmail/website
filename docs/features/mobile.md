@@ -16,7 +16,7 @@ There are two ways to use Bulwark on a phone, and both show notifications for ne
 2. Open **Bulwark Mobile** and sign in: [with the QR code](#link-the-app-from-the-webmail) from the webmail, or with your mail server's address, your email address and your password.
 3. Allow notifications when the app asks.
 
-It needs a phone with 64-bit ARM (arm64-v8a), which nearly every phone of the last years has. The app updates itself from the releases page, and a `.sha256` file next to each download has its checksum. There is no public Google Play listing yet, only a closed test.
+It needs a phone with 64-bit ARM (arm64-v8a), so it doesn't run on 32-bit phones or x86 emulators. The app updates itself from the releases page, and a `.sha256` file next to each download has its checksum. There is no public Google Play listing yet, only a closed test.
 
 ## iPhone app
 
@@ -35,6 +35,24 @@ The app isn't in the App Store yet.
 3. Close Safari and open the webmail from its new icon. Sign in once more.
 4. Go on with the notifications below.
 
+In Safari itself, before it is on the home screen, the switch for notifications can't be used:
+
+```picture
+name: push-iphone-browser
+alt: Notifications on an iPhone in Safari: the switch can't be used, and the text says to add the website to the Home Screen first
+width: 390
+1 | 20 | 89 | Off in Safari until the website is on the Home Screen
+```
+
+Opened from the home screen icon, it can:
+
+```picture
+name: push-iphone-installed
+alt: Notifications on an iPhone with the webmail opened from the Home Screen: the switch Turn on for this device is on
+width: 390
+1 | 50.2 | 88 | Opened from the Home Screen, the switch works
+```
+
 **Android.** Open your webmail in Chrome and tap **Install** when it offers it, or **Add to Home screen** in the browser's menu.
 
 **Turn on notifications,** on the phone and on every computer where you want them:
@@ -44,10 +62,16 @@ The app isn't in the App Store yet.
 3. Allow notifications when the phone or browser asks.
 4. The page now says **Active on this device**.
 
-<img class="theme-light-only" src="/screenshots/light-settings-notifications.webp" alt="Settings, Notifications: background notifications turned on for this device, with the push relay to use" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-settings-notifications.webp" alt="Settings, Notifications: background notifications turned on for this device, with the push relay to use" width="5120" height="2880" />
+```picture
+name: push-on
+alt: Settings, Notifications with push turned on: the switch is on, the notification service is chosen and this device is in the list
+width: 728
+1 | 26.2 | 23.2 | On for this browser
+2 | 57.2 | 39.1 | The relay that passes the notifications on. Shows with advanced settings
+3 | 44.9 | 79.7 | Every device that gets notifications. Remove one you no longer use
+```
 
-Check it: close the webmail and send yourself a mail from another address. The notification arrives within a few seconds. Mail you send to yourself from the same account, spam, and mail in mailboxes others share with you don't notify.
+Check it: close the webmail and send yourself a mail from another address. A notification with the sender and the subject comes up. Spam and mail in mailboxes others share with you don't notify.
 
 With several accounts, each one has its own switch: change the account and turn it on there too, or turn several on at once in the same place. Calendar reminders show inside the app only.
 
@@ -55,7 +79,15 @@ This needs Bulwark (not Lite) and HTTPS.
 
 ## Link the app from the webmail
 
-Instead of typing a password on the phone, you can sign the app in from the webmail with a QR code. In the webmail, open **Settings > Security**. Under **Other apps and devices**, **Link the mobile app** has a **Show QR code** button. Bulwark asks for your password first, and your two-factor code if you use one. Where single sign-on is set up, **Use single sign-on instead** confirms it through the identity provider. Where single sign-on is the only way to sign in, linking a phone goes through the provider. In the app, tap **Scan a sign-in code** on the sign-in screen, or **Add account** → **Scan a sign-in code** if you're already signed in, and point the camera at the code. Without a camera, **Copy sign-in link** and paste it in the app with **Paste sign-in link**.
+Instead of typing a password on the phone, you can sign the app in from the webmail with a QR code. In the webmail, open **Settings > Password & sign-in**. Under **Other apps and devices**, **Link the mobile app** has a **Show QR code** button. Bulwark asks for your password first, and your two-factor code if you use one. Where single sign-on is set up, **Use single sign-on instead** confirms it through the identity provider. Where single sign-on is the only way to sign in, linking a phone goes through the provider. In the app, tap **Scan a sign-in code** on the sign-in screen, or **Add account** → **Scan a sign-in code** if you're already signed in, and point the camera at the code. Without a camera, **Copy sign-in link** and paste it in the app with **Paste sign-in link**.
+
+```picture
+name: link-phone-qr
+alt: Link the mobile app in Settings with the QR code shown and the sign-in link below it
+width: 728
+1 | 28.2 | 39.2 | Scan it in the app with Scan a sign-in code
+2 | 28.8 | 83.4 | Without a camera, copy the link and paste it in the app
+```
 
 The code works once and expires after a short time; **Show a new code** makes another. The phone gets its own sign-in, so signing out in the browser doesn't sign the phone out.
 
@@ -63,7 +95,7 @@ What it needs:
 
 - Bulwark (not Lite). Bulwark Lite has no server to pair through.
 - A session secret. Bulwark generates one on first start if `SESSION_SECRET` isn't set; without one the page says linking isn't set up.
-- The **Security** page, which shows while the Stalwart features are on (the default).
+- The **Password & sign-in** page, which shows while the Stalwart features are on (the default).
 - On Stalwart 1.0, the app signs in through the `bulwark-mobile` client that [Set up with Stalwart](/docs/guides/admin#oauth-auto-setup) registers.
 - With several Bulwark replicas, a shared store (`REDIS_URL`), so a code made on one replica can be redeemed on another; see [Running several instances](/docs/deployment/multi-instance).
 

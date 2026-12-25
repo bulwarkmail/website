@@ -31,6 +31,14 @@ Nobody is signed out and no request is dropped: Caddy holds the connections, and
 
 When the new version doesn't become ready, the updater removes it, and the old one keeps running; nothing was switched. While it started, though, the new version ran on the same data volume and may have converted data into a format the old one can't read. So the updater compares the data volume with the backup from before the update, every file's content and metadata:
 
+```picture
+name: update-rolled-back
+alt: The Updates page after a failed update: 1.25.0 is still running, and the last run from 1.25.0 to 1.25.1 is marked Rolled back with the reason below
+width: 720
+1 | 48.4 | 68.6 | The new version was undone, the old one keeps running
+2 | 13.3 | 92.1 | Shows what happened, step by step
+```
+
 - Nothing changed: the old version keeps running on the data as it is.
 - Something changed: the updater stops the old version, writes the backup back into the data volume and starts the old version again. The webmail is down for that moment.
 
@@ -102,7 +110,14 @@ Each check also tells the updater whether a newer `bulwark` binary exists. It th
 
 The **Updates** page under **System** shows the updater's state and settings. It needs no extra setup: the installer gives the webmail a small shared folder with the updater.
 
-<img src="/screenshots/light-admin-updates-available.webp" alt="The Updates page running 1.24.0 with 1.24.1 available, the last run, the maintenance buttons and the Automatic updates settings" width="1520" height="1944" />
+```picture
+name: updates-available
+alt: The Updates page: 1.25.0 is running, 1.25.1 is available, and below are the maintenance buttons and the settings for automatic updates
+width: 720
+1 | 57.8 | 4.3 | Installs the new version now
+2 | 44.4 | 66.3 | Goes back to the version before
+3 | 62.8 | 89.9 | When updates install by themselves
+```
 
 Under **Status**:
 
@@ -128,8 +143,6 @@ Under **Automatic updates**:
 With [`ADMIN_CONFIG_READONLY`](/docs/getting-started/configuration/environment-reference) the settings are shown but locked; change them with [`bulwark`](/docs/deployment/installer/command) on the host instead.
 
 A failed run shows the reason and what to do in words. **Show log** opens what the updater did, step by step; the times in the log are in UTC.
-
-<img src="/screenshots/light-admin-updates-failed-log.webp" alt="The log of an update from 1.24.0 to 1.24.1 that was rolled back because the new version did not become ready; it wrote nothing, so the data stayed" width="1344" height="716" />
 
 The console asks the updater for changes through files; the updater checks them and refuses anything out of range. When the updater doesn't take a request up, the page says so; `sudo bulwark status` on the host then shows why. The updater accepts at most six updates, rollbacks, restarts or reboots from the console per hour.
 

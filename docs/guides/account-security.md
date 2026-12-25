@@ -9,9 +9,6 @@ editionNote: "The account security tab is hidden, because these calls go through
 
 This is the panel where users look after their own account rather than filing a ticket. They can change the password, turn TOTP two-factor on, mint and revoke app passwords and API keys, and switch on encryption at rest.
 
-<img class="theme-light-only" src="/screenshots/light-settings.webp" alt="Bulwark account settings panel" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-settings.webp" alt="Bulwark account settings panel" width="5120" height="2880" />
-
 ## Stalwart version requirement
 
 Account security management uses Stalwart's JMAP `x:` methods, so it needs a Stalwart that Bulwark supports: **Stalwart 1.0.3 or newer**. Bulwark talks to the JMAP endpoint exclusively. The deprecated `STALWART_API_URL` environment variable has no effect from Bulwark 1.5.0 onward.
@@ -26,14 +23,30 @@ Stalwart's default user role already allows everything on this page, so there is
 
 ### Password management
 
-- Users change their password in Settings → Security under **Change password**.
+- Users change their password in Settings → Password & sign-in under **Change password**.
+
+```picture
+name: account-password
+alt: Password & sign-in in Settings with the fields to change the password and the switch for two-step sign-in
+width: 728
+1 | 89.4 | 29.6 | Your current password, then the new one twice
+2 | 86.8 | 91.4 | Asks for a code from your phone at sign-in
+```
 
 ### Two-factor authentication (TOTP)
 
-- Users turn TOTP-based 2FA on or off in Settings → Security.
+- Users turn TOTP-based 2FA on or off in Settings → Password & sign-in.
 - A QR code and the setup URL are shown for the authenticator app; users confirm with their password and a code from the app.
 
 Users who signed in through single sign-on or with an access token don't see the password and two-factor sections; they change those at their identity provider.
+
+```picture
+name: two-step-setup
+alt: Turning on two-step sign-in: a QR code for the authenticator app and the fields to confirm it
+width: 712
+1 | 29.2 | 31.6 | Scan it with your authenticator app
+2 | 90.7 | 82.5 | The code the app shows now
+```
 
 ### App passwords
 
@@ -41,24 +54,33 @@ Users who signed in through single sign-on or with an access token don't see the
 - Each app password can carry an optional **IP allowlist**, so a credential only authenticates from approved networks.
 - Existing passwords can be revoked individually.
 
+```picture
+name: app-passwords
+alt: A new app password in Settings, named Thunderbird on the laptop and limited to the addresses 192.0.2.0/24
+width: 728
+1 | 90.5 | 33.2 | A name that tells you later which app it was for
+2 | 90.5 | 72.8 | Optional: works from these addresses only
+3 | 29.7 | 91.3 | Shows the password once. Copy it into the app
+```
+
 ### API keys
 
-- Users create and delete their own API keys in Settings → Security → Other apps and devices, for scripts and integrations that talk to Stalwart directly.
+- Users create and delete their own API keys in Settings → Password & sign-in → Other apps and devices, for scripts and integrations that talk to Stalwart directly.
 - The section appears once **Show advanced settings** is on.
 
 ### Masked addresses
 
-- Users create addresses in Settings → Security → **Masked addresses** to receive mail without sharing their main address, with an optional website and description. Disabling one rejects new mail to it; these addresses can't send.
+- Users create addresses in Settings → Password & sign-in → **Masked addresses** to receive mail without sharing their main address, with an optional website and description. Disabling one rejects new mail to it; these addresses can't send.
 - From the release after 1.21.3, when the account has addresses on several domains, users pick the domain for a new masked address under **Domain**. **Default domain** is the one of the login.
 
 ### Encryption at rest
 
-- In Settings → Security → Encryption (shown with **Show advanced settings**), add your S/MIME or PGP public key and choose **Enable encryption** on it, with the algorithm you want. Stalwart then encrypts new mail with that key.
+- In Settings → Password & sign-in → Encryption (shown with **Show advanced settings**), add your S/MIME or PGP public key and choose **Enable encryption** on it, with the algorithm you want. Stalwart then encrypts new mail with that key.
 
 ## Changing the password from Bulwark
 
 1. Log into Bulwark.
-2. Open Settings → Security.
+2. Open Settings → Password & sign-in.
 3. Under **Change password**, enter the current password, the new one twice and, if two-factor is on, a code from your authenticator app.
 4. Choose **Change password**.
 

@@ -115,7 +115,7 @@ Related pages: [Account security](/docs/guides/account-security), [S/MIME](/docs
 - **Sender checks**: SPF, DKIM and DMARC results, with the "via" badge dropped on spoofed mail
 - **Single sign-on**: OAuth2 / OIDC with PKCE against Keycloak, Authentik or Stalwart's own provider, OAuth-only mode, OAuth app passwords, and silent sign-in for embedded use (not in Lite, except Lite installed on Stalwart)
 - **Two-factor**: TOTP codes at sign-in
-- **Password and 2FA**: change your password and set up two-factor in Settings → Security, through Stalwart's account API (password sign-ins only; not in Lite)
+- **Password and 2FA**: change your password and set up two-factor in Settings → Password & sign-in, through Stalwart's account API (password sign-ins only; not in Lite)
 - **Sessions**: kept in an encrypted httpOnly cookie (AES-256-GCM); every sign-in is remembered unless the admin shows a "Remember me" box
 - **Browser hardening**: a CSP with a nonce per request, SSRF checks on redirects, sandboxed HTML and `.eml` previews, and protection against spoofed client IPs
 - **Plugin safety**: plugins run in a sandbox, uploads are checked for risky code, and plugins users upload need admin approval (not in Lite)

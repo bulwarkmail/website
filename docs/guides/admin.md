@@ -11,7 +11,7 @@ The admin console runs inside the same process as the user-facing app. It holds 
 
 The console is in the language of the webmail in the same browser, and in the browser's language where none was picked (from 1.25). Error messages from the admin API stay in English.
 
-API keys and app passwords are not here. Each user manages their own under **Settings > Security**; see [Account security](/docs/guides/account-security).
+API keys and app passwords are not here. Each user manages their own under **Settings > Password & sign-in**; see [Account security](/docs/guides/account-security).
 
 <div class="bw-note"><b>Note.</b> Bulwark Lite has no admin console and no setup wizard. Its configuration is a <code>config.json</code> file next to <code>index.html</code>, and an optional <code>policy.json</code> for the settings policy. See <a href="/docs/deployment/static">static hosting</a>.</div>
 
@@ -92,10 +92,26 @@ List font files on this site that themes can use under **Branding > Fonts** (fro
 
 ### Features and settings
 
-Which features users get, the push relays they may pick (from your list, rather than typed as a free URL), the default sidebar apps every user gets in addition to the ones they pin themselves, and the settings to lock, hide or preset. These are stored in `policy.json`, not `config.json`. The Organisation pages add per-domain and per-group settings; see [Organisation settings](/docs/guides/organisation).
+Which features users get, the push relays they may pick (from your list, rather than typed as a free URL), the default sidebar apps every user gets in addition to the ones they pin themselves, and the settings to lock, hide or preset. These are stored in `policy.json`, not `config.json`. The other pages under **Users** hold the settings for an organisation; see [Organisation settings](/docs/guides/organisation).
 
-<img class="theme-light-only" src="/screenshots/light-admin-policy.webp" alt="The Features and settings page in the admin console, with some features switched off and settings locked to a value" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-admin-policy.webp" alt="The Features and settings page in the admin console, with some features switched off and settings locked to a value" width="5120" height="2880" />
+```picture
+name: feature-switches
+alt: Features in the admin console: Sidebar apps is switched off, the other features are on, and Applies to stands on Everyone
+width: 728
+1 | 66.2 | 24.3 | Who the switches count for
+2 | 86.8 | 38.9 | Off: users don't see this feature
+```
+
+Under **Locked settings**, further down, each setting can be locked to a value or hidden. A lock counts for people who have set something else already.
+
+```picture
+name: setting-lock
+alt: Locked settings in the admin console: Density is locked to Comfortable and Interface layout to Default
+width: 715
+1 | 67.3 | 39.1 | Everyone, or one domain or group
+2 | 41.8 | 69.8 | Lock: users get this value and can't change it
+3 | 93.3 | 58.2 | Hide: users don't see the setting at all
+```
 
 **Recipient directory**, on the same page, narrows the server accounts people see in the contacts directory, recipient suggestions, sharing, delegation, free/busy and plugins' directory lookups:
 
@@ -135,13 +151,10 @@ In the desktop app, sign-in pop-ups of an inline app (for example single sign-on
 
 ### Plugins
 
-<img class="theme-light-only" src="/screenshots/light-admin-plugins.webp" alt="The Plugins section of the admin console" width="2560" height="1440" />
-<img class="theme-dark-only" src="/screenshots/dark-admin-plugins.webp" alt="The Plugins section of the admin console" width="2560" height="1440" />
-
 - Install plugins from the [marketplace](/docs/guides/marketplace) (the official directory unless `EXTENSION_DIRECTORY_URL` points elsewhere) or upload a ZIP. Plugins installed here are for every user.
-- Plugins as a whole are off until you turn on **Plugins** under **Plugin policy**.
+- Plugins as a whole are off until you turn on **Plugins** under **Plugins for users**.
 - Users can also upload plugins for their own account while **Users may upload plugins** is on (the default). With **Require approval** (also the default) each upload stays off until an admin approves it under **Approval requests**.
-- Turn an installed plugin on or off, or open it and turn on **Force on for everyone** so users can't turn it off. Turning a plugin off keeps what users stored in it and the accounts they connected for it. **Remove** on a plugin's page deletes those accounts for every user; see [Plugins](/docs/guides/plugins#lifecycle).
+- Turn an installed plugin on or off, or open it and choose under **For users** who has it: **On for everyone, always**, **On for everyone, users can turn it off**, or **Off until users turn it on**. Turning a plugin off keeps what users stored in it and the accounts they connected for it. **Remove** on a plugin's page deletes those accounts for every user; see [Plugins](/docs/guides/plugins#lifecycle).
 - Settings you save on a plugin's page apply to every user.
 - Review each plugin's manifest, declared permissions, `frameOrigins`, and `httpOrigins`.
 - Configure a plugin under **Settings** on its page. The form comes from the plugin's manifest and looks like the app's own settings: fields in groups, some shown only when another field needs them, lists of domains or addresses as tags, and a message under a field that says what to fix. **Save** refuses while a required field is empty and names it. Secret fields stay on the server and never reach a browser. Running plugins get the change at their next policy refresh, at the latest after 15 minutes. A plugin can add its own admin page under the form.
@@ -178,6 +191,15 @@ Run it once even if you don't use SSO. It gives Bulwark's client the access user
 
 On Stalwart 1.0 the setup also registers a client for Bulwark Mobile: `bulwark-mobile`, with the same access, no secret and the redirect URI `org.bulwarkmail.mobile:/auth/callback`. The app signs in through it and can then show the account security settings. Without it the app registers a client of its own, which reaches mail, contacts, calendars and files but not those settings. Don't add the app's redirect URI to the `bulwark-webmail` client instead: that client has a secret the app can't send, so its sign-in fails.
 
+```picture
+name: stalwart-sso-setup
+alt: The Set up with Stalwart dialog with the webmail address, the issuer URL and the sign-in of a Stalwart admin
+width: 472
+1 | 87.3 | 17.4 | The address people open the webmail with
+2 | 87.3 | 30.6 | Your Stalwart, found by itself
+3 | 84.6 | 68.7 | A Stalwart admin, used once and not stored
+```
+
 ### Usage stats
 
 **Usage stats** (under System) shows the exact JSON the next heartbeat would send, turns heartbeats on or off, sends one now while they are on (**Send now**), changes the collector URL and shows when the last one went out. Setting `BULWARK_TELEMETRY` in the environment, to either value, locks the choice and greys out the toggle; no-third-party mode locks it off. See [Anonymous usage stats](/docs/legal/privacy/telemetry) for the full schema.
@@ -205,7 +227,7 @@ The admin console is part of the running Bulwark process, so it cannot be turned
 
 You haven't mounted a persistent volume for `ADMIN_CONFIG_DIR` (or `ADMIN_DATA_DIR` on legacy installs), so the password hash file is lost on container recreation. Mount the volume and either rerun the setup wizard or (re)set `ADMIN_PASSWORD`.
 
-### "Settings > Security missing"
+### "Settings > Password & sign-in missing"
 
 Account security, API keys and app passwords are user settings, not part of the admin console. They need `STALWART_FEATURES` and the JMAP passthrough (`STALWART_JMAP_PASSTHROUGH_ENABLED`) left on (both are on by default), and [OAuth auto-setup](#oauth-auto-setup) run once.
 

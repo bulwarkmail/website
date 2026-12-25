@@ -8,8 +8,14 @@ edition: both
 
 In the event editor, each attendee shows Available or their busy time under the name, and **Find a time** opens a timeline of the event's day with everyone's busy times. Under it, Bulwark names up to three free times nearest the event in which nobody it could check is busy, and when the day has none, **Find the next free time** moves the event to the first free slot in the next ten working days. It looks at the organiser's working days and day hours from **Settings > Calendar** (8:00 to 20:00 and Monday to Friday when those aren't usable), on a 30-minute grid, in the user's time zone. The meeting keeps its length. Tentative time counts as busy, and optional attendees don't count.
 
-<img class="theme-light-only" src="/screenshots/light-calendar-availability.webp" alt="A new event with the attendees' free and busy times side by side" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-calendar-availability.webp" alt="A new event with the attendees' free and busy times side by side" width="5120" height="2880" />
+```picture
+name: find-a-time
+alt: Availability in the event editor: a line per person with the busy times in grey, a frame around the chosen time, who is busy then, and the times when everyone is free
+width: 400
+1 | 29.9 | 39.4 | Grey is busy. The frame is the time you picked
+2 | 74.6 | 73.9 | Who can't make it
+3 | 81.1 | 90.8 | Click a time to take it
+```
 
 It needs two things from Stalwart that are off on a fresh server: directory queries, and free/busy shared with the organiser.
 

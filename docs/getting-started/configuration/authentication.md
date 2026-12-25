@@ -24,7 +24,7 @@ People enter their email address and password, and Bulwark checks them against S
 ### Changing the password from Bulwark
 
 1. Log into Bulwark.
-2. Open **Settings → Security → Change password**.
+2. Open **Settings → Password & sign-in → Change password**.
 3. Enter the current password, then the new password twice.
 4. Click **Change password**.
 
@@ -41,7 +41,7 @@ For JMAP servers that take API tokens instead of passwords, such as Fastmail, th
 
 ### App passwords
 
-Plenty of clients never learned OAuth. IMAP and SMTP clients want a username and a password, and so does most CalDAV software. Users generate a separate credential for each of them from Settings → Security → App passwords.
+Plenty of clients never learned OAuth. IMAP and SMTP clients want a username and a password, and so does most CalDAV software. Users generate a separate credential for each of them from Settings → Password & sign-in → App passwords.
 
 Each app password can carry an optional IP allowlist, so a credential handed to a backup box only works from that box. App passwords go through Stalwart's JMAP `x:` methods.
 
@@ -53,12 +53,20 @@ Stalwart can sign people in on its own page, with two-factor authentication and 
 2. Under **OAuth / OpenID Connect**, click **Set up with Stalwart** and enter a Stalwart administrator when the dialog asks.
 3. Open Bulwark in a private window. The sign-in page has **Sign in with SSO**. Click it, sign in on Stalwart's page, and the inbox opens.
 
+```picture
+name: admin-single-sign-on
+alt: The Authentication page in the admin console with single sign-on on, the client ID bulwark-webmail and the issuer https://mail.example.com
+width: 728
+1 | 69.1 | 13.9 | Registers Bulwark with Stalwart and fills in the fields below
+2 | 86.8 | 41.5 | Hides the password form
+3 | 14 | 69.3 | For another provider, type its client ID and issuer URL yourself
+```
+
 ### Stalwart 1.0 as the provider
 
 What the button takes care of, and what to know when you do it by hand (see also the [admin guide](/docs/guides/admin#oauth-auto-setup)):
 
-
-- It only accepts a client id it knows, so Bulwark's client id has to be registered before anyone signs in.
+- Stalwart only accepts a client id it knows, so Bulwark's client id has to be registered before anyone signs in.
 - Not every client reaches the account's Stalwart settings (password, two-factor, app passwords). The client has to allow Stalwart's `security` and `settings` scopes (or `full`), and Bulwark has to ask for them. The setup does both. A client with only the scopes `mail`, `contacts`, `calendars` and `files` works for mail, contacts, calendars and files, but the account security settings stay unavailable.
 - Bulwark Mobile has its own client, `bulwark-mobile`, which the setup registers too, with the same access as the webmail's client, no secret and the redirect URI `org.bulwarkmail.mobile:/auth/callback`. Creating it by hand works the same way.
 - Bulwark asks for the scopes the provider lists and leaves out `email` and `profile` where Stalwart doesn't offer them. Stalwart's own scopes are the exception: Bulwark asks for them only when they are in `OAUTH_SCOPES` or `OAUTH_EXTRA_SCOPES`, because Stalwart refuses a sign-in that asks for a scope the client may not use. The setup adds the ones it allowed to **Extra scopes**, or to **Scopes** when that is set.
@@ -84,7 +92,7 @@ The setup turns **Revoke tokens on sign-out** off, unless you set it yourself in
 
 Two programs have to trust the provider. **Bulwark** sends people to it, and **Stalwart** accepts the access token they come back with, because the browser reads the mail from Stalwart with that token. Most failed setups miss the second half.
 
-The example uses Keycloak at `https://id.example.com` with a realm named `mail`, Stalwart at `https://mail.example.com` and Bulwark at `https://webmail.example.com`. It was tested with Keycloak 26.4, Stalwart 1.3.2 and Bulwark 1.25.1. authentik, Entra ID and others need the same pieces under other names.
+The example uses Keycloak at `https://login.example.com` with a realm named `mail`, Stalwart at `https://mail.example.com` and Bulwark at `https://webmail.example.com`. It was tested with Keycloak 26.4, Stalwart 1.3.2 and Bulwark 1.25.1. authentik, Entra ID and others need the same pieces under other names.
 
 Password sign-in to Bulwark stays on the page until the last step. Keep a Stalwart administrator that signs in without the provider, such as the [recovery administrator](https://stalw.art/docs/auth/directories/), before you change Stalwart's directory.
 
@@ -103,6 +111,14 @@ In Keycloak, in the realm `mail`, create a client:
 
 Bulwark has one redirect URI per language, `https://webmail.example.com/<language>/auth/callback`, such as `https://webmail.example.com/en/auth/callback`. Keycloak takes the `*` for all of them. A provider without wildcards needs each one: the setup wizard lists them under **Redirect URIs** with a **Copy** button. With Bulwark under a path, the path comes first: `https://example.com/webmail/en/auth/callback`.
 
+```picture
+name: sso-redirect-uris
+alt: The list of redirect URIs with one address per language and a button to copy it
+width: 668
+1 | 3 | 52.2 | The address to register at the identity provider
+2 | 86.9 | 82.6 | Shows the addresses for the other languages
+```
+
 Then add the audience, the mark that a token is meant for the mail server. Open the client's **Client scopes** tab, the scope `webmail-dedicated`, **Add mapper**, **By configuration**, **Audience**:
 
 | Setting | Value |
@@ -119,7 +135,7 @@ In Stalwart's web admin, open **Settings > Authentication > Directories** and cr
 
 | Field | Value | Why |
 | --- | --- | --- |
-| `issuerUrl` | `https://id.example.com/realms/mail` | exactly as the provider writes it, a slash at the end included |
+| `issuerUrl` | `https://login.example.com/realms/mail` | exactly as the provider writes it, a slash at the end included |
 | `claimUsername` | `email` | the address decides which mailbox opens |
 | `acceptedAudiences` | `stalwart` | the audience from step 1 |
 | `unscopedTokens` | `full` | Keycloak's tokens carry no mail scopes, and Stalwart rejects such tokens by default. `full` lets people change their account settings in Bulwark; `interoperable` allows mail, contacts, calendars and files only |
@@ -133,7 +149,7 @@ Then choose this directory as the default one in Stalwart's authentication setti
     ["x:Directory/set", { "create": { "kc": {
       "@type": "Oidc",
       "description": "Keycloak",
-      "issuerUrl": "https://id.example.com/realms/mail",
+      "issuerUrl": "https://login.example.com/realms/mail",
       "claimUsername": "email",
       "acceptedAudiences": { "stalwart": true },
       "unscopedTokens": "full"
@@ -165,19 +181,21 @@ In Bulwark's admin console, open **Authentication** and fill in **OAuth / OpenID
 | OAuth only | Off, until step 5 |
 | Client ID | `webmail` |
 | Client secret | the secret from step 1 |
-| Issuer URL | `https://id.example.com/realms/mail` |
+| Issuer URL | `https://login.example.com/realms/mail` |
 
 If the provider's name leads to a private address from Bulwark's point of view, turn **Allow private endpoints** on as well. Save.
-
-<img class="theme-light-only" src="/screenshots/light-admin-auth.webp" alt="The Authentication page in the admin console with OAuth / OpenID Connect turned on and the client ID and issuer filled in" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-admin-auth.webp" alt="The Authentication page in the admin console with OAuth / OpenID Connect turned on and the client ID and issuer filled in" width="5120" height="2880" />
 
 ### 4. Test it in a private window
 
 Open `https://webmail.example.com` in a private window. Under the password form is **Sign in with SSO**. Click it, sign in at the provider, and the inbox of that person opens.
 
-<img class="theme-light-only" src="/screenshots/light-login-sso.webp" alt="The login page with the Sign in with SSO button above the password form" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-login-sso.webp" alt="The login page with the Sign in with SSO button above the password form" width="5120" height="2880" />
+```picture
+name: login-card-sso
+alt: The login page with the email and password fields and the Sign in with SSO button
+width: 514
+1 | 8.9 | 72.8 | Signs in with the mail password
+2 | 8.9 | 88 | Goes to your identity provider
+```
 
 | What happens | What is missing |
 | --- | --- |
@@ -278,7 +296,7 @@ For full details, see [Multi-account Support](/docs/guides/multi-account).
 
 When Stalwart has TOTP enabled, users are asked for a code from their authenticator app after the password step.
 
-Users can enable or disable TOTP from Settings → Security within Bulwark (through Stalwart's JMAP `x:` methods). A session that expires during TOTP setup doesn't log the user out partway through enrollment.
+Users can enable or disable TOTP from Settings → Password & sign-in within Bulwark (through Stalwart's JMAP `x:` methods). A session that expires during TOTP setup doesn't log the user out partway through enrollment.
 
 ## Session security
 

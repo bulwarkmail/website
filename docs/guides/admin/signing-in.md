@@ -44,6 +44,14 @@ Stalwart's own sign-in reports no groups, so admin groups need an outside identi
 
 In the environment the list is `ADMIN_GROUPS`, a JSON list: `ADMIN_GROUPS=["mail-admins"]`.
 
+```picture
+name: admin-groups
+alt: Admin access on the Authentication page: the group mail-admins is entered, and the line below says which groups the provider reports for nora@example.com
+width: 728
+1 | 43.3 | 66 | The group's name, exactly as the provider sends it
+2 | 39 | 86.2 | The groups the provider reports for your own sign-in. The name has to be in here
+```
+
 ## Turning the admin password off
 
 The admin password is shared, so a session it opens names no one. Once your admins sign in with their mail accounts, turn **Admin password sign-in** off under **Authentication > Admin access** (`ADMIN_PASSWORD_LOGIN=false`). The password then opens nothing, the sign-in page drops its field, and the sessions the password opened end at once.

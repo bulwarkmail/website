@@ -29,13 +29,18 @@ From the release after 1.21.3, the calendar sidebar lists them under **Invitatio
 
 From the release after 1.21.3, use **Forward…** in an event's menu, or on the invitation card in a mail. The composer opens with the invitation attached; add who should get it. When they answer, the organizer gets their reply, and the organizer's card for that reply offers **Add _name_ to the meeting**.
 
-
 <div class="bw-note"><b>Note.</b> On Stalwart 1.0, free/busy and the list of people you can share a calendar with depend on directory queries, which are off by default. An administrator turns them on with <b>Allow Directory Queries</b> under <b>Settings &gt; Files &amp; Sharing &gt; Sharing</b> in the web admin. Stalwart 1.0 also accepts at most 20 participants per event; an administrator can change that with <b>Max iCal Attendees</b> under <b>Settings &gt; Calendar &amp; Contacts &gt; Calendar</b>.</div>
 
 ## Find a time
 
-<img class="theme-light-only" src="/screenshots/light-calendar-availability.webp" alt="The event editor's Availability timeline with everyone's busy times and the free times nearest the event" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-calendar-availability.webp" alt="The event editor's Availability timeline with everyone's busy times and the free times nearest the event" width="5120" height="2880" />
+```picture
+name: find-a-time
+alt: Availability in the event editor: a line per person with the busy times in grey, a frame around the chosen time, who is busy then, and the times when everyone is free
+width: 400
+1 | 29.9 | 39.4 | Grey is busy. The frame is the time you picked
+2 | 74.6 | 73.9 | Who can't make it
+3 | 81.1 | 90.8 | Click a time to take it
+```
 
 When you organise an event with attendees, **Find a time** under the attendee list opens More options on **Availability**: a timeline of the event's day with a row for you and for each attendee, their busy times in grey and the event marked over them. Click the timeline to move the event. Under it, Bulwark says who is busy at the chosen time and lists up to three free times nearest the event; click one and the event moves there. The arrow keys move the event on the timeline by 15 minutes, and with Shift they change its length. When no time on that day is free for everyone, **Find the next free time** moves the event to the first free time in the next ten working days. It uses your working days and day hours from Settings > Calendar and your time zone, and treats tentative time as busy.
 

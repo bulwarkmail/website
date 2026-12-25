@@ -6,7 +6,9 @@ edition: both
 
 # Calendar
 
-The calendar speaks JMAP for Calendars (an IETF draft) and stores events as JSCalendar (RFC 8984). Bulwark reads the capabilities the server advertises at session start and hides whatever that server cannot do.
+This page is about your own calendars: views, events, reminders, subscriptions and tasks. [Invitations and shared calendars](/docs/features/calendar/sharing) and [booking pages and polls](/docs/features/calendar/booking-pages) have pages of their own.
+
+The calendars are on the mail server (JMAP for Calendars, with events as JSCalendar, RFC 8984). Bulwark hides what your server can't do.
 
 <img class="theme-light-only" src="/screenshots/light-calendar.webp" alt="Bulwark calendar month view" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-calendar.webp" alt="Bulwark calendar month view" width="5120" height="2880" />

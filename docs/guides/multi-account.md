@@ -39,8 +39,14 @@ Set the same `LOGIN_GRANT_SECRET` (at least 32 characters, `openssl rand -base64
 
 ## Switching accounts
 
-<img class="theme-light-only" src="/screenshots/light-account-switcher.webp" alt="The account switcher with two signed-in accounts" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-account-switcher.webp" alt="The account switcher with two signed-in accounts" width="5120" height="2880" />
+```picture
+name: account-menu
+alt: The account menu with All accounts, two accounts with their unread counts, the star on the default account, and Add account
+width: 326
+1 | 48.5 | 9.8 | One list for the mail of all accounts
+2 | 84.6 | 27 | The star marks the default account
+3 | 92.2 | 59.8 | Signs in to another account
+```
 
 Click any account in the account switcher to switch to it, or press `Alt+1` to `Alt+9` (`Option` on a Mac) for the account in that place of the menu, the default first. The shortcut does nothing in a text field, while a message is being written, or in a pop-out window. In the **Full width** layout, the top bar shows the active account's address in place of the app name while more than one account is signed in. Per-account state (mailboxes, contacts, calendar, filters, identities) is cached in memory, so the switch is immediate. If a per-account store is empty (first switch in a session), it's lazy-loaded on demand.
 

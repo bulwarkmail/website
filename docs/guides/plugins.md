@@ -9,7 +9,7 @@ editionNote: "Plugins and sidebar apps need the sandbox routes and the admin ser
 
 A plugin adds something to the interface that isn't in the box, such as an extra button on a calendar event, a panel down the side of the composer or a bridge to some service you already pay for. Each one ships as a ZIP bundle holding a manifest, optional settings and configuration schemas, translations and the frontend code itself.
 
-This page is the overview for admins and plugin authors. Plugin authors start with [Writing plugins](/docs/extensions/plugins): host-drawn surfaces, frames, the UI kit, phones and tablets, actions, settings, lifecycle and permissions. The full reference, with every hook, surface, API method and the permission each one needs, is [Writing plugins for Bulwark](https://github.com/bulwarkmail/plugins/blob/main/WRITING_PLUGINS.md) in the plugins repository. Its tables are generated from the webmail source.
+This page is for admins: installing plugins, what they may do and how to control them. Plugin authors start with [Writing plugins](/docs/extensions/plugins). The full reference, with every hook, surface, API method and the permission each one needs, is [Writing plugins for Bulwark](https://github.com/bulwarkmail/plugins/blob/main/WRITING_PLUGINS.md) in the plugins repository. Its tables are generated from the webmail source.
 
 ## Lifecycle
 
@@ -71,8 +71,14 @@ Four permissions let a plugin's own frames use what the browser keeps from them 
 
 ## Admin console
 
-<img class="theme-light-only" src="/screenshots/light-admin-plugins.webp" alt="The Plugins section of the admin console" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-admin-plugins.webp" alt="The Plugins section of the admin console" width="5120" height="2880" />
+```picture
+name: admin-plugin-list
+alt: The Plugins page in the admin console with three installed plugins, a warning about high-risk permissions and a switch for each
+width: 720
+1 | 87.9 | 10.7 | Installs a plugin from a ZIP file
+2 | 50.6 | 80.4 | The plugin may do something sensitive. Open it to see what
+3 | 87.9 | 78.4 | Turns the plugin on or off for everyone
+```
 
 The Plugins and Themes pages of the admin console give you:
 

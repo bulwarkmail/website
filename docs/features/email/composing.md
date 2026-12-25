@@ -97,8 +97,14 @@ To send a message again with changes, open it in Sent and choose Edit as new fro
 
 ## Signatures
 
-<img class="theme-light-only" src="/screenshots/light-addresses.webp" alt="Addresses and signatures in Settings: the list of sending addresses, and the chosen one's name, signature and reply-to address beside it" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-addresses.webp" alt="Addresses and signatures in Settings: the list of sending addresses, and the chosen one's name, signature and reply-to address beside it" width="5120" height="2880" />
+```picture
+name: address-details
+alt: Addresses and signatures in Settings: the list of addresses, and the chosen one's name, signature and reply-to address beside it
+width: 728
+1 | 21.1 | 64.8 | Pick an address
+2 | 95.8 | 41.9 | Its signature. Every address has its own
+3 | 92.5 | 92.9 | Where replies go, if not to the address itself
+```
 
 Each address you send from has its own signature. Edit it together with the address in Settings > Account > Addresses and signatures: pick an address in the list, and its name, signature and reply-to address show beside it. Bulwark adds the signature of the address in From, and changing From changes the signature.
 

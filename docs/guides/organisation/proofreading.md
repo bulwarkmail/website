@@ -53,7 +53,7 @@ Memory: the container needs its Java heap (`Java_Xmx`) and a few hundred MB more
 2. On its page, set **LanguageTool server** to the container, for example `http://languagetool:8010`. If the server sits behind a proxy that wants a token, put it in **Access token**; it is sent to your server only, never to the public API.
 3. Optionally set the **Default language** and **Preferred variants** (such as `de-CH` or `en-GB`), the **Default level** (picky finds more), **Rules turned off for everyone**, and an **Organisation word list** with your company and product names. The variants, rules, categories and word list are lists: type an entry and press Enter. The word list counts as correct for everyone, on top of each user's own dictionary. Changes reach open composers without a reload.
 4. Decide on **Users may change language, level and turned-off rules**. Turned off, the plugin's settings show your values with a lock.
-5. Turn on **Force on for everyone** under **Availability** if users shouldn't be able to remove it.
+5. Choose **On for everyone, always** under **For users** if users shouldn't be able to turn it off.
 
 ### The public LanguageTool server
 

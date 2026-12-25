@@ -7,7 +7,7 @@ editionNote: "The assistant is a plugin, and plugins don't run in Bulwark Lite."
 
 # AI assistant
 
-The AI Assistant is a plugin that puts a chat next to your mail. Ask it about the open message, let it write or rewrite yours, have it look things up in your mail, calendar and contacts, or let it do small tasks for you, such as filing a message or adding an event. It works with an OpenAI-compatible service (OpenAI, Ollama, LM Studio, vLLM and others) or the Anthropic Messages API. Your admin installs it and picks the service.
+The AI Assistant is a plugin that puts a chat next to your mail. Ask it about the open message, let it write or rewrite yours, have it look things up in your mail, calendar and contacts, or let it do small tasks for you, such as filing a message or adding an event. It works with an OpenAI-compatible service (OpenAI, Ollama, LM Studio, vLLM and others) or the Anthropic Messages API. Your admin [installs it and picks the service](/docs/features/ai-assistant/admin).
 
 Nothing goes to the AI service until you ask the assistant something. Before the first request to a service you see which service it is, which server your text goes to and which model answers, and you have to confirm. The notice says in one sentence what goes along, and **Read more** unfolds the full list, one point per thing that can be sent. It comes once more when an update makes the assistant send more.
 
@@ -21,6 +21,15 @@ Nothing goes to the AI service until you ask the assistant something. Before the
 - **In Calendar, Contacts, Files and Settings** (from 1.20): the panel button at the end of the toolbar row opens the assistant, in the same place as next to a message. It is the same chat as in Mail and knows what you have open there: the event, the contact, the selected files and the folder, or the settings page. A chip in the input says which. In Files the assistant and the details panel take turns.
 - **Alt+A** outside the composer opens and closes the panel of the view you are in, or the one next to the message. The composer keeps its own Alt+A.
 - **On phones** the assistant opens full screen, under the webmail's own title, with Back to return. In the reader it is an entry of the message's **More** panel, and a notice above the message offers **Summarize**, **To-dos and dates** and **Reply ideas**, which open the assistant with the answer. In the composer it is an entry of the **Options** menu. The panel button in the header of Calendar, Contacts, Files and Settings (and Settings on screens narrower than 1024 px) opens it too; in Contacts the button also sits over an open contact.
+
+```picture
+name: assistant-panel
+alt: An open message from Alice with the AI assistant's panel beside it: the question What does Alice need from me? and the answer as a list
+width: 800
+1 | 82.7 | 6.2 | The panel beside the message
+2 | 90.1 | 63.5 | The answer, from the open message
+3 | 77.1 | 79.4 | What goes along with the next question
+```
 
 ## Quick actions
 
@@ -268,8 +277,13 @@ Where Bulwark syncs plugin settings (from the release after 1.21.3), these setti
 
 When another key is the fix, the error in the chat says whose key it was, yours or the one your admin set up, and has a **Change key** button next to Try again. That is the case when the AI service refused the key, the key may not use the model, its account has no credit left, or no key is set up. The button opens a dialog with up to two choices:
 
-<img class="theme-light-only" src="/screenshots/light-assistant-change-key.webp" alt="The Change the API key dialog with the two choices For everyone and Only for me" width="640" height="780" />
-<img class="theme-dark-only" src="/screenshots/dark-assistant-change-key.webp" alt="The Change the API key dialog with the two choices For everyone and Only for me" width="640" height="780" />
+```picture
+name: assistant-change-key
+alt: The dialog Change the API key with the choices For everyone and Only for me
+width: 504
+1 | 48.3 | 25.9 | Changes the key for all users. Only admins see this
+2 | 33.6 | 83.9 | Uses a key of your own
+```
 
 - **Only for me**, when your admin allows own keys: the service, the address and the model, filled in with what is in use. **Enter key** opens the webmail's own dialog for the key, as connecting your key in the settings does, so the assistant never sees the key and a stored one is never shown back. Once it is saved, the question is asked again by itself. With your own key in use you can also go back to the admin's key here.
 - **For everyone**, when this browser has an open session in the admin console: **Open admin settings** opens the plugin's page there in a new tab. When you come back to the mail tab, the question is asked again by itself. If the failed answer had already done something, Try again is left to you, so nothing happens twice. This choice needs a webmail release after 1.22.2.

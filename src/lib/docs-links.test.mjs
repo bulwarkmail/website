@@ -11,7 +11,7 @@ import remarkParse from "remark-parse";
 import remarkRehype from "remark-rehype";
 import { unified } from "unified";
 import { MOVED_HEADINGS, MOVED_PAGES } from "./docs-moves.ts";
-import { navEntries } from "./docs-nav.ts";
+import { DOCS_NAV, navEntries } from "./docs-nav.ts";
 import { parseEdition } from "./editions.ts";
 import { parsePicture } from "./picture-block.ts";
 import { MAIN_SITE, route } from "./routing.ts";
@@ -42,7 +42,7 @@ for (const file of readdirSync(DOCS, { recursive: true })) {
   walk(tree);
   pages.set(slug, { ids, links });
 }
-const sections = new Set([...pages.keys()].map((slug) => slug.split("/")[0]));
+const sections = new Set(DOCS_NAV.map((group) => group.slug));
 
 /** Why a place in the docs doesn't exist, or null. `target` is "guides/admin#sign-in". */
 function missing(target) {

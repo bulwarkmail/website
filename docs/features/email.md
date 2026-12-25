@@ -6,7 +6,9 @@ edition: both
 
 # Email
 
-The mail client talks JMAP. Threading, search and flag changes are all resolved on the server, and the browser hears about the result rather than going looking for it.
+This page is about reading and sorting mail: folders, shared mailboxes, the reader, tags and templates. [Composing emails](/docs/features/email/composing), [search](/docs/features/email/search) and [filters and out of office](/docs/features/email/filters) have pages of their own.
+
+Threads, search and read marks are kept on the mail server, so they are the same on every device.
 
 ## Inbox and folders
 

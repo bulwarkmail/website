@@ -33,11 +33,56 @@ To look at Bulwark without a server, open the [demo](https://demo.bulwarkmail.or
 
 Bulwark (not Lite) is set up in the browser on its first start. It prints a link with a one-time token: the installer shows it at the end, and with Docker it is in `docker logs bulwark`. The token is valid for an hour; restart the container for a new one.
 
-| Step | What you enter |
-| --- | --- |
-| Mail server | Stalwart's address, `https://mail.example.com`. **Test** has to say **Connected: this looks like a JMAP server.** |
-| Sign-in | Nothing for sign-in with a password. OAuth / OpenID Connect can wait, see [Authentication](/docs/getting-started/configuration/authentication) |
-| Admin password | The password for the admin console at `/admin` |
+### The token
+
+Paste the token, or open the whole link and it is filled in.
+
+```picture
+name: setup-token
+alt: The setup wizard's first screen with the setup token pasted into the field
+width: 668
+1 | 3 | 67.4 | The setup token from the container's log
+2 | 75.7 | 87.6 | Checks the token and opens the first step
+```
+
+### Mail server
+
+Enter Stalwart's address, `https://mail.example.com`, and click **Test**. It has to say **Connected: this looks like a JMAP server.** The other messages say what is wrong: the name can't be found, the server refused the connection, or its certificate isn't trusted.
+
+```picture
+name: setup-mail-server
+alt: The wizard's Mail server step: the address https://mail.example.com is filled in, the test has passed and the Stalwart features are on
+width: 668
+1 | 3 | 43.7 | The address of your mail server
+2 | 3 | 54.3 | Test says whether Bulwark reaches it
+3 | 2.7 | 76.9 | On when the server is Stalwart
+```
+
+### Sign-in
+
+Click **Next** without changing anything if people sign in with their mail password. Single sign-on can be added at any time, see [Authentication](/docs/getting-started/configuration/authentication).
+
+```picture
+name: setup-sign-in
+alt: The wizard's Sign-in step with single sign-on turned on, the client ID and issuer URL filled in and the redirect URI to register
+width: 668
+1 | 2.7 | 31 | Turns on single sign-on. Leave it off to sign in with mail passwords only
+2 | 3 | 44.5 | Register this address at the provider
+3 | 3 | 57.4 | From your identity provider
+```
+
+### Admin password
+
+Choose the password for the admin console at `/admin`, at least 8 characters.
+
+```picture
+name: setup-admin-password
+alt: The wizard's last step with the admin password typed twice, More settings folded and the Apply and finish button
+width: 668
+1 | 3 | 44.2 | The password for the admin console at /admin
+2 | 2.7 | 76.5 | Session secret, usage stats, logs and branding. The defaults are fine
+3 | 69.2 | 92.5 | Saves everything and opens the login page
+```
 
 **More settings** on the last step holds what nearly everyone leaves as it is: the session secret (generated for you), settings sync, usage stats (off), logs, branding and **Lock the configuration after setup**. Everything is saved when you click **Apply and finish**. If a part can't be saved, More settings opens and names the part and the reason.
 

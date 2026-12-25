@@ -13,9 +13,6 @@ On **Admin > Users > Security**, the **External mail** section has two switches.
 
 The composer also shows a notice below the subject as you add recipients. It lists up to three external domains from To and Cc. Bcc recipients count toward the warning, but their domains stay out of the notice. The preview uses contacts already loaded in the browser. At send time Bulwark checks again, including addresses you just typed. If the sending account requires a classification, the composer reminds you to choose one.
 
-<img class="theme-light-only" src="/screenshots/light-external-mail.webp" alt="A message labelled External next to the sender, and the dialog that lists the outside recipients before sending" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-external-mail.webp" alt="A message labelled External next to the sender, and the dialog that lists the outside recipients before sending" width="5120" height="2880" />
-
 ## Turn it on
 
 1. Pick who it is for in the **Applies to** bar: Everyone, or a domain or group from [Domains and groups](/docs/guides/organisation/domains-and-groups).
@@ -48,7 +45,22 @@ This only applies to mail that has no verification result at all. Mail from a li
 
 The chip is small and sits next to the sender's name, so it fits next to the sender check's warning and on a phone's narrow header. It shows when any From address of a message is outside the organisation, and when a From address has no domain at all (`CEO <ceo>`). It goes by the From address: a forged From with an internal address isn't labelled External. Bulwark's own sender check warns about that with **Sender check failed** or **Unverified sender**, as it does without these settings.
 
+```picture
+name: external-badge
+alt: The top of an open message from Sarah Kim with the chip External next to the sender's name
+width: 584
+1 | 42.2 | 70.6 | The sender is outside your organisation. Hover or tap it to see the domain
+```
+
 The confirm comes after Bulwark's other checks (missing attachment, empty subject, unfilled placeholders), once per send, with every external recipient in To, Cc and Bcc. The automatic Bcc of an address (set in the account's identities) isn't listed. **Back** returns to the message unsent, with the text of a quick reply kept.
+
+```picture
+name: external-confirm
+alt: The dialog Send outside your organisation? with the recipient accounts@designco.example and the buttons Back and Send anyway
+width: 472
+1 | 61.3 | 57.4 | Every recipient outside the organisation
+2 | 44.9 | 79.9 | Returns to the message, nothing is sent
+```
 
 For meetings, the confirm comes when the event is saved with invitations on, and lists only the people who are newly invited. **Back** keeps the event open and saves nothing.
 
@@ -59,12 +71,6 @@ Every setting on the section can be set per domain or group. For example, to kee
 ## Check outgoing messages for sensitive data
 
 Open **Users > Security > Data loss prevention**. The rule list starts empty. Select a scope before adding a rule. A list saved for a domain or group replaces the inherited list. To return to the inherited rules, choose **Use Everyone**.
-
-<img class="theme-light-only" src="/screenshots/light-admin-send-checks.webp" alt="Admin, Data loss prevention: a rule that asks about bank details and one that blocks card numbers" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-admin-send-checks.webp" alt="Admin, Data loss prevention: a rule that asks about bank details and one that blocks card numbers" width="5120" height="2880" />
-
-<img class="theme-light-only" src="/screenshots/light-send-check.webp" alt="Send this message? The rule's text about bank details, with Cancel and Send" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-send-check.webp" alt="Send this message? The rule's text about bank details, with Cancel and Send" width="5120" height="2880" />
 
 1. Choose **Add a rule**. Select a phrase, a possible payment card number, a possible IBAN, an attachment, or any message.
 2. Choose whether to notify the sender, require confirmation or stop the send in Bulwark. Explain how to fix the message.

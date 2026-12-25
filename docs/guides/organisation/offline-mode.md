@@ -98,6 +98,14 @@ Or for a group only:
 }
 ```
 
+```picture
+name: device-offline
+alt: Offline mode on the Devices page: people may keep mail for 30 days, up to 25 MB per file and 500 MB per account
+width: 728
+1 | 86.8 | 20 | On: nobody keeps mail on a device
+2 | 67.6 | 33.4 | How far back the kept mail goes
+```
+
 ## Started offline
 
 When the browser opens Bulwark without a connection (or the mail server can't be reached at all) and the account keeps mail on the device, Bulwark starts from what it kept: the app from the service worker, the mail from the device, and the organisation's settings from the last policy it fetched (never the defaults, so a lock can't be lifted by going offline). Changes wait as usual; new mail only when the user has no plugins on (see above). When the server answers again, Bulwark signs in by itself and sends what waited. If a message is being written at that moment, it asks the user to reload instead, so the message isn't lost.

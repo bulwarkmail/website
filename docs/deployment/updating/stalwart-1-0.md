@@ -130,7 +130,7 @@ Stalwart only lists the last three days of submission records, so Bulwark finds 
 - **Time zones** Stalwart doesn't know make calendar requests fail. Bulwark then asks in UTC and logs a warning in the browser console.
 - **Single sign-on** through a per-domain OpenID Connect directory (Stalwart Enterprise) needs access tokens with an `email`, `preferred_username` or `upn` claim. Stalwart checks a token without one against the default directory, and the sign-in fails.
 - **Signing out** revokes Stalwart's tokens, through its revocation and end-session endpoints.
-- **Encryption at rest** has no cipher choice: the cipher comes from the public key. Settings > Security only turns it on or off for a key.
+- **Encryption at rest** has no cipher choice: the cipher comes from the public key. Settings > Password & sign-in only turns it on or off for a key.
 - **Push notifications** need a push service on a public domain name. Stalwart refuses a push URL whose host isn't one, so a self-hosted push relay on a private address or an internal name gets no notifications. Browser push services are public and unaffected.
 
 <div class="bw-note"><b>Note.</b> Stalwart is a trademark of Stalwart Labs. Bulwark is an independent project.</div>

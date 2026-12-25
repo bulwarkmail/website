@@ -17,8 +17,14 @@ Type in the search bar or press `/` to focus it, then press Enter. While you typ
 
 ## Advanced search panel
 
-<img class="theme-light-only" src="/screenshots/light-search-filters.webp" alt="The advanced search panel over the results" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-search-filters.webp" alt="The advanced search panel over the results" width="5120" height="2880" />
+```picture
+name: search-form
+alt: The advanced search panel under the search bar with switches for unread, read, starred and attachments, the fields From to Search in, and the buttons Save search and Search
+width: 419
+1 | 31 | 22.2 | Narrow the results with one click
+2 | 20.8 | 48.2 | Fill in only what you know
+3 | 33.3 | 91.9 | Keeps the search in the sidebar
+```
 
 Click the filter icon next to the search bar to open the advanced search panel. It has these fields:
 

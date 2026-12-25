@@ -10,8 +10,14 @@ Filters and the out-of-office reply run on your mail server, so they work while 
 
 ## Filters
 
-<img class="theme-light-only" src="/screenshots/light-filters.webp" alt="The filter list with each rule as a sentence" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-filters.webp" alt="The filter list with each rule as a sentence" width="5120" height="2880" />
+```picture
+name: filter-rules
+alt: Settings, Filters: each rule is a sentence with a switch at its end
+width: 728
+1 | 76.5 | 7.3 | Makes a new rule
+2 | 73.3 | 39.5 | Click a rule to change it
+3 | 86.8 | 43.4 | Turns the rule off without deleting it
+```
 
 Filtering happens on the server, as Sieve scripts over JMAP (RFC 9661), which means it keeps working while the browser is closed.
 

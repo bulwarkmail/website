@@ -121,7 +121,7 @@ That creates `anna@example.com`. `stalwart-cli` reads the server URL and an admi
 
 ## Stalwart-specific features
 
-On Stalwart, Bulwark enables additional features that depend on Stalwart's JMAP `x:` methods. They sit in the Security tab of the settings, apart from deleted-mail recovery:
+On Stalwart, Bulwark enables additional features that depend on Stalwart's JMAP `x:` methods. They are on **Password & sign-in** in Settings, apart from deleted-mail recovery:
 
 - **Password change:** users can change their password from account settings
 - **TOTP 2FA:** enable and disable two-factor authentication

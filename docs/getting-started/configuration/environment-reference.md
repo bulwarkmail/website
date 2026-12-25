@@ -97,7 +97,7 @@ A value saved by the setup wizard or the admin console (in `ADMIN_CONFIG_DIR/con
 
 ### `STALWART_FEATURES`
 
-- **Purpose:** shows the Stalwart-only parts of the app: the Security tab in settings (password, two-factor, app passwords, API keys) and deleted-mail recovery. Off also closes the Stalwart JMAP passthrough. Sieve filters, the vacation responder and the admin console don't depend on it.
+- **Purpose:** shows the Stalwart-only parts of the app: the Password & sign-in page in settings (password, two-factor, app passwords, API keys) and deleted-mail recovery. Off also closes the Stalwart JMAP passthrough. Sieve filters, the vacation responder and the admin console don't depend on it.
 - **Required:** no.
 - **Default:** `true` unless explicitly set to `false`.
 - **When to set it:** set `STALWART_FEATURES=false` if you are using Bulwark with a non-Stalwart JMAP server and want to hide features that depend on Stalwart-specific JMAP `x:` methods.
@@ -923,7 +923,7 @@ Available from 1.20. All of them are off until set; the [monitoring guide](/docs
 - **Purpose:** a link under Authentication in Settings > Account to the mail server's own account page, where users turn on 2FA and make app passwords. `ACCOUNT_MANAGEMENT_LABEL` sets the link text.
 - **Default:** unset hides the link. Without a label the link reads "Manage account security (2FA, app passwords)", translated.
 - **Accepted values:** an http(s) URL, or a path on the webmail's own host such as `/account/`.
-- **When to set it:** mostly for Bulwark Lite, which has no Security tab. Stalwart's Account Manager at `/account/` works on the webmail's host once that host has its own OAuth client for the Account Manager.
+- **When to set it:** mostly for Bulwark Lite, which has no Password & sign-in page. Stalwart's Account Manager at `/account/` works on the webmail's host once that host has its own OAuth client for the Account Manager.
 
 ### `LOGIN_LOGO_MAX_HEIGHT` / `LOGIN_LOGO_MAX_WIDTH`
 

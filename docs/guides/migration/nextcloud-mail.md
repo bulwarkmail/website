@@ -113,8 +113,14 @@ Bulwark opens the active script. Settings > Filters lists the filter part and th
 3. Paste the script into the text box and click **Check**.
 4. Click **Save**. If the script replaces rules you made in Bulwark's visual builder, Bulwark asks **Replace your visual rules?** first.
 
-<img class="theme-light-only" src="/screenshots/light-filters-sieve.webp" alt="Bulwark's Sieve script editor with a script from another webmail pasted in" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-filters-sieve.webp" alt="Bulwark's Sieve script editor with a script from another webmail pasted in" width="5120" height="2880" />
+```picture
+name: sieve-check
+alt: The dialog Filter rules as code with a pasted Sieve script and the line The code has no mistakes
+width: 732
+1 | 90.3 | 50 | Paste the script here
+2 | 19.6 | 90.2 | Checks it on the mail server
+3 | 36.2 | 78.7 | Save once it says this
+```
 
 In the test the script with one filter and an autoresponder validated on Stalwart without changes.
 

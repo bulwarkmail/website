@@ -25,8 +25,14 @@ With `NO_THIRD_PARTY_TRAFFIC` on, Bulwark doesn't contact the official directory
 
 ## Using the marketplace
 
-<img class="theme-light-only" src="/screenshots/light-admin-marketplace.webp" alt="The marketplace in the admin console" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-admin-marketplace.webp" alt="The marketplace in the admin console" width="5120" height="2880" />
+```picture
+name: marketplace-install
+alt: The Marketplace page in the admin console, filtered to plugins and sorted by downloads, with the first extensions and their Quick install buttons
+width: 752
+1 | 92.6 | 27.5 | Show plugins or themes only
+2 | 59.5 | 93.5 | Opens the description, permissions and changelog
+3 | 22.6 | 92.9 | Installs it
+```
 
 1. Sign in to the admin console.
 2. Open **Marketplace**.
