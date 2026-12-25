@@ -97,7 +97,7 @@ Every error answer has this shape:
   `editable` is false, and saving answers 409 `read_only`).
 - `servers.problem`: `null`, or why the settings file can't be used while the proxy runs: `missing` (it is gone; the
   next change writes it again) or `broken` (empty or unreadable; changes answer 500 `failed`). The proxy goes on
-  with the servers it had. Tell the admin to look at the volume before the next restart.
+  with the servers and the password it had. Tell the admin to look at the volume before the next restart.
 - `publicUrl`: `environment` when `PUBLIC_URL` is set. Otherwise `request`: the proxy answers with the address
   it was asked at, and nothing has to be set.
 
@@ -244,9 +244,10 @@ server it was accepted at, so the proxy erases the logins of all accounts of thi
 - the service was `null` before.
 
 Their sessions and event streams end with it. The accounts stay: with the next sign-in people find their
-identities, signatures, folder order and push subscriptions as they were, under the same JMAP account id. Mail and
-folder ids stay too when it is still the same mailbox; otherwise they are new and the states move, so clients load
-the lists again. With other changes
+identities, signatures and folder order as they were, under the same JMAP account id. When only sending or another
+service moved, or the proxy finds the same mails at the new IMAP server, push subscriptions, uploads, mail ids and
+folder ids stay too. Otherwise subscriptions and uploads are deleted, the ids are new and the states move, so
+clients register and load the lists again. With other changes
 (domains, `login`, a service set to `null`, better encryption) it is 0 and people stay signed in.
 
 ## POST /servers/{id}/preview

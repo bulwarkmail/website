@@ -136,7 +136,7 @@ the reverse proxy's address or network when you upgrade.
 
 Mount a `providers.json` and the proxy uses it instead of what is saved on the page. The page then shows the servers, says which file they come from and can't change them. Restart the proxy after a change.
 
-Accounts belong to the key a server has in the file. When you rename a key, or move from the file to the page, people sign in again with their email address and go on with their old account, with identities and signatures. That works for 30 days: accounts without a server are deleted after that, with everything the proxy keeps for them. The log warns about them at each start. Accounts that sign in with a bare name instead of an address don't move over.
+Accounts belong to the key a server has in the file. When you rename a key, or move from the file to the page, people sign in again with their email address. They go on with their old account, with identities and signatures, in two cases: the new server has their domain in its list, or the proxy finds the same mails there as before. Otherwise they start with a new account, because a server for every address may give the same name to somebody else. So enter your domains at the server before people sign in. That works for 30 days: accounts without a server are deleted after that, with everything the proxy keeps for them. The log warns about them at each start. Accounts that sign in with a bare name instead of an address don't move over.
 
 ```yaml
     volumes:

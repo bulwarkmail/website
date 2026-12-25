@@ -174,15 +174,17 @@ The proxy keeps the logins of the people who use it, so that new mail reaches th
 - its encryption gets weaker, or
 - you turn on a service that was off.
 
-**People keep what they set up:** after signing in again they find their identities, signatures, folder order and push notifications as they were. Bulwark signs in again by itself for people who are signed in to it. If it is another mailbox than before, only what the proxy had cached of the mail starts over.
+**People keep what they set up:** after signing in again they find their identities, signatures and folder order as they were. Bulwark signs in again by itself for people who are signed in to it.
+
+If the proxy finds the same mails at the new place, push notifications go on too. If not, it deletes the devices that were registered for them, unfinished uploads and what it had cached of the mail. Mail programs register again by themselves.
 
 The page says so before you save:
 
 ```picture
 name: imap-server-moved
-alt: The proxy's test page for a changed server, with the notice that saving signs two people out and that they keep their identities, signatures and notifications
+alt: The proxy's test page for a changed server, with the notice that saving signs two people out and that they keep their identities and signatures
 width: 600
-1 | 42 | 75.5 | How many people are signed in now and have to do it again
+1 | 30 | 75.5 | How many people are signed in now and have to do it again
 2 | 40 | 87.2 | Saves without a test
 ```
 
@@ -210,6 +212,8 @@ docker compose exec legacy-proxy node dist/admin/reset-password.js
 docker compose restart legacy-proxy
 ```
 
+Use the command, and don't delete `settings.json` instead: a running proxy still has the password in memory and writes it back with the next change.
+
 Some things are set by file or environment variable instead, see [Configure the proxy](/docs/imap-proxy/configuration): [finding the servers of other domains](/docs/imap-proxy/configuration#discovery), a contacts or calendar login that differs from the mail login, a certificate of your own authority, and the [Gmail API](/docs/imap-proxy/gmail).
 
 ## Backups and stored logins
@@ -218,7 +222,7 @@ The mail stays on your mail server. What the proxy keeps is in the Docker volume
 
 - **The key to those passwords is in the same volume.** Anyone who gets a copy of it (a backup, a snapshot, an old disk) can open them. Encrypt your backups, or [keep the key apart](/docs/imap-proxy/security#data-at-rest) in `VAULT_KEY`.
 - **Without the key the stored logins can't be opened.** Bring it along when you move to another machine. If it is lost, people sign in again.
-- **Accounts without a mail server are deleted after 30 days.** That happens when you take a server out of `providers.json` or rename it there, or move from that file to the page. Whoever signs in again with their email address in that time keeps their identities and signatures. The log warns about them at each start, see [Mail servers by file](/docs/imap-proxy/configuration#mail-servers-by-file). Mail isn't touched.
+- **Accounts without a mail server are deleted after 30 days.** That happens when you take a server out of `providers.json` or rename it there, or move from that file to the page. Whoever signs in again with their email address in that time keeps their identities and signatures, if the new server has their domain in its list or the proxy finds the same mails there. So enter your domains at the server before people sign in. The log warns about them at each start, see [Mail servers by file](/docs/imap-proxy/configuration#mail-servers-by-file). Mail isn't touched.
 
 Bulwark's own data is in the volume `bulwark-data`, see [What survives an upgrade](/docs/deployment/updating#what-survives-an-upgrade).
 
