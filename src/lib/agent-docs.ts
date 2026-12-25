@@ -3,7 +3,7 @@ import { getAllDocs, getDocSections, getDocSource, getReadingOrder, type DocMeta
 import { BULWARK_FOR_OLDER_STALWART, STALWART_MIN, STALWART_UPGRADE_PATH } from "./version";
 import { docUpdated } from "./doc-dates";
 import { PLANS_PAGE } from "./licensing-plans";
-import { AUDIENCE_PAGES, DEMO_URL, DISCORD_URL, EXTENSIONS_URL, GITHUB_ORG, GITHUB_REPO, INSTALL_COMMAND, PROXMOX_COMMAND, SITE_URL } from "./site";
+import { AUDIENCE_PAGES, DEMO_URL, DISCORD_URL, EXTENSIONS_URL, GITHUB_ORG, GITHUB_REPO, INSTALL_COMMAND, PROXMOX_COMMAND, SITE_URL, siteUrl } from "./site";
 
 // The docs as plain markdown for AI tools: llms.txt, llms-full.txt and a .md
 // copy of every docs page (src/proxy.ts routes /docs/<page>.md to them).
@@ -23,13 +23,13 @@ export const MARKDOWN_HEADERS = { "Content-Type": "text/markdown; charset=utf-8"
 export const TEXT_HEADERS = { "Content-Type": "text/plain; charset=utf-8" };
 
 /** The .md copy of a docs page or section, by slug. */
-export const markdownUrl = (slug: string) => `${SITE_URL}/docs/${slug}.md`;
+export const markdownUrl = (slug: string) => siteUrl(`/docs/${slug}.md`);
 
 function absoluteLink(href: string): string {
   if (!href.startsWith("/") || href.startsWith("//")) return href;
   const docs = href.match(/^\/docs\/([^#?]+?)\/?([#?].*)?$/);
   if (docs) return `${markdownUrl(docs[1])}${docs[2] ?? ""}`;
-  return `${SITE_URL}${href}`;
+  return siteUrl(href);
 }
 
 function screenshotUrl(src: string): string {
@@ -119,7 +119,7 @@ export function docPageMarkdown(slug: string): string | null {
   if (!source || !meta) return null;
 
   const updated = docUpdated(slug);
-  const intro = [`Source: ${SITE_URL}/docs/${slug}${updated ? `
+  const intro = [`Source: ${siteUrl(`/docs/${slug}`)}${updated ? `
 Last updated: ${updated.slice(0, 10)}` : ""}`];
   if (meta.description) intro.push(`> ${meta.description}`);
   if (meta.edition !== "both" && meta.editionNote) {
@@ -145,7 +145,7 @@ function pageList(items: DocMeta[]): string {
 
 /** A docs section as markdown: its intro and its pages. */
 export function sectionMarkdown(section: DocSection): string {
-  return `# ${section.label}\n\nSource: ${SITE_URL}/docs/${section.slug}\n\n${section.intro}\n\n${pageList(section.items)}\n`;
+  return `# ${section.label}\n\nSource: ${siteUrl(`/docs/${section.slug}`)}\n\n${section.intro}\n\n${pageList(section.items)}\n`;
 }
 
 const SUMMARY =
@@ -154,7 +154,7 @@ const SUMMARY =
 /** What an assistant needs before anything else, in the order people ask. Each fact is on the page it links. */
 const FIRST_FACTS = [
   `Bulwark is a client, not a mail server. The mail stays on the server the person already has.`,
-  `With Stalwart it needs ${STALWART_MIN} or newer. For an older Stalwart, use Bulwark ${BULWARK_FOR_OLDER_STALWART} until the server is updated: ${SITE_URL}${STALWART_UPGRADE_PATH}.md`,
+  `With Stalwart it needs ${STALWART_MIN} or newer. For an older Stalwart, use Bulwark ${BULWARK_FOR_OLDER_STALWART} until the server is updated: ${siteUrl(STALWART_UPGRADE_PATH)}.md`,
   `With any other server that speaks IMAP and SMTP (Dovecot, mailcow, Gmail with an app password), it needs the Legacy Proxy next to it, because Bulwark itself speaks only JMAP: ${GITHUB_ORG}/legacy-proxy`,
   `To install on a Debian 12 or 13 or Ubuntu 22.04 or 24.04 server, with HTTPS and automatic updates, run as root: \`${INSTALL_COMMAND}\`. Details: ${markdownUrl("deployment/installer")}`,
   `With Docker, the image is \`ghcr.io/bulwarkmail/webmail\`, for amd64 and arm64. The first start prints a setup link to the log: ${markdownUrl("getting-started/installation")}`,

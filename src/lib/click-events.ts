@@ -6,6 +6,8 @@
 // Umami's script applies Do Not Track itself, in window.umami.track too. With
 // Do Not Track on, or the script blocked, nothing leaves the browser.
 
+import { DOCS_URL } from "./site.ts";
+
 export type ClickEvent = { name: string; data?: Record<string, string> };
 
 declare global {
@@ -32,6 +34,8 @@ const INSTALL_PAGES = new Set([
   "/docs/getting-started/lite",
 ]);
 
+const inDocs = (url: URL) => url.href.startsWith(DOCS_URL) || url.pathname.startsWith("/docs");
+
 /**
  * The event for a link, or null for a link that isn't counted. `href` is the
  * link's full address, `from` that of the page it is on. The install event
@@ -46,9 +50,9 @@ export function linkEvent(href: string, from: string): ClickEvent | null {
   } catch {
     return null;
   }
-  if (url.host === page.host) {
-    const path = url.pathname + (url.hash === "#install" ? url.hash : "");
-    if (!INSTALL_PAGES.has(path) || page.pathname.startsWith("/docs")) return null;
+  if (url.host === page.host || inDocs(url)) {
+    const path = (inDocs(url) ? url.href.replace(DOCS_URL, "/docs").replace(/[?#].*/, "") : url.pathname) + (url.hash === "#install" ? url.hash : "");
+    if (!INSTALL_PAGES.has(path) || inDocs(page)) return null;
     return { name: "open-install", data: { to: path } };
   }
   switch (url.hostname) {

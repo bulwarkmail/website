@@ -2,6 +2,15 @@
 // for AI tools (llms.txt, robots.txt) all state. Keep them in one place.
 
 export const SITE_URL = "https://bulwarkmail.org";
+/** Where the docs live. Every full address of a docs page is built from this, through siteUrl. */
+export const DOCS_URL = `${SITE_URL}/docs`;
+
+/** The full address of a path on this site. A docs path, such as /docs/guides/x, goes to DOCS_URL. */
+export function siteUrl(path: string): string {
+  const docs = path.match(/^\/docs(?=[/?#]|$)(.*)$/);
+  return docs ? `${DOCS_URL}${docs[1]}` : `${SITE_URL}${path}`;
+}
+
 export const GITHUB_ORG = "https://github.com/bulwarkmail";
 export const GITHUB_REPO = "https://github.com/bulwarkmail/webmail";
 export const DEMO_URL = "https://demo.bulwarkmail.org";

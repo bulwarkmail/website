@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { siteUrl } from "./site";
 
 /** The Open Graph card, rendered by scripts/og.mjs in bulwarkmail/branding and copied into public/. */
 export const OG_IMAGES = {
@@ -32,12 +33,12 @@ export function pageMetadata({
   return {
     title,
     description,
-    alternates: { canonical: path, ...(markdown ? { types: { "text/markdown": markdown } } : {}) },
+    alternates: { canonical: siteUrl(path), ...(markdown ? { types: { "text/markdown": siteUrl(markdown) } } : {}) },
     openGraph: {
       type,
       locale: "en_US",
       siteName: "Bulwark Webmail",
-      url: path,
+      url: siteUrl(path),
       title,
       description,
       images: [image],

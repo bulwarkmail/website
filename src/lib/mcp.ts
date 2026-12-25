@@ -3,7 +3,7 @@ import * as z from "zod/v4";
 import { docPageMarkdown, llmsTxt, markdownUrl, sectionMarkdown } from "./agent-docs";
 import { getAllDocs, getDocSections, searchDocs } from "./docs";
 import { fetchReleases, formatReleaseDate, type Release } from "./releases";
-import { GITHUB_REPO, INSTALL_COMMAND, SITE_URL } from "./site";
+import { GITHUB_REPO, INSTALL_COMMAND, SITE_URL, siteUrl } from "./site";
 import { BULWARK_FOR_OLDER_STALWART, STALWART_MIN, STALWART_UPGRADE_PATH } from "./version";
 
 // The MCP server at /mcp: the docs for AI tools that would rather search than
@@ -34,7 +34,7 @@ const failure = (text: string) => ({ ...answer(text), isError: true });
 export function resolvePage(page: string): string | null {
   const slug = page
     .trim()
-    .replace(/^https?:\/\/(www\.|beta\.)?bulwarkmail\.org/i, "")
+    .replace(/^https?:\/\/(www\.|beta\.|docs\.)?bulwarkmail\.org/i, "")
     .replace(/[?#].*$/, "")
     .replace(/^\/+/, "")
     .replace(/^docs(\/|$)/, "")
@@ -180,7 +180,7 @@ function buildServer(): McpServer {
             latest
               ? `Current release: Bulwark ${latest.version}, published ${formatReleaseDate(latest.date)}. Notes: ${latest.url}`
               : `The current release could not be looked up just now. It is on ${GITHUB_REPO}/releases/latest.`,
-            `Mail server: Stalwart ${STALWART_MIN} or newer. For an older Stalwart, Bulwark ${BULWARK_FOR_OLDER_STALWART} until the server is updated: ${SITE_URL}${STALWART_UPGRADE_PATH}.md`,
+            `Mail server: Stalwart ${STALWART_MIN} or newer. For an older Stalwart, Bulwark ${BULWARK_FOR_OLDER_STALWART} until the server is updated: ${siteUrl(STALWART_UPGRADE_PATH)}.md`,
             `Other IMAP servers: through the Legacy Proxy, https://github.com/bulwarkmail/legacy-proxy`,
             `Installer (${INSTALL_COMMAND}): Debian 12 or 13, Ubuntu 22.04 or 24.04, amd64 or arm64, 1 GB of memory, 4 GB of free disk. Details: ${markdownUrl("deployment/installer")}`,
             `Docker image: ghcr.io/bulwarkmail/webmail, amd64 and arm64. Details: ${markdownUrl("deployment/requirements")}`,

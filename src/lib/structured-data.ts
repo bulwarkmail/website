@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL, GITHUB_ORG, SITE_URL } from "./site";
+import { CONTACT_EMAIL, GITHUB_ORG, SITE_URL, siteUrl } from "./site";
 
 // schema.org data (JSON-LD) that search engines and AI tools read to tell what
 // a page is and who publishes it. Pages refer to the organisation and the
@@ -46,7 +46,7 @@ export function docsPageData({
   /** Docs, then the section, as on the page. */
   crumbs: { name: string; path: string }[];
 }) {
-  const url = `${SITE_URL}${path}`;
+  const url = siteUrl(path);
   const trail = [...crumbs, { name: title, path }];
   return {
     "@context": "https://schema.org",
@@ -82,7 +82,7 @@ export function docsPageData({
           "@type": "ListItem",
           position: i + 1,
           name: c.name,
-          item: `${SITE_URL}${c.path}`,
+          item: siteUrl(c.path),
         })),
       },
     ],

@@ -1,12 +1,13 @@
 import { mcpHandler } from "@/lib/mcp";
 import { clientAddress, createLimiter } from "@/lib/rate-limit";
+import { siteUrl } from "@/lib/site";
 
 // The MCP server for the docs (lib/mcp.ts), over streamable HTTP without
 // sessions. Every answer is a single JSON body, so nginx needs nothing special.
 export const dynamic = "force-dynamic";
 
 /** The page that says how to connect. A person who opens /mcp lands there. */
-const ABOUT = "/docs/guides/ai-tools";
+const ABOUT = siteUrl("/docs/guides/ai-tools");
 
 // Claude and ChatGPT connect from their own servers, so many people share one
 // address there. One question takes about five requests.
@@ -40,7 +41,7 @@ export function GET(request: Request) {
   if (request.headers.get("accept")?.includes("text/html")) {
     return new Response(null, { status: 307, headers: { Location: ABOUT } });
   }
-  return error(405, `This MCP server answers POST requests. How to connect: https://bulwarkmail.org${ABOUT}`, { Allow: "POST" });
+  return error(405, `This MCP server answers POST requests. How to connect: ${ABOUT}`, { Allow: "POST" });
 }
 
 export function DELETE() {
