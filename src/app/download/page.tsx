@@ -90,7 +90,8 @@ export default function DownloadPage() {
               <p className="bw-muted">
                 Run it as root, or put <code className="bw-icode">sudo</code> in front of{" "}
                 <code className="bw-icode">sh</code>. {link("/docs/deployment/installer", "Install with the installer")}{" "}
-                has the flags for unattended installs and what each check means.
+                has the flags for unattended installs and what each check means. An AI agent can follow the{" "}
+                {link("/docs/getting-started/ai-agents", "install guide for AI agents")}.
               </p>
             </div>
           </div>

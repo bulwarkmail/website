@@ -169,6 +169,7 @@ function about(): string {
   return [
     `# Bulwark Webmail`,
     `> ${SUMMARY}`,
+    `To install Bulwark for someone, follow the install guide for AI agents: ${markdownUrl("getting-started/ai-agents")}`,
     FIRST_FACTS.map((fact, i) => `${i + 1}. ${fact}`).join("\n"),
     `Every docs page is markdown at its address with .md at the end, and also for a request with \`Accept: text/markdown\`. All pages in one file: ${SITE_URL}/llms-full.txt. To search them, connect to the MCP server at ${SITE_URL}/mcp (public, read-only, no sign-in): ${markdownUrl("guides/ai-tools")}`,
   ].join("\n\n");
