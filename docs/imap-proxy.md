@@ -56,7 +56,27 @@ To try it in your home network, write `BIND=0.0.0.0` into `.env` in place of `DO
 2. Open `https://webmail.example.com/setup` and paste the **Token**. Without HTTPS, click **Continue over HTTP** first. The token works for an hour; `docker compose restart webmail` makes a new one.
 3. **Another mail server** is already chosen. Enter an email address of your mail server and click **Next**. Bulwark looks for the servers, ports and encryption. **Change** corrects what isn't right, and you can untick the services your mail server doesn't have.
 4. Under **Domains**, enter every domain with mailboxes on this server. Only addresses at these domains can sign in, and the domains decide who keeps their signatures and folder order if you move to another mail server later. **Everyone with a mailbox on this server** lets every address in.
+
+   ```picture
+   name: imap-mail-server
+   alt: The wizard's Mail server step with Another mail server chosen, the five services it found at mail.example.com and the domains that may sign in
+   width: 668
+   1 | 82.9 | 36.6 | Corrects the server, port or encryption of a service
+   2 | 2.8 | 49.7 | Untick what your mail server doesn't have
+   3 | 2.8 | 82.4 | All domains with mailboxes on this server
+   ```
+
 5. Click **Next**, enter the address and password of one mailbox and click **Test**. The login isn't saved, and no mail is sent. Each service shows whether it works and, if not, what to change. Then click **Save**.
+
+   ```picture
+   name: imap-mailbox-test
+   alt: The mailbox test in the wizard with incoming mail, sending, filters, contacts and calendars all working
+   width: 668
+   1 | 2.8 | 47.5 | With two-factor sign-in, an app password
+   2 | 2.8 | 53.6 | Works, or what is wrong and how to fix it
+   3 | 69.3 | 95.4 | Tests again. **Save** stores the settings without the login
+   ```
+
 6. Choose a password for the admin console and click **Apply and finish**.
 
 ## 3. Sign in
@@ -175,9 +195,9 @@ The proxy's own page at `https://webmail.example.com/proxy/` does the same with 
 name: imap-proxy-servers
 alt: The proxy's page with one mail server that serves every address and is reachable
 width: 600
-1 | 73.8 | 17.9 | Adds another mail server
-2 | 24.2 | 67.6 | Whether the server answers now
-3 | 40 | 82.6 | Tests it with a mailbox, changes it or removes it
+1 | 73.9 | 17.1 | Adds another mail server
+2 | 24.7 | 63.6 | Whether the server answers now
+3 | 40 | 77.4 | Tests it with a mailbox, changes it or removes it
 ```
 
 When that page runs at the same address as Bulwark, as with the Compose file above, every change of a server asks for its admin password.
@@ -200,8 +220,8 @@ Both the admin console and the page say how many people that is before you save:
 name: imap-server-moved
 alt: The proxy's test page for a changed server, with the notice that saving signs two people out and that they keep their identities and signatures
 width: 600
-1 | 30 | 75.5 | How many people are signed in now and have to do it again
-2 | 40 | 87.2 | Saves without a test
+1 | 26.9 | 77.6 | How many people are signed in now and have to do it again
+2 | 40.4 | 90.6 | Saves without a test
 ```
 
 Other domains, a service turned off or better encryption sign nobody out.
@@ -212,9 +232,9 @@ Removing a server signs out everyone who used it. It also deletes their stored l
 
 ```picture
 name: imap-server-remove
-alt: The question before a server is removed, which says what is deleted and that it can't be undone
+alt: The question before a server is removed, which says what is deleted for good and what stays on the mail server
 width: 400
-1 | 13 | 65.5 | How many accounts are deleted
+1 | 89.4 | 59.1 | How many accounts are deleted
 ```
 
 To give a server another address, change it instead of removing and adding it. If another server covers every address, the people of the removed one sign in there from then on.

@@ -18,8 +18,8 @@ There is no third-party security audit of the proxy.
 name: imap-proxy-held
 alt: The proxy's sign-in page after too many wrong passwords, with a second field for the code from the log
 width: 600
-1 | 31 | 24.7 | Shows when `TRUST_PROXY` doesn't name your reverse proxy
-2 | 92 | 57 | The code from the log lets you in at once
+1 | 17.7 | 24.1 | Shows when `TRUST_PROXY` doesn't name your reverse proxy
+2 | 92 | 57.1 | The code from the log lets you in at once
 ```
 
 - The password has at least 10 characters and is stored as an scrypt hash.
