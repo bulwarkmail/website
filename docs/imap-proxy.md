@@ -33,7 +33,7 @@ The certificate comes from Let's Encrypt.
 
 To try it on your own computer first, leave out the `echo` line and use `http://bulwark.localhost` below. Without `DOMAIN` only that computer can reach it.
 
-To try it in your home network, write `BIND=0.0.0.0` into `.env` in place of `DOMAIN`, and use `http://<address of the server>` below. Without HTTPS, anyone in that network can read the passwords and mail on their way.
+To try it in your home network, write `BIND=0.0.0.0` into `.env` in place of `DOMAIN`, and use `http://<address of the server>` below. Without HTTPS, anyone in that network can read the passwords and mail on their way. If the server uses the ufw firewall, run `sudo ufw allow 80/tcp` as well. Bulwark opens that address from its container, and its setup hangs at "Testing…" when the firewall blocks it.
 
 `BIND` can also be a single address of the server, with or without `DOMAIN`. With `DOMAIN` alone, the ports are open on every IPv4 address; for a server with IPv6 only, set `BIND=[::]`.
 
@@ -72,7 +72,7 @@ width: 600
 
 ## 3. Set up Bulwark
 
-1. Open `https://webmail.example.com/setup` and paste the **Token** from the log. It works for an hour; `docker compose restart webmail` makes a new one.
+1. Open `https://webmail.example.com/setup` and paste the **Token** from the log. Without HTTPS, click **Continue over HTTP** first. The token works for an hour; `docker compose restart webmail` makes a new one.
 2. Under **JMAP server URL**, enter `https://webmail.example.com` and click **Test**.
 3. Bulwark 1.25 says "We reached the server, but it doesn't look like a JMAP endpoint", because the proxy tells nothing without a login. Tick **I'm sure this is the right URL, continue anyway**.
 4. Turn off **Enable Stalwart-specific features**. They need Stalwart.
@@ -85,6 +85,7 @@ Open `https://webmail.example.com` and sign in with an email address and its mai
 | What you see | What to do |
 | --- | --- |
 | The browser warns about the certificate, or nothing answers | The name doesn't point to this server yet, or ports 80 and 443 are closed. `docker compose logs caddy` says which |
+| `docker compose up` says "address already in use" | Another program on the server uses port 80 or 443, often an Apache or nginx. Stop it, then run `docker compose up -d --force-recreate`. Without `--force-recreate` the containers start, but nobody can reach them |
 | The proxy's page finds no mail server | Enter the settings by hand. Your mail provider lists them under "IMAP" or "mail program" |
 | The test says the password is wrong, but it is right | With two-factor sign-in, the mailbox needs an app password. Some servers want only the part before the @: choose that under **More settings** |
 | Bulwark refuses a password that worked in the test | Open `https://webmail.example.com/proxy/` and check that the server is **Reachable** and serves this address |
@@ -173,7 +174,7 @@ The proxy keeps the logins of the people who use it, so that new mail reaches th
 - its encryption gets weaker, or
 - you turn on a service that was off.
 
-**People keep what they set up:** after signing in again they find their identities, signatures, folder order and push notifications as they were. If it is another mailbox than before, only what the proxy had cached of the mail starts over.
+**People keep what they set up:** after signing in again they find their identities, signatures, folder order and push notifications as they were. Bulwark signs in again by itself for people who are signed in to it. If it is another mailbox than before, only what the proxy had cached of the mail starts over.
 
 The page says so before you save:
 
