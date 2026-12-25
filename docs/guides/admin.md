@@ -88,7 +88,7 @@ Order of precedence: **admin config > env var > legacy build-time fallback > bui
 
 #### IMAP mail servers
 
-With the [Legacy Proxy](/docs/imap-proxy), **Server** also has **IMAP mail servers**: the mail servers behind the proxy, to add, change, test and remove. **Use it for sign-in** makes the proxy the server everyone signs in to, after a question that names what it replaces.
+With the [Legacy Proxy](/docs/imap-proxy), **Server** also has **IMAP mail servers**: the mail servers behind the proxy, to add, change, test and remove. **Use it for sign-in** makes the proxy the server everyone signs in to, after a question that names what it replaces. With several servers under **JMAP servers**, it adds the proxy to them.
 
 #### Fonts
 

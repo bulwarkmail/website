@@ -243,6 +243,8 @@ To give a server another address, change it instead of removing and adding it. I
 
 With a server saved, **Use it for sign-in** under **IMAP mail servers** makes the proxy the server everyone signs in to. It names the server it replaces and asks first. It also switches off the Stalwart features and single sign-on, because the proxy has neither.
 
+If **Server > JMAP servers** lists several servers, the button adds the proxy to them as the last entry instead. People pick it on the sign-in page, and the other servers, single sign-on and the Stalwart features stay as they are. If a provider signs people in, the button first checks that this keeps working. If it wouldn't, nothing is saved, and it names the issuer URL to enter.
+
 ### A forgotten admin password
 
 This is for the password of the proxy's own page. Run this. The log then has a new setup code, and the mail servers stay as they are:
