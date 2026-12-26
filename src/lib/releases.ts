@@ -4,6 +4,7 @@ import remarkGfm from "remark-gfm";
 import remarkRehype from "remark-rehype";
 import rehypeStringify from "rehype-stringify";
 import type { Element, Root, RootContent } from "hast";
+import { rehypeSafeHtml } from "./safe-html.ts";
 import { GITHUB_REPO } from "./site.ts";
 import { newestVersionFirst } from "./version.ts";
 
@@ -96,6 +97,7 @@ export async function releaseHtml(body: string): Promise<string> {
     .use(remarkGfm)
     .use(remarkRehype)
     .use(rehypeNestHeadings)
+    .use(rehypeSafeHtml)
     .use(rehypeStringify)
     .process(body);
   return file.toString();
