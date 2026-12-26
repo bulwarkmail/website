@@ -54,7 +54,7 @@ services:
     restart: unless-stopped
 
   bulwark:
-    image: ghcr.io/bulwarkmail/webmail:1 # the 1.x line; :1.25.1 to hold still
+    image: ghcr.io/bulwarkmail/webmail:1 # the 1.x line; :1.26.0 to hold still
     volumes:
       - bulwark-data:/app/data
     healthcheck:

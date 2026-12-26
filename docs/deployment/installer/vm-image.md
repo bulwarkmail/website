@@ -13,7 +13,7 @@ On Proxmox VE, one command on the host does the download and the import for you,
 
 ## Which file
 
-The files are on the [latest release](https://github.com/bulwarkmail/webmail/releases/latest). Their names carry the version, such as `bulwark-webmail-1.25.0-amd64.qcow2`.
+The files are on the [latest release](https://github.com/bulwarkmail/webmail/releases/latest). Their names carry the version, such as `bulwark-webmail-1.26.0-amd64.qcow2`.
 
 | File | For |
 | --- | --- |
@@ -31,7 +31,7 @@ No image has a password or a key in it. Nobody can log in until you set one, see
 `SHA256SUMS` on the release lists every file's checksum:
 
 ```bash
-v=1.25.0
+v=1.26.0
 gh release download $v -R bulwarkmail/webmail -p "bulwark-webmail-$v-amd64.qcow2" -p SHA256SUMS
 sha256sum -c --ignore-missing SHA256SUMS
 ```
@@ -39,7 +39,7 @@ sha256sum -c --ignore-missing SHA256SUMS
 Each image also has a build provenance attestation, which shows that the release workflow in `bulwarkmail/webmail` built it. Check it with the [GitHub CLI](https://cli.github.com/):
 
 ```bash
-gh attestation verify bulwark-webmail-1.25.0-amd64.qcow2 --repo bulwarkmail/webmail --source-ref refs/tags/1.25.0
+gh attestation verify bulwark-webmail-1.26.0-amd64.qcow2 --repo bulwarkmail/webmail --source-ref refs/tags/1.26.0
 ```
 
 For the Hyper-V file, verify the `.vhdx.zip` before you unzip it.
@@ -49,7 +49,7 @@ For the Hyper-V file, verify the `.vhdx.zip` before you unzip it.
 The first start runs once and takes a few minutes. Until it is through, the machine serves nothing and the console shows no login prompt. Open the VM's console to follow it; the questions appear on the screen and on the serial console at the same time, and the first answer counts.
 
 ```text
-Bulwark Webmail 1.25.0: first start of this machine
+Bulwark Webmail 1.26.0: first start of this machine
 
 ok    new SSH host keys
 This machine needs a few answers before it serves the webmail.
@@ -103,7 +103,7 @@ Without internet, it tries again every 15 seconds for 10 minutes from the first 
 The console prints the address and the setup link, the same as the installer:
 
 ```text
-Bulwark Webmail 1.25.0 runs at https://webmail.example.com
+Bulwark Webmail 1.26.0 runs at https://webmail.example.com
 
 Finish the setup in your browser (the link works for one hour):
 
@@ -151,7 +151,7 @@ Every key is optional. An unknown key or a wrong value makes the console show wh
 | `proxy` | `caddy` | `local` puts the machine behind your own proxy, like the installer's `--no-caddy`: the webmail answers on `http://127.0.0.1:3000` and no hostname is needed. |
 | `email` | | Contact address for Let's Encrypt. |
 | `channel` | `stable` | The [update channel](/docs/deployment/updates#channels): `stable`, `beta` or `off`. |
-| `version` | the newest release | Install this webmail version, such as `1.25.0`, instead of the newest. Any version but the image's own needs internet: without it, the first start shows `FAIL` and tries again every minute. |
+| `version` | the newest release | Install this webmail version, such as `1.26.0`, instead of the newest. Any version but the image's own needs internet: without it, the first start shows `FAIL` and tries again every minute. |
 | `skipDnsCheck` | `false` | Don't check that the hostname points at this machine. |
 | `updateWait` | `600` | Seconds to wait for the internet before starting without updates, 0 to 86400. |
 
@@ -177,7 +177,7 @@ When you skip SSH on the console and cloud-init gave no key, the machine has no 
 Copy the image to the libvirt storage, grow it and import it. `--cloud-init` takes the user-data above:
 
 ```bash
-cp bulwark-webmail-1.25.0-amd64.qcow2 /var/lib/libvirt/images/bulwark.qcow2
+cp bulwark-webmail-1.26.0-amd64.qcow2 /var/lib/libvirt/images/bulwark.qcow2
 qemu-img resize /var/lib/libvirt/images/bulwark.qcow2 20G
 virt-install --name bulwark --memory 2048 --vcpus 2 --import \
   --disk /var/lib/libvirt/images/bulwark.qcow2,bus=virtio \
@@ -204,10 +204,10 @@ On ESXi, **Create / Register VM > Deploy a virtual machine from an OVF or OVA fi
 Unzip the `.vhdx.zip` and create a generation 2 machine with the disk. Secure Boot needs the **Microsoft UEFI Certificate Authority** template, not the default Windows one:
 
 ```powershell
-Expand-Archive bulwark-webmail-1.25.0-amd64.vhdx.zip -DestinationPath C:\VMs
-Resize-VHD -Path C:\VMs\bulwark-webmail-1.25.0-amd64.vhdx -SizeBytes 20GB
+Expand-Archive bulwark-webmail-1.26.0-amd64.vhdx.zip -DestinationPath C:\VMs
+Resize-VHD -Path C:\VMs\bulwark-webmail-1.26.0-amd64.vhdx -SizeBytes 20GB
 New-VM -Name bulwark -Generation 2 -MemoryStartupBytes 2GB -SwitchName "Default Switch" `
-  -VHDPath C:\VMs\bulwark-webmail-1.25.0-amd64.vhdx
+  -VHDPath C:\VMs\bulwark-webmail-1.26.0-amd64.vhdx
 Set-VMProcessor -VMName bulwark -Count 2
 Set-VMFirmware -VMName bulwark -SecureBootTemplate MicrosoftUEFICertificateAuthority
 Start-VM bulwark

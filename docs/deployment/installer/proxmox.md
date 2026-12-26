@@ -160,7 +160,7 @@ The snippet with the JMAP URL stays when the VM goes; the last line removes it f
 The same steps without the script, for an amd64 node. Download the image and the checksums, and check them:
 
 ```bash
-v=1.25.0
+v=1.26.0
 cd /var/tmp
 curl -fLO https://github.com/bulwarkmail/webmail/releases/download/$v/bulwark-webmail-$v-amd64.qcow2
 curl -fLO https://github.com/bulwarkmail/webmail/releases/download/$v/SHA256SUMS

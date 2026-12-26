@@ -84,10 +84,10 @@ helm repo update helmforge
 helm upgrade --install bulwark-mail helmforge/bulwark-mail \
   --namespace mail \
   --create-namespace \
-  --set image.tag=1.25.1-always
+  --set image.tag=1.26.0-always
 ```
 
-Set `image.tag` yourself. The chart's default tag lags behind Bulwark's releases: chart 1.2.0 installs `1.15.0-always`. Use the current release with the `-always` suffix the chart's default carries, for example `1.25.1-always`. The `-always` images are the same release built so that every URL carries its language prefix (`/en/...`); the plain tags leave it out for the default language. Current releases need Stalwart 1.0.3 or newer. On an older Stalwart, use a Bulwark 1.22 tag until the server is updated; see [Upgrading to Stalwart 1.0](/docs/deployment/updating/stalwart-1-0).
+Set `image.tag` yourself. The chart's default tag lags behind Bulwark's releases: chart 1.2.0 installs `1.15.0-always`. Use the current release with the `-always` suffix the chart's default carries, for example `1.26.0-always`. The `-always` images are the same release built so that every URL carries its language prefix (`/en/...`); the plain tags leave it out for the default language. Current releases need Stalwart 1.0.3 or newer. On an older Stalwart, use a Bulwark 1.22 tag until the server is updated; see [Upgrading to Stalwart 1.0](/docs/deployment/updating/stalwart-1-0).
 
 The chart runs one replica; it refuses more. For several, use Bulwark's manifests above.
 
@@ -115,7 +115,7 @@ For repeatable deployments, create a `values.yaml` file and switch to declarativ
 
 ```yaml
 image:
-  tag: "1.25.1-always"
+  tag: "1.26.0-always"
 config:
   mode: declarative
   jmap:

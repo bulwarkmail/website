@@ -21,7 +21,7 @@ Found bulwark (ghcr.io/bulwarkmail/webmail:latest, running)
   /app/data: volume bulwark_bulwark-data
   published on 127.0.0.1:3000
   environment: JMAP_SERVER_URL, SESSION_SECRET, OAUTH_ENABLED
-Setup takes over its data without copying it, stops bulwark (and keeps it, with restart policy "no") and starts webmail 1.25.0 from the same volumes.
+Setup takes over its data without copying it, stops bulwark (and keeps it, with restart policy "no") and starts webmail 1.26.0 from the same volumes.
 It published port 3000, so Caddy answers on http://127.0.0.1:3000 in its place and your proxy keeps working (--no-caddy).
 Take it over? (yes/no) [no]:
 ```

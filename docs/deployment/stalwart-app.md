@@ -31,7 +31,7 @@ What works and what is off is the same as for any [Bulwark Lite](/docs/getting-s
 2. Run **Update applications**. **Creating the Application alone mounts nothing:** Stalwart only downloads bundles when this action runs, or when it restarts.
 3. Open `https://mail.example.com/webmail/` and sign in with a mail account. If the page answers 404, the download failed or step 2 is missing; Stalwart's log names the reason.
 
-The examples point `resourceUrl` at release 1.25.1. Put in the newest tag from the [releases page](https://github.com/bulwarkmail/webmail/releases) instead. Release tags have no `v` prefix, so a URL with `/download/v1.25.1/` answers 404. [Tagged release or latest](#tagged-release-or-latest) explains why the URL names a release.
+The examples point `resourceUrl` at release 1.26.0. Put in the newest tag from the [releases page](https://github.com/bulwarkmail/webmail/releases) instead. Release tags have no `v` prefix, so a URL with `/download/v1.26.0/` answers 404. [Tagged release or latest](#tagged-release-or-latest) explains why the URL names a release.
 
 ### In the web admin
 
@@ -42,7 +42,7 @@ Under **Settings > Web Applications**, create an entry with the description, the
 ```bash
 stalwart-cli create Application \
   --field description='Bulwark Webmail' \
-  --field resourceUrl='https://github.com/bulwarkmail/webmail/releases/download/1.25.1/bulwark-lite-stalwart.zip' \
+  --field resourceUrl='https://github.com/bulwarkmail/webmail/releases/download/1.26.0/bulwark-lite-stalwart.zip' \
   --field 'urlPrefix={"/webmail":true}'
 
 stalwart-cli create Action/UpdateApps
@@ -60,7 +60,7 @@ As an administrator, in one request:
   "methodCalls": [
     ["x:Application/set", { "create": { "webmail": {
       "description": "Bulwark Webmail",
-      "resourceUrl": "https://github.com/bulwarkmail/webmail/releases/download/1.25.1/bulwark-lite-stalwart.zip",
+      "resourceUrl": "https://github.com/bulwarkmail/webmail/releases/download/1.26.0/bulwark-lite-stalwart.zip",
       "urlPrefix": { "/webmail": true }
     } } }, "0"],
     ["x:Action/set", { "create": { "u": { "@type": "UpdateApps" } } }, "1"]
