@@ -18,6 +18,7 @@ import { rehypeFigures } from "./docs-figures";
 import { rehypePictures } from "./docs-pictures";
 import { rehypeScreenshots } from "./docs-screenshots";
 import { rehypeDocsLinks } from "./docs-links";
+import { rehypeSafeHtml } from "./safe-html";
 
 const docsDirectory = path.join(process.cwd(), "docs");
 
@@ -158,6 +159,7 @@ export async function getDocBySlug(slug: string): Promise<Doc | null> {
     .use(rehypeFigures)
     .use(rehypePictures)
     .use(rehypeRaw)
+    .use(rehypeSafeHtml)
     .use(rehypeScreenshots)
     .use(rehypeDocsLinks)
     .use(rehypeSlug)
