@@ -25,8 +25,8 @@ width: 728
 
 Colors come from CSS custom properties. Override them and the change propagates through the whole app.
 
-<img class="theme-light-only" src="/screenshots/light-settings-appearance.webp" alt="Appearance settings: theme, font size, and density with a live preview" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-settings-appearance.webp" alt="Appearance settings: theme, font size, and density with a live preview" width="5120" height="2880" />
+<img class="theme-light-only" src="/screenshots/light-settings-appearance.webp" alt="Appearance settings: light or dark, themes with a picture of each, and density with a live preview" width="5120" height="2880" />
+<img class="theme-dark-only" src="/screenshots/dark-settings-appearance.webp" alt="Appearance settings: light or dark, themes with a picture of each, and density with a live preview" width="5120" height="2880" />
 
 ### Light theme variables
 

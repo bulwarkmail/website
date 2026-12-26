@@ -49,8 +49,8 @@ The message's right-click menu, the reader's **More** menu and the buttons that 
 
 List rows show who has a message, with "+1" and so on when several people have it, and a **Done** mark.
 
-<img class="theme-light-only" src="/screenshots/light-team-mailbox-assign.webp" alt="The Assign to list of a message in the Support mailbox, with Nora and Bob ticked, Alice not, and Save" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-team-mailbox-assign.webp" alt="The Assign to list of a message in the Support mailbox, with Nora and Bob ticked, Alice not, and Save" width="5120" height="2880" />
+<img class="theme-light-only" src="/screenshots/light-team-mailbox-assign.webp" alt="The Assign to list of a message in the Support mailbox, with Nora and Bob ticked and Alice not" width="5120" height="2880" />
+<img class="theme-dark-only" src="/screenshots/dark-team-mailbox-assign.webp" alt="The Assign to list of a message in the Support mailbox, with Nora and Bob ticked and Alice not" width="5120" height="2880" />
 
 ## Filters
 

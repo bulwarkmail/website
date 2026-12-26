@@ -70,7 +70,7 @@ export default function OrganisationsPage() {
           heading="Mail from outside is marked before anyone replies."
           text="An External label sits on mail from other domains, and Bulwark asks before a message or an invitation leaves the organisation."
           link={{ label: "External mail", href: "/docs/guides/organisation/external-mail" }}
-          shot={{ name: "external-mail", alt: "A message from another company with the External label next to the sender" }}
+          shot={{ name: "external-mail", alt: "The question before a reply goes to an address outside the organisation" }}
         />
         <FeatureRow
           heading="Users restore mail they deleted for good."

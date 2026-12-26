@@ -82,7 +82,7 @@ export default function SmallBusinessPage() {
           flip
           heading="E-invoices you can read."
           text="The e-invoice plugin shows XRechnung and ZUGFeRD invoices as a readable invoice, checks the sums, and forwards them to accounting. It isn't in the extension directory yet: an admin downloads e-invoice.zip from the plugins repository and uploads it in the admin console."
-          shot={{ name: "e-invoice", alt: "An invoice mail with the e-invoice plugin showing the supplier, line items and checked totals" }}
+          shot={{ name: "e-invoice", alt: "An invoice mail with the e-invoice plugin showing the supplier, the invoice's details and that the sums add up" }}
         />
 
         <TextSection

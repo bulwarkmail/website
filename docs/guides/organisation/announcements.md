@@ -30,8 +30,8 @@ The preview on the admin page shows the strip as users will see it.
 
 The text is per language. **Add a language** adds a text for another language, and **Fallback language** is the one users get when there is no text in theirs. A user whose interface is in Portuguese (`pt`) gets the `pt` text, then a text for another Portuguese variant, then the fallback language, then the first text there is.
 
-<img class="theme-light-only" src="/screenshots/light-admin-notices.webp" alt="Admin, Notices: the announcement with its severity, times and preview" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-admin-notices.webp" alt="Admin, Notices: the announcement with its severity, times and preview" width="5120" height="2880" />
+<img class="theme-light-only" src="/screenshots/light-admin-notices.webp" alt="Admin, Notices: the announcement with its text, severity and times" width="5120" height="2880" />
+<img class="theme-dark-only" src="/screenshots/dark-admin-notices.webp" alt="Admin, Notices: the announcement with its text, severity and times" width="5120" height="2880" />
 
 ### Closing it
 
