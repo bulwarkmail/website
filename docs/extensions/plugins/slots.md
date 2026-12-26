@@ -18,7 +18,7 @@ Slots marked deprecated still work; [Deprecations](/docs/extensions/plugins/depr
 ```picture
 name: plugin-places
 alt: The whole window while writing a message, with three places plugins draw in: a section in the mail sidebar, a button in the composer's tools row and a panel beside the composer
-1 | 10.4 | 63.7 | sidebar-section, below the folders
+1 | 10.2 | 64.4 | sidebar-section, below the folders
 2 | 57.9 | 29.4 | composer-toolbar-actions, a button in the tools row
 3 | 91.9 | 59.8 | composer-sidebar-right, a panel beside the message
 ```

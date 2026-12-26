@@ -33,8 +33,8 @@ To turn a switch on:
 name: device-switches
 alt: The Devices page in the admin console: No downloads, No export and Push without sender and subject are on for everyone, the other switches are off
 width: 728
-1 | 64.4 | 4.1 | Who the switches count for
-2 | 86.8 | 35.5 | On: attachments open in the preview only
+1 | 64.4 | 4.2 | Who the switches count for
+2 | 86.8 | 34.6 | On: attachments open in the preview only
 ```
 
 ## What the server enforces

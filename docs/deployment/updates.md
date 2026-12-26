@@ -33,7 +33,7 @@ When the new version doesn't become ready, the updater removes it, and the old o
 
 ```picture
 name: update-rolled-back
-alt: The Updates page after a failed update: 1.25.0 is still running, and the last run from 1.25.0 to 1.25.1 is marked Rolled back with the reason below
+alt: The Updates page after a failed update: 1.25.2 is still running, and the last run from 1.25.2 to 1.26.0 is marked Rolled back with the reason below
 width: 720
 1 | 48.4 | 68.6 | The new version was undone, the old one keeps running
 2 | 13.3 | 92.1 | Shows what happened, step by step
@@ -118,11 +118,11 @@ The **Updates** page under **System** shows the updater's state and settings.
 
 ```picture
 name: updates-available
-alt: The Updates page: 1.25.0 is running, 1.25.1 is available, and below are the maintenance buttons and the settings for automatic updates
+alt: The Updates page: 1.25.2 is running, 1.26.0 is available, and below are the maintenance buttons and the settings for automatic updates
 width: 720
-1 | 57.8 | 4.3 | Installs the new version now
-2 | 44.4 | 66.3 | Goes back to the version before
-3 | 62.8 | 89.9 | When updates install by themselves
+1 | 57.9 | 4.9 | Installs the new version now
+2 | 44.5 | 63.6 | Goes back to the version before
+3 | 62.8 | 88.7 | When updates install by themselves
 ```
 
 Under **Status**:

@@ -49,7 +49,7 @@ The chip is small and sits next to the sender's name, so it fits next to the sen
 name: external-badge
 alt: The top of an open message from Sarah Kim with the chip External next to the sender's name
 width: 584
-1 | 42.2 | 70.6 | The sender is outside your organisation. Hover or tap it to see the domain
+1 | 52.6 | 85.6 | The sender is outside your organisation. Hover or tap it to see the domain
 ```
 
 The confirm comes after Bulwark's other checks (missing attachment, empty subject, unfilled placeholders), once per send, with every external recipient in To, Cc and Bcc. The automatic Bcc of an address (set in the account's identities) isn't listed. **Back** returns to the message unsent, with the text of a quick reply kept.

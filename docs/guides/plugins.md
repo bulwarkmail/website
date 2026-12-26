@@ -75,9 +75,9 @@ Four permissions let a plugin's own frames use what the browser keeps from them 
 name: admin-plugin-list
 alt: The Plugins page in the admin console with three installed plugins, a warning about high-risk permissions and a switch for each
 width: 720
-1 | 87.9 | 10.7 | Installs a plugin from a ZIP file
-2 | 50.6 | 80.4 | The plugin may do something sensitive. Open it to see what
-3 | 87.9 | 78.4 | Turns the plugin on or off for everyone
+1 | 87.9 | 11.4 | Installs a plugin from a ZIP file
+2 | 50.6 | 79.4 | The plugin may do something sensitive. Open it to see what
+3 | 87.9 | 77.2 | Turns the plugin on or off for everyone
 ```
 
 The Plugins and Themes pages of the admin console give you:

@@ -56,8 +56,8 @@ Use `{full_name}` where the signature should show titles such as "Dr." or "PhD".
 name: composer-signature
 alt: A message being written: Nora's name, job title, company and phone number stand in the organisation signature, and the disclaimer below it is marked Added when you send
 width: 577
-1 | 49.7 | 62.9 | The organisation signature with Nora's details
-2 | 26 | 86.4 | The disclaimer, below every message
+1 | 49.7 | 62.6 | The organisation signature with Nora's details
+2 | 26 | 86.7 | The disclaimer, below every message
 ```
 
 ### Lock or hide it
