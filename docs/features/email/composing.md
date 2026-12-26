@@ -85,7 +85,7 @@ Replying to or forwarding a message marks it read, unless you turn off **Mark as
 
 ## Edit as new
 
-To send a message again with changes, open it in Sent and choose Edit as new from the ⋮ menu or the right-click menu. A new message opens with the same sender, recipients, subject, text and attachments. It is a new message, not a reply, and the original stays in Sent.
+To send a message again with changes, open it in Sent and choose Edit as new from the ⋮ menu, or under **More actions** in the right-click menu. A new message opens with the same sender, recipients, subject, text and attachments. It is a new message, not a reply, and the original stays in Sent.
 
 From 1.26, Edit as new is there for received messages too. A message someone else sent opens with its subject, text and attachments, and without recipients.
 
@@ -187,7 +187,7 @@ Drafts save themselves two seconds after you stop typing. They sync across devic
 
 Click a draft in the Drafts folder to resume it: content, recipients, attachments, and the identity you had selected all come back.
 
-A reply you saved as a draft shows on the message it answers, marked **Draft**, with **Edit draft** and **Discard**. **Reply** and **Reply all** open that draft instead of starting a second one. In the **Full width** layout it sits above the Reply buttons. A draft moved to Trash no longer counts.
+A reply you started shows as a row of the conversation below the message it answers, marked **Draft**. A click opens it, and **Discard** is at its end. **Reply** and **Reply all** open that draft instead of starting a second one. A draft moved to Trash no longer counts.
 
 ## Keyboard shortcuts
 

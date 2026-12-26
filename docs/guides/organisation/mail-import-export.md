@@ -14,7 +14,7 @@ Users can bring old mail into Bulwark themselves and save their mail as files. T
 - **Import** reads `.eml` files, ZIP archives of `.eml` or `.mbox` files, mbox files (Thunderbird, Apple Mail, Google Takeout, mutt) and Outlook data files (`.pst`, `.ost`). Outlook folders and the folders inside a ZIP can be recreated under a folder the user picks.
 - **Export** saves one folder as an mbox file or a ZIP of `.eml` files, or the whole account as a ZIP with one mbox file per folder or with `.eml` files in the folder tree.
 
-Users start either from a folder's right-click menu (**Import mail…**, **Export folder…**) or from **Settings > Backup & import > Mail files**. The user guide is [Import and export mail](/docs/features/email/import-export).
+Users start either from **More actions** in a folder's right-click menu (**Import mail…**, **Export folder…**) or from **Settings > Backup & import > Mail files**. The user guide is [Import and export mail](/docs/features/email/import-export).
 
 All of it happens in the browser. The files never pass through Bulwark's server: messages are uploaded straight to Stalwart and downloaded straight from it, as everything else in the mail view is.
 

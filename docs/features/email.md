@@ -31,7 +31,7 @@ Folders can be shared with other users on the same server (`mail:share`). On Sta
 
 Turn on **Hide unsubscribed folders** in Settings > Folders & tags to hide folders you unsubscribed from there or in another app (Thunderbird, Roundcube). Use the eye button there, or **Hide from sidebar** in the folder's menu, to hide one. The mail stays on the server. Folders with a role and shared folders always show. The setting is off by default, because folders that older versions created through JMAP may be unsubscribed.
 
-**Copy to**, in a message's right-click menu or the reader's **More actions** menu, puts a copy in another folder of your account or of a shared mailbox, and the original stays where it is. Within one account the message then shows in both folders; **Remove from this folder** takes it out of one. With several accounts signed in, their folders are listed below yours.
+**Copy to**, under **More actions** in a message's right-click menu and in the reader, puts a copy in another folder of your account or of a shared mailbox, and the original stays where it is. Within one account the message then shows in both folders; **Remove from this folder** takes it out of one. With several accounts signed in, their folders are listed below yours.
 
 Undo notices for archive, delete and move stack into one deck. Hover it, tap it on a phone, or press **Alt+Shift+N** and then **Shift+Tab** to fan it out and undo any of the last 10 actions, not just the newest. **Ctrl+Z** still undoes the newest first.
 

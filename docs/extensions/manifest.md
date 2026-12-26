@@ -173,9 +173,10 @@ Hang your rules on these attributes. They stay the same from version to version,
 | `data-button-size` | Its size: xs, sm, md, lg, icon, icon-sm or icon-lg |
 | `data-field` | A text field or a drop-down in a form |
 | `data-segments` | A row of buttons to choose one from |
-| `data-app-bar` | The first row of an app's sidebar, list or view |
+| `data-app-bar` | The first row of an app's sidebar, list, page or view |
 | `data-app-title` | The app's name in it |
-| `data-nav-row` | A row of an app's sidebar: a calendar filter, an address book, a folder of Files, a page of Settings |
+| `data-nav-row` | A row of an app's sidebar other than Mail's: a calendar filter, an address book, a folder of Files, a page of Settings |
+| `data-section-nav` | The names of a page's sections at its top, in Settings and the admin console |
 | `data-reader-empty` | The reading pane with no message open |
 | `data-reader-empty-icon` | The picture in it |
 | `data-empty-state` | A list or pane with nothing in it |
@@ -185,7 +186,8 @@ Hang your rules on these attributes. They stay the same from version to version,
 
 | Attribute | On |
 | --- | --- |
-| `data-tab-strips` | The row of the tab strips |
+| `data-tab-strips` | The row of the tab strips, `top` while it is the window's top row. Its `::after` is the line below them |
+| `data-window-frame` | On the window while one row runs across its top: the bar above the tabs, or the tabs. The rail and the side panel begin below it |
 | `data-pane-strip` | One pane's strip |
 | `data-tab-scroller` | The tabs in it, which scroll when there are many |
 | `data-pro-tab` | A tab |
@@ -219,7 +221,7 @@ Hang your rules on these attributes. They stay the same from version to version,
 | `data-folder-header-new` | New message |
 | `data-folder-header-options` | The options menu |
 | `data-folder-section` | The head of a section of folders |
-| `data-folder-row` | A folder |
+| `data-folder-row` | A folder, and every row of the other apps' sidebars, which are drawn alike |
 | `data-folder-account` | On an account's row, above its folders |
 | `data-folder-role` | Its role, such as inbox or drafts |
 | `data-depth` | How deep it sits in the tree, 0 at the top |

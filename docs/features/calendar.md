@@ -153,7 +153,7 @@ Import `.ics` files with a preview dialog. Events are created in bulk, and large
 
 ## iCalendar export
 
-Right-click an event and choose **Export as .ics** to save it as a file for another calendar app. A recurring event is saved as a whole series, with its repeat rule and changed occurrences. From 1.26, the series also keeps its last day and the dates its rule leaves out, and an event whose visibility is **Hidden** is marked confidential for the other app.
+Right-click an event and choose **More actions > Export as .ics** to save it as a file for another calendar app. A recurring event is saved as a whole series, with its repeat rule and changed occurrences. From 1.26, the series also keeps its last day and the dates its rule leaves out, and an event whose visibility is **Hidden** is marked confidential for the other app.
 
 ## iCal and webcal subscriptions
 
@@ -161,7 +161,7 @@ Subscribe to external calendars via iCal or webcal URLs. Subscribed calendars ap
 
 Subscriptions refresh at their interval whenever Bulwark is open, on any page, not only in the calendar. With several tabs open, one tab fetches each feed.
 
-To keep an event from a subscription as your own, right-click it and choose **Copy to calendar…**. This works for any event you can't change or answer, and later changes to the original don't reach the copy.
+To keep an event from a subscription as your own, right-click it and choose **More actions > Copy to calendar…**. This works for any event you can't change or answer, and later changes to the original don't reach the copy.
 
 Bulwark's server fetches the feeds. If it has to go through a proxy to reach the internet, set [`NODE_USE_ENV_PROXY=1`](/docs/getting-started/configuration/environment-reference#node_use_env_proxy) with `HTTPS_PROXY`.
 

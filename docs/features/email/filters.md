@@ -38,7 +38,7 @@ A rule on your own account can also act on that mail. **Apply to** offers **New 
 
 **Delivered to** matches the address the server delivers the mail to, which the To or Cc header doesn't have to name: Bcc copies, mailing lists, aliases. Delivered mail doesn't keep that address, so these rules show no count and work on new mail only.
 
-To run a saved rule on a folder later, right-click the folder, open **Rules** and pick the rule. It works like Apply to, on that folder. Rules that can only act on new mail are greyed out.
+To run a saved rule on a folder later, right-click the folder, open **More actions > Rules** and pick the rule. It works like Apply to, on that folder. Rules that can only act on new mail are greyed out.
 
 The whole section only appears when the server advertises Sieve support.
 

@@ -120,13 +120,13 @@ Bulwark also has a [desktop app](https://github.com/bulwarkmail/desktop/releases
 4. After the first sign-in, **Light or dark**: **Light**, **Dark** or **System**.
 5. Then **Choose a layout**: **Default**, **Full width** or [**Tabs**](/docs/features/tabs).
 
-A page is left out when there is nothing to ask, for instance when your organisation has set the server. An account that has used Bulwark before isn't asked for light or dark. The last two can be changed later in Settings → Appearance. **Change connection…** in the **File** menu changes the server.
+A page is left out when there is nothing to ask, for instance when your organisation has set the server. An account that has used Bulwark before isn't asked for light or dark. The last two can be changed later in Settings → Appearance. **Change connection…** in the **File** menu changes the server. With Bulwark 1.26, **Settings > Desktop app** has it too, and the zoom.
 
-From the next beta, an address that sends you to a sign-in page on another host, such as a company sign-in in front of Bulwark, brings up a question: the app can't check yet that Bulwark is behind it, so it names the host and asks **Continue anyway?** Choose **Continue anyway** if you know that sign-in page.
+From 0.1.0-beta.92, an address that sends you to a sign-in page on another host, such as a company sign-in in front of Bulwark, brings up a question: the app can't check yet that Bulwark is behind it, so it names the host and asks **Continue anyway?** Choose **Continue anyway** if you know that sign-in page.
 
 ### Files on your computer
 
-Under **Settings > Files on this computer**, the desktop app can keep folders on your computer the same as folders in Files, and on Windows show Files as a drive. From the next beta:
+Under **Settings > Files on this computer**, the desktop app can keep folders on your computer the same as folders in Files, and on Windows show Files as a drive. From 0.1.0-beta.92:
 
 - **The drive has a folder of its own for each server,** also when you use the same address on two servers. The second one's folder is then called `<address> (2)`.
 - **On Windows, shortcuts in Files that point to another computer aren't downloaded.** Windows signs in to that computer just to draw the shortcut's icon, which can give your sign-in away. This also holds back your own shortcut to a company share. It stays in Files, and shortcuts you make on the computer itself aren't touched.

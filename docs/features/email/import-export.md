@@ -10,7 +10,7 @@ You can move old mail into Bulwark from files, and save your mail as files to ke
 
 ## Import
 
-Right-click the folder the mail should go into and choose **Import mail…**, or open **Settings > Backup & import** and click **Import…** next to **Import mail** under **Mail files**. Then click **Choose files…** and pick one or more files:
+Right-click the folder the mail should go into and choose **More actions > Import mail…**, or open **Settings > Backup & import** and click **Import…** next to **Import mail** under **Mail files**. Then click **Choose files…** and pick one or more files:
 
 <img class="theme-light-only" src="/screenshots/light-backup.webp" alt="Settings, Backup & import: importing and exporting mail files" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-backup.webp" alt="Settings, Backup & import: importing and exporting mail files" width="5120" height="2880" />
@@ -34,7 +34,7 @@ A file in a ZIP that unpacks to more than the ZIP says it holds is left out, and
 
 ## Export
 
-Right-click a folder and choose **Export folder…** to save that folder, or open **Settings > Backup & import** and click **Export…** next to **Export all mail** under **Mail files** to save every folder of your account.
+Right-click a folder and choose **More actions > Export folder…** to save that folder, or open **Settings > Backup & import** and click **Export…** next to **Export all mail** under **Mail files** to save every folder of your account.
 
 Pick a format:
 

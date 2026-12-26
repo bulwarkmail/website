@@ -19,7 +19,7 @@ Stalwart stores files as JMAP FileNodes, and Bulwark browses them. Documents and
 - Starred folders and files, and recent files, in the sidebar
 - **Upload** in the header, and **New** beside it for **Upload folder…**, **New folder…** and a new file. Names are typed in the list. If a file with that name exists when you upload one, a line above the list offers **Skip**, **Replace** and **Keep both**. A second upload in the same account starts when the first is through, and goes into the folder you started it in
 - Select items with their checkboxes: the header says how many, and the details pane carries the selection (see below)
-- Right-click context menu, which also has **Refresh**
+- Right-click context menu, with the rarer entries under **More actions**
 - **Show hidden files**, the eye button in the toolbar, shows or hides files and folders whose name starts with a dot (from 1.25). On a phone it is in the menu. The same switch is in Settings > Files with advanced settings on
 - In the grid view a sort button in the header; the list sorts by its column headings
 
@@ -33,7 +33,7 @@ With several items selected, the details pane shows their icons, how many folder
 - Folder upload via drag-and-drop or **New** > **Upload folder…** (recursive)
 - Uploads go straight from the browser to the mail server's JMAP upload address, with progress and cancel. The file isn't loaded into memory first, so large uploads work, up to the server's upload limit.
 - Download files or entire selections, unless your organisation turned downloads off ([device policies](/docs/guides/organisation/device-policies)); files then only preview
-- Right-click a folder and choose **Download to a folder…** to save it with its folders and files into a folder on your computer, without a zip (Chrome and Edge on a computer). **Download as zip** works everywhere; photos and videos go into the zip without being compressed again, which makes it faster
+- Right-click a folder and choose **More actions > Download to a folder…** to save it with its folders and files into a folder on your computer, without a zip (Chrome and Edge on a computer). **Download as zip** works everywhere; photos and videos go into the zip without being compressed again, which makes it faster
 - Upload size limits come from the server's configuration, so Bulwark knows what's allowed before you try
 - Clipboard-style cut, copy, paste, and duplicate actions
 - Drop zone fills the available viewport height for easy bulk drops
@@ -54,9 +54,9 @@ With several items selected, the details pane shows their icons, how many folder
 - Saved emails (`.eml`)
 - Audio
 - Video
-- PDF (the browser's viewer on desktop, a built-in viewer on phones)
+- PDF, with zoom, search and page numbers. A PDF with a password asks for it, and Bulwark doesn't store the password
 
-Images, text, Markdown, HTML files and attached messages can be printed from the preview's Print button, unless your organisation has turned printing off. The same preview opens attachments in mail.
+Images, PDFs (not on phones), text, Markdown, HTML files and attached messages can be printed from the preview's Print button, unless your organisation has turned printing off. The same preview opens attachments in mail.
 
 ## Office documents
 
@@ -100,5 +100,5 @@ On Windows, shortcuts in Files that point to another computer [aren't downloaded
 ## Integration
 
 - Files use the same sign-in and permissions as the rest of Bulwark
-- With several accounts connected, each account's files stay separate. From 1.26, so do its starred folders and recent files, and files you cut or copy can't be pasted into another account
+- With several accounts connected, each account's files stay separate. In the Tabs layout, Files asks which account to open. **Always open this account** below the accounts skips the question, and Settings > Files has the same choice. From 1.26, so do its starred folders and recent files, and files you cut or copy can't be pasted into another account
 - Attachments and stored files are one click apart

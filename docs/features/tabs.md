@@ -17,7 +17,7 @@ Choose **Tabs** in Settings → Appearance → Layout → **Interface layout**. 
 
 - **A message:** double-click it, or press `Enter` on it. A single click still reads it in the reading pane. Where there is no reading pane, for instance in a side too narrow for one, a click opens the message over the list and **Back to list** closes it again. A middle click opens it behind the tab in front.
 - **A folder:** **Open in new tab** in its menu. A folder of another account opens the same way, and its tab has the account's colour.
-- **An app:** pick it in the rail at the left. Sidebar apps and plugin pages open as tabs too.
+- **An app:** pick it in the rail at the left. Sidebar apps, plugin pages and the admin console open as tabs too.
 - **A draft or a new message:** it has a tab of its own. A reply stays under its message until you pick **Open in new tab**.
 
 A message's tab has the arrows to the next and the previous message of the list you opened it from. The message on screen stays until the next one has loaded.
@@ -57,13 +57,13 @@ A browser keeps `Ctrl+W` and `Ctrl+Tab` for its own tabs, so Bulwark uses others
 
 ## Today and the side panel
 
-The button at the end of the tab strip shows and hides the side panel at the right of the window. At first it shows **Today**: a month, the next events and your open tasks. The strip of icons beside it switches to the calendar, tasks, contacts or a plugin's panel.
+The button at the end of the top row shows and hides the side panel at the right of the window. At first it shows **Today**: a month, the next events and your open tasks. The strip of icons beside it switches to the calendar, tasks, contacts or a plugin's panel.
 
-Close the panel and the strip stays. The button hides both, and brings back what was there. With Thunderbird's keys, `F11` does the same.
+Click the open view's icon again and the panel closes, the strip stays. The button hides both, and brings back what was there. With Thunderbird's keys, `F11` does the same.
 
 ## Look and work like a desktop program
 
-The theme **Bolt** arranges the window like Thunderbird: a bar above the tabs with the search over the list, the list as cards or as a table, the buttons in the message's header, and Thunderbird's keys. The Today button is at the right of the status bar then. Your own settings return when you pick another theme. Where its keys differ is listed under [Keyboard shortcuts](/docs/guides/keyboard-shortcuts#thunderbirds-keys).
+The theme **Bolt** arranges the window like Thunderbird: a bar above the tabs with the search over the list, the list as cards or as a table, the buttons in the message's header, and Thunderbird's keys. The Today button is at the right of the status bar then. Your own settings return when you pick another theme. Where its keys differ is listed under [Keyboard shortcuts](/docs/guides/keyboard-shortcuts#thunderbirds-keys). When you turn on tabs and Bolt is installed, Bulwark offers it once, below the layouts.
 
 ## For admins
 
