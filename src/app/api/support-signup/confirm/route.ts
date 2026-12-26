@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { clientAddress, createLimiter } from "@/lib/rate-limit";
+import { clientAddress, createLimiter, networkOf } from "@/lib/rate-limit";
 import { CONTACT_EMAIL } from "@/lib/site";
 import { mailConfig, sendSiteMail } from "@/lib/site-mail";
 import { parseSignup, signupMail } from "@/lib/support-signup";
@@ -33,7 +33,7 @@ export async function POST(request: NextRequest) {
   if (!config || !dir) return NextResponse.json({ error: "unavailable" }, { status: 503 });
 
   const now = Date.now();
-  if (!byNetwork.allow(clientAddress(request.headers), now)) {
+  if (!byNetwork.allow(networkOf(clientAddress(request.headers)), now)) {
     return NextResponse.json({ error: "rate-limited" }, { status: 429 });
   }
 
