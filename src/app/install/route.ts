@@ -1,4 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
+import { SITE_URL } from "@/lib/site";
 
 const SCRIPT_URL =
   "https://raw.githubusercontent.com/bulwarkmail/webmail/main/setup.sh";
@@ -34,9 +35,5 @@ export async function GET(request: NextRequest) {
   }
 
   // Browser visitors get the install page
-  const proto = request.headers.get("x-forwarded-proto") || new URL(request.url).protocol.replace(":", "");
-  const host = request.headers.get("x-forwarded-host") || request.headers.get("host") || new URL(request.url).host;
-  return NextResponse.redirect(
-    `${proto}://${host}/download`
-  );
+  return NextResponse.redirect(`${SITE_URL}/download`);
 }
