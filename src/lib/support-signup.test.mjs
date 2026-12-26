@@ -7,7 +7,7 @@ import os from "node:os";
 import path from "node:path";
 import { CONFIRM_DAYS, confirmationMail, parseSignup, signupMail } from "./support-signup.ts";
 import { addPending, confirmPending, getPending, prunePending, removePending } from "./support-signup-store.ts";
-import { createLimiter, clientAddress } from "./rate-limit.ts";
+import { createLimiter, clientAddress, networkOf } from "./rate-limit.ts";
 import { mailConfig, sendSiteMail } from "./site-mail.ts";
 import { addonTier, standardPrice } from "./licensing-plans.ts";
 
@@ -209,8 +209,27 @@ test("the limiter counts per key and for everyone together, within the window", 
   assert.equal(limiter.allow("c", 1041), true);
 });
 
+test("the limiter forgets the keys used longest ago when there are very many", () => {
+  const limiter = createLimiter({ windowMs: 1_000_000, perKey: 1 });
+  for (let i = 0; i <= 5000; i++) assert.equal(limiter.allow(`k${i}`, i), true);
+  assert.equal(limiter.allow("k0", 6000), true);
+  assert.equal(limiter.allow("k5000", 6001), false);
+});
+
+test("an IPv6 network counts as one address", () => {
+  assert.equal(networkOf("2001:db8:1:2::1"), "2001:db8:1:2::/64");
+  assert.equal(networkOf("2001:0DB8:1:2:aaaa:bbbb:cccc:dddd"), "2001:db8:1:2::/64");
+  assert.equal(networkOf("2001:db8:1:3::1"), "2001:db8:1:3::/64");
+  assert.equal(networkOf("2001:db8:1:3::1", 48), "2001:db8:1::/48");
+  assert.equal(networkOf("::1"), "0:0:0:0::/64");
+  assert.equal(networkOf("::ffff:203.0.113.5", 48), "203.0.113.5");
+  assert.equal(networkOf("203.0.113.5"), "203.0.113.5");
+  assert.equal(networkOf("unknown"), "unknown");
+});
+
 test("the client address is the one nginx set, not one the client sent", () => {
-  assert.equal(clientAddress(new Headers({ "x-real-ip": "203.0.113.9", "x-forwarded-for": "10.0.0.1" })), "203.0.113.9");
+  assert.equal(clientAddress(new Headers({ "x-real-ip": "10.0.0.1", "x-forwarded-for": "10.0.0.2, 203.0.113.9" })), "203.0.113.9");
+  assert.equal(clientAddress(new Headers({ "x-real-ip": "203.0.113.9" })), "203.0.113.9");
   assert.equal(clientAddress(new Headers({ "x-forwarded-for": "198.51.100.1, 203.0.113.9" })), "203.0.113.9");
   assert.equal(clientAddress(new Headers()), "unknown");
 });

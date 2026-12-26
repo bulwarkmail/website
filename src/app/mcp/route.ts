@@ -1,5 +1,5 @@
 import { mcpHandler } from "@/lib/mcp";
-import { clientAddress, createLimiter } from "@/lib/rate-limit";
+import { clientAddress, createLimiter, networkOf } from "@/lib/rate-limit";
 import { siteUrl } from "@/lib/site";
 
 // The MCP server for the docs (lib/mcp.ts), over streamable HTTP without
@@ -27,7 +27,7 @@ function error(status: number, message: string, headers: Record<string, string> 
 }
 
 export async function POST(request: Request) {
-  if (!limiter.allow(clientAddress(request.headers), Date.now())) {
+  if (!limiter.allow(networkOf(clientAddress(request.headers)), Date.now())) {
     return error(429, "Too many requests. Try again in a minute.", { "Retry-After": "60" });
   }
   const response = await mcpHandler.fetch(request);
