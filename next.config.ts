@@ -53,14 +53,7 @@ const nextConfig: NextConfig = {
       { source: "/:slug(.+)\\.md", has: serve("markdown-file"), destination: "/docs-md/:slug" },
       { source: "/:file", has: serve("file"), destination: "/docs-files/:file" },
     ];
-    const afterFiles = [
-      {
-        source: "/compose.yml",
-        destination:
-          "https://raw.githubusercontent.com/bulwarkmail/webmail/main/docker-compose.yml",
-      },
-    ];
-    return { beforeFiles, afterFiles, fallback: [] };
+    return { beforeFiles, afterFiles: [], fallback: [] };
   },
 };
 

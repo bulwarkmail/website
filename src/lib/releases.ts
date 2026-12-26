@@ -4,8 +4,8 @@ import remarkGfm from "remark-gfm";
 import remarkRehype from "remark-rehype";
 import rehypeStringify from "rehype-stringify";
 import type { Element, Root, RootContent } from "hast";
-import { GITHUB_REPO } from "./site";
-import { newestVersionFirst } from "./version";
+import { GITHUB_REPO } from "./site.ts";
+import { newestVersionFirst } from "./version.ts";
 
 // The webmail's releases from GitHub, for /changelog and its markdown copy.
 // Fetched at most once an hour, like the version on the home page.
@@ -14,6 +14,8 @@ const API = "https://api.github.com/repos/bulwarkmail/webmail/releases?per_page=
 
 export type Release = {
   version: string;
+  /** The version's tag in the repository. */
+  tag: string;
   /** ISO date it was published. */
   date: string;
   url: string;
@@ -46,6 +48,7 @@ export async function fetchReleases(): Promise<Release[]> {
         const version = r.tag_name.replace(/^v/, "");
         return {
           version,
+          tag: r.tag_name,
           date: r.published_at as string,
           url: r.html_url,
           // The notes open with "## 1.19.1 (2026-10-31)", which the page already shows.

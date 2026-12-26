@@ -1,8 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
+import { latestReleaseFile } from "@/lib/release-files";
 import { SITE_URL } from "@/lib/site";
-
-const SCRIPT_URL =
-  "https://raw.githubusercontent.com/bulwarkmail/webmail/main/setup.sh";
 
 export async function GET(request: NextRequest) {
   const ua = request.headers.get("user-agent")?.toLowerCase() ?? "";
@@ -16,23 +14,7 @@ export async function GET(request: NextRequest) {
     ua.includes("python-requests") ||
     ua === "";
 
-  if (isCLI) {
-    // Fetch the script from GitHub and stream it back
-    const upstream = await fetch(SCRIPT_URL);
-    if (!upstream.ok) {
-      return new NextResponse("Failed to fetch install script", {
-        status: 502,
-      });
-    }
-
-    return new NextResponse(upstream.body, {
-      status: 200,
-      headers: {
-        "Content-Type": "text/plain; charset=utf-8",
-        "Cache-Control": "no-cache",
-      },
-    });
-  }
+  if (isCLI) return latestReleaseFile("setup.sh");
 
   // Browser visitors get the install page
   return NextResponse.redirect(`${SITE_URL}/download`);
