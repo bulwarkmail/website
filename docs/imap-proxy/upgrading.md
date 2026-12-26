@@ -5,6 +5,14 @@ description: What changes for existing installs of the Legacy Proxy, release by 
 
 # Upgrading
 
+## 1.3.0
+
+- The database is upgraded at the first start. Back up the data folder first if you may want to go back. An install made by the installer does that before each update, see [Backups](/docs/deployment/installer/backups).
+- If your vacation response has formatted text only and is switched on, save it once more. The proxy then sends your own words.
+- Behind a reverse proxy, set `TRUST_PROXY` (see [Client addresses](/docs/imap-proxy/configuration#client-addresses)). Otherwise everyone shares one address for wrong passwords. The log says so when that address is held.
+- Exempt the proxy's address from your mail server's automatic ban, see [Login limits](/docs/imap-proxy/security#login-limits).
+- If you changed single days of a repeating event with an earlier version, look at that event once. Days that had already moved to the first day are not moved back.
+
 ## 1.2.0
 
 An install with `VAULT_KEY`, `SESSION_HMAC_KEY` and a `providers.json` keeps working without changes.

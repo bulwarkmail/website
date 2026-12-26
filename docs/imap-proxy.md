@@ -99,6 +99,8 @@ Open `https://webmail.example.com` and sign in with an email address and its mai
 - An email is in one folder at a time, as on IMAP.
 - New mail shows up at once in the inbox. The counts of other folders follow within 30 seconds.
 - Contacts and calendars can't be shared, and an event can't be moved to another calendar.
+- The calendar server sends the invitations to an event. Radicale sends none, so tell the guests yourself.
+- If the mail server bans addresses after wrong passwords, exempt the proxy's address there. Everyone signs in from it, so [one person could lock out all](/docs/imap-proxy/security#login-limits).
 - People sign in with their mail password. Single sign-on doesn't work.
 - Microsoft 365 and Outlook.com don't work, because they no longer let mail programs sign in with a password. [Gmail](/docs/imap-proxy/gmail) needs an app password.
 - To watch for new mail, the proxy stores the mail passwords, encrypted. The key is on the same server unless you [move it](/docs/imap-proxy/security#data-at-rest).

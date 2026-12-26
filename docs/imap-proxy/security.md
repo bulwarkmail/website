@@ -220,6 +220,11 @@ proxy's address and all of them share one budget. The same goes for a webmail in
 front of the proxy, which checks every user's sign-in from its own server: put
 the webmail server's address in `TRUST_PROXY` too.
 
+The mail server sees one address for everybody, the proxy's. If it bans
+addresses after wrong passwords (fail2ban, or Stalwart's automatic ban), exempt
+the proxy's address there. Otherwise one person's wrong passwords can lock out
+everyone. The limits above still hold back guessing.
+
 ## Data at rest
 
 Everything lives in `DATA_DIR`: `proxy.db` for the IMAP backend,
