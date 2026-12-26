@@ -17,7 +17,7 @@ Stalwart stores files as JMAP FileNodes, and Bulwark browses them. Documents and
 - Grid and list views
 - Sorting by name, size, or date
 - Starred folders and files, and recent files, in the sidebar
-- **Upload** in the header, and **New** beside it for **Upload folder…**, **New folder…** and a new file. Names are typed in the list. If a file with that name exists when you upload one, a line above the list offers **Skip**, **Replace** and **Keep both**. A second upload starts when the first is through, and goes into the folder you started it in
+- **Upload** in the header, and **New** beside it for **Upload folder…**, **New folder…** and a new file. Names are typed in the list. If a file with that name exists when you upload one, a line above the list offers **Skip**, **Replace** and **Keep both**. A second upload in the same account starts when the first is through, and goes into the folder you started it in
 - Select items with their checkboxes: the header says how many, and the details pane carries the selection (see below)
 - Right-click context menu, which also has **Refresh**
 - **Show hidden files**, the eye button in the toolbar, shows or hides files and folders whose name starts with a dot (from 1.25). On a phone it is in the menu. The same switch is in Settings > Files with advanced settings on
