@@ -4,8 +4,9 @@ name: Deploy beta
 # "Run workflow" redeploys main, or rolls back to the previous release.
 # Production (bulwarkmail.org) is not touched.
 #
-# The runner builds the standalone server, checks that the exact bundle
-# starts and answers, then streams it over SSH to
+# One job builds the standalone server and checks that the exact bundle starts
+# and answers, without access to the deploy key. A second job downloads the
+# verified artifact and streams it over SSH as `bw-deploy` to
 # /usr/local/bin/bulwarkmail-beta-deploy on the server
 # (deploy/beta-deploy.sh), which switches, health-checks and rolls back on
 # failure. Nothing is compiled on the server.
@@ -21,8 +22,7 @@ on:
         options: [deploy, rollback]
         default: deploy
 
-permissions:
-  contents: read
+permissions: {}
 
 concurrency:
   group: deploy-beta
@@ -30,70 +30,63 @@ concurrency:
 
 env:
   DEPLOY_HOST: 62.176.249.204
-  DEPLOY_USER: ubuntu
+  DEPLOY_USER: bw-deploy
   # ED25519 host key of mail.rath.li (SHA256:KJU3AEoj23/nBmHDF5w8o+wfRQcQTLdg3HHBrmlMdSQ).
   DEPLOY_HOST_KEY: "62.176.249.204 ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAINOvbgUpI8cbxGf9nLOZlaG+0xd/bkJosDpBTyMxuurC"
+  SITE_ADDRESS: https://beta.bulwarkmail.org
+  DOCS_ADDRESS: https://docs.beta.bulwarkmail.org
 
 jobs:
-  deploy:
-    name: ${{ inputs.action == 'rollback' && 'Roll back' || 'Build and deploy' }}
-    if: github.ref == 'refs/heads/main'
+  build:
+    name: Build
+    if: github.ref == 'refs/heads/main' && inputs.action != 'rollback'
     runs-on: ubuntu-24.04
     # The first run without a cached image folder encodes every screenshot.
     timeout-minutes: 40
-    env:
-      # A push has no inputs; it always deploys.
-      ACTION: ${{ inputs.action || 'deploy' }}
-      SITE_ADDRESS: https://beta.bulwarkmail.org
-      DOCS_ADDRESS: https://docs.beta.bulwarkmail.org
-    environment:
-      name: beta
-      url: https://beta.bulwarkmail.org
+    permissions:
+      contents: read
+    outputs:
+      release_sha256: ${{ steps.package.outputs.sha256 }}
+      release_commit: ${{ steps.package.outputs.commit }}
+      release_run_id: ${{ steps.package.outputs.run_id }}
+      release_run_attempt: ${{ steps.package.outputs.run_attempt }}
     steps:
-      - uses: actions/checkout@v7
-        if: env.ACTION == 'deploy'
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           # The full history: the docs pages show when each last changed (scripts/doc-dates.mjs).
           fetch-depth: 0
 
-      - uses: actions/setup-node@v7
-        if: env.ACTION == 'deploy'
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: 24
           cache: npm
 
       - name: Install
-        if: env.ACTION == 'deploy'
         run: npm ci
 
       # The screenshot sizes (scripts/build-images.mjs). Their names carry a
       # hash of the source and the encoder settings, so an older cache is
       # safe to start from: the script encodes only what is missing.
       - name: Restore the screenshot sizes
-        if: env.ACTION == 'deploy'
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: public/_img
           key: screenshot-sizes-${{ hashFiles('public/screenshots/**', 'scripts/build-images.mjs') }}
           restore-keys: screenshot-sizes-
 
       - name: Build the screenshot sizes
-        if: env.ACTION == 'deploy'
         run: npm run images
 
       - name: Date the docs pages
-        if: env.ACTION == 'deploy'
         run: npm run dates
 
       - name: Lint, typecheck and test
-        if: env.ACTION == 'deploy'
         run: |
           npm run lint
           npx tsc --noEmit
           npm test
 
       - name: Build
-        if: env.ACTION == 'deploy'
         run: npm run build
         env:
           NEXT_OUTPUT_STANDALONE: 1
@@ -103,8 +96,9 @@ jobs:
           NEXT_PUBLIC_DOCS_URL: ${{ env.DOCS_ADDRESS }}
 
       - name: Assemble the release
-        if: env.ACTION == 'deploy'
+        id: package
         run: |
+          set -euo pipefail
           rm -rf release && mkdir release
           cp -a .next/standalone/. release/
           # Copy into the directories, not onto them: the standalone output
@@ -116,13 +110,20 @@ jobs:
           cp -a public/. release/public/
           # The docs are read from disk at request time (src/lib/docs.ts).
           cp -a docs/. release/docs/
-          mkdir -p release/deploy && cp deploy/ecosystem.beta.config.cjs release/deploy/
           rm -f release/.env*
           tar -czf release.tgz -C release .
           du -h release.tgz
+          sha256=$(sha256sum release.tgz | awk '{print $1}')
+          printf 'commit=%s\nrun_id=%s\nrun_attempt=%s\nsha256=%s\n' \
+            "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$sha256" > release.meta
+          {
+            echo "sha256=$sha256"
+            echo "commit=$GITHUB_SHA"
+            echo "run_id=$GITHUB_RUN_ID"
+            echo "run_attempt=$GITHUB_RUN_ATTEMPT"
+          } >> "$GITHUB_OUTPUT"
 
       - name: Check that the release starts
-        if: env.ACTION == 'deploy'
         run: |
           set -euo pipefail
           work="$RUNNER_TEMP/smoke"
@@ -131,8 +132,64 @@ jobs:
           bash deploy/smoke.sh 3100 "$SITE_ADDRESS" "$DOCS_ADDRESS"
 
       - name: Show the server log
-        if: failure() && env.ACTION == 'deploy'
+        if: failure()
         run: cat "$RUNNER_TEMP/server.log" || true
+
+      - name: Upload the release
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: release-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+          path: |
+            release.tgz
+            release.meta
+          retention-days: 1
+          compression-level: 0
+          if-no-files-found: error
+
+  deploy:
+    name: ${{ inputs.action == 'rollback' && 'Roll back' || 'Deploy' }}
+    needs: build
+    if: >-
+      always() && !cancelled() && github.ref == 'refs/heads/main' &&
+      (needs.build.result == 'success' ||
+      (inputs.action == 'rollback' && needs.build.result == 'skipped'))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions: {}
+    env:
+      # A push has no inputs; it always deploys.
+      ACTION: ${{ inputs.action || 'deploy' }}
+    environment:
+      name: beta
+      url: https://beta.bulwarkmail.org
+    steps:
+      - name: Download the release
+        if: env.ACTION == 'deploy'
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: release-${{ github.run_id }}-${{ github.run_attempt }}-${{ github.sha }}
+          path: release-artifact
+
+      - name: Verify the release
+        if: env.ACTION == 'deploy'
+        env:
+          EXPECTED_SHA256: ${{ needs.build.outputs.release_sha256 }}
+          EXPECTED_COMMIT: ${{ needs.build.outputs.release_commit }}
+          EXPECTED_RUN_ID: ${{ needs.build.outputs.release_run_id }}
+          EXPECTED_RUN_ATTEMPT: ${{ needs.build.outputs.release_run_attempt }}
+        run: |
+          set -euo pipefail
+          test -n "$EXPECTED_SHA256"
+          test "$EXPECTED_COMMIT" = "$GITHUB_SHA"
+          test "$EXPECTED_RUN_ID" = "$GITHUB_RUN_ID"
+          test "$EXPECTED_RUN_ATTEMPT" = "$GITHUB_RUN_ATTEMPT"
+          test -f release-artifact/release.tgz
+          test -f release-artifact/release.meta
+          actual_sha256=$(sha256sum release-artifact/release.tgz | awk '{print $1}')
+          test "$actual_sha256" = "$EXPECTED_SHA256"
+          expected_meta=$(printf 'commit=%s\nrun_id=%s\nrun_attempt=%s\nsha256=%s\n' \
+            "$GITHUB_SHA" "$GITHUB_RUN_ID" "$GITHUB_RUN_ATTEMPT" "$EXPECTED_SHA256")
+          test "$(cat release-artifact/release.meta)" = "$expected_meta"
 
       - name: Set up SSH
         env:
@@ -149,7 +206,9 @@ jobs:
         # connection within a minute, and the upload is tried three times.
         run: |
           for i in 1 2 3; do
-            ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes               -o ServerAliveInterval=15 -o ServerAliveCountMax=4               "$DEPLOY_USER@$DEPLOY_HOST" "deploy $GITHUB_SHA" < release.tgz && exit 0
+            ssh -i ~/.ssh/deploy_key -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes \
+              -o ServerAliveInterval=15 -o ServerAliveCountMax=4 \
+              "$DEPLOY_USER@$DEPLOY_HOST" "deploy $GITHUB_SHA" < release-artifact/release.tgz && exit 0
             echo "::warning::upload $i failed"
             sleep 10
           done
@@ -162,7 +221,7 @@ jobs:
       - name: Check the live site
         run: |
           for url in "$SITE_ADDRESS/" "$DOCS_ADDRESS/"; do
-            for i in $(seq 1 10); do
+            for _ in $(seq 1 10); do
               code=$(curl -s -o /dev/null -w '%{http_code}' "$url" || true)
               [ "$code" = 200 ] && break
               sleep 3

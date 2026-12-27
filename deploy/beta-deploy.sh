@@ -2,11 +2,11 @@
 # Deploys a release of the website to https://beta.bulwarkmail.org on
 # mail.rath.li.
 #
-# Installed as /usr/local/bin/bulwarkmail-beta-deploy and run as the `ubuntu`
-# user through a forced command on the deploy key in
-# ~ubuntu/.ssh/authorized_keys:
+# Installed as /usr/local/bin/bulwarkmail-beta-deploy and run as the
+# `bw-deploy` user through a forced command on the deploy key in
+# /home/bw-deploy/.ssh/authorized_keys:
 #
-#   command="/usr/local/bin/bulwarkmail-beta-deploy",restrict ssh-ed25519 AAAA... website beta deploy
+#   command="/usr/local/bin/bulwarkmail-beta-deploy",restrict ssh-ed25519 AAAA... website beta
 #
 # so the key can do nothing but this. Re-install it by hand when this file
 # changes. The requested action comes in SSH_ORIGINAL_COMMAND:
@@ -16,15 +16,18 @@
 #   rollback       switch back to the previous release
 #   status         print the current release and the last few
 #
-# Layout under /opt/bulwarkmail-website-beta (owned by ubuntu):
+# Layout under /opt/bulwarkmail-website-beta (owned by bw-deploy):
 #   releases/<time>-<sha>/  unpacked standalone builds, newest five kept
-#   current -> releases/…   what pm2 runs (ecosystem.config.cjs)
-# pm2 runs as root, so only the pm2 calls use sudo. Production
-# (/opt/bulwarkmail-website, pm2 bulwarkmail-website) is never touched.
+#   current -> releases/…   what bulwarkmail-website-beta.service runs (user bw-web-beta)
+# Only .next/cache and .next/server/route-cache are group-writable for
+# bw-web-beta; bw-deploy is in group bw-web-beta so it can prune old releases
+# without sudo. Only the systemd restart uses sudo (/etc/sudoers.d/bw-deploy).
+# Production is never touched.
 set -euo pipefail
 
 BASE=/opt/bulwarkmail-website-beta
-APP=bulwarkmail-website-beta
+SERVICE=bulwarkmail-website-beta.service
+GROUP=bw-web-beta
 PORT=3012
 DOCS_HOST=docs.beta.bulwarkmail.org
 KEEP_RELEASES=5
@@ -32,8 +35,7 @@ KEEP_RELEASES=5
 log() { echo "[beta-deploy] $*"; }
 
 healthy() {
-  local i
-  for i in $(seq 1 30); do
+  for _ in $(seq 1 30); do
     if curl -fsS -o /dev/null "http://127.0.0.1:${PORT}/" &&
        curl -fsS -o /dev/null -H "Host: ${DOCS_HOST}" "http://127.0.0.1:${PORT}/"; then
       return 0
@@ -44,34 +46,40 @@ healthy() {
 }
 
 run_current() {
-  if sudo -n pm2 describe "$APP" >/dev/null 2>&1; then
-    sudo -n pm2 reload "$BASE/ecosystem.config.cjs" --update-env
-  else
-    sudo -n pm2 start "$BASE/ecosystem.config.cjs"
-  fi
-  sudo -n pm2 save >/dev/null
+  sudo -n /usr/bin/systemctl restart "$SERVICE"
 }
 
-# Prune all but the newest $KEEP_RELEASES releases. The app runs as root and
-# writes .next/cache into its own release directory, so old releases hold
-# root-owned files that ubuntu cannot remove; hence sudo. This is housekeeping,
-# so it never fails a deploy that is already live.
+refuse_foreign_links() {
+  local rel real_rel link target
+  rel=$1
+  real_rel=$(realpath -m "$rel")
+  while IFS= read -r -d '' link; do
+    target=$(realpath -m "$link" 2>/dev/null) || {
+      log "unresolvable link: ${link#"$rel"/}"
+      return 1
+    }
+    [[ "$target" == "$real_rel"/* ]] || {
+      log "link out of the release: ${link#"$rel"/}"
+      return 1
+    }
+  done < <(find "$rel" -type l -print0)
+}
+
 # Releases newest first. Sorted by name, not mtime: the directories are named
 # after the UTC build time, while their mtime moves whenever the running app
-# writes .next/cache into the one it serves.
+# writes cache files into the one it serves.
 releases_newest_first() {
-  ls -1d "$BASE"/releases/*/ 2>/dev/null | sed 's:/$::' | sort -r
+  find "$BASE/releases" -mindepth 1 -maxdepth 1 -type d | sort -r
 }
 
 prune_old_releases() {
   local cur old dir
-  cur=$(readlink -f "$BASE/current" 2>/dev/null || true)
-  # Everything but the current release and the newest few beside it.
-  old=$(releases_newest_first | grep -vxF "$cur" | tail -n +"$KEEP_RELEASES")
+  cur=$(current_release)
+  old=$({ releases_newest_first | grep -vxF "$cur" || true; } | tail -n +"$KEEP_RELEASES")
   [[ -n "$old" ]] || return 0
   while IFS= read -r dir; do
     [[ -n "$dir" && "$dir" == "$BASE"/releases/* ]] || continue
-    sudo -n rm -rf -- "$dir" || log "could not remove $dir"
+    rm -rf -- "$dir" || log "could not remove $dir"
   done <<< "$old"
 }
 
@@ -79,6 +87,16 @@ prune_old_releases() {
 switch_to() {
   ln -sfn "$1" "$BASE/current.next"
   mv -Tf "$BASE/current.next" "$BASE/current"
+}
+
+current_release() {
+  [[ -L "$BASE/current" ]] || return 0
+  local target
+  target=$(readlink -f "$BASE/current" 2>/dev/null) || return 0
+  if [[ "$target" == "$BASE"/releases/* && -d "$target" ]]; then
+    echo "$target"
+  fi
+  return 0
 }
 
 cmd=${SSH_ORIGINAL_COMMAND:-${1:-}}
@@ -97,23 +115,31 @@ case "$cmd" in
     # half-unpacked release would count as one of the five that are kept.
     timeout 600 tar -xz -C "$rel" --no-same-owner ||
       { log "upload broke off"; rm -rf "$rel"; exit 4; }
-    [[ -f "$rel/server.js" && -d "$rel/docs" && -f "$rel/deploy/ecosystem.beta.config.cjs" ]] ||
+    refuse_foreign_links "$rel" || { rm -rf "$rel"; exit 3; }
+    [[ -z "$(find "$rel" -maxdepth 1 -name '.env*' -print -quit)" ]] ||
+      { log "release contains .env file"; rm -rf "$rel"; exit 3; }
+    [[ -f "$rel/server.js" && -d "$rel/docs" ]] ||
       { log "not a release tarball"; rm -rf "$rel"; exit 3; }
+    mkdir -p "$rel/.next/cache" "$rel/.next/server/route-cache"
+    chgrp -R "$GROUP" "$rel/.next/cache" "$rel/.next/server/route-cache"
+    chmod -R g+rwX "$rel/.next/cache" "$rel/.next/server/route-cache"
+    find "$rel/.next/cache" "$rel/.next/server/route-cache" -type d -exec chmod g+s {} +
     echo "$sha" > "$rel/REVISION"
 
-    previous=$(readlink -f "$BASE/current" 2>/dev/null || true)
-    cp "$rel/deploy/ecosystem.beta.config.cjs" "$BASE/ecosystem.config.cjs"
+    previous=$(current_release)
     switch_to "$rel"
-    run_current
-    if healthy; then
+    if run_current && healthy; then
       log "live: $(basename "$rel")"
     else
-      log "health check failed"
-      if [[ -n "$previous" && -d "$previous" ]]; then
+      log "restart or health check failed"
+      if [[ -n "$previous" ]]; then
         switch_to "$previous"
-        run_current
+        run_current || log "restart failed"
         log "back on $(basename "$previous")"
+      else
+        rm -f "$BASE/current"
       fi
+      rm -rf -- "$rel" || true
       exit 4
     fi
 
@@ -121,17 +147,22 @@ case "$cmd" in
     ;;
 
   rollback)
-    cur=$(readlink -f "$BASE/current")
+    cur=$(current_release)
     prev=$(releases_newest_first | grep -vxF "$cur" | head -n 1 || true)
     [[ -n "$prev" ]] || { log "no earlier release to roll back to"; exit 5; }
     switch_to "$prev"
-    run_current
-    healthy && log "rolled back to $(basename "$prev")" || { log "rolled back, but the health check failed"; exit 4; }
+    if run_current && healthy; then
+      log "rolled back to $(basename "$prev")"
+    else
+      log "rolled back, but the restart or health check failed"
+      exit 4
+    fi
     ;;
 
   status)
-    if [[ -L "$BASE/current" ]]; then
-      echo "current: $(basename "$(readlink -f "$BASE/current")")"
+    cur=$(current_release)
+    if [[ -n "$cur" ]]; then
+      echo "current: $(basename "$cur")"
     else
       echo "current: none"
     fi
