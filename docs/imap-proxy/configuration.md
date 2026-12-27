@@ -213,7 +213,7 @@ With an older one, the proxy sends invitations too. But a changed series, a drag
 Bulwark shows "It isn't certain who sent this message" on an invitation unless the mail server vouches for the sender. It does in two ways:
 
 - For mail from outside, it checks SPF, DKIM or DMARC and writes the result into the `Authentication-Results` header. If yours doesn't check senders, every invitation from outside gets the notice.
-- For mail between colleagues, its `Received` lines show that someone signed in handed it in on the same server. A spam filter on another machine hides that, so invitations between colleagues get the notice there. Let the mail server refuse a From address that isn't the user's own, or a colleague can send invitations in another one's name without the notice.
+- For mail between colleagues, its `Received` lines show that someone signed in handed it in on the same server. A spam filter on another machine hides that, so invitations between colleagues get the notice there. Let the mail server refuse a From address that isn't the user's own, or a colleague can send invitations and answers in another one's name without the notice.
 
 With the notice, Bulwark also asks before it updates an event.
 
