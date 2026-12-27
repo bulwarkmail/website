@@ -26,7 +26,7 @@ JMAP method coverage:
 | AddressBook       | `get`, `changes`, `set` (extended MKCOL / PROPPATCH / DELETE via CardDAV) |
 | ContactCard       | `get`, `query`, `queryChanges`, `changes`, `set` (PUT / DELETE via CardDAV) |
 | Calendar          | `get`, `set` (MKCALENDAR / PROPPATCH / DELETE via CalDAV; no sharing) |
-| CalendarEvent     | `get`, `query` (`inCalendar(s)`, `after` / `before`, `uid`, text filters, nested `AND` / `OR`), `changes` (sync-collection), `set` (PUT / DELETE via CalDAV), `parse` (uploads and mail parts) |
+| CalendarEvent     | `get`, `query` (`inCalendar(s)`, `after` / `before`, `uid`, text filters, nested `AND` / `OR`), `changes` (sync-collection), `set` (PUT / DELETE via CalDAV, with [invitations](/docs/imap-proxy/configuration#invitations)), `parse` (uploads and mail parts), `takeOver` (an organizer's newer version of an invitation, from the mail) |
 | ParticipantIdentity | `get`, `set` (the login's address plus the calendar server's `calendar-user-address-set`) |
 | CalendarEventNotification | `query`, `get` (always empty: CalDAV has no notification inbox) |
 | Quota             | `get` (stub returning empty list, so probing clients don't error)    |
@@ -39,8 +39,11 @@ Capabilities advertised on the Session resource:
 - `urn:ietf:params:jmap:vacationresponse`
 - `urn:ietf:params:jmap:contacts` (only when the active provider has CardDAV)
 - `urn:ietf:params:jmap:calendars` (only when the active provider has CalDAV)
-- `urn:ietf:params:jmap:sieve` (only when the active provider has ManageSieve and its server has answered: extensions and limits come from its greeting, read without logging in, kept for an hour, and retried in the background with a growing delay while the server is down)
+- `urn:ietf:params:jmap:sieve` (only when the active provider has ManageSieve and its server has answered: extensions and limits come from its greeting, read without logging in, kept for an hour, and retried in the background with a growing delay while the server is down; after a restart the last answer holds for up to 7 days until the server answers)
 - `urn:bulwark:params:jmap:sieve` (vendor capability used by the vacation handler)
+- `https://bulwarkmail.com/ns/jmap/invitation-updates` (`CalendarEvent/takeOver`; only when the active provider has CalDAV)
+- `https://bulwarkmail.com/ns/jmap/installation` (`id`: a random id of the data folder. Account ids start over in a new
+  data folder, and this tells a client that they did)
 
 Transport:
 
@@ -83,9 +86,10 @@ Transport:
   use `closeafter=state`) don't log in again each time. New arrivals bump
   `EmailDelivery` (and `Email`, `Mailbox`); other-device flag changes bump
   `Email`; expunges bump `Email` and `Mailbox`.
-  IDLE only watches INBOX, so unread and total counts of other folders
-  follow changes made on another device within 30 seconds, when the cached
-  folder list expires.
+  IDLE only watches INBOX. While a client has an event stream open, the proxy
+  therefore lists the folders every 30 seconds, and less often on a server that
+  takes long over it. New mail and changes in other folders, and folders made
+  or deleted by another program, bump `Email` and `Mailbox` then.
 
 Backends:
 
@@ -132,8 +136,9 @@ Backends:
   then keeps its own under `bulwark-vacation`. SieveScript/set gives neither
   name to another script.
 - SMTP Submission via nodemailer.
-- CardDAV (RFC 6352) for AddressBook and ContactCard. Reads are live
-  PROPFIND / `addressbook-multiget`; writes are `PUT` with `If-None-Match: *`
+- CardDAV (RFC 6352) for AddressBook and ContactCard. Reads are
+  PROPFIND / `addressbook-multiget`. The list of a book's contacts is kept while
+  the server names the same `getctag`, for at most two minutes; writes are `PUT` with `If-None-Match: *`
   (create) or `If-Match` (update), `DELETE`, extended `MKCOL` (RFC 5689) and
   `PROPPATCH`. Cards are re-serialised as vCard 4.0 on update; properties the
   JSContact projection doesn't model (PHOTO, IMPP, X-*, …) are carried over
@@ -161,8 +166,10 @@ Backends:
   expanded; tasks (VTODO) are skipped. Writes are `PUT` (`If-None-Match: *` /
   `If-Match`) and `DELETE`; an update re-serialises the event but keeps its
   VTIMEZONEs and any properties the projection doesn't model. Moving an event
-  to another calendar is rejected, and the server's own scheduling decides
-  whether attendees get invitations (`sendSchedulingMessages` is ignored).
+  to another calendar is rejected. With `sendSchedulingMessages`, the calendar
+  server or the proxy tells the attendees (see [Invitations](/docs/imap-proxy/configuration#invitations)).
+  Somebody who couldn't be told of a saved change is in `notTold` of the
+  response, by event id.
   `CalendarEvent/changes` uses `sync-collection` (RFC 6578) where a calendar
   offers a sync token; a calendar with only a `getctag`, or with neither (then
   a digest of its members' etags stands in), can tell that it changed but not
@@ -184,8 +191,10 @@ Auth and storage:
 Sort and filter:
 
 - Server advertises `emailQuerySortOptions: ["receivedAt"]`. A pure
-  `receivedAt` sort (what clients send by default) is answered from UID order
-  with no per-message FETCH. The handler also accepts `size`, `from`, `to`,
+  `receivedAt` sort (what clients send by default) comes from the server's SORT.
+  Without SORT, the proxy reads the dates once per folder and then those of new
+  mail only. The first list of a large folder doesn't wait for that: it comes in
+  UID order, and the `Email` state moves if the order turns out different. The handler also accepts `size`, `from`, `to`,
   `subject`, `sentAt`, and `hasKeyword` (those pay a per-match FETCH).
 - `hasAttachment` filter is rejected: IMAP without a server-side flag for it
   cannot answer cheaply.

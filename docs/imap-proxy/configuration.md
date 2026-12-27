@@ -1,6 +1,6 @@
 ---
 title: Configure the proxy
-description: Environment variables, mail servers by file, discovery and the reverse proxy.
+description: Environment variables, mail servers by file, invitations, discovery and the reverse proxy.
 ---
 
 # Configure the proxy
@@ -44,6 +44,7 @@ The Compose file for the proxy alone also reads a `.env` file next to it, if the
 | `PUSH_ALLOW_PRIVATE_URLS`  | unset                              | set to `1` to allow push URLs on private networks and plain `http` (IMAP backend) |
 | `TRUST_PROXY`              | unset                              | reverse proxy addresses or ranges, see [Client addresses](#client-addresses)       |
 | `CALDAV_POLL_SECONDS`      | `120`                              | CalDAV change check for open event streams; `0` off  |
+| `MAX_INVITATIONS_PER_HOUR` | `1000`                             | people one account can invite in an hour, see [Invitations](#invitations) |
 
 ## Reverse proxy
 
@@ -174,6 +175,43 @@ instead of `alice@example.org`), set `"localPartLogin": true` on its entry.
 Each of `imap`, `smtp`, `sieve`, `carddav` and `caldav` takes it on its own,
 so set it on every entry whose server needs it. A separate DAV login set with
 `username` is used as written.
+
+## Invitations
+
+From 1.3.1, the proxy sends invitations, changes, cancellations and answers when the calendar server doesn't, as with Radicale. They go out as mail through your mail server, from the person's own address, with an English text. A copy goes into Sent.
+
+A calendar server that says it sends them itself (`calendar-auto-schedule` in its `DAV` header) goes on doing so. For most servers there is nothing to set. If yours is an exception, change **Who sends invitations**. It is with the calendar server's host and port: in Bulwark's admin console under **Server > IMAP mail servers**, and on the proxy's own page. With a `providers.json`, set `invitations` there:
+
+```json
+"caldav": { "host": "dav.example.com", "port": 443, "secure": true, "invitations": "server" }
+```
+
+| Setting | Value | When |
+| --- | --- | --- |
+| **Automatic** | `auto` | The default: the calendar server if it says that it sends them, else the proxy |
+| **This proxy** | `proxy` | The calendar server says that it sends them, but none arrive, for example because it has no mail server set up. Counts for people invited from then on |
+| **The calendar server** | `server` | It sends them without saying so, such as Radicale with its email hook. Otherwise guests get every invitation twice. Answers still come from the proxy, because such a server sends none |
+
+- One account can invite 1,000 people in an hour. Change that with `MAX_INVITATIONS_PER_HOUR`. Changes and cancellations for people who were already invited don't count.
+- Nobody is written to about a meeting that is over, and only people who were invited from here get a cancellation.
+- When the mail server can't be reached, an event with guests isn't saved, and Bulwark says why. You can then save or delete it without telling them.
+
+### The Bulwark version
+
+This needs a Bulwark newer than 1.26.2. It says who couldn't be told and why, offers **Update event** when an organizer sends a newer version of an invitation, and has **Who sends invitations** in its admin console.
+
+With an older one, the proxy sends invitations too. But a changed series, a dragged or deleted event and an answer are saved even when the mail can't go out, and Bulwark doesn't say so. The proxy's log does. A newer version of an invitation has to be entered by hand.
+
+### Who an invitation is from
+
+Bulwark shows "It isn't certain who sent this message" on an invitation unless the mail server vouches for the sender. It does in two ways:
+
+- For mail from outside, it checks SPF, DKIM or DMARC and writes the result into the `Authentication-Results` header. If yours doesn't check senders, every invitation from outside gets the notice.
+- For mail between colleagues, its `Received` lines show that someone signed in handed it in on the same server. A spam filter on another machine hides that, so invitations between colleagues get the notice there.
+
+With the notice, Bulwark also asks before it updates an event.
+
+For both, the mail server has to see the real address a mail comes from. Behind a load balancer or a proxy that passes mail on under its own address, SPF checks the wrong address. If that address is `127.0.0.1`, mail from outside can even pass for a colleague's. Turn on the PROXY protocol on both sides there, or let mail reach the mail server directly.
 
 ## Provider selection
 

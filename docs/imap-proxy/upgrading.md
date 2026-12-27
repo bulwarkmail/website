@@ -5,6 +5,12 @@ description: What changes for existing installs of the Legacy Proxy, release by 
 
 # Upgrading
 
+## 1.3.1
+
+- The proxy now sends invitations, cancellations and answers when the calendar server doesn't. If yours sends them without saying so, such as Radicale with its email hook, choose **The calendar server** under **Who sends invitations** right after the update, or guests get them twice. See [Invitations](/docs/imap-proxy/configuration#invitations).
+- Update Bulwark as well, to a version newer than 1.26.2. An older one doesn't always say when a guest couldn't be told, see [The Bulwark version](/docs/imap-proxy/configuration#the-bulwark-version).
+- The mail server has to see the real address a mail comes from, or Bulwark can't tell who sent an invitation. See [Who an invitation is from](/docs/imap-proxy/configuration#who-an-invitation-is-from).
+
 ## 1.3.0
 
 - The database is upgraded at the first start. Back up the data folder first if you may want to go back. An install made by the installer does that before each update, see [Backups](/docs/deployment/installer/backups).
