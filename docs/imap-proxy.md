@@ -108,7 +108,7 @@ Open `https://webmail.example.com` and sign in with an email address and its mai
 
 [Supported features](/docs/imap-proxy/reference) has the full list.
 
-The steps on this page were run with Legacy Proxy 1.2.0 and Bulwark 1.26.0 against Dovecot 2.3, Postfix and Radicale. They were not run against a real mailcow or a real hosting provider, and Bulwark Lite was not tried with the proxy. If your server needs something else, please [open an issue](https://github.com/bulwarkmail/legacy-proxy/issues).
+The steps on this page were run with Legacy Proxy 1.3.1 and Bulwark 1.26.1 against Dovecot 2.3, Postfix and Radicale. They were not run against a real mailcow or a real hosting provider, and Bulwark Lite was not tried with the proxy. If your server needs something else, please [open an issue](https://github.com/bulwarkmail/legacy-proxy/issues).
 
 ## If you already run Bulwark
 
