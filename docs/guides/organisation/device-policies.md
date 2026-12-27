@@ -29,6 +29,8 @@ To turn a switch on:
 | **Push without sender and subject** | Browser notifications, on the desktop and from Bulwark installed on a phone's home screen, say only "New mail" or "3 unread messages". The Bulwark mobile app does the same for accounts signed in through the webmail, and from the release after 0.1.101 its calendar reminders leave out title, place and notes. Its home-screen widgets still show mail and events. | The server; in the mobile app the app |
 | **Watermark** | The user's address and the date, repeated faintly across the message, the conversation view, previews of attachments and files (pictures in the Files app too), and every printout: mail, calendar, contacts and plugin printouts. | The browser; in the office editor the server |
 
+With the watermark on, PDFs have no Print button (from 1.26.1), because the browser's PDF viewer would print them without it.
+
 ```picture
 name: device-switches
 alt: The Devices page in the admin console: No downloads, No export and Push without sender and subject are on for everyone, the other switches are off

@@ -13,6 +13,8 @@ Nearly all variables are evaluated at runtime, so Docker deployments can be reco
 
 A value saved by the setup wizard or the admin console (in `ADMIN_CONFIG_DIR/config.json`) wins over the environment, and the environment wins over the built-in default. Two exceptions: `SESSION_SECRET` and `SESSION_SECRET_FILE` win over a session secret saved in the admin config, and `NO_THIRD_PARTY_TRAFFIC=true` in the environment can't be switched off from the admin console.
 
+From 1.26.1, on/off settings accept `true`, `1`, `yes`, `on` and `false`, `0`, `no`, `off`, also in quotes or followed by a comment. Before, most of them were on only with exactly `true`, so check yours before you update: `OAUTH_ONLY=1` now refuses password sign-in, and `ADMIN_CONFIG_READONLY=yes` refuses saving in the admin console. `COOKIE_SECURE` is on only with exactly `true`, `SHARED_STORE_EXPORT` only with exactly `1`. The log at start says how a value that isn't plainly `true` or `false` is read. The `NEXT_PUBLIC_*` build variables aren't part of this.
+
 <div class="bw-note"><b>Note.</b> None of this applies to Bulwark Lite, which has no server to read an environment. Lite is configured by the <code>LITE_*</code> build inputs and the shipped <code>config.json</code>; both are on the <a href="/docs/deployment/static">static hosting</a> page.</div>
 
 > **First-launch tip**
@@ -85,7 +87,7 @@ A value saved by the setup wizard or the admin console (in `ADMIN_CONFIG_DIR/con
 
 ### `ALLOW_CUSTOM_JMAP_ENDPOINT`
 
-- **Purpose:** shows a "JMAP Server" field on the login form so users can connect to any JMAP-compatible server.
+- **Purpose:** shows a "JMAP Server" field on the login form so users can connect to any JMAP-compatible server. From 1.26.1, people signed in only at a server you didn't configure don't get your plugins, themes, company calendars, organisation settings or translation. Add the server to `JMAP_SERVERS` to give them.
 - **Required:** no.
 - **Default:** `false`
 - **CORS note:** external JMAP servers must include the webmail origin in their `Access-Control-Allow-Origin` response header, or browser requests will be blocked.
@@ -435,7 +437,7 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 
 ### `LOGIN_RATE_LIMIT_ALLOWLIST` _(from 1.22)_
 
-- **Purpose:** client addresses that skip the cap of 5 failed sign-ins per address in 15 minutes. Everyone behind one NAT address (an office, a branch) shares that cap, so a few wrong passwords there would block every further sign-in from that address until the window ends.
+- **Purpose:** client addresses that skip the cap of 5 failed sign-ins per address in 15 minutes. Everyone behind one NAT address (an office, a branch) shares that cap, so a few wrong passwords there would block every further sign-in from that address until the window ends. From 1.26.1, an IPv6 network (/64) counts as one address, so list an office's prefix.
 - **Required:** no.
 - **Default:** empty, every address is capped.
 - **Format:** comma-separated addresses and CIDR ranges. Write IPv4 networks in IPv4 notation. An entry Bulwark can't read is logged and ignored.

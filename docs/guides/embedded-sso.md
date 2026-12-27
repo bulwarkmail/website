@@ -95,7 +95,7 @@ With Auto-SSO and a provider session the portal already started, users see no lo
 
 ### iframe security
 
-By default Bulwark can only be framed by itself (`frame-ancestors 'self'`, `X-Frame-Options: SAMEORIGIN`). Origins in `ALLOWED_FRAME_ANCESTORS` are added to `'self'` and the X-Frame-Options header is dropped, so the CSP decides. The admin console and the setup wizard can never be framed.
+By default Bulwark can only be framed by itself (`frame-ancestors 'self'`, `X-Frame-Options: SAMEORIGIN`). Origins in `ALLOWED_FRAME_ANCESTORS` are added to `'self'` and the X-Frame-Options header is dropped, so the CSP decides. The admin console and the setup wizard can never be framed. While the webmail is framed, the admin console opens in a window of its own.
 
 Set `COOKIE_SAME_SITE=none` for cross-origin iframe cookies (requires HTTPS).
 

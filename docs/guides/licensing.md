@@ -41,7 +41,7 @@ The owner invites colleagues under **Members** with **Invite a colleague**. The 
 
 Open **Admin > System > Licence**. There are three ways in:
 
-- **Get a licence** opens the shop in a new tab with this server's address and its number of users filled in. An activation link from the shop opens this page with the code filled in; the licence is fetched when you confirm.
+- **Get a licence** opens the shop in a new tab with this server's address and its number of users filled in. An activation link from the shop opens this page with the code filled in; the licence is fetched when you confirm. A licence other than the installed one, or a first licence from a link or a mail, is shown with its customer, plan, hosts and end date, and is installed only after you confirm.
 - **Activation code**: enter the code from the shop (`BW-XXXX-XXXX-XXXX`). The server swaps it for the licence at the licence server.
 - **Licence file**: upload the `.lic` file from your order or your account. Its signature is checked on this server, so this works on a server that never goes online.
 

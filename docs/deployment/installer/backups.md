@@ -19,7 +19,7 @@ The updater makes a backup:
 - when you run `bulwark backup create`,
 - before it takes over a Compose install.
 
-It checks the free space first and stops the update with `disk-full`, changing nothing, when the backup wouldn't fit.
+It checks the free space first and stops the update with `disk-full`, changing nothing, when the backup wouldn't fit. It also stops with `disk-full` when the data holds files that say they are far larger than the space they take.
 
 The mail proxy of an install with an [IMAP server](/docs/imap-proxy) has backups of its own in `/var/lib/bulwark/backups/legacy-proxy/`, one before each of its updates. `bulwark backup` doesn't list them; `bulwark rollback --mail-proxy --restore-data` uses the last one.
 

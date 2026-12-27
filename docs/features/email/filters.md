@@ -52,7 +52,9 @@ include :personal :optional "host-rules";
 # --- End of server rules ---
 ```
 
-`host-rules` is the name of the host's own script. Users see the region under **Server rules** on the filters page, read-only.
+`host-rules` is the name of the host's own script. Users see the region under **Server rules** on the filters page. A region with only `include` lines is read-only. One that holds more says **Written as a script** and can be removed.
+
+Everything else the script does, such as parts of plugins or a forward set on the Out of office page, is listed under **Also in this script** and can be removed there.
 
 ## Vacation responder
 

@@ -40,7 +40,7 @@ One command turns a Debian or Ubuntu server into a running Bulwark with HTTPS, a
 3. At the end it prints a setup link. Open it within an hour:
 
    ```text
-   Bulwark Webmail 1.26.0 runs at https://webmail.example.com
+   Bulwark Webmail 1.26.1 runs at https://webmail.example.com
 
    Finish the setup in your browser (the link works for one hour):
 
@@ -55,7 +55,7 @@ One command turns a Debian or Ubuntu server into a running Bulwark with HTTPS, a
    sudo bulwark status
    ```
 
-   The first line says `Running 1.26.0 since …`.
+   The first line says `Running 1.26.1 since …`.
 
 5. Open `https://webmail.example.com` and sign in with a mail address and its password. The inbox opens.
 
@@ -97,7 +97,7 @@ A machine with less than 1 GB of memory gets a note, not an error.
 
 Later in the run, "the file with the mail proxy's keys is missing" means that the proxy's data is there without its keys. Put `/etc/bulwark/legacy-proxy.env` back from a backup. The message also says what to do when the keys are lost.
 
-The installer script checks the downloaded `bulwark` binary against the release's `SHA256SUMS` before it runs anything, and stops with "the download is broken or was changed. Nothing was installed" when it doesn't match. From 1.26, it also checks the binary's signature when the [GitHub CLI](https://cli.github.com/) (`gh`) is installed. Without it, one line says that only the checksum was checked.
+The installer script checks the downloaded `bulwark` binary against the release's `SHA256SUMS` before it runs anything, and stops with "the download is broken or was changed. Nothing was installed" when it doesn't match. From 1.26, it also checks the binary's signature when the [GitHub CLI](https://cli.github.com/) (`gh`) is installed. Without it, one line says that only the checksum was checked. If `gh` is there but can't get the keys for the check, nothing is installed, and the message says why.
 
 ## Unattended installs
 
@@ -132,14 +132,14 @@ With `--json`, a finished run prints:
     "url": "https://webmail.example.com",
     "setupLink": "https://webmail.example.com/setup#token=…",
     "adminUrl": "https://webmail.example.com/admin",
-    "version": "1.26.0",
+    "version": "1.26.1",
     "proxy": "caddy",
     "hostname": "webmail.example.com"
   }
 }
 ```
 
-A failed run prints `{"ok": false, "error": {"code": "setup-failed", "message": "…", "how": "…"}}` and exits with 1; a wrong flag exits with 2. `BULWARK_VERSION=1.26.0` in the environment of the installer script downloads that release's installer instead of the latest.
+A failed run prints `{"ok": false, "error": {"code": "setup-failed", "message": "…", "how": "…"}}` and exits with 1; a wrong flag exits with 2. `BULWARK_VERSION=1.26.1` in the environment of the installer script downloads that release's installer instead of the latest.
 
 ## Running it again
 

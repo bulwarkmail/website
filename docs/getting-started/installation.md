@@ -24,7 +24,7 @@ If two rows fit, take the upper one. [A few questions](/choose) help you decide,
 
 ## What every way needs
 
-- **A mail server.** Every way except the one for IMAP servers needs **Stalwart 1.0.3 or newer**. The devices people read mail on have to reach it over HTTPS, because the browser loads the mail straight from there. On an older Stalwart, [use Bulwark 1.22.3](/docs/deployment/updating/stalwart-1-0) until you update it.
+- **A mail server.** Every way except the one for IMAP servers needs **Stalwart 1.0.3 or newer**. The devices people read mail on have to reach it over HTTPS, because the browser loads the mail straight from there. On an older Stalwart, [use Bulwark 1.22.4](/docs/deployment/updating/stalwart-1-0) until you update it.
 - **Two host names**, one for the mail server and one for the webmail. These docs use `mail.example.com` for Stalwart and `webmail.example.com` for Bulwark.
 - **One setting in Stalwart**, if that is your mail server, so that it accepts the webmail's address: see [Stalwart setup](/docs/getting-started/stalwart-setup).
 
@@ -70,7 +70,7 @@ width: 668
 | Your browser reaches …, but Bulwark's own server doesn't | Set [`JMAP_INTERNAL_SERVER_URL`](/docs/getting-started/configuration/environment-reference#jmap_internal_server_url-from-122) to an address that works from there, and restart Bulwark |
 | Bulwark finds no mail server at …, the address in `JMAP_INTERNAL_SERVER_URL` | That variable is wrong. Correct or remove it and restart Bulwark |
 | A web server asks for a password before … answers | Turn that prompt off for `/.well-known/jmap` and `/jmap` |
-| This Stalwart is older than 1.0.3 | Update Stalwart, or [use Bulwark 1.22.3](/docs/deployment/updating/stalwart-1-0) until then |
+| This Stalwart is older than 1.0.3 | Update Stalwart, or [use Bulwark 1.22.4](/docs/deployment/updating/stalwart-1-0) until then |
 
 ### Sign-in
 

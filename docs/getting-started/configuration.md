@@ -187,7 +187,7 @@ Bulwark uses JMAP's built-in authentication. Users log in with their email crede
 
 ## Custom JMAP server endpoints
 
-With `ALLOW_CUSTOM_JMAP_ENDPOINT=true`, the login page shows a JMAP Server field so users can connect to another server without an environment variable change. It's off by default. For a fixed list of servers, use `JMAP_SERVERS` instead.
+With `ALLOW_CUSTOM_JMAP_ENDPOINT=true`, the login page shows a JMAP Server field so users can connect to another server without an environment variable change. It's off by default. People signed in only at such a server don't get your plugins, themes, company calendars or organisation settings (from 1.26.1). For a fixed list of servers, use `JMAP_SERVERS` instead.
 
 ## Theming
 

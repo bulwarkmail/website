@@ -54,7 +54,7 @@ services:
     restart: unless-stopped
 
   bulwark:
-    image: ghcr.io/bulwarkmail/webmail:1 # the 1.x line; :1.26.0 to hold still
+    image: ghcr.io/bulwarkmail/webmail:1 # the 1.x line; :1.26.1 to hold still
     volumes:
       - bulwark-data:/app/data
     healthcheck:
@@ -86,7 +86,7 @@ webmail.example.com {
 
 Bulwark's port 3000 isn't published. Only Caddy reaches it, over the Compose network.
 
-<div class="bw-note bw-note-warning"><b>Warning.</b> Keep Stalwart on a release line such as <code>v1.3</code>. With a floating tag like <code>latest</code>, <code>docker compose pull</code> moves the server to whatever Stalwart releases next. Don't start a new server on <code>v1.0</code>: the web admin that Stalwart downloads needs Stalwart 1.2.4 or later. A server that still runs 0.16 stays on <code>v0.16</code>, with Bulwark 1.22.3, until you migrate it: Stalwart 1.0 can't open a 0.16 data store; see <a href="/docs/deployment/updating/stalwart-1-0">Upgrading to Stalwart 1.0</a>.</div>
+<div class="bw-note bw-note-warning"><b>Warning.</b> Keep Stalwart on a release line such as <code>v1.3</code>. With a floating tag like <code>latest</code>, <code>docker compose pull</code> moves the server to whatever Stalwart releases next. Don't start a new server on <code>v1.0</code>: the web admin that Stalwart downloads needs Stalwart 1.2.4 or later. A server that still runs 0.16 stays on <code>v0.16</code>, with Bulwark 1.22.4, until you migrate it: Stalwart 1.0 can't open a 0.16 data store; see <a href="/docs/deployment/updating/stalwart-1-0">Upgrading to Stalwart 1.0</a>.</div>
 
 ## 3. Start it
 

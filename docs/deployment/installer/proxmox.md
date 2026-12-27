@@ -140,6 +140,8 @@ The command stops with `bulwark proxmox:` and the reason. Nothing stays behind: 
 | /var/tmp has … MB free; the download needs about 4 GB | Free some space there, or run it with `TMPDIR` set to a directory with room. |
 | could not download …/SHA256SUMS | Check the node's internet access, and with `--version` that the release exists. |
 | the release has no machine image for … | The release is older than 1.25. Leave `--version` out or pick a newer one. |
+| could not check the signature of … | The GitHub CLI couldn't get the keys: the node is offline, a firewall is in the way or there is a rate limit. Allow the hosts the message names and run it again. |
+| --version is a release like 1.25.0 | Give a release number. |
 | the checksum of … does not match SHA256SUMS | The download is broken or was changed. Run the command again. |
 | … is not a hostname / JMAP server URL / SSH public key | Correct the value; the message shows an example. |
 
@@ -160,7 +162,7 @@ The snippet with the JMAP URL stays when the VM goes; the last line removes it f
 The same steps without the script, for an amd64 node. Download the image and the checksums, and check them:
 
 ```bash
-v=1.26.0
+v=1.26.1
 cd /var/tmp
 curl -fLO https://github.com/bulwarkmail/webmail/releases/download/$v/bulwark-webmail-$v-amd64.qcow2
 curl -fLO https://github.com/bulwarkmail/webmail/releases/download/$v/SHA256SUMS

@@ -73,7 +73,7 @@ Moving over: [Moving from Nextcloud Mail](/docs/guides/migration/nextcloud-mail)
 - You have an IMAP server and want one program, not two. Bulwark needs the [Legacy Proxy](/docs/imap-proxy) for it, and the other four connect directly.
 - You want the longest track record. Bulwark's first release came out in 2026, and it changes quickly. In December 2026 alone it published 17 security advisories for problems it had fixed.
 - You can only use web hosting with PHP and your mail server isn't Stalwart. Bulwark Lite runs on such hosting, but it needs Stalwart.
-- You need fixes for an older version. They come only with the newest release. The one exception so far is 1.22.3, a security release for servers that still run an older Stalwart.
+- You need fixes for an older version. They come only with the newest release. The one exception so far is 1.22, which has had two security releases for servers that still run an older Stalwart, 1.22.4 being the newest.
 - You need finished phone apps from an app store today.
 
 ## Sources
