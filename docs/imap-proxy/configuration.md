@@ -116,8 +116,9 @@ proxy it trusts, so the address it passes on is the user's. For a webmail on
 TRUST_PROXY=127.0.0.1,::1,10.0.0.7
 ```
 
-Without it, 50 wrong passwords through the webmail within 15 minutes hold every
-new sign-in that goes through it, for every user.
+Without it, 50 wrong passwords through the webmail within 15 minutes hold
+new sign-ins that go through it, for every user. People who signed in through
+it in the last 30 days go on.
 
 Private, loopback and link-local ranges may be given whole (`10.0.0.0/8`,
 `172.16.0.0/12`, `192.168.0.0/16`, `100.64.0.0/10`, `127.0.0.0/8`,

@@ -178,6 +178,12 @@ Every login the proxy makes at the mail server for a caller without a session
   `Retry-After`, and nothing is sent to the mail server, the right password
   included, until the oldest of those failures is 15 minutes old. A successful
   login clears its pair's count.
+- An IPv6 address means its /64. The /56 and the /48 around it are counted too,
+  with two and four times those numbers. After 50 failures for one user name
+  from anywhere, a network (IPv4 /24, IPv6 /32) with 3 of them has to wait.
+- A user name that signed in from an address in the last 30 days isn't held by
+  other people's failures there, until the names known there have used up
+  a budget of their own. Its own 10 wrong passwords still hold it.
 - Only a refusal of the credentials counts. A mail server that cannot be
   reached, or answers "try again later", does not.
 - At most 20 such logins run at once; more wait up to 5 seconds and are then
