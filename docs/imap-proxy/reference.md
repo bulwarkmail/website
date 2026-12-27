@@ -26,7 +26,7 @@ JMAP method coverage:
 | AddressBook       | `get`, `changes`, `set` (extended MKCOL / PROPPATCH / DELETE via CardDAV) |
 | ContactCard       | `get`, `query`, `queryChanges`, `changes`, `set` (PUT / DELETE via CardDAV) |
 | Calendar          | `get`, `set` (MKCALENDAR / PROPPATCH / DELETE via CalDAV; no sharing) |
-| CalendarEvent     | `get`, `query` (`inCalendar(s)`, `after` / `before`, `uid`, text filters, nested `AND` / `OR`), `changes` (sync-collection), `set` (PUT / DELETE via CalDAV, with [invitations](/docs/imap-proxy/configuration#invitations)), `parse` (uploads and mail parts), `takeOver` (an organizer's newer version of an invitation, from the mail) |
+| CalendarEvent     | `get`, `query` (`inCalendar(s)`, `after` / `before`, `uid`, text filters, nested `AND` / `OR`), `changes` (sync-collection), `set` (PUT / DELETE via CalDAV, with [invitations](/docs/imap-proxy/configuration#invitations)), `parse` (uploads and mail parts), `takeOver` (an organizer's newer version of an invitation, or a guest's answer, from the mail) |
 | ParticipantIdentity | `get`, `set` (the login's address plus the calendar server's `calendar-user-address-set`) |
 | CalendarEventNotification | `query`, `get` (always empty: CalDAV has no notification inbox) |
 | Quota             | `get` (stub returning empty list, so probing clients don't error)    |

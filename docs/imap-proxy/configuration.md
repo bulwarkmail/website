@@ -196,11 +196,17 @@ A calendar server that says it sends them itself (`calendar-auto-schedule` in it
 - Nobody is written to about a meeting that is over, and only people who were invited from here get a cancellation.
 - When the mail server can't be reached, an event with guests isn't saved, and Bulwark says why. You can then save or delete it without telling them.
 
+### Answers from guests
+
+A guest's answer comes as a mail. When the organizer opens it, Bulwark shows who answered what, and a click puts the answer and the guest's comment into the event. Nothing changes without the click. Only the guest's own answer goes in: another time or another title in the mail is ignored, and an older answer doesn't replace a newer one.
+
+Where the calendar server sends the invitations, taking the answers is its job too, so Bulwark offers nothing there.
+
 ### The Bulwark version
 
-This needs a Bulwark newer than 1.26.2. It says who couldn't be told and why, offers **Update event** when an organizer sends a newer version of an invitation, and has **Who sends invitations** in its admin console.
+This needs a Bulwark newer than 1.26.2. It says who couldn't be told and why, offers to update the event when an organizer sends a newer version of an invitation or a guest answers, and has **Who sends invitations** in its admin console.
 
-With an older one, the proxy sends invitations too. But a changed series, a dragged or deleted event and an answer are saved even when the mail can't go out, and Bulwark doesn't say so. The proxy's log does. A newer version of an invitation has to be entered by hand.
+With an older one, the proxy sends invitations too. But a changed series, a dragged or deleted event and an answer are saved even when the mail can't go out, and Bulwark doesn't say so. The proxy's log does. A newer version of an invitation has to be entered by hand, and a guest's answer shows only in its mail, not in the event.
 
 ### Who an invitation is from
 
