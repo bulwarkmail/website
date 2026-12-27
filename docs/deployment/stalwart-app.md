@@ -144,7 +144,9 @@ What Stalwart serves then only changes when you change the URL. To move to anoth
 
 The bundle is read-only: its `config.json` is inside the zip, so there is nothing to edit on the server. It defaults to the serving Stalwart and hides the server field on the login page.
 
-To change the app name, logos or any other [`config.json` key](/docs/deployment/static#configjson), build your own bundle and host it where Stalwart can fetch it:
+Stalwart can't pass settings such as the app name to an Application yet. We asked for that in [Configuration variables for web applications](https://support.stalw.art/t/configuration-variables-for-web-applications/2990) on the Stalwart forum: you would set them on the Application, and they would survive updates without a bundle of your own. **If you need this, please vote for the topic** and describe your setup there.
+
+Until then, to change the app name, logos or any other [`config.json` key](/docs/deployment/static#configjson), build your own bundle and host it where Stalwart can fetch it:
 
 - Dispatch the **Lite: Static bundle** workflow in the repository with your inputs; the `stalwart` job produces `bulwark-lite-stalwart.zip`. Leave the server URL empty so it uses the serving Stalwart.
 - Or build locally in a disposable checkout, as on the [static hosting](/docs/deployment/static#build-inputs) page, with the Stalwart target:
