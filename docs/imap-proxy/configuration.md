@@ -180,11 +180,7 @@ so set it on every entry whose server needs it. A separate DAV login set with
 
 From 1.3.1, the proxy sends invitations, changes, cancellations and answers when the calendar server doesn't, as with Radicale. They go out as mail through your mail server, from the person's own address, with an English text. A copy goes into Sent.
 
-A calendar server that says it sends them itself (`calendar-auto-schedule` in its `DAV` header) goes on doing so. For most servers there is nothing to set. If yours is an exception, change **Who sends invitations**. It is with the calendar server's host and port: in Bulwark's admin console under **Server > IMAP mail servers**, and on the proxy's own page. With a `providers.json`, set `invitations` there:
-
-```json
-"caldav": { "host": "dav.example.com", "port": 443, "secure": true, "invitations": "server" }
-```
+A calendar server that says it sends them itself (`calendar-auto-schedule` in its `DAV` header) goes on doing so. For most servers there is nothing to set. If yours is an exception, change **Who sends invitations**:
 
 | Setting | Value | When |
 | --- | --- | --- |
@@ -192,21 +188,62 @@ A calendar server that says it sends them itself (`calendar-auto-schedule` in it
 | **This proxy** | `proxy` | The calendar server says that it sends them, but none arrive, for example because it has no mail server set up. Counts for people invited from then on |
 | **The calendar server** | `server` | It sends them without saying so, such as Radicale with its email hook. Otherwise guests get every invitation twice. Answers still come from the proxy, because such a server sends none |
 
+Where you set it depends on how the proxy was installed:
+
+- **With the Compose file, or on its own:** on the [proxy's own page](/docs/imap-proxy#change-it-later) at `/proxy/`, with the calendar server's host and port.
+- **With the installer:** that page isn't reachable from outside. Run [this command](#with-the-installer) on the server.
+- **With a `providers.json`:** in the file, then restart the proxy:
+
+  ```json
+  "caldav": { "host": "dav.example.com", "port": 443, "secure": true, "invitations": "server" }
+  ```
+
+- **In Bulwark's admin console**, under **Server > IMAP mail servers**, from the version after 1.26.2. Older ones don't show the setting. When you save the server there, it stays as it was.
+
 - One account can invite 1,000 people in an hour. Change that with `MAX_INVITATIONS_PER_HOUR`. Changes and cancellations for people who were already invited don't count.
 - Nobody is written to about a meeting that is over, and only people who were invited from here get a cancellation.
-- When the mail server can't be reached, an event with guests isn't saved, and Bulwark says why. You can then save or delete it without telling them.
+- When the mail server can't be reached, a new or changed event with guests isn't saved, and Bulwark says why. You can then save it without telling them.
+
+### With the installer
+
+This sets **The calendar server** for every mail server you entered. For another value, write `auto` or `proxy` in place of `server`:
+
+```bash
+sudo docker exec -i bulwark-legacy-proxy node - server <<'EOF'
+const call = async (path, body) => {
+  const token = require("fs").readFileSync("/run/legacy-proxy/token", "utf8").trim();
+  const headers = { authorization: "Bearer " + token, ...(body && { "content-type": "application/json" }) };
+  const res = await fetch("http://127.0.0.1:8080/api/admin/v1" + path, { method: body ? "PUT" : "GET", headers, body: body && JSON.stringify(body) });
+  if (!res.ok) throw new Error(await res.text());
+  return res.json();
+};
+(async () => {
+  for (const { id, accounts, ...server } of (await call("/servers")).servers) {
+    if (!server.caldav) continue;
+    server.caldav.invitations = process.argv[2];
+    const saved = await call("/servers/" + id, server);
+    console.log(saved.caldav.host + ": " + (saved.caldav.invitations || "auto"));
+  }
+})();
+EOF
+```
+
+It prints each calendar server with the value it has now, such as `dav.example.com: server`. Nobody is signed out, and it counts from the next invitation on.
 
 ### Answers from guests
 
-A guest's answer comes as a mail. When the organizer opens it, Bulwark shows who answered what, and a click puts the answer and the guest's comment into the event. Nothing changes without the click. Only the guest's own answer goes in: another time or another title in the mail is ignored, and an older answer doesn't replace a newer one.
+This needs a Bulwark [newer than 1.26.2](#the-bulwark-version). A guest's answer comes as a mail. When the organizer opens it, Bulwark shows who answered what, and a click puts the answer and the guest's comment into the event. Nothing changes without the click. Only the guest's own answer goes in: another time or another title in the mail is ignored, and an older answer doesn't replace a newer one.
 
 Where the calendar server sends the invitations, taking the answers is its job too, so Bulwark offers nothing there.
 
 ### The Bulwark version
 
-This needs a Bulwark newer than 1.26.2. It says who couldn't be told and why, offers to update the event when an organizer sends a newer version of an invitation or a guest answers, and has **Who sends invitations** in its admin console.
+The proxy sends invitations, changes, cancellations and answers with Bulwark 1.26.2 too. Four things need a newer version. Until you have it:
 
-With an older one, the proxy sends invitations too. But a changed series, a dragged or deleted event and an answer are saved even when the mail can't go out, and Bulwark doesn't say so. The proxy's log does. A newer version of an invitation has to be entered by hand, and a guest's answer shows only in its mail, not in the event.
+- **A guest's answer** shows only in its mail. Bulwark says there that it updates your event, but the event stays as it is.
+- **A newer version of an invitation** has to be entered by hand. The mail shows the new time. Bulwark says "Already in your calendar" next to it, but the event there keeps the old time until you change it.
+- **When the mail server can't be reached**, a changed series, a dragged or deleted event and an answer are saved without anyone being told. Bulwark doesn't say so, the proxy's log does.
+- **Who sends invitations** isn't in the admin console, see [above](#invitations).
 
 ### Who an invitation is from
 
