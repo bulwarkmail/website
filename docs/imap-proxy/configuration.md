@@ -211,7 +211,7 @@ Bulwark shows "It isn't certain who sent this message" on an invitation unless t
 
 With the notice, Bulwark also asks before it updates an event.
 
-For both, the mail server has to see the real address a mail comes from. Behind a load balancer or a proxy that passes mail on under its own address, SPF checks the wrong address. If that address is `127.0.0.1`, mail from outside can even pass for a colleague's. Turn on the PROXY protocol on both sides there, or let mail reach the mail server directly.
+For both, the mail server has to see the real address a mail comes from. Behind a load balancer or a proxy that passes mail on under its own address, SPF checks the wrong address. If that address is `127.0.0.1` or `::1`, mail from outside can even pass for a colleague's. Turn on the PROXY protocol on both sides there, and let the mail server accept it only from the load balancer's address. Or let mail reach the mail server directly.
 
 ## Provider selection
 
