@@ -15,7 +15,7 @@ Bulwark Lite has the same version numbers and gets the same fixes in the same re
 
 ### The 1.22 releases for older Stalwart servers
 
-There is one exception. Current releases need Stalwart 1.0.3, so a server that still runs Stalwart 0.16 (0.16.6 or later) or 1.0.0 to 1.0.2 has to stay on Bulwark 1.22. For these servers the project published 1.22.3 and **1.22.4** on 25 December 2026: 1.22.2 with security fixes, and nothing else. In 1.22.2, anyone can stop the webmail for all its users without an account, so update to 1.22.4 soon. The Docker tags are `1.22.4` and `1.22`. Coming from 1.22.2, an install without Docker needs a newer Node.js as well, see the [release notes of 1.22.3](https://github.com/bulwarkmail/webmail/releases/tag/1.22.3).
+There is one exception. Current releases need Stalwart 1.0.3, so a server that still runs Stalwart 0.16 (0.16.6 or later) or 1.0.0 to 1.0.2 has to stay on Bulwark 1.22. For these servers the project publishes 1.22.2 with security fixes, and nothing else: 1.22.3 and 1.22.4 on 25 December 2026, **1.22.5** on 27 December 2026. In 1.22.2, anyone can stop the webmail for all its users without an account, so update to 1.22.5 soon. The Docker tags are `1.22.5` and `1.22`. Coming from 1.22.2, an install without Docker needs a newer Node.js as well, see the [release notes of 1.22.3](https://github.com/bulwarkmail/webmail/releases/tag/1.22.3).
 
 These releases don't get every fix of the current one. Nothing is promised about further 1.22 releases, so plan the move to Stalwart 1.0.3: [Upgrading to Stalwart 1.0](/docs/deployment/updating/stalwart-1-0).
 
