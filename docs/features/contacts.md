@@ -104,7 +104,7 @@ Turn on **Collect addresses you write to** in Settings > Composing to keep them 
 ## Import and export
 
 - **Import:** vCard (.vcf) files (RFC 6350) with duplicate detection, accessible from Settings. An imported contact keeps at most 500 values of one kind, such as email addresses or phone numbers
-- **Export:** download a vCard file from **Settings > Contacts**. In the next release, the file includes groups and their members. To save one group, choose **Export as vCard** in its menu. Import the file to restore the group and its membership
+- **Export:** download a vCard file from **Settings > Contacts**. The file includes groups and their members. To save one group, choose **Export as vCard** in its menu. Import the file to restore the group and its membership
 - **Sync:** contacts sync via JMAP with Stalwart, with local fallback when the server doesn't support contacts
 
 <div class="bw-note bw-note-brand"><b>Also in Lite.</b> Everything on this page works in Bulwark Lite. Contacts are plain JMAP, so nothing here needs the Node.js server.</div>

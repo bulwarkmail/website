@@ -108,7 +108,7 @@ JMAP_SERVER_URL=https://mail.example.com
 | `REQUEST_BODY_BUDGET_MB`      | No              | `128`                                     | Megabytes of request bodies held in memory at once; over it, large requests get 503. `0` turns it off |
 | `SEARCH_ENGINE_INDEXING`      | No              | `false`                                   | Allow search engines to index the app; off emits `noindex`/`nofollow`                      |
 | `NO_THIRD_PARTY_TRAFFIC`      | No              | `false`                                   | Turn off every built-in outside host: telemetry, update check, hosted push relay, official extension directory, connector, sender favicons, map links, WKD |
-| `FAVICON_UPSTREAM_URL` | No | `https://icons.duckduckgo.com/ip3/{domain}.ico` | In the next release, use another service for sender icons. Put `{domain}` in the path or query. A custom host stays reachable with **No third-party traffic** on |
+| `FAVICON_UPSTREAM_URL` | No | `https://icons.duckduckgo.com/ip3/{domain}.ico` | Another service for sender icons. Put `{domain}` in the path or query. A custom host stays reachable with **No third-party traffic** on |
 | `EXTENSION_DIRECTORY_URL`     | No              | `https://extensions.bulwarkmail.org`      | Marketplace URL for browsing and installing plugins/themes; `NO_THIRD_PARTY_TRAFFIC=true` turns the official one off |
 | `DEMO_MODE`                   | No              | `false`                                   | Serve fixture data instead of talking to a mail server                                      |
 | `PLUGIN_FRAME_SUBDOMAIN`      | No              | empty                                     | One DNS label, such as `plugins`: privileged plugins load from that subdomain of the webmail |
@@ -153,8 +153,8 @@ JMAP_SERVER_URL=https://mail.example.com
 | `BULWARK_STALWART_MASTER_USER` / `_PASSWORD` | No | empty                                    | Stalwart `Admin`-role account used for impersonation                                       |
 | `LIBRETRANSLATE_URL` / `_API_KEY` | No          | none: no translation                      | Your own LibreTranslate, which plugins translate through                                    |
 | `TRANSLATION_PROVIDER`        | No              | `libretranslate`                          | `off` turns translation off while `LIBRETRANSLATE_URL` is set                               |
-| `STALWART_VERSION` | No | empty | Stalwart version for telemetry and, in the next release, [Find a time](/docs/guides/organisation/find-a-time) |
-| `STALWART_FREE_BUSY_SHARING` | No | `false` | In the next release, set to `true` only with free/busy sharing on and `STALWART_VERSION` set to 1.3.2 or later on a single server |
+| `STALWART_VERSION` | No | empty | Stalwart version for telemetry and [Find a time](/docs/guides/organisation/find-a-time) |
+| `STALWART_FREE_BUSY_SHARING` | No | `false` | Set to `true` only with free/busy sharing on and `STALWART_VERSION` set to 1.3.2 or later on a single server |
 | `NEXT_PUBLIC_APP_NAME`        | Legacy fallback | -                                         | Legacy build-time fallback for `APP_NAME`                                                  |
 | `NEXT_PUBLIC_JMAP_SERVER_URL` | Legacy fallback | -                                         | Legacy build-time fallback for `JMAP_SERVER_URL`                                           |
 

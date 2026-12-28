@@ -21,7 +21,7 @@ width: 728
 
 Filtering happens on the server, as Sieve scripts over JMAP (RFC 9661), which means it keeps working while the browser is closed.
 
-In the next release, **Settings > Filters** shows an **Account** menu when the server lets you manage filters for more than one mailbox. Choose the shared mailbox there. Its rules run only on mail delivered to that mailbox, and the folder picker shows its folders.
+**Settings > Filters** shows an **Account** menu when the server lets you manage filters for more than one mailbox. Choose the shared mailbox there. Its rules run only on mail delivered to that mailbox, and the folder picker shows its folders.
 
 Build rules visually (From, To, Cc, Delivered to, Subject, Size, Body, Attachment, and so on, most of them matching against several values) with actions to move, forward, mark read, star, tag, discard, or reject. The list shows each rule as one line: which mail, an arrow, and what happens, with a switch to turn the rule off. Click a rule to edit it, and drag it or use its arrows to change the order. On a computer, two more buttons move it to the top or the bottom of the list in one step (from 1.25). A rule made in another app shows **Made in another app** or the app's name, and a rule that is written as a script says **Written as a script**; click it to see its script. Edits save themselves and roll back if the server rejects the script.
 
@@ -31,7 +31,7 @@ For From, To and Cc, **contains** also looks at the display name. From 1.26, **a
 
 To write Sieve directly, turn on **Show advanced settings**: the Filters page then has **Edit rules as code (Sieve)**, an editor for the whole script with syntax validation. When the whole script was written by hand, the page says **Your filters are a script** and opens it in that editor.
 
-In the next release, clear the editor and save to remove the script. Bulwark asks for confirmation before removing it or before a save or reset would turn off your automatic reply.
+Clear the editor and save to remove the script. Bulwark asks for confirmation before removing it or before a save or reset would turn off your automatic reply.
 
 A rule on your own account can also act on existing mail. **Apply to** offers **New mail only**, new mail and the Inbox (or the folder of the message you made the rule from), or **New mail and all mail**. On mail that is already there:
 

@@ -171,7 +171,7 @@ Calendar changes are pushed in real time over JMAP push, so you don't have to re
 
 ## Event notifications
 
-In the next release, Bulwark also notifies you when someone adds, changes or cancels an event on a shared calendar you subscribe to.
+Bulwark also notifies you when someone adds, changes or cancels an event on a shared calendar you subscribe to.
 
 - Notification reminders are evaluated in the browser and shown as toasts; email reminders are left to the server
 - Configurable notification sound

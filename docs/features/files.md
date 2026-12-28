@@ -60,7 +60,7 @@ Images, PDFs (not on phones), text, Markdown, HTML files and attached messages c
 
 ## Office documents
 
-In the next release, choose **Edit in new browser tab** in a document's menu to keep Files open alongside the editor.
+Choose **Edit in new browser tab** in a document's menu to keep Files open alongside the editor.
 
 Word-processor, spreadsheet and presentation files open for editing in place when a WOPI-capable office server is configured. Collabora Online, OnlyOffice and EuroOffice are the ones the integration was written against. Set `WOPI_CLIENT_URL` to the editor's base URL (Bulwark fetches its discovery document from `<url>/hosting/discovery`) and, if the editor reaches the webmail on a different hostname than the browser does, `WOPI_HOST_URL` to the address it should use. Leave `WOPI_CLIENT_URL` empty and the feature is off. You can set the same values in the admin console under **Server > Document editing**; a value saved there overrides the environment variable. The editor has to allow this webmail as a WOPI host. **New file formats** and **Template directory** (`WOPI_NEW_FILE_FORMATS`, `WOPI_TEMPLATE_DIR`) control what **New file** offers. The demo fixtures include office documents so you can see the integration without uploading anything.
 

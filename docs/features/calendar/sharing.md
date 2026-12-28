@@ -46,7 +46,7 @@ When you organise an event with attendees, **Find a time** under the attendee li
 
 Bulwark can only see busy times in calendars that are shared with you, or with a group you are in. When it can't tell for some people, a note under the timeline says so, and pointing at a name says why: outside your organisation, not found on the server, or "busy times unknown" when it sees no busy time at all and can't tell whether they are free or haven't shared.
 
-In the next release, if your organisation uses a single Stalwart server with free/busy sharing enabled, your administrator can set `STALWART_FREE_BUSY_SHARING=true` in Bulwark and `STALWART_VERSION` to the installed version (1.3.2 or later). An empty list then means **Available**. For setup instructions, see [Find a time](/docs/guides/organisation/find-a-time).
+If your organisation uses a single Stalwart server with free/busy sharing enabled, your administrator can set `STALWART_FREE_BUSY_SHARING=true` in Bulwark and `STALWART_VERSION` to the installed version (1.3.2 or later). An empty list then means **Available**. For setup instructions, see [Find a time](/docs/guides/organisation/find-a-time).
 
 ## Share your free/busy
 

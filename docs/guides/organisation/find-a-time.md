@@ -29,7 +29,7 @@ With it off, Stalwart still answers free/busy for people the user already shares
 
 Stalwart shows busy times only for calendars shared with the organiser, directly or through a group, with free/busy or read access. An empty answer can mean the person is free or hasn't shared their calendar. Unless the organiser can see the calendar, Bulwark then shows "busy times unknown" and finds times for the others.
 
-In the next release, if you run one fixed Stalwart server, version 1.3.2 or later, with free/busy sharing enabled (`Calendar.shareFreeBusy`), set `STALWART_VERSION` and `STALWART_FREE_BUSY_SHARING=true` in Bulwark. Use the installed Stalwart version. With sharing enabled, Stalwart refuses requests for hidden busy times, so Bulwark can show **Available** for an empty answer. Leave the flag off if sharing is off, or people who haven't shared can look free.
+If you run one fixed Stalwart server, version 1.3.2 or later, with free/busy sharing enabled (`Calendar.shareFreeBusy`), set `STALWART_VERSION` and `STALWART_FREE_BUSY_SHARING=true` in Bulwark. Use the installed Stalwart version. With sharing enabled, Stalwart refuses requests for hidden busy times, so Bulwark can show **Available** for an empty answer. Leave the flag off if sharing is off, or people who haven't shared can look free.
 
 Attendees outside the organisation can't be checked at all and are listed as "outside your organisation".
 
