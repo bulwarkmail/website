@@ -127,7 +127,7 @@ Related pages: [Customization](/docs/guides/customization), [Keyboard shortcuts]
 - **Layouts**: split three-pane, focused list, or reading pane at the bottom, with resizable columns; for desktop, tablet and phone
 - **Interface layout**: **Default**, **Full width** with the list over the whole window and search at the top, or **Tabs** ([tabs](/docs/features/tabs))
 - **Dark mode**: email colours are remapped by luminance, so dark-on-white mail stays readable
-- **Themes**: Flat fields, Qui, Nord, Catppuccin, Solarized, Roundcube Elastic, Aurora Glass and Onyx, each previewed as a small mailbox in its own colours
+- **Themes**: Flat fields, Qui, Aurora Glass and Onyx, each previewed as a small mailbox in its own colours, and [more in the extension directory](https://extensions.bulwarkmail.org/themes)
 - **Keyboard**: full keyboard navigation
 - **Drag and drop**: to file mail and assign tags
 - **Guided tour**: for first-time users
