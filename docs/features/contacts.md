@@ -37,6 +37,8 @@ Contacts are stored as JMAP ContactCards (RFC 9553 and 9610), which means they l
 
 **New contact** opens on a short form: a photo with **Upload photo**, first and last name, email and phone with their type beside them, organization and job title. **Address**, **Birthday**, **Notes** and **Nickname** under them each add that field and put the cursor in it. **More fields** shows everything else, such as the name prefix, middle name and suffix, department, categories, more emails and phone numbers, and whether the card is a person or an organization. Editing a contact shows every field it already uses. Closing the form without saving drops your input, and **Undo** in the message at the bottom opens it again as it was.
 
+To set your own picture, open **Settings > Account > Your picture**. It is stored in the contact with your address in your personal address book. If there is none, Bulwark creates it.
+
 ## Detail view
 
 The detail view shows:
