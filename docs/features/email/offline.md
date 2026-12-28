@@ -29,7 +29,8 @@ When the connection is gone, a line at the top says you're offline and that you 
 - **Read:** messages from the last 30 days of your Inbox and the folders you opened, with their attachments and images.
 - **Flag, mark read or unread, tag, move, delete to Trash:** works at once and is sent when you're online again.
 - **Write:** new messages, replies and quick replies. Your organisation's checks still apply when you click Send: a required classification label, warnings about recipients outside the organisation, and send checks. After Send the message goes to the outbox. If a plugin you use (for signing, encryption or checks) isn't running, the message isn't kept: send it when you're back online.
-- **Not possible offline:** search, deleting for good, emptying a folder, calendar, contacts and files. Bulwark tells you when you try.
+- **Calendar, contacts and files:** open from Mail with what this device kept. Of your files these are the ones you keep offline. Give Bulwark a moment after you turn offline mode on, so it can save the pages.
+- **Not possible offline:** search, deleting for good and emptying a folder. Some changes to events that repeat need a connection, too. Bulwark tells you when you try.
 
 You can also open Bulwark without a connection: it starts with the mail it kept. Plugins don't run then. Once the mail server answers again, Bulwark signs you in and sends what waited; if you're writing a message at that moment, it asks you to reload first.
 
