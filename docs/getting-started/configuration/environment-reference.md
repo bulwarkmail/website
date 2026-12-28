@@ -1077,6 +1077,16 @@ See [Running several instances](/docs/deployment/multi-instance) for the setup.
 
 ## Web push
 
+### `NEXT_PUBLIC_PLUGIN_SIGNING_KEYS` _(build-time)_
+
+- **Purpose:** pins the public keys that plugins from the server have to be signed with. The browser then no longer takes these keys from the server: plugins start only while the server signs with a pinned one. See [Plugin signing](/docs/guides/plugin-signing).
+- **Required:** no.
+- **Default:** empty, nothing is pinned.
+- **Value:** the base64 keys that `/api/plugin-signing-pubkey` of your running server gives, its `publicKey` and the `publicKey` of each entry in `keys`, separated by commas. List the old and the new keys while you change them. The build stops when none of them is valid.
+- **What it helps against:** somebody who can change the plugins, the list of plugins or the keys on the server, but can't use the signing keys or an admin account. It doesn't stop an admin account, because the server signs what an admin installs, nor anybody who can read the signing keys. Keep both keys outside the admin config directory with [`PLUGIN_SIGNING_KEY_FILE`](#plugin_signing_key_file) and `PLUGIN_SIGNING_PQ_KEY_FILE`.
+- **Good to know:** with a pin, plugins from the server need a connection to start, because the copy in the browser isn't used.
+- **Docker note:** build your own image with `--build-arg NEXT_PUBLIC_PLUGIN_SIGNING_KEYS=...`.
+
 ### `NEXT_PUBLIC_PUSH_RELAY_URL` _(build-time)_
 
 - **Purpose:** the relay that turns JMAP push into web push, so self-hosters need no VAPID keys or Firebase project of their own.

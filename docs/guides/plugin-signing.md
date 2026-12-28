@@ -19,6 +19,8 @@ A plugin once verified under the hybrid key stays held to it, also if the server
 
 On a server with Ed25519 alone, the signature covers the code only, and the browser takes tier, permissions and reach from the server's plugin list. A server with no signing key signs nothing, and browsers load only plugins that aren't privileged from it.
 
+A build of your own can pin the keys with [`NEXT_PUBLIC_PLUGIN_SIGNING_KEYS`](/docs/getting-started/configuration/environment-reference#next_public_plugin_signing_keys-build-time), so browsers no longer take them from the server.
+
 ## The keys
 
 Bulwark makes each key when it is first needed: at the first plugin install, or at the first start with plugins installed. It keeps them in the admin config dir (`plugin-signing.key` and `plugin-signing-pq.key`), or in the shared store with `REDIS_URL`. To keep both keys outside, set [`PLUGIN_SIGNING_KEY_FILE`](/docs/getting-started/configuration/environment-reference#plugin_signing_key_file) and [`PLUGIN_SIGNING_PQ_KEY_FILE`](/docs/getting-started/configuration/environment-reference#plugin_signing_pq_key_file-from-123). Make the hybrid key file with the script in a checkout, or with openssl:
@@ -63,6 +65,8 @@ With `ADMIN_CONFIG_READONLY` and no hybrid key, plugins are signed with Ed25519 
 Every instance of a deployment needs the same keys. An instance with other keys refuses to sign, and its plugin routes answer 503 with that reason.
 
 ## Rotating the keys
+
+If your build pins the keys, build it with the old and the new key first, then change the key on the server, and drop the old one from the next build.
 
 What happens after a new key depends on where the keys live:
 

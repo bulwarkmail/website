@@ -114,6 +114,8 @@ Each address you send from has its own signature. Edit it together with the addr
 
 Pictures embedded in an HTML signature go out as inline attachments.
 
+A picture that is linked by its web address goes out as a link, and many mail apps don't load it until the reader allows it. Turn on **Embed images in sent messages** below the signature to send it inside the message: Bulwark's server fetches the picture each time you send, so a changed logo goes out right away. PNG, JPEG, GIF and WebP up to 1 MB each work. A picture that can't be fetched in time or doesn't fit the mail server's limits stays a link, and Bulwark tells you. Messages written offline get their pictures when they are sent; ones that a plugin signed or encrypted offline keep the links. The server fetches these pictures itself, also when [`REMOTE_CONTENT_PROXY_URL`](/docs/getting-started/configuration/environment-reference#remote_content_proxy_url) is set. The setting isn't there in Lite and with **No third-party traffic** on.
+
 With several addresses, set **Signature** to **Same as** another address to give an address that address's signature. Edit it on that address; every change reaches the addresses that use it.
 
 **Signature** in the row under the subject puts the signature into a message that has none: one written with the automatic signature turned off in Settings > Composing, or one where you deleted it. It goes to the end of a new message, and above or below the quoted text of a reply as **Signature position** says. The button shows only while the message has no signature and gets none when it is sent.
