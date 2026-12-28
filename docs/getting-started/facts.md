@@ -19,7 +19,7 @@ Stalwart Mail Server 1.0.3 or newer, directly. For an older one (0.16.6 or newer
 
 ## Does it work with Dovecot or Postfix?
 
-Yes, through the Legacy Proxy. It uses IMAP for the mail and SMTP for sending. Filters and out-of-office replies need ManageSieve (Dovecot with Pigeonhole has it), contacts need a CardDAV server and calendars a CalDAV server. There are no files. One Compose file starts Bulwark and the proxy together, and you connect the mail server in the browser: [Use Bulwark with an IMAP server](/docs/imap-proxy). Checked with Legacy Proxy 1.2.0, Dovecot 2.3, Postfix and Radicale.
+Yes, through the Legacy Proxy. It uses IMAP for the mail and SMTP for sending. Filters and out-of-office replies need ManageSieve (Dovecot with Pigeonhole has it), contacts need a CardDAV server and calendars a CalDAV server. There are no files. One Compose file starts Bulwark and the proxy together, and you connect the mail server in the browser: [Use Bulwark with an IMAP server](/docs/imap-proxy). Checked with Legacy Proxy 1.3.1, Dovecot 2.3, Postfix and Radicale.
 
 ## Does it work with mailcow?
 

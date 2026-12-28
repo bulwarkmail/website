@@ -47,7 +47,7 @@ Every error answer has this shape:
 | 429 | `too_many_requests` | Too many tests, suggestions or wrong tokens. `Retry-After` in seconds |
 | 500 | `failed` | The proxy could not save, for example because the data folder is read-only |
 
-`fields[].code` is one of `required`, `host`, `port`, `security`, `path`, `login`, `domain`, `address_blocked`.
+`fields[].code` is one of `required`, `host`, `port`, `security`, `path`, `login`, `domain`, `address_blocked`, `invitations`.
 
 ## The server object
 
@@ -75,6 +75,9 @@ Every error answer has this shape:
 - `login`: `address` signs in with the whole name the person typed, `name` with the part before the `@`.
   Optional, `address` when left out.
 - `path`: optional; the `/.well-known/` path when left out.
+- `invitations`: only for `caldav`, from 1.3.1. Who sends [invitations](/docs/imap-proxy/configuration#invitations): `auto`, `proxy` or
+  `server`. It is missing in answers when it is `auto`. A `PUT` without it keeps the value while the host stays the same,
+  so send `auto` to go back.
 
 ## GET /state
 
@@ -85,7 +88,8 @@ Every error answer has this shape:
   "configured": false,
   "adminPassword": false,
   "servers": { "source": "app", "path": null, "editable": true, "problem": null, "count": 0 },
-  "publicUrl": { "value": null, "source": "request" }
+  "publicUrl": { "value": null, "source": "request" },
+  "invitationSenders": ["auto", "proxy", "server"]
 }
 ```
 
@@ -100,6 +104,7 @@ Every error answer has this shape:
   using the servers and the password it had. Tell the admin to look at the volume before the next restart.
 - `publicUrl`: `environment` when `PUBLIC_URL` is set. Otherwise `request`: the proxy answers with the address
   it was asked at, and nothing has to be set.
+- `invitationSenders`: the values `caldav.invitations` can have. A proxy older than 1.3.1 doesn't have this field.
 
 ## GET /servers
 
@@ -153,6 +158,9 @@ Suggests settings for an email address or a mail server's name. Sends no login.
     The proxy can't connect there.
   - `certificate_name` (`params.host`, `params.names`): the certificate is for another name.
   - `certificate_untrusted` (`params.host`): self-signed or from an unknown authority.
+  - `sieve_not_found` (`params.host`): no filter service answered, so there are no filters and vacation replies.
+  - `sieve_no_encryption` (`params.host`): there is one, but it offers no encryption. `server.sieve` is `null`; use it
+    only on the same machine or in a private network.
 - 422 `invalid` with field `query` when it is neither an address nor a host name.
 
 ## POST /test

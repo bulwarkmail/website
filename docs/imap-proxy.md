@@ -97,9 +97,9 @@ Open `https://webmail.example.com` and sign in with an email address and its mai
 ## Limits
 
 - An email is in one folder at a time, as on IMAP.
-- New mail shows up at once in the inbox. The counts of other folders follow within 30 seconds.
+- New mail shows up at once in the inbox. Mail in other folders, and folders another program made, show within about 30 seconds, later if the mail server takes long to list its folders.
 - Contacts and calendars can't be shared, and an event can't be moved to another calendar.
-- The calendar server sends the invitations to an event. Radicale sends none, so tell the guests yourself.
+- Invitations the proxy sends are in English. It sends them when the calendar server doesn't, see [Invitations](/docs/imap-proxy/configuration#invitations).
 - If the mail server bans addresses after wrong passwords, exempt the proxy's address there. Everyone signs in from it, so [one person could lock out all](/docs/imap-proxy/security#login-limits).
 - People sign in with their mail password. Single sign-on doesn't work.
 - Microsoft 365 and Outlook.com don't work, because they no longer let mail programs sign in with a password. [Gmail](/docs/imap-proxy/gmail) needs an app password.
@@ -108,7 +108,7 @@ Open `https://webmail.example.com` and sign in with an email address and its mai
 
 [Supported features](/docs/imap-proxy/reference) has the full list.
 
-The steps on this page were run with Legacy Proxy 1.2.0 and Bulwark 1.26.0 against Dovecot 2.3, Postfix and Radicale. They were not run against a real mailcow or a real hosting provider, and Bulwark Lite was not tried with the proxy. If your server needs something else, please [open an issue](https://github.com/bulwarkmail/legacy-proxy/issues).
+The steps on this page were run with Legacy Proxy 1.3.1 and Bulwark 1.26.1 against Dovecot 2.3, Postfix and Radicale. They were not run against a real mailcow or a real hosting provider, and Bulwark Lite was not tried with the proxy. If your server needs something else, please [open an issue](https://github.com/bulwarkmail/legacy-proxy/issues).
 
 ## If you already run Bulwark
 
@@ -267,6 +267,7 @@ The proxy keeps its data in the Docker volume `proxy-data`: the mail servers, pe
 - **The key to those passwords is in the same volume.** Anyone who gets a copy of it (a backup, a snapshot, an old disk) can open them. Encrypt your backups, or [keep the key apart](/docs/imap-proxy/security#data-at-rest) in `VAULT_KEY`. The installer does that: its volume is `bulwark-legacy-proxy-data`, and the key is in `/etc/bulwark/legacy-proxy.env`.
 - **Without the key the stored logins can't be opened.** Bring it along when you move to another machine. If it is lost, people sign in again.
 - **Accounts without a mail server are deleted after 30 days.** An account loses its server when you remove or rename the server in `providers.json`, or move from that file to the page. People who sign in again with their email address within the 30 days keep their identities and signatures if the new server lists their domain or the proxy finds the same mails there. So enter your domains for the server before people sign in. The log warns about these accounts at each start, see [Mail servers by file](/docs/imap-proxy/configuration#mail-servers-by-file). Mail isn't touched.
+- **Don't run a copy of the data as a second proxy.** Both would have the same installation id, by which a mail program tells that account 1 is still the same account. Start a second proxy with an empty volume. Moving the data to another machine or restoring a backup is fine.
 
 Bulwark's own data is in the volume `bulwark-data`, see [What survives an upgrade](/docs/deployment/updating#what-survives-an-upgrade).
 
