@@ -102,6 +102,8 @@ What counts, first to last: a setting the admin locked, what the user changed wh
 | `folderHeader` | `true`, `false` | Get messages and New message above the folders, and each account as a row over its folders |
 | `folderModes` | a list of `all`, `unified`, `unread`, `favorites`, `recent`, `tags` | The sections of the folder pane |
 | `railFolded` | `true`, `false` | Starts without the rail of the apps |
+| `railSettingsWithApps` | `true`, `false` | Settings directly below the apps instead of at the foot of the rail |
+| `iconStyle` | `outline`, `filled` | Filled icons, where the icon has a filled variant |
 | `sidebarAccountSwitcher` | `true`, `false` | The account above the folders |
 | `showFolderTotalCount` | `true`, `false` | Total counts beside the folders |
 | `showTasksApp` | `true`, `false` | Tasks as an app of its own |
@@ -110,6 +112,7 @@ What counts, first to last: a setting the admin locked, what the user changed wh
 | `paneSizes` | `{ "folders": 240, "list": 434, "listHeight": 349 }`, 100 to 800 each | Sizes in pixels |
 | `density` | `extra-compact`, `compact`, `regular`, `regular-no-avatars`, `comfortable` | Spacing |
 | `listHeader` | `true`, `false` | The bar above the list with the folder's name, the count and the quick filter |
+| `listHeaderActions` | `true`, `false` | Select, Quick filter, Options and Refresh with captions in that bar |
 | `quickFilter` | `true`, `false` | Starts with the quick filter open |
 | `listColumns` | `true`, `false` | The list as a table |
 | `tableColumns` | a list of `{ "id": "subject", "width": 320 }` | The table's columns, in order |
@@ -131,6 +134,9 @@ What counts, first to last: a setting the admin locked, what the user changed wh
 | `messageMenuIcons` | `true`, `false` | The main actions as icons on top of a message's menu |
 | `markAsReadDelay` | milliseconds, `0` at once, `-1` never | When an open message counts as read |
 | `composeInWindow` | `true`, `false` | New messages in a window of their own |
+| `composeFullArea` | `true`, `false` | The composer takes the place of the list and the message |
+| `composerSendFooter` | `true`, `false` | Send at the foot of the composer, its tools in the header, the formatting toolbar open |
+| `replyUnderMessage` | `true`, `false` | Replies open under the message; `false` opens them in the composer |
 | `keySet` | `bulwark`, `thunderbird` | The keys in Mail |
 
 The theme's card in the settings says which of these areas it changes. Nothing about privacy, security, the network or sync can be set.
@@ -181,6 +187,13 @@ Hang your rules on these attributes. They stay the same from version to version,
 | `data-reader-empty-icon` | The picture in it |
 | `data-empty-state` | A list or pane with nothing in it |
 | `data-field-icon` | The icon before a field that stands for its name |
+| `data-settings-content` | The inner content wrapper of a settings page |
+| `data-setting-item` | A setting row with its label and control |
+| `data-setting-label` | The label column of a setting row |
+| `data-setting-control` | The control column of a setting row |
+| `data-contact-row` | A contact row in the contacts list |
+| `data-contact-letter` | A sticky letter heading in the contacts list |
+| `data-search-shortcut` | The keyboard shortcut hint inside a search field |
 
 **Tabs**
 
@@ -210,6 +223,9 @@ Hang your rules on these attributes. They stay the same from version to version,
 | `data-rail-accounts` | The accounts below the apps |
 | `data-account-button` | The button of the account switcher: rail, expanded or header |
 | `data-rail-fold` | The button that folds the rail away |
+| `data-account-avatar` | The avatar inside the account switcher button |
+| `data-account-name` | The primary display name inside the expanded account switcher button |
+| `data-account-address` | The address subtitle inside the expanded account switcher button |
 
 **Folders**
 
@@ -232,6 +248,9 @@ Hang your rules on these attributes. They stay the same from version to version,
 | `data-rail-icon` | A folder's icon in the strip |
 | `data-rail-labels` | On a folder's button while the strip shows the names |
 | `data-folder-mark` | The bar beside the open folder in the strip |
+| `data-sidebar-fold` | The button in the sidebar header that folds or unfolds the folder column |
+| `data-sidebar-heading` | A collapsible or static section heading in a sidebar |
+| `data-sidebar-rule` | A horizontal divider line between sidebar sections |
 
 **The list**
 
@@ -266,6 +285,11 @@ Hang your rules on these attributes. They stay the same from version to version,
 | `data-cell` | A cell, by its column's name |
 | `data-mark` | A mark that is on or off: star, unread or spam |
 | `data-on` | On a mark that is on |
+| `data-search-select` | The select-all toggle button in the mail search bar |
+| `data-search-folder-menu` | The folder actions menu button in the mail search bar |
+| `data-list-header-select` | The select-all button in the list header |
+| `data-list-header-refresh` | The refresh button in the list header |
+| `data-list-header-action-label` | The text caption of a list header action button |
 
 **The message**
 
@@ -292,6 +316,16 @@ Hang your rules on these attributes. They stay the same from version to version,
 | `data-notice-detail` | The second, smaller line of a notice |
 | `data-selection-line` | A row of the buttons for several selected messages |
 | `data-composer-from` | The line with the sender of a message being written |
+| `data-composer-fields` | The recipient and subject fields container in the composer |
+| `data-composer-to-row` | A recipient row (To, Cc or Bcc) in the composer |
+| `data-composer-subject` | The subject row in the composer |
+| `data-composer-bar` | The action toolbar of the composer |
+| `data-composer-writing` | The body writing area of the composer |
+| `data-composer-footer` | The bottom footer bar of the composer |
+| `data-composer-send` | The Send button or split button of the composer |
+| `data-composer-discard` | The Discard button of the composer |
+| `data-editor-toolbar` | The rich-text formatting toolbar in the composer |
+| `data-notice-kind` | The kind of reader notice, such as remote-content or partly-signed |
 
 ## Optional metadata
 
