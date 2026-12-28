@@ -1,7 +1,6 @@
 ---
 title: Environment reference
 description: Every environment variable Bulwark reads, with defaults and when to set it.
-order: 2
 edition: full
 editionNote: "These variables configure Bulwark (not Lite). Lite reads config.json; see Bulwark Lite."
 ---
@@ -14,10 +13,12 @@ Nearly all variables are evaluated at runtime, so Docker deployments can be reco
 
 A value saved by the setup wizard or the admin console (in `ADMIN_CONFIG_DIR/config.json`) wins over the environment, and the environment wins over the built-in default. Two exceptions: `SESSION_SECRET` and `SESSION_SECRET_FILE` win over a session secret saved in the admin config, and `NO_THIRD_PARTY_TRAFFIC=true` in the environment can't be switched off from the admin console.
 
+From 1.26.1, on/off settings accept `true`, `1`, `yes`, `on` and `false`, `0`, `no`, `off`, also in quotes or followed by a comment. Before, most of them were on only with exactly `true`, so check yours before you update: `OAUTH_ONLY=1` now refuses password sign-in, and `ADMIN_CONFIG_READONLY=yes` refuses saving in the admin console. `COOKIE_SECURE` is on only with exactly `true`, `SHARED_STORE_EXPORT` only with exactly `1`. The log at start says how a value that isn't plainly `true` or `false` is read. The `NEXT_PUBLIC_*` build variables aren't part of this.
+
 <div class="bw-note"><b>Note.</b> None of this applies to Bulwark Lite, which has no server to read an environment. Lite is configured by the <code>LITE_*</code> build inputs and the shipped <code>config.json</code>; both are on the <a href="/docs/deployment/static">static hosting</a> page.</div>
 
 > **First-launch tip**
-> Most new installs don't need to set environment variables by hand. Launch the container without `JMAP_SERVER_URL` and the [web setup wizard](/docs/getting-started/installation#quickest-path-docker--setup-wizard) writes the equivalent values to `ADMIN_CONFIG_DIR`. Use env vars when you want env-driven, immutable, or read-only configuration.
+> Most new installs don't need to set environment variables by hand. Launch the container without `JMAP_SERVER_URL` and the [web setup wizard](/docs/getting-started/installation#the-setup-wizard) writes the equivalent values to `ADMIN_CONFIG_DIR`. Use env vars when you want env-driven, immutable, or read-only configuration.
 
 ## Server listen address
 
@@ -68,11 +69,25 @@ A value saved by the setup wizard or the admin console (in `ADMIN_CONFIG_DIR/con
 - **Required:** no.
 - **Default:** empty, which uses `JMAP_SERVER_URL`.
 - **Example:** `http://stalwart:8080`
-- **When to set it:** in Docker or Kubernetes, when the container can't reach the public name (no NAT hairpin, a firewall or CDN in front). In the admin console it is **Internal JMAP server URL**. For an entry of `JMAP_SERVERS`, set `internalUrl` on the entry.
+- **When to set it:** in Docker or Kubernetes, when the container can't reach the public name (no NAT hairpin, a firewall or CDN in front). In the admin console it is **Internal JMAP server URL**. For an entry of `JMAP_SERVERS`, set `internalUrl` on the entry. The setup wizard tests this address when it is set, and names it when it is wrong.
+
+### `LEGACY_PROXY_URL` _(from 1.26)_
+
+- **Purpose:** where Bulwark's server reaches the [Legacy Proxy](/docs/imap-proxy) for a mail server with IMAP. With this and `LEGACY_PROXY_TOKEN_FILE` set, the setup wizard and the admin console manage the proxy's mail servers.
+- **Required:** no.
+- **Example:** `http://legacy-proxy:8080`
+- **Needs:** Legacy Proxy 1.2.0 or newer.
+
+### `LEGACY_PROXY_TOKEN_FILE` _(from 1.26)_
+
+- **Purpose:** the file with the token of the proxy's [admin API](/docs/imap-proxy/admin-api), on a volume both containers mount (`ADMIN_API_TOKEN_FILE` in the proxy). Bulwark reads it at each use.
+- **Required:** with `LEGACY_PROXY_URL`.
+- **Example:** `/run/legacy-proxy/token`
+- **Keep it private:** the token is worth as much as the proxy's admin password. Mount the volume nowhere else.
 
 ### `ALLOW_CUSTOM_JMAP_ENDPOINT`
 
-- **Purpose:** shows a "JMAP Server" field on the login form so users can connect to any JMAP-compatible server.
+- **Purpose:** shows a "JMAP Server" field on the login form so users can connect to any JMAP-compatible server. From 1.26.1, people signed in only at a server you didn't configure don't get your plugins, themes, company calendars, organisation settings or translation. Add the server to `JMAP_SERVERS` to give them.
 - **Required:** no.
 - **Default:** `false`
 - **CORS note:** external JMAP servers must include the webmail origin in their `Access-Control-Allow-Origin` response header, or browser requests will be blocked.
@@ -98,7 +113,7 @@ A value saved by the setup wizard or the admin console (in `ADMIN_CONFIG_DIR/con
 
 ### `STALWART_FEATURES`
 
-- **Purpose:** shows the Stalwart-only parts of the app: the Security tab in settings (password, two-factor, app passwords, API keys) and deleted-mail recovery. Off also closes the Stalwart JMAP passthrough. Sieve filters, the vacation responder and the admin console don't depend on it.
+- **Purpose:** shows the Stalwart-only parts of the app: the Password & sign-in page in settings (password, two-factor, app passwords, API keys) and deleted-mail recovery. Off also closes the Stalwart JMAP passthrough. Sieve filters, the vacation responder and the admin console don't depend on it.
 - **Required:** no.
 - **Default:** `true` unless explicitly set to `false`.
 - **When to set it:** set `STALWART_FEATURES=false` if you are using Bulwark with a non-Stalwart JMAP server and want to hide features that depend on Stalwart-specific JMAP `x:` methods.
@@ -281,6 +296,7 @@ Stalwart's own scopes (`urn:stalwart:oauth:scope:security`, `urn:stalwart:oauth:
 - **Default:** `false`
 - **When to set it:** set to `true` when you want settings to follow users across browsers, devices, and accounts.
 - **Mobile app:** with it on, the settings the webmail and the Bulwark mobile app share are also kept in the account's private Inbox metadata on servers that offer it (Stalwart 1.0 and later), so they sync with the app. A user who switches settings sync off in the webmail stops both.
+- **Limits:** from 1.26, one account keeps up to 2 MB of synced settings, with at most 500 templates and 200 calendar subscriptions. A save that would go over is refused, so saves stop until the user deletes something.
 
 ### `SETTINGS_DATA_DIR`
 
@@ -348,11 +364,11 @@ Stalwart's own scopes (`urn:stalwart:oauth:scope:security`, `urn:stalwart:oauth:
 
 ### `BOOKING_PAGES_ENABLED`
 
-Set to `true` on all full-server replicas to let calendar users [publish appointment request pages](/docs/features/calendar#booking-pages). Off by default. In versions after 1.23.0 the switch under **Admin > Settings > Scheduling** does the same for every replica and wins over this variable. Requires a configured mail server. Disabling the flag stops access for organizers and guests without clearing stored records. The public page accepts unverified addresses. Review the privacy and abuse risks before enabling it.
+Set to `true` on all full-server replicas to let calendar users [publish appointment request pages](/docs/features/calendar/booking-pages#booking-pages). Off by default. In versions after 1.23.0 the switch under **Admin > Settings > Scheduling** does the same for every replica and wins over this variable. Requires a configured mail server. Disabling the flag stops access for organizers and guests without clearing stored records. The public page accepts unverified addresses. Review the privacy and abuse risks before enabling it.
 
 ### `MEETING_POLLS_ENABLED`
 
-Set to `true` on all full-server replicas to enable [meeting polls](/docs/features/calendar#meeting-polls) and guest voting links. Off by default. In versions after 1.23.0 the switch under **Admin > Settings > Scheduling** does the same for every replica and wins over this variable. Requires a configured mail server and a signed-in calendar account. Disabling the flag stops access to all polls, including existing guest links. Stored polls remain available if you enable it again.
+Set to `true` on all full-server replicas to enable [meeting polls](/docs/features/calendar/booking-pages#meeting-polls) and guest voting links. Off by default. In versions after 1.23.0 the switch under **Admin > Settings > Scheduling** does the same for every replica and wins over this variable. Requires a configured mail server and a signed-in calendar account. Disabling the flag stops access to all polls, including existing guest links. Stored polls remain available if you enable it again.
 
 ### `ADMIN_DISCOVERY_CASES`
 
@@ -360,7 +376,7 @@ Set to `true` on all full-server replicas to enable restricted case records and 
 
 ### `ADMIN_RETENTION_PREVIEW`
 
-Set to `true` on all full-server replicas to let full administrators save retention drafts and run metadata previews under **Organisation > Notices**. Off by default. Back up `retention-preview.json` with the administrator configuration. No mailbox processing runs. Supplied metadata is not stored in the draft or audit log.
+Set to `true` on all full-server replicas to let full administrators save retention drafts and run metadata previews under **Users > Notices**. Off by default. Back up `retention-preview.json` with the administrator configuration. No mailbox processing runs. Supplied metadata is not stored in the draft or audit log.
 
 ### `ADMIN_POLICY_HISTORY`
 
@@ -372,7 +388,7 @@ Set to `true` to let full administrators grant installation-wide access to the a
 
 ### `ADMIN_SESSION_INVENTORY`
 
-Set to `true` on all replicas to list and end Bulwark administrator sessions under **Organisation > Devices**. The default is `false`. Requires the full server. The inventory uses the existing writable admin state and shares it through Redis in multi-instance deployments. No data migration is needed. Disabling tracking hides the panel and stops new activity records. It leaves existing records in admin state.
+Set to `true` on all replicas to list and end Bulwark administrator sessions under **Users > Devices**. The default is `false`. Requires the full server. The inventory uses the existing writable admin state and shares it through Redis in multi-instance deployments. No data migration is needed. Disabling tracking hides the panel and stops new activity records. It leaves existing records in admin state.
 
 ### `STALWART_ADMIN_ACCESS`
 
@@ -384,7 +400,7 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 
 ### `ADMIN_GROUPS`
 
-- **Purpose:** groups at your identity provider whose members get what a Stalwart admin account gets under `STALWART_ADMIN_ACCESS`. See [Admin groups](/docs/guides/admin#admin-groups).
+- **Purpose:** groups at your identity provider whose members get what a Stalwart admin account gets under `STALWART_ADMIN_ACCESS`. See [Admin groups](/docs/guides/admin/signing-in#admin-groups).
 - **Allowed values:** a JSON list of group names as the provider reports them, for example `["mail-admins"]`.
 - **Default:** empty.
 - **Dependency:** OAuth sign-in through an identity provider whose userinfo answer lists the user's groups. Add the scope that carries the claim (often `groups`) to `OAUTH_EXTRA_SCOPES`.
@@ -398,7 +414,7 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 
 ### `ADMIN_PASSWORD_LOGIN`
 
-- **Purpose:** whether the shared admin password still opens the admin console. See [Turning the admin password off](/docs/guides/admin#turning-the-admin-password-off).
+- **Purpose:** whether the shared admin password still opens the admin console. See [Turning the admin password off](/docs/guides/admin/signing-in#turning-the-admin-password-off).
 - **Allowed values:** `true`, `false`.
 - **Default:** `true`
 - **Behavior:** with `false`, only mail accounts open the console: Stalwart admins, the additional admin accounts and the admin groups. Set this way, nothing checks that such an account exists, so prefer the switch in the admin console, which does. `true` here wins over the console's setting, which makes it the way back in after a lockout.
@@ -417,10 +433,11 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 - **Required:** no.
 - **Default:** `1`
 - **When to set it:** increase if Bulwark sits behind multiple reverse proxies (e.g., CDN -> ingress -> app).
+- **Other values:** Bulwark reads the whole number the value starts with, so a comment after it does no harm. Without a number above 0 it counts one proxy, and the log says so.
 
 ### `LOGIN_RATE_LIMIT_ALLOWLIST` _(from 1.22)_
 
-- **Purpose:** client addresses that skip the cap of 5 failed sign-ins per address in 15 minutes. Everyone behind one NAT address (an office, a branch) shares that cap, so a few wrong passwords there would block every further sign-in from that address until the window ends.
+- **Purpose:** client addresses that skip the cap of 5 failed sign-ins per address in 15 minutes. Everyone behind one NAT address (an office, a branch) shares that cap, so a few wrong passwords there would block every further sign-in from that address until the window ends. From 1.26.1, an IPv6 network (/64) counts as one address, so list an office's prefix.
 - **Required:** no.
 - **Default:** empty, every address is capped.
 - **Format:** comma-separated addresses and CIDR ranges. Write IPv4 networks in IPv4 notation. An entry Bulwark can't read is logged and ignored.
@@ -443,7 +460,7 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 - **Required:** no.
 - **Default:** off. Nothing is sent until an admin opts in through the admin console, the installer, or this variable.
 - **When to set it:** set to `on` to opt in from the environment, or `off` to lock it off. Setting it to either value greys out the admin toggle.
-- **See also:** [Anonymous Usage Stats](/docs/features/telemetry) and [Telemetry privacy](/docs/legal/privacy/telemetry).
+- **See also:** [Anonymous Usage Stats](/docs/legal/privacy/telemetry) and [Telemetry privacy](/docs/legal/privacy/telemetry).
 
 ### `BULWARK_TELEMETRY_ERRORS` _(from 1.20)_
 
@@ -451,7 +468,7 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 - **Required:** no.
 - **Default:** off. It is also off whenever the heartbeat is off or no third-party traffic is on, whatever this variable says.
 - **When to set it:** `on` to send error counts with the daily heartbeat, `instant` to also send the current day's counts within about a minute, `off` to lock them off. Any value greys out the error-count switches in the admin console.
-- **See also:** [Anonymous usage stats](/docs/features/telemetry#error-counts) and [Sending error counts right away](/docs/features/telemetry#sending-error-counts-right-away).
+- **See also:** [Anonymous usage stats](/docs/legal/privacy/telemetry#error-counts-schema-2) and [Sending error counts right away](/docs/legal/privacy/telemetry#instant-error-counts).
 
 ### `BULWARK_TELEMETRY_DISABLED` _(legacy)_
 
@@ -551,7 +568,7 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 - **Purpose:** URL of the extension directory used by the admin marketplace for browsing and installing plugins and themes.
 - **Required:** no.
 - **Default:** `https://extensions.bulwarkmail.org`
-- **When to set it:** only when you run your own directory. An empty value falls back to the official one. To stop contacting the official directory, set `NO_THIRD_PARTY_TRAFFIC=true`; a self-hosted directory stays usable then.
+- **When to set it:** only when you run your own directory. An empty value falls back to the official one. To stop contacting the official directory, set `NO_THIRD_PARTY_TRAFFIC=true`; a self-hosted directory stays usable then. The address in this variable may be on your own network; one saved in the admin console needs `EXTENSION_DIRECTORY_ALLOW_PRIVATE=true` for that.
 
 ### `EXTENSION_DIRECTORY_ROOT_KEYS`
 
@@ -577,9 +594,9 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 
 ### `EXTENSION_DIRECTORY_ALLOW_PRIVATE`
 
-- **Purpose:** lets the admin console accept a directory URL on this host or on a private address. Without it, saving such a URL there is refused.
+- **Purpose:** lets Bulwark use a directory URL saved in the admin console that is on this host or on a private address. Without it, Bulwark neither saves nor uses such a URL, and doesn't follow a directory's redirect to a private address.
 - **Default:** unset.
-- **When to set it:** set to `true` for a directory on your own network.
+- **When to set it:** set to `true` for a directory on your own network whose address is saved in the admin console. The address in `EXTENSION_DIRECTORY_URL` works without it.
 
 ### `PLUGIN_SIGNING_KEY_FILE`
 
@@ -611,7 +628,7 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 
 - **Purpose:** comma-separated origins on your own network that the plugin credential proxy may reach, although they resolve to private addresses (a Nextcloud on the LAN, for example). These may also be plain `http`.
 - **Default:** empty (every other origin must be `https` and resolve to a public address).
-- **When to set it:** for a plugin's service on your own network, and when Bulwark reaches Stalwart at a private or http address (`http://stalwart:8080`) and a plugin makes an [app password for the user's account](/docs/guides/plugins#app-passwords-for-the-mail-account).
+- **When to set it:** for a plugin's service on your own network, and when Bulwark reaches Stalwart at a private or http address (`http://stalwart:8080`) and a plugin makes an [app password for the user's account](/docs/extensions/plugins/network#app-passwords-for-the-mail-account).
 
 ### `PLUGIN_DEV_DIR`
 
@@ -689,7 +706,7 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 
 ### `BIMI_REQUIRE_CERTIFICATE`
 
-- **Purpose:** senders that publish a BIMI record and enforce DMARC get their logo as the sender icon, looked up by this server.
+- **Purpose:** senders that publish a BIMI record and enforce DMARC get their logo as the sender icon, looked up by this server. From 1.26, it looks up the sender's main domain, and a subdomain only when the message's remote pictures may load.
 - **Default:** `false` (a logo shows when only the DNS record backs it, as Yahoo does).
 - **When to set it:** set to `true` to show only logos backed by a Verified Mark or Common Mark Certificate, as Gmail and Apple Mail do.
 
@@ -710,12 +727,21 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 
 ### `STALWART_SPAM_HEADERS`
 
-- **Purpose:** shows the spam score and the AI verdict in the message details, read from the headers Stalwart adds to a message it receives (from the release after 1.24.0). Same as **Show Stalwart's spam score** in the admin console under Server > Sender check.
+- **Purpose:** shows the spam score and the AI verdict in the message details, read from the headers Stalwart adds to a message it receives (from 1.25). Same as **Show Stalwart's spam score** in the admin console under Server > Sender check.
 - **Required:** no.
 - **Default:** `false`, because someone with an account on the same server can forge these headers.
 - **How it's checked:** only the headers directly below Stalwart's own Received line count, so a sender outside your server can't add them.
 - **When to set it:** set to `true` when you trust the people with an account on your server and want to see why mail was filed as spam.
-- **Lite:** reads `stalwartSpamHeaders` in `config.json`.
+- **Lite:** reads `stalwartSpamHeaders` in `config.json`. From 1.26, each user can also turn it on or off in Settings > Reading, for the browser they are using.
+
+## Remote pictures
+
+### `REMOTE_CONTENT_PROXY_URL`
+
+- **Purpose:** a proxy of your own that fetches the pictures for [Remote pictures through this server](/docs/guides/admin#features-and-settings), so senders see the proxy. Set `REMOTE_CONTENT_PROXY_KEY` or `REMOTE_CONTENT_PROXY_KEY_FILE` too, which Bulwark sends as a bearer token.
+- **Required:** no.
+- **Default:** unset, and Bulwark fetches the pictures itself.
+- **When to set it:** when you run such a proxy. Use https unless it is on your own network. The proxy connects to addresses that mail senders chose, so it has to refuse private addresses itself, after its DNS lookup and on every redirect.
 
 ## Logging
 
@@ -768,7 +794,7 @@ Available from 1.20. All of them are off until set; the [monitoring guide](/docs
 
 ### `METRICS_TOKEN_FILE` _(from 1.20)_
 
-- **Purpose:** path to a file holding the metrics token. `METRICS_TOKEN` wins when both are set.
+- **Purpose:** path to a file holding the metrics token. `METRICS_TOKEN` wins when both are set. From 1.26, a changed file counts after 30 seconds at most.
 
 ### `OTEL_EXPORTER_OTLP_ENDPOINT` and the other `OTEL_*` variables _(from 1.20)_
 
@@ -914,7 +940,7 @@ Available from 1.20. All of them are off until set; the [monitoring guide](/docs
 - **Purpose:** a link under Authentication in Settings > Account to the mail server's own account page, where users turn on 2FA and make app passwords. `ACCOUNT_MANAGEMENT_LABEL` sets the link text.
 - **Default:** unset hides the link. Without a label the link reads "Manage account security (2FA, app passwords)", translated.
 - **Accepted values:** an http(s) URL, or a path on the webmail's own host such as `/account/`.
-- **When to set it:** mostly for Bulwark Lite, which has no Security tab. Stalwart's Account Manager at `/account/` works on the webmail's host once that host has its own OAuth client for the Account Manager.
+- **When to set it:** mostly for Bulwark Lite, which has no Password & sign-in page. Stalwart's Account Manager at `/account/` works on the webmail's host once that host has its own OAuth client for the Account Manager.
 
 ### `LOGIN_LOGO_MAX_HEIGHT` / `LOGIN_LOGO_MAX_WIDTH`
 
@@ -970,7 +996,7 @@ Available from 1.20. All of them are off until set; the [monitoring guide](/docs
 
 - **Purpose:** per-hostname overrides for the branding fields above when one deployment serves several hostnames. Matched on the request `Host` (or `X-Forwarded-Host`); `*.example.com` matches any subdomain. Exact matches win over wildcards.
 - **Format:** a JSON array of objects, each with `host` and any subset of `appName`, `appShortName`, `appDescription`, `faviconUrl`, `pwaIconUrl`, `pwaThemeColor`, `pwaBackgroundColor`, `appLogoLightUrl`, `appLogoDarkUrl`, `loginLogoLightUrl`, `loginLogoDarkUrl`, `loginCompanyName`, `loginImprintUrl`, `loginPrivacyPolicyUrl`, `loginWebsiteUrl`, `loginUsernamePlaceholder`, `loginForgotPasswordUrl`, `pwaScreenshotMobileUrl`, `pwaScreenshotDesktopUrl`, `accessibilityStatementUrl`, `accessibilityFeedbackUrl`, `helpUrl`, `easyReadUrl`, `signLanguageUrl`, and `palette` for the [button colours](/docs/deployment/hosting-providers#branding-per-web-address).
-- **Sign-in server:** `loginServerId` (from the release after 1.24.0) is the `id` of a `JMAP_SERVERS` entry. The login page on that host offers this server only, for example `{"host":"mail.org1.com","loginServerId":"org1"}`. An id that isn't in the list, or that belongs to an `extraAccountOnly` server, is ignored with a line in the log. It decides what the host offers and is no access rule. See [One sign-in provider per web address](/docs/deployment/hosting-providers#one-sign-in-provider-per-web-address).
+- **Sign-in server:** `loginServerId` (from 1.25) is the `id` of a `JMAP_SERVERS` entry. The login page on that host offers this server only, for example `{"host":"mail.org1.com","loginServerId":"org1"}`. An id that isn't in the list, or that belongs to an `extraAccountOnly` server, is ignored with a line in the log. It decides what the host offers and is no access rule. See [One sign-in provider per web address](/docs/deployment/hosting-providers#one-sign-in-provider-per-web-address).
 - **When to set it:** stateless deployments; the admin console manages the same list.
 
 ## Several instances

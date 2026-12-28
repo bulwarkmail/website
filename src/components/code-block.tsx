@@ -2,6 +2,7 @@
 
 import { Fragment, useState } from "react";
 import { Check, Copy } from "@/components/icons";
+import { copyEvent, track } from "@/lib/click-events";
 import { ICON } from "@/lib/icon";
 
 type CodeBlockProps = {
@@ -18,6 +19,7 @@ export function CodeBlock({ code, prompt = false, copyText, label = "Copy" }: Co
   const [copied, setCopied] = useState(false);
 
   const onCopy = async () => {
+    track(copyEvent(copyText ?? code));
     try {
       await navigator.clipboard.writeText(copyText ?? code);
       setCopied(true);

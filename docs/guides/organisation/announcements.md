@@ -1,7 +1,6 @@
 ---
 title: Announcements and retention notice
 description: Show users a message across the top of every app, and tell them how long Trash and Junk keep mail.
-order: 18
 edition: both
 ---
 
@@ -31,8 +30,8 @@ The preview on the admin page shows the strip as users will see it.
 
 The text is per language. **Add a language** adds a text for another language, and **Fallback language** is the one users get when there is no text in theirs. A user whose interface is in Portuguese (`pt`) gets the `pt` text, then a text for another Portuguese variant, then the fallback language, then the first text there is.
 
-<img class="theme-light-only" src="/screenshots/light-admin-notices.webp" alt="Admin, Notices: the announcement with its severity, times and preview" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-admin-notices.webp" alt="Admin, Notices: the announcement with its severity, times and preview" width="5120" height="2880" />
+<img class="theme-light-only" src="/screenshots/light-admin-notices.webp" alt="Admin, Notices: the announcement with its text, severity and times" width="5120" height="2880" />
+<img class="theme-dark-only" src="/screenshots/dark-admin-notices.webp" alt="Admin, Notices: the announcement with its text, severity and times" width="5120" height="2880" />
 
 ### Closing it
 
@@ -42,7 +41,7 @@ With **Users can close it** on (the default), the strip has a close button. Clos
 
 Open tabs fetch the policy again every 15 minutes and when the user comes back to the tab, so a new or changed announcement shows up without a reload. An announcement with an end time disappears at that time in open tabs, and one with a start time appears then.
 
-Screen readers read the announcement out once per page load: critical ones interrupt, information and warnings wait for a pause. The Pro interface shows it once above all its tabs. Links open through the same link check as links in mail, if your organisation set one up.
+Screen readers read the announcement out once per page load: critical ones interrupt, information and warnings wait for a pause. With [tabs](/docs/features/tabs) it shows once above all of them. Links open through the same link check as links in mail, if your organisation set one up.
 
 ### Per domain or group
 
@@ -70,7 +69,7 @@ Bulwark only shows the number. It can't read Stalwart's value: that needs admin 
 
 Give Junk a smaller number only when something else deletes it sooner, such as a filter or a clean-up job.
 
-The line shows in every Trash and Junk folder of the user, shared and group mailboxes included, and in the Pro interface's folder tabs.
+The line shows in every Trash and Junk folder of the user, shared and group mailboxes included, and in folders opened in a tab.
 
 ## The policy file
 
@@ -117,7 +116,7 @@ Both work in Lite, from the `policy.json` next to `index.html`. Two things diffe
 
 ## Preview retention rules
 
-On the full server, set `ADMIN_RETENTION_PREVIEW=true` on each replica. Sign in as a full administrator and open **Organisation > Notices > Retention preview**. This tool evaluates metadata you supply. It never queries or modifies a mailbox. It has no effect on existing Stalwart retention settings or the notices above.
+On the full server, set `ADMIN_RETENTION_PREVIEW=true` on each replica. Sign in as a full administrator and open **Users > Notices > Retention preview**. This tool evaluates metadata you supply. It never queries or modifies a mailbox. It has no effect on existing Stalwart retention settings or the notices above.
 
 1. Add up to 100 named rules. Choose an organization-wide rule or match a server, domain, group, user, mailbox, folder or classification. Domain patterns accept `*.example.org` for subdomains. Classification IDs are case sensitive.
 2. Enter whole days for time-based actions. A minimum retention period protects the item until the stated age. Archive, deletion and disposition review become candidates at that age.
@@ -149,7 +148,7 @@ The audit log records counts. No sample values are saved. The API reports `enfor
 
 Set `ADMIN_DISCOVERY_CASES=true` on every full-server replica. Sign in again through a named mail account with full administrative access in automatic sign-in mode. A shared administrator password or a delegated dashboard role cannot identify an authorized case member. The JMAP session must supply a username. The account and configured server together identify each member. Do not reuse usernames while they retain case access.
 
-1. In **Organisation > Notices > Discovery cases**, create a record with a concise title. The creator becomes the owner.
+1. In **Users > Notices > Discovery cases**, create a record with a concise title. The creator becomes the owner.
 2. Add other full administrators by their exact JMAP username on the same server. Members can read the entire case history and add notes. Only the owner can change membership, manage custodians, draft or withdraw requests, and close the record.
 3. List custodians. Draft a request for one custodian, all case custodians, a group or a domain. Start and end dates are optional. Record external preservation references in notes. Keep message bodies and secrets out of the case.
 4. To close the record, withdraw outstanding drafts and confirm closure. Withdrawing a draft never releases an external hold. After closure, the owner can still remove members. All other changes are disabled.

@@ -1,19 +1,18 @@
 ---
 title: Install on Stalwart
 description: Let Stalwart host Bulwark Lite itself as a web Application, on the same origin, with no web server and no CORS.
-order: 5
 edition: lite
 editionNote: "This page is about Bulwark Lite, served by Stalwart itself. The admin console, plugins, office editing and web push are part of Bulwark, not Lite."
 ---
 
 # Install on Stalwart
 
-Stalwart can host web apps. An `Application` is a zip that Stalwart downloads, unpacks and serves under a path of its own HTTP listener, the same way it serves its web admin. Bulwark Lite ships a bundle for exactly that, `bulwark-lite-stalwart.zip`, so the webmail can live at `https://mail.example.com/webmail/` with nothing else to run.
+Stalwart can serve Bulwark Lite itself, at an address such as `https://mail.example.com/webmail/`, with no other server to run. You tell Stalwart where the bundle is, and it downloads, unpacks and serves it as an `Application`, the same way it serves its own web admin.
 
 Compared with putting the [static zip](/docs/deployment/static) on a web server:
 
 - **No web server:** Stalwart serves the files.
-- **No CORS:** the webmail and JMAP share an origin, so Stalwart's permissive CORS policy stays off.
+- **No CORS:** the webmail and JMAP share an address, so Stalwart's permissive CORS policy stays off.
 - **No server URL:** the bundle talks to the Stalwart that serves it; the login page has no server field.
 - **Updates are one action:** Stalwart downloads the zip again, and open tabs pick up the new build on their next navigation.
 
@@ -21,33 +20,35 @@ What works and what is off is the same as for any [Bulwark Lite](/docs/getting-s
 
 ## Requirements
 
-- Stalwart **1.0.3** or later. Lite 1.22 is the last release for Stalwart 0.16 and 1.0.0 to 1.0.2 (see [Upgrading to Stalwart 1.0](/docs/deployment/updating/stalwart-1-0)).
+- Stalwart **1.0.3** or later. Lite 1.22.5 is the last release for Stalwart 0.16 and 1.0.0 to 1.0.2 (see [Upgrading to Stalwart 1.0](/docs/deployment/updating/stalwart-1-0)).
 - Stalwart only installs a bundle that contains a `stalwart-app.json` manifest. `bulwark-lite-stalwart.zip` carries it from {{BULWARK_VERSION}} on; with an older zip, Stalwart logs "Application bundle does not contain a manifest" and serves nothing.
 - An administrator account with `sysApplicationCreate` and `actionUpdateApps`. Managing the Application later also needs `sysApplicationGet`, `sysApplicationQuery`, `sysApplicationUpdate` and `sysApplicationDestroy`.
 - Stalwart must be able to fetch the zip from `resourceUrl` (GitHub, or wherever you host your own build).
 
 ## Install
 
-Two steps: create the Application, then ask Stalwart to fetch it. **Creating it alone mounts nothing.** Stalwart only downloads bundles when the "update applications" action runs, or when it restarts.
+1. Create the Application, in one of the three ways below.
+2. Run **Update applications**. **Creating the Application alone mounts nothing:** Stalwart only downloads bundles when this action runs, or when it restarts.
+3. Open `https://mail.example.com/webmail/` and sign in with a mail account. If the page answers 404, the download failed or step 2 is missing; Stalwart's log names the reason.
 
-The examples point `resourceUrl` at release {{BULWARK_VERSION}}. Put in the newest tag from the [releases page](https://github.com/bulwarkmail/webmail/releases) instead. Release tags have no `v` prefix, so a URL with `/download/v{{BULWARK_VERSION}}/` answers 404. [Tagged release or latest](#tagged-release-or-latest) explains why the URL names a release.
+The examples point `resourceUrl` at release 1.26.1. Put in the newest tag from the [releases page](https://github.com/bulwarkmail/webmail/releases) instead. Release tags have no `v` prefix, so a URL with `/download/v1.26.1/` answers 404. [Tagged release or latest](#tagged-release-or-latest) explains why the URL names a release.
+
+### In the web admin
+
+Under **Settings > Web Applications**, create an entry with the description, the `resourceUrl` and the prefix `/webmail`. Then run **Update applications** under **Actions** (the Application Management group), or restart Stalwart.
 
 ### With stalwart-cli
 
 ```bash
 stalwart-cli create Application \
   --field description='Bulwark Webmail' \
-  --field resourceUrl='https://github.com/bulwarkmail/webmail/releases/download/{{BULWARK_VERSION}}/bulwark-lite-stalwart.zip' \
+  --field resourceUrl='https://github.com/bulwarkmail/webmail/releases/download/1.26.1/bulwark-lite-stalwart.zip' \
   --field 'urlPrefix={"/webmail":true}'
 
 stalwart-cli create Action/UpdateApps
 ```
 
 `urlPrefix` is a JSON map of prefixes to `true`. `{"/webmail"}` and `["/webmail"]` are rejected.
-
-### In the web admin
-
-Under **Settings > Web Applications**, create an entry with the description, the `resourceUrl` and the prefix `/webmail`. Then run **Update applications** under **Actions** (the Application Management group), or restart Stalwart.
 
 ### Over JMAP
 
@@ -59,15 +60,13 @@ As an administrator, in one request:
   "methodCalls": [
     ["x:Application/set", { "create": { "webmail": {
       "description": "Bulwark Webmail",
-      "resourceUrl": "https://github.com/bulwarkmail/webmail/releases/download/{{BULWARK_VERSION}}/bulwark-lite-stalwart.zip",
+      "resourceUrl": "https://github.com/bulwarkmail/webmail/releases/download/1.26.1/bulwark-lite-stalwart.zip",
       "urlPrefix": { "/webmail": true }
     } } }, "0"],
     ["x:Action/set", { "create": { "u": { "@type": "UpdateApps" } } }, "1"]
   ]
 }
 ```
-
-Then open `https://<your stalwart host>/webmail/` and sign in with a mail account.
 
 ## Choosing the prefix
 
@@ -145,7 +144,9 @@ What Stalwart serves then only changes when you change the URL. To move to anoth
 
 The bundle is read-only: its `config.json` is inside the zip, so there is nothing to edit on the server. It defaults to the serving Stalwart and hides the server field on the login page.
 
-To change the app name, logos or any other [`config.json` key](/docs/deployment/static#configjson), build your own bundle and host it where Stalwart can fetch it:
+Stalwart can't pass settings such as the app name to an Application yet. We asked for that in [Configuration variables for web applications](https://support.stalw.art/t/configuration-variables-for-web-applications/2990) on the Stalwart forum: you would set them on the Application, and they would survive updates without a bundle of your own. **If you need this, please vote for the topic** and describe your setup there.
+
+Until then, to change the app name, logos or any other [`config.json` key](/docs/deployment/static#configjson), build your own bundle and host it where Stalwart can fetch it:
 
 - Dispatch the **Lite: Static bundle** workflow in the repository with your inputs; the `stalwart` job produces `bulwark-lite-stalwart.zip`. Leave the server URL empty so it uses the serving Stalwart.
 - Or build locally in a disposable checkout, as on the [static hosting](/docs/deployment/static#build-inputs) page, with the Stalwart target:

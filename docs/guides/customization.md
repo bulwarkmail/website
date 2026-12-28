@@ -1,7 +1,6 @@
 ---
 title: Customization
 description: Customize the look and feel of Bulwark.
-order: 3
 edition: both
 ---
 
@@ -13,15 +12,21 @@ Branding is set in one of three places. Values saved by the wizard or the admin 
 - **Admin console:** update branding at any time after setup without restarting.
 - **Environment variables:** env-driven branding for deployments that never open the admin console.
 
-<img class="theme-light-only" src="/screenshots/light-admin-branding.webp" alt="The Branding page in the admin console, with an entry for one web address" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-admin-branding.webp" alt="The Branding page in the admin console, with an entry for one web address" width="5120" height="2880" />
+```picture
+name: branding-logos
+alt: Images and logos on the Branding page: favicon, app logo and login logo are uploaded, each with a small preview
+width: 728
+1 | 69 | 23.3 | The address of a picture, if you don't upload one
+2 | 89.8 | 11.2 | Uploads a file, up to 2 MB
+3 | 83.7 | 23.5 | The logo as users see it
+```
 
 ## Theming
 
 Colors come from CSS custom properties. Override them and the change propagates through the whole app.
 
-<img class="theme-light-only" src="/screenshots/light-settings-appearance.webp" alt="Appearance settings: theme, font size, and density with a live preview" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-settings-appearance.webp" alt="Appearance settings: theme, font size, and density with a live preview" width="5120" height="2880" />
+<img class="theme-light-only" src="/screenshots/light-settings-appearance.webp" alt="Appearance settings: light or dark, themes with a picture of each, and density with a live preview" width="5120" height="2880" />
+<img class="theme-dark-only" src="/screenshots/dark-settings-appearance.webp" alt="Appearance settings: light or dark, themes with a picture of each, and density with a live preview" width="5120" height="2880" />
 
 ### Light theme variables
 
@@ -74,7 +79,9 @@ Three modes: light, dark, and system, which follows the OS preference. The choic
 <img class="theme-light-only" src="/screenshots/light-themes.webp" alt="Theme picker, each card a mini mailbox drawn in that theme's colors" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-themes.webp" alt="Theme picker, each card a mini mailbox drawn in that theme's colors" width="5120" height="2880" />
 
-Eight color themes ship with Bulwark alongside the default, among them Aurora Glass, Roundcube Elastic and Onyx, a neutral black and graphite theme without a brand color. In Appearance settings each one renders as a card: a miniature mailbox drawn in that theme's own colors, with light and dark variant chips, so you see both modes before you commit. Clicking the theme that's already active does nothing. Admins can add more themes as ZIP bundles in the admin console or from the marketplace, set the default and force one theme on for everybody.
+Eight color themes ship with Bulwark alongside the default, among them Aurora Glass, Roundcube Elastic and Onyx, a neutral black and graphite theme without a brand color. In Appearance settings each one has a small picture of the mailbox, drawn with the theme's own colors, lines and corners, in the mode you use. Clicking the theme that's already active does nothing. Admins can add more themes as ZIP bundles in the admin console or from the marketplace, set the default and force one theme on for everybody.
+
+From 1.26 a theme can also arrange the window, such as **Bolt**, which works and looks much like Thunderbird. Its card says what it changes besides the colours. Such a theme lies over your settings without changing them: what you change while it is on stays with the theme, and your own settings are back when you pick another one. A setting your admin locked stays locked.
 
 ## App name
 
@@ -132,7 +139,7 @@ APP_LOGO_LIGHT_URL=/branding/my-logo-color.svg
 APP_LOGO_DARK_URL=/branding/my-logo-white.svg
 ```
 
-The logo shows at 32×32 at the top of the navigation rail, and in the top bar of the Mountain View layout.
+The logo shows at 32×32 at the top of the navigation rail, and in the top bar of the **Full width** layout.
 
 If only one variant is provided, it is used for both light and dark modes. If neither is set, no logo appears in the sidebar.
 
@@ -179,7 +186,7 @@ LOGIN_BACKGROUND_BLUR=8
 
 Dark mode uses the light picture when it has none of its own. Uploaded backgrounds can be JPEG, PNG, WebP or SVG up to 5 MB. On phones the split layout falls back to the card.
 
-For your own colours on the sign-in page, install a theme in the admin console and switch on **Always on for everyone**, or set it as **Default theme**. From the release after 1.21.3 the sign-in page shows it to every visitor, also in a browser that never signed in.
+For your own colours on the sign-in page, install a theme in the admin console and switch on **Always on for everyone**, or set it as **Default theme**. The sign-in page shows it to every visitor, also in a browser that never signed in.
 
 ## In-app settings
 
@@ -187,15 +194,15 @@ Settings has its pages in three groups: Account, Password & sign-in, Privacy & s
 
 ### Appearance and layout
 
-- **Density** (Appearance) - Extra compact, Compact, Regular, Regular without avatars or Comfortable. The two compact settings hide the preview line. Extra compact and Regular without avatars leave out the avatar or sender logo at the start of each row; Regular without avatars keeps Regular's spacing and preview line. In `policy.json` the new one is `regular-no-avatars` (from the release after 1.21.3)
+- **Density** (Appearance) - Extra compact, Compact, Regular, Regular without avatars or Comfortable. The two compact settings hide the preview line. Extra compact and Regular without avatars leave out the avatar or sender logo at the start of each row; Regular without avatars keeps Regular's spacing and preview line. In `policy.json` the new one is `regular-no-avatars`
 - **Text size** and **Reduce motion** - on the Accessibility page; text size goes from 87.5% to 200%
 - **Theme:** light, dark, or system
-- **Always show emails in light mode:** avoid dark-mode color transformation for problematic HTML mail. From the release after 1.21.3, in a dark theme the composer's writing area is a light page too, so you see the message as most recipients will. The fields and toolbar stay dark
+- **Always show emails in light mode:** avoid dark-mode color transformation for problematic HTML mail. In a dark theme the composer's writing area is a light page too, so you see the message as most recipients will. The fields and toolbar stay dark
 - **Toolbar position:** top or below subject
-- **Interface layout:** default, or Mountain View, which arranges search, navigation and toolbars the way Gmail does
-- **Inbox type:** in Mountain View, **Unread first** shows your 25 newest unread messages in an Unread section above Everything else. If you have more unread mail than fits, use the arrows next to the section's counter to see older unread messages
+- **Interface layout** (Appearance): **Default** has apps and folders on the left and search above the list. In **Full width** (called Search bar on top before) the list fills the window, a message opens in its place and search is at the top. [**Tabs**](/docs/features/tabs) keep messages, folders and apps open side by side
+- **Inbox type:** in the **Full width** layout, **Unread first** shows your 25 newest unread messages in an Unread section above Everything else. If you have more unread mail than fits, use the arrows next to the section's counter to see older unread messages
 - **Mail layout:** choose between split (three-pane), focused list, and reading pane at bottom
-- **Quick hover actions** (Message list) - choose which buttons a row shows when you point at it and where they sit (with avatar in Focused list for compact density and above). Under **Order**, drag a button or use its arrows to move it, the buttons of plugins and team mailboxes included (from the release after 1.24.0). A row shows the first two plugin buttons; the others are in its menu
+- **Quick hover actions** (Message list) - choose which buttons a row shows when you point at it and where they sit (with avatar in Focused list for compact density and above). Under **Order**, drag a button or use its arrows to move it, the buttons of plugins and team mailboxes included (from 1.25). A row shows the first two plugin buttons; the others are in its menu
 - **Sidebar apps** (Add-ons) - Add your own apps and links to the navigation rail, reorder them and choose which show on phones
 - **Account switcher visibility:** hide or show the account switcher in the sidebar
 - **Account avatars:** show account avatars on the navigation rail
@@ -206,7 +213,7 @@ Settings has its pages in three groups: Account, Password & sign-in, Privacy & s
 ### Date and time
 
 - **Date format:** smart, Relative or Always full date
-- **Date format region:** automatic, ISO 8601, Day/Month/Year or Month/Day/Year. Date fields you type into follow it too, and their calendar starts on your first day of the week (from the release after 1.24.0)
+- **Date format region:** automatic, ISO 8601, Day/Month/Year or Month/Day/Year. Date fields you type into follow it too, and their calendar starts on your first day of the week (from 1.25)
 - **Time format:** 12-hour or 24-hour, applied consistently across calendar and email
 - **Time zone:** follow the browser, or pick a zone explicitly
 - **First day of week:** Sunday or Monday
@@ -217,9 +224,9 @@ Settings has its pages in three groups: Account, Password & sign-in, Privacy & s
 
 ### Mail behavior
 
-- **Open at start** (General) - the app Bulwark opens with: Mail, Calendar, Contacts or Tasks (from the release after 1.24.0). A link to a message still opens that message, and an app the admin turned off falls back to Mail. The Pro interface doesn't have it. Admins can set a default or lock it in `policy.json` (`startApp`)
+- **Open at start** (General) - the app Bulwark opens with: Mail, Calendar, Contacts or Tasks (from 1.25). A link to a message still opens that message, and an app the admin turned off falls back to Mail. With [tabs](/docs/features/tabs) it has no effect: they open on the ones you had. Admins can set a default or lock it in `policy.json` (`startApp`)
 - **Conversation threading:** enable or disable
-- **Show the whole conversation** (Reading) - a message opens with the other messages of its conversation around it. When off, the reader shows only the message you open, in the default layout and in Mountain View, and a click on a conversation in the list unfolds it into its messages. On a phone the conversation opens as a list with its newest message open. Admins can set a default or lock it (from the release after 1.22.2)
+- **Show the whole conversation** (Reading) - a message opens with the other messages of its conversation around it. When off, the reader shows only the message you open, in the **Default** and **Full width** layouts, and a click on a conversation in the list unfolds it into its messages. On a phone the conversation opens as a list with its newest message open. Admins can set a default or lock it
 - **Mark as read delay:** instant, delayed (configurable), or never
 - **Delete action:** move to trash or permanent delete
 - **Archive mode:** direct, by year, or by year/month
@@ -227,7 +234,7 @@ Settings has its pages in three groups: Account, Password & sign-in, Privacy & s
 - **Double-click a message** (Reading) - open the message in the reading pane or in a new window. Only shown in the installed app; the desktop app has its own switch in its window settings. Admins can set a default or lock it
 - **Composer mode:** rich text or plain text only
 - **Auto-select reply identity:** match reply identity to original recipient, by exact address or by domain
-- **Collect addresses you write to** (Composing) - keeps recipients who are in none of your address books in a Collected Addresses book on the server and suggests them when you compose ([details](/docs/features/contacts#autocomplete)). Off by default. Admins can set a default or lock it (from the release after 1.22.2)
+- **Collect addresses you write to** (Composing) - keeps recipients who are in none of your address books in a Collected Addresses book on the server and suggests them when you compose ([details](/docs/features/contacts#autocomplete)). Off by default. Admins can set a default or lock it
 - **Message list order:** unread, starred or tagged first, or custom sort levels, for the Inbox or every folder
 - **Reply-to addresses** (Account) - set for each address under Addresses and signatures, next to its name and signature
 - **Signature position:** above or below quoted text, one setting for all addresses
@@ -237,7 +244,7 @@ Settings has its pages in three groups: Account, Password & sign-in, Privacy & s
 - **Forgotten attachment warning:** detect attachment-related keywords in the body and warn before send
 - **Quick reply:** show or hide the quick reply box below messages
 - **Quoted text in replies:** Collapsed hides the earlier messages quoted in a reply behind •••, Expanded shows them in full when you open a reply
-- **Always collapse quoted text** (Reading) - hides the quoted text of a message behind ••• even when a reply or signature follows it. When off, only a quote at the end of a message starts collapsed. In a plain text message it folds every quoted block that has text before it. Admins can set a default or lock it (from the release after 1.22.2)
+- **Always collapse quoted text** (Reading) - hides the quoted text of a message behind ••• even when a reply or signature follows it. When off, only a quote at the end of a message starts collapsed. In a plain text message it folds every quoted block that has text before it. Admins can set a default or lock it
 - **Replies under the message:** open a reply or forward under its message, which folds to one line, or in the whole reading pane like a new message
 - **Default mail program:** register Bulwark as the system mail handler
 
@@ -251,7 +258,6 @@ Settings has its pages in three groups: Account, Password & sign-in, Privacy & s
 - **Sort contacts by:** first or last name
 - **Free scrolling:** continuous month, week and day views, or one period at a time
 
-
 ## Structured logging
 
 Configure log output format and verbosity:
@@ -264,7 +270,3 @@ LOG_LEVEL=info    # "debug", "info", "warn", "error"
 `LOG_LEVEL` applies to the whole server. Use `LOG_FORMAT=json` for log collectors such as Loki, Elastic or Splunk.
 
 Set both as environment variables. In 1.19.1 the log format and level that the setup wizard and the admin console's Server page save have no effect.
-
-## Next step
-
-To install a theme from the directory, see the [marketplace](/docs/guides/marketplace). If you brand Bulwark for several customers, [Running Bulwark for customers](/docs/deployment/hosting-providers) covers branding per web address.

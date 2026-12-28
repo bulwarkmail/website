@@ -1,20 +1,20 @@
 ---
 title: Requirements and sizing
 description: What Bulwark and Bulwark Lite need to run, which architectures are built, and how much memory they used in a measured setup.
-order: 1
 ---
 
 # Requirements and sizing
 
-Bulwark is a mail client, so it needs a Stalwart mail server to talk to and somewhere to run.
+Bulwark is a mail client, so it needs a mail server to talk to and somewhere to run.
 
 ## What you need
 
 | | Bulwark | Bulwark Lite |
 | --- | --- | --- |
 | Mail server | Stalwart 1.0.3 or later | the same |
-| Older Stalwart | Bulwark 1.22 is the last release for Stalwart 0.16 (0.16.6 or later) and 1.0.0 to 1.0.2 | the same |
-| Where it runs | Docker on `linux/amd64` or `linux/arm64`, or Node.js 20.9 or later for the standalone build | any web server that serves static files, the Lite container image, or Stalwart itself |
+| Older Stalwart | Bulwark 1.22.5 for Stalwart 0.16 (0.16.6 or later) and 1.0.0 to 1.0.2 | the same |
+| Other mail servers | any with IMAP and SMTP, through the Legacy Proxy: [Use Bulwark with an IMAP server](/docs/imap-proxy). Needs Docker with Compose 2.24 or later | not tried |
+| Where it runs | Docker on `linux/amd64` or `linux/arm64`, or Node.js 22.23.4, 24.22.1, 26.15.1 or a later release of one of these lines for the standalone build | any web server that serves static files, the Lite container image, or Stalwart itself |
 | A server process | yes, one Node.js process | none |
 
 Bulwark and Bulwark Lite share version numbers, so the Stalwart versions apply to both. [Supported versions](/docs/getting-started/stalwart-setup#supported-versions) lists which Stalwart release adds what. Before you move a running 0.16 server to Stalwart 1.0.3 or later, read [Upgrading to Stalwart 1.0](/docs/deployment/updating/stalwart-1-0).
@@ -131,7 +131,3 @@ The browser loads mail, calendars, contacts and files straight from Stalwart, in
 For push, nothing has to come in from the internet. Stalwart sends each change out to the relay, the relay wakes the browser or phone, and the device then fetches the mail from Stalwart itself. The default relay is `https://notifications.relay.bulwarkmail.org`. If you run your own relay, Stalwart has to reach it over HTTPS at a public name: Stalwart refuses push addresses on private IPs, and Stalwart 1.0 also refuses names that resolve to one. A relay on your LAN doesn't work.
 
 The other outside services Bulwark can contact, and the No third-party traffic switch that turns them all off, are on [Third-party traffic](/docs/guides/organisation/third-party-traffic).
-
-## Next step
-
-Pick an install: [Docker Compose](/docs/deployment/docker/compose) runs Bulwark next to Stalwart, [Run Bulwark at home](/docs/deployment/home-server) covers a home server or NAS, and [Static hosting](/docs/deployment/static) puts Lite on any web server.

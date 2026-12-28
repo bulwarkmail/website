@@ -1,7 +1,6 @@
 ---
 title: Running Bulwark for customers
 description: "One Bulwark for many customer domains: servers picked by domain, branding per web address, opening a mailbox from your panel, embedding, and several replicas."
-order: 8
 edition: full
 editionNote: "Branding per web address, opening a mailbox from your panel and embedded sign-in need Bulwark (not Lite). Lite can offer the same server list from config.json."
 ---
@@ -22,8 +21,8 @@ JMAP_SERVER_AUTO_PICK_BY_DOMAIN=true
 - Each entry needs `id`, `label` and `url`. `domains` lists the mail domains that server hosts.
 - With `JMAP_SERVER_AUTO_PICK_BY_DOMAIN=true` (default `false`), the login page selects the server whose `domains` contain the domain of the typed address and locks the server menu to it. The domain has to match exactly; subdomains and wildcards don't. For an address whose domain is on no list, the user picks from the menu.
 - An entry can carry its own `oauth` block (`clientId`, `issuerUrl`, `clientSecret`, `buttonLabel`, `endSessionUrl`) for a server with its own identity provider. `JMAP_SERVERS` and `JMAP_SERVER_AUTO_PICK_BY_DOMAIN` are listed in the [environment reference](/docs/getting-started/configuration/environment-reference#jmap_servers).
-- `internalUrl` is the address Bulwark's own server uses for that server when the public `url` doesn't work from inside its network (from the release after 1.21.3).
-- `extraAccountOnly: true` leaves the entry off the login page: users can only add it as an extra account next to a sign-in to another server, such as a legacy-proxy for their external mailboxes. See [Multi-account support](/docs/guides/multi-account#a-server-for-extra-accounts-only) (from the release after 1.21.3).
+- `internalUrl` is the address Bulwark's own server uses for that server when the public `url` doesn't work from inside its network.
+- `extraAccountOnly: true` leaves the entry off the login page: users can only add it as an extra account next to a sign-in to another server, such as a [Legacy Proxy](/docs/imap-proxy#if-you-already-run-bulwark) for their external mailboxes. See [Multi-account support](/docs/guides/multi-account#a-server-for-extra-accounts-only).
 - In the admin console the list is under **Server > JMAP servers**.
 
 <img class="theme-light-only" src="/screenshots/light-login-servers.webp" alt="The login page with a server menu listing the Stalwart servers from JMAP_SERVERS" width="5120" height="2880" />
@@ -50,12 +49,14 @@ The match is on the hostname in the browser's address bar, **not on the user's m
 <img class="theme-light-only" src="/screenshots/light-login-branded.webp" alt="A login page with a customer's name, logo and company details, opened on that customer's web address" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-login-branded.webp" alt="A login page with a customer's name, logo and company details, opened on that customer's web address" width="5120" height="2880" />
 
+The same fields are on the **Branding** page of the admin console:
+
 <img class="theme-light-only" src="/screenshots/light-admin-branding.webp" alt="The admin console's Branding page with an entry for one customer's web address" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-admin-branding.webp" alt="The admin console's Branding page with an entry for one customer's web address" width="5120" height="2880" />
 
 ## One sign-in provider per web address
 
-When every customer has an identity provider of their own, bind each web address to its server (from the release after 1.24.0). List the servers with an `oauth` block each, and name the server's `id` as `loginServerId` in the address's `DOMAIN_BRANDING` entry:
+When every customer has an identity provider of their own, bind each web address to its server (from 1.25). List the servers with an `oauth` block each, and name the server's `id` as `loginServerId` in the address's `DOMAIN_BRANDING` entry:
 
 ```env
 JMAP_SERVERS=[{"id":"org1","label":"Org 1","url":"https://jmap.org1.com","oauth":{"clientId":"webmail","issuerUrl":"https://login.org1.com"}},{"id":"org2","label":"Org 2","url":"https://jmap.org2.com","oauth":{"clientId":"webmail","issuerUrl":"https://login.org2.com"}}]
@@ -91,7 +92,7 @@ The token format, a minting example and the checks Bulwark makes are on [Master-
 
 ## Sign-in with an access token
 
-`LOGIN_SHOW_TOKEN_LOGIN=true` (default `false`) adds **Sign in with an access token** to the login page. The user pastes an API token instead of a password. Stalwart users create API keys in Bulwark under **Settings > Security**; other JMAP servers that issue API tokens work the same way.
+`LOGIN_SHOW_TOKEN_LOGIN=true` (default `false`) adds **Sign in with an access token** to the login page. The user pastes an API token instead of a password. Stalwart users create API keys in Bulwark under **Settings > Password & sign-in**; other JMAP servers that issue API tokens work the same way.
 
 ## Embedding Bulwark in your portal
 
@@ -108,7 +109,3 @@ Run as many replicas as you like behind any load balancer, round robin included,
 - **Stalwart's own multi-tenancy needs a Stalwart Enterprise licence**: tenants, tenant quotas and tenant permission limits. Without one, run one Stalwart with many domains, or one Stalwart per customer picked by domain as above.
 - Several identity providers or directories on one Stalwart, per domain or per issuer, also need the Enterprise licence. One directory for the whole server doesn't.
 - Signing in to Bulwark's admin console with a Stalwart account works for a superuser only. Tenant administrators are refused.
-
-## Next step
-
-The [page for hosters and email providers](/hosting-providers) shows these parts in screenshots, and the [organisations page](/organisations) has what else Bulwark offers an organisation. Or set up [master-user impersonation](/docs/guides/impersonation) for your panel.

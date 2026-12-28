@@ -1,13 +1,22 @@
 ---
 title: Progressive Web App
 description: Install Bulwark to your home screen with a service worker and dynamic manifest.
-order: 5
 edition: both
 ---
 
 # Progressive Web App
 
-Bulwark ships as a Progressive Web App (PWA). Users can install it to their home screen on Android, iOS, and desktop.
+Bulwark can be installed from the browser, on a phone and on a computer. It then has its own icon and window and shows notifications like an app. There is nothing to download from a store.
+
+You need Bulwark at an HTTPS address. Bulwark Lite can go on a home screen too, but without notifications.
+
+## Install it
+
+- **iPhone and iPad:** open the webmail in Safari, tap **Share**, then **Add to Home Screen**. Open it from the new icon.
+- **Android:** open the webmail in Chrome and tap **Install** when it offers it, or **Add to Home screen** in the browser's menu.
+- **Chrome and Edge on a computer:** click the install icon at the right end of the address bar.
+
+Then turn on notifications: **Settings > Notifications > Turn on for this device**. The page says **Active on this device** when it worked. [Mobile apps and push](/docs/features/mobile#the-webmail-on-your-home-screen) has the steps in full and what to check when nothing arrives.
 
 <img class="theme-light-only" src="/screenshots/light-phone-inbox.webp" alt="Bulwark installed on a phone, showing the inbox" width="390" height="844" />
 <img class="theme-dark-only" src="/screenshots/dark-phone-inbox.webp" alt="Bulwark installed on a phone, showing the inbox" width="390" height="844" />
@@ -25,7 +34,7 @@ Bulwark ships as a Progressive Web App (PWA). Users can install it to their home
 - **Unread badge:** where the Badging API exists, the installed app's icon shows the unread count.
 - **Update notice:** the server checks for new Bulwark releases shortly after start and then hourly. When one is out, admins see a dot on the admin button, and the version in the settings About card and on the sign-in page is marked, so admins know to upgrade.
 
-## Configuration
+## Branding the installed app
 
 Bulwark builds the whole manifest at request time from configuration, so you can rebrand the installed app without rebuilding the image. Set the values below as environment variables or in the admin console under Branding → Progressive web app; the admin console wins over environment variables, and per-domain branding wins over both.
 
@@ -50,7 +59,7 @@ If `PWA_ICON_URL` is not set, the app falls back to `FAVICON_URL`, then to the b
 
 ### Notification badge
 
-From the release after 1.21.3, **Notification badge** (`NOTIFICATION_BADGE_URL`) sets the small mark Android shows in the status bar for push notifications. Android draws only the image's shape, so use a white cut-out on a transparent background (PNG or SVG, about 96×96). An opaque icon shows as a solid blob. Empty uses the Bulwark mark, not the PWA icon. It can be set per domain.
+**Notification badge** (`NOTIFICATION_BADGE_URL`) sets the small mark Android shows in the status bar for push notifications. Android draws only the image's shape, so use a white cut-out on a transparent background (PNG or SVG, about 96×96). An opaque icon shows as a solid blob. Empty uses the Bulwark mark, not the PWA icon. It can be set per domain.
 
 ### Install screenshots
 
@@ -67,7 +76,7 @@ Both can also be set from the admin console, and overridden **per-domain** throu
 
 If you don't set `PWA_THEME_COLOR` and `PWA_BACKGROUND_COLOR`, both default to `#ffffff`. Match `PWA_BACKGROUND_COLOR` to your app's main background to avoid a visible color flash during launch.
 
-## Install prompt
+## The install prompt
 
 When the browser fires the `beforeinstallprompt` event, Bulwark shows an in-app prompt:
 
@@ -95,11 +104,32 @@ When the user grants notification permission, Bulwark subscribes the browser to 
 
 On start, the app re-syncs any push registrations it already holds, so a registration created before the spam filter existed, or one whose Junk mailbox id went stale, is repaired without the user re-enabling notifications. Each device's subscription can be revoked individually from settings.
 
-Your organisation can keep sender and subject out of notifications ([device policies](/docs/guides/organisation/device-policies)): they then say only "New mail" or how many messages are unread, and Bulwark's server doesn't read the sender, subject or text for them at all. This covers the web app, not the Bulwark mobile app yet. It can also hold back the install prompt; the browser's menu can still install Bulwark.
+Your organisation can keep sender and subject out of notifications ([device policies](/docs/guides/organisation/device-policies)): they then say only "New mail" or how many messages are unread, and Bulwark's server doesn't read the sender, subject or text for them at all. The Bulwark mobile app follows the rule too, for accounts signed in through the webmail. Your organisation can also hold back the install prompt; the browser's menu can still install Bulwark.
 
 Push needs two things: Stalwart must be able to reach the push relay over HTTPS, and the browser must reach the relay and Bulwark's `/api/push/preview` (the service worker calls it to fill in sender and subject). Keep `/sw.js` reachable and uncached.
 
 <div class="bw-note"><b>Note.</b> Bulwark Lite ships a web app manifest, so it can be added to a home screen, but it registers no service worker, so there is no web push and no offline mode. Push previews and generated icons are server routes that a static host cannot serve.</div>
+
+## Desktop app
+
+Bulwark also has a [desktop app](https://github.com/bulwarkmail/desktop/releases) for Windows, macOS and Linux. It is a program of its own, not the installed web app. On its first start it asks one thing per page:
+
+1. **How do you want to use Bulwark?** **Connect to a Bulwark server**, your organisation's or your own, or **Use the app on its own** and sign in directly with an email account, such as one at Fastmail or on a Stalwart server. Gmail, Outlook.com and iCloud don't work that way yet.
+2. For a server, its **Web address**, the one you open Bulwark with in the browser. On its own, your **Email address**.
+3. **Help improve Bulwark?** **Send usage info** and **Send crash reports** are both off unless you tick them.
+4. After the first sign-in, **Light or dark**: **Light**, **Dark** or **System**.
+5. Then **Choose a layout**: **Default**, **Full width** or [**Tabs**](/docs/features/tabs).
+
+A page is left out when there is nothing to ask, for instance when your organisation has set the server. An account that has used Bulwark before isn't asked for light or dark. The last two can be changed later in Settings → Appearance. **Change connection…** in the **File** menu changes the server. With Bulwark 1.26, **Settings > Desktop app** has it too, and the zoom.
+
+From 0.1.0-beta.92, an address that sends you to a sign-in page on another host, such as a company sign-in in front of Bulwark, brings up a question: the app can't check yet that Bulwark is behind it, so it names the host and asks **Continue anyway?** Choose **Continue anyway** if you know that sign-in page.
+
+### Files on your computer
+
+Under **Settings > Files on this computer**, the desktop app can keep folders on your computer the same as folders in Files, and on Windows show Files as a drive. From 0.1.0-beta.92:
+
+- **The drive has a folder of its own for each server,** also when you use the same address on two servers. The second one's folder is then called `<address> (2)`.
+- **On Windows, shortcuts in Files that point to another computer aren't downloaded.** Windows signs in to that computer just to draw the shortcut's icon, which can give your sign-in away. This also holds back your own shortcut to a company share. It stays in Files, and shortcuts you make on the computer itself aren't touched.
 
 ## Reverse proxy notes
 
@@ -138,7 +168,3 @@ PWA installs are cached by the OS. Uninstall the existing app and reinstall afte
 ### Splash screen flashes the wrong color
 
 Set `PWA_BACKGROUND_COLOR` to match your initial background and reinstall the PWA.
-
-## Next step
-
-For the native phone app instead of the PWA, see [Mobile apps and push](/docs/features/mobile).

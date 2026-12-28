@@ -1,7 +1,6 @@
 ---
 title: UI kit
 description: Every part of @plugin-host/ui, the host's own components for plugin frames, in kit version 4.
-order: 5
 edition: full
 editionNote: "Plugins run in Bulwark (not Lite)."
 ---

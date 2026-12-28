@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { clientAddress, createLimiter } from "@/lib/rate-limit";
+import { clientAddress, createLimiter, networkOf } from "@/lib/rate-limit";
 import { SITE_URL } from "@/lib/site";
 import { mailConfig, sendSiteMail } from "@/lib/site-mail";
 import { confirmationMail, parseSignup } from "@/lib/support-signup";
@@ -11,10 +11,13 @@ import { addPending, removePending, signupDir } from "@/lib/support-signup-store
 // or no storage directory is configured, 502 when the mail server refused.
 
 const HOUR = 60 * 60 * 1000;
-// Per network, with a cap for everyone together.
-const byNetwork = createLimiter({ windowMs: HOUR, perKey: 5, total: 40 });
+const byNetwork = createLimiter({ windowMs: HOUR, perKey: 5 });
+// Several networks of one provider's customer.
+const byBlock = createLimiter({ windowMs: HOUR, perKey: 10 });
 // One address gets few confirmation mails, whoever asks for them.
 const byRecipient = createLimiter({ windowMs: 24 * HOUR, perKey: 3 });
+// All mails together. Asked last, so a request refused before doesn't use it up.
+const everyone = createLimiter({ windowMs: HOUR, perKey: 100 });
 
 /** Where the confirmation link points: this site, or the beta under its own address. */
 function origin(): string {
@@ -25,7 +28,7 @@ export async function POST(request: NextRequest) {
   let input: unknown;
   try {
     const text = await request.text();
-    if (text.length > 20_000) return NextResponse.json({ error: "invalid", fields: ["message"] }, { status: 400 });
+    if (text.length > 20_000) return NextResponse.json({ error: "invalid", fields: [] }, { status: 400 });
     input = JSON.parse(text);
   } catch {
     return NextResponse.json({ error: "invalid", fields: [] }, { status: 400 });
@@ -37,7 +40,8 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ ok: true });
   }
 
-  const parsed = parseSignup(input);
+  // The address and nothing else: the optional answers come with the confirmation.
+  const parsed = parseSignup({ email: (input as { email?: unknown } | null)?.email });
   if (!parsed.ok) return NextResponse.json({ error: "invalid", fields: parsed.fields }, { status: 400 });
 
   const config = mailConfig();
@@ -45,7 +49,16 @@ export async function POST(request: NextRequest) {
   if (!config || !dir) return NextResponse.json({ error: "unavailable" }, { status: 503 });
 
   const now = Date.now();
-  if (!byNetwork.allow(clientAddress(request.headers), now) || !byRecipient.allow(parsed.signup.email.toLowerCase(), now)) {
+  const address = clientAddress(request.headers);
+  if (
+    !byNetwork.allow(networkOf(address), now) ||
+    !byBlock.allow(networkOf(address, 48), now) ||
+    !byRecipient.allow(parsed.signup.email.toLowerCase(), now)
+  ) {
+    return NextResponse.json({ error: "rate-limited" }, { status: 429 });
+  }
+  if (!everyone.allow("all", now)) {
+    console.warn("[support-signup] the limit for everyone together is reached, the form is closed for up to an hour");
     return NextResponse.json({ error: "rate-limited" }, { status: 429 });
   }
 

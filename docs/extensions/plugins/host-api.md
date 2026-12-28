@@ -1,14 +1,13 @@
 ---
 title: Host API
 description: The plugin API methods and hooks of Bulwark 1.24, each with a short example.
-order: 8
 edition: full
 editionNote: "Plugins run in Bulwark (not Lite)."
 ---
 
 # Host API
 
-The methods and hooks Bulwark 1.24 adds to the plugin API, each with its permission and a short example. Everything here is an addition: older calls keep working. A plugin that also runs on older webmails checks for the method first (`typeof api.translate === 'object'`) or sets `minAppVersion` to `1.24.0`. The API groups that were there before are on the [Plugins](/docs/guides/plugins#apis) page, and every method with its permission is in the [plugin guide](https://github.com/bulwarkmail/plugins/blob/main/WRITING_PLUGINS.md#api-reference).
+The methods and hooks Bulwark 1.24 adds to the plugin API, each with its permission and a short example. Everything here is an addition: older calls keep working. A plugin that also runs on older webmails checks for the method first (`typeof api.translate === 'object'`) or sets `minAppVersion` to `1.24.0`. The API groups that were there before are on the [Plugins](/docs/extensions/plugins/api#apis) page, and every method with its permission is in the [plugin guide](https://github.com/bulwarkmail/plugins/blob/main/WRITING_PLUGINS.md#api-reference).
 
 Described on other pages:
 
@@ -16,6 +15,21 @@ Described on other pages:
 - `api.ui.setActionState` and the context of shortcuts and the command palette: [Actions](/docs/extensions/plugins/actions)
 - `api.config.onChange` and `api.admin.onConfigChange`: [Settings and configuration](/docs/extensions/plugins/settings#reading-the-admins-configuration)
 - the hooks `onUninstall` and `onDisconnect`: [Lifecycle](/docs/extensions/plugins/lifecycle)
+
+## Limits on writing calls
+
+From 1.26, each plugin has a limit on the calls that write. A call over the limit rejects with "too many calls".
+
+| Calls | Limit |
+| --- | --- |
+| Calendar events, tasks, contacts and address books | 1,000 in 10 minutes, counted for each of the three |
+| Templates | 500 in 10 minutes |
+| Message keywords | 6,000 a minute |
+| Blob uploads | 300 a minute |
+| Tag definitions, Sieve scripts | 120 a minute each |
+| Identities, new filters | 60 a minute each |
+| Settings | 30 a minute |
+| Out of office, answers to invitations | 10 a minute each |
 
 ## Translation
 

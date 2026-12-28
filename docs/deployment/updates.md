@@ -1,13 +1,13 @@
 ---
-title: Automatic updates
+title: Automatic updates (installer)
 description: "How the updater installs new releases without dropping sessions: channels, the maintenance window, security releases, OS updates, rollback and the settings in the admin console."
-order: 1.6
 edition: full
+editionNote: "The updater belongs to a Bulwark installed with the installer or the VM image. Lite is updated by uploading a new zip."
 ---
 
-# Automatic updates
+# Automatic updates (installer)
 
-An install made with the [installer](/docs/deployment/installer), or from the [VM image](/docs/deployment/installer/vm-image), keeps itself up to date. Its updater, the `bulwark-agent` service on the host, installs new releases in a nightly maintenance window, backs up the data first, keeps open sessions working and goes back to the previous version by itself when a new one doesn't come up. It also installs the operating system's security updates and updates itself. All of it is free, like the rest of Bulwark.
+An install made with the [installer](/docs/deployment/installer), or from the [VM image](/docs/deployment/installer/vm-image), keeps itself up to date. Its updater, the `bulwark-agent` service on the host, installs new releases in a nightly maintenance window, backs up the data first, keeps open sessions working and goes back to the previous version by itself when a new one doesn't come up. It also installs the operating system's security updates and updates itself.
 
 Installs made another way (Docker Compose, Kubernetes, several instances, Node.js) have no updater. [Without the updater](#without-the-updater) says what they get instead.
 
@@ -29,7 +29,15 @@ Nobody is signed out and no request is dropped: Caddy holds the connections, and
 
 ## When it goes wrong
 
-When the new version doesn't become ready, the updater removes it, and the old one keeps running; nothing was switched. While it started, though, the new version ran on the same data volume and may have converted data into a format the old one can't read. So the updater compares the data volume with the backup from before the update, every file's content and metadata:
+When the new version doesn't become ready, the updater removes it, and the old one keeps running. The new version ran on the same data volume while it started and may have converted data into a format the old one can't read. So the updater compares every file's content and metadata in the data volume with the backup from before the update:
+
+```picture
+name: update-rolled-back
+alt: The Updates page after a failed update: 1.25.2 is still running, and the last run from 1.25.2 to 1.26.0 is marked Rolled back with the reason below
+width: 720
+1 | 48.4 | 68.6 | The new version was undone, the old one keeps running
+2 | 13.3 | 92.1 | Shows what happened, step by step
+```
 
 - Nothing changed: the old version keeps running on the data as it is.
 - Something changed: the updater stops the old version, writes the backup back into the data volume and starts the old version again. The webmail is down for that moment.
@@ -48,7 +56,9 @@ A version that failed this way is **skipped**: the updater doesn't install it ag
 sudo bulwark update --version 1.25.1 --force
 ```
 
-A version that installs once is taken off the list. A newer release isn't affected by a skipped one and installs as usual.
+A version that installs once is taken off the list. Newer releases install as usual.
+
+From 1.26, an automatic update that failed is tried again after ten minutes at the earliest.
 
 When the machine reboots or the updater stops in the middle of a run, the updater finishes or undoes that run when it starts again.
 
@@ -60,11 +70,13 @@ When the machine reboots or the updater stops in the middle of a run, the update
 | Beta | Every build of `main`, from the `webmail-beta` image. For test servers. |
 | Off | Nothing by itself. The console still shows what is available, and **Update now** and `bulwark update` still install it. |
 
+From 1.26, beta doesn't install a build that was signed before the running one. The run fails with `older-build`, and `sudo bulwark update --version X --force` installs it anyway.
+
 On stable the updater only moves forward: it installs a release newer than the running one. Moving from beta back to stable takes the next stable release that is newer than the beta build you run.
 
 ## The maintenance window
 
-Stable releases install in a daily window, 03:00 to 05:00 by default. An update starts at the first moment inside the window once a release is due, so updates happen at night and never in the middle of the working day.
+Stable releases install in a daily window, 03:00 to 05:00 by default. An update starts as soon as a release is due and the window is open.
 
 - The window is 30 minutes to 23 hours long and may cross midnight, such as 23:00 to 01:00.
 - Its times are in the server's time zone (**Server time**), or in a zone you choose, such as Europe/Berlin.
@@ -76,7 +88,7 @@ The window applies to stable and beta. Restarts, rollbacks and **Update now** ru
 
 A new stable release waits 48 hours after it is published before installs take it by themselves. The few servers that update by hand in that time find problems first, and the project can hold the release back before it reaches everyone. **Update now** skips the wait.
 
-The maintainers can hold a release back on the version server. Installs then skip it: the console shows it as held back, it never installs by itself, and neither **Update now** nor `bulwark update --version` installs it. The next release that isn't held installs as usual.
+The maintainers can hold a release back on the version server. The console then shows it as held back, it never installs by itself, and neither **Update now** nor `bulwark update --version` installs it. The next release that isn't held installs as usual.
 
 ## Security releases
 
@@ -94,11 +106,24 @@ Some updates, such as a new kernel, need a reboot. unattended-upgrades never reb
 
 Each check also tells the updater whether a newer `bulwark` binary exists. It then downloads it from the GitHub release, verifies its build provenance, runs the new binary's self-check, keeps the old one as `/usr/local/bin/bulwark.previous` and restarts the service. This happens at any time, because the webmail keeps running while the updater restarts. Two minutes later the old binary checks that the new one runs, and if it doesn't, puts itself back and skips that version.
 
+## The mail proxy
+
+On an install with an [IMAP server](/docs/imap-proxy), the updater also updates the Legacy Proxy, in the maintenance window and within its 1.x releases. Unlike the webmail, the proxy has to stop for that: mail is unavailable for a few seconds. The updater backs up its data first, and when the new version doesn't stay healthy, the old one runs again with the data from before.
+
+**Update now** in the admin console updates the webmail only; `sudo bulwark update` updates both. The **Off** channel turns off the proxy's automatic updates too.
+
 ## In the admin console
 
-The **Updates** page under **System** shows the updater's state and settings. It needs no extra setup: the installer gives the webmail a small shared folder with the updater.
+The **Updates** page under **System** shows the updater's state and settings.
 
-<img src="/screenshots/light-admin-updates-available.webp" alt="The Updates page running 1.24.0 with 1.24.1 available, the last run, the maintenance buttons and the Automatic updates settings" width="1520" height="1944" />
+```picture
+name: updates-available
+alt: The Updates page: 1.25.2 is running, 1.26.0 is available, and below are the maintenance buttons and the settings for automatic updates
+width: 720
+1 | 57.9 | 4.9 | Installs the new version now
+2 | 44.5 | 63.6 | Goes back to the version before
+3 | 62.8 | 88.7 | When updates install by themselves
+```
 
 Under **Status**:
 
@@ -123,21 +148,19 @@ Under **Automatic updates**:
 
 With [`ADMIN_CONFIG_READONLY`](/docs/getting-started/configuration/environment-reference) the settings are shown but locked; change them with [`bulwark`](/docs/deployment/installer/command) on the host instead.
 
-A failed run shows the reason and what to do in words. **Show log** opens what the updater did, step by step; the times in the log are in UTC.
+A failed run shows the reason and what to do. **Show log** opens what the updater did, step by step; the times in the log are in UTC.
 
-<img src="/screenshots/light-admin-updates-failed-log.webp" alt="The log of an update from 1.24.0 to 1.24.1 that was rolled back because the new version did not become ready; it wrote nothing, so the data stayed" width="1344" height="716" />
-
-The console asks the updater for changes through files; the updater checks them and refuses anything out of range. When the updater doesn't take a request up, the page says so; `sudo bulwark status` on the host then shows why. The updater accepts at most six updates, rollbacks, restarts or reboots from the console per hour.
+When the updater doesn't act on a request from the console, the page says so, and `sudo bulwark status` on the host shows why. The updater accepts at most six updates, rollbacks, restarts or reboots from the console per hour.
 
 ## Rolling back
 
-**Roll back** in the console, or on the host:
+**Roll back** in the console goes back to the version that ran before the last update, without dropping requests. The same on the host:
 
 ```bash
 sudo bulwark rollback
 ```
 
-goes back to the version that ran before the last update, without dropping requests. The data stays as it is. The version you left is skipped from then on, so it doesn't come back in the next window.
+The data stays as it is. The version you left is skipped from then on, so it doesn't come back in the next window.
 
 To also put the data back as it was before the last update:
 
@@ -146,6 +169,8 @@ sudo bulwark rollback --restore-data
 ```
 
 The webmail is down for the moment the restore takes. Changes users made since the update, such as settings, are lost. Mail is never affected: it stays on the mail server.
+
+The mail proxy goes back on its own, with [`rollback --mail-proxy`](/docs/deployment/installer/command#commands).
 
 ## Without the updater
 

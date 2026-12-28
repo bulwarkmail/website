@@ -1,7 +1,6 @@
 ---
 title: Moving from Nextcloud Mail
 description: Mail accounts, contacts and calendars from Nextcloud to Bulwark on Stalwart.
-order: 3
 ---
 
 # Moving from Nextcloud Mail
@@ -11,7 +10,7 @@ Nextcloud Mail is a client for an IMAP server. Your contacts and calendars are i
 ## Before you start
 
 - Stalwart runs and has your account. See [Setting up Stalwart](/docs/getting-started/stalwart-setup).
-- Your mail is on Stalwart. If Nextcloud Mail already talked to Stalwart, it's there. If it talked to another server, such as Dovecot, move the account with Stalwart's migration tool, Vandelay ([Stalwart's migration docs](https://stalw.art/docs/migration/)). Not tested.
+- Your mail is on Stalwart. If Nextcloud Mail already talked to Stalwart, it's there. If it talked to another server, such as Dovecot, move the account with Stalwart's migration tool, Vandelay ([Stalwart's migration docs](https://stalw.art/docs/migration/)). Not tested. You can also keep the other server and [connect Bulwark to it over IMAP](/docs/imap-proxy).
 - You can sign in to Bulwark with that account.
 
 ## Mail accounts
@@ -61,9 +60,10 @@ The file is vCard 3.0 with a UID for each contact, photos inside the file, and g
 Import in Bulwark:
 
 1. Open Contacts, click **+** next to the Contacts heading at the top of the sidebar and choose **Import contacts**. **Import contacts** in Settings > Contacts opens the same dialog.
-2. Click **Click to select a vCard file** and choose the file. It can be up to 5 MB.
-3. Bulwark lists the contacts it found. A contact whose email address is already in your contacts is marked **Duplicate** and left unticked.
-4. Click **Import**.
+2. Click **Click to select a vCard or CSV file** and choose the file. It can be up to 5 MB.
+3. If you have more than one address book, **Import into** picks the one the contacts go to. It starts with the address book that is open in Contacts.
+4. Bulwark lists the contacts it found. A contact whose email address is already in your contacts is marked **Duplicate**. Above the list, choose **Skip them** or **Update the existing contacts**.
+5. Click **Import**. Bulwark says how many contacts it imported.
 
 <img class="theme-light-only" src="/screenshots/light-contacts-import.webp" alt="Bulwark's Import contacts dialog with the contacts found in a vCard file, each with a checkbox" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-contacts-import.webp" alt="Bulwark's Import contacts dialog with the contacts found in a vCard file, each with a checkbox" width="5120" height="2880" />
@@ -72,7 +72,6 @@ What to expect:
 
 - In the test both contacts arrived in Stalwart, the photo included. The file also held Nextcloud's own sample contact.
 - A Nextcloud contact group arrives as a category on each of its contacts, not as a contact group. A contact in the group "Friends" gets the category "Friends", and you can filter by it in the sidebar.
-- Bulwark imports into your default address book, whichever address book is selected.
 - Stalwart refuses a contact whose UID is already in your account. Importing the same file a second time, or after Vandelay copied the contacts, adds nothing; Bulwark counts those contacts as not imported.
 
 ## Calendars by hand
@@ -114,8 +113,14 @@ Bulwark opens the active script. Settings > Filters lists the filter part and th
 3. Paste the script into the text box and click **Check**.
 4. Click **Save**. If the script replaces rules you made in Bulwark's visual builder, Bulwark asks **Replace your visual rules?** first.
 
-<img class="theme-light-only" src="/screenshots/light-filters-sieve.webp" alt="Bulwark's Sieve script editor with a script from another webmail pasted in" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-filters-sieve.webp" alt="Bulwark's Sieve script editor with a script from another webmail pasted in" width="5120" height="2880" />
+```picture
+name: sieve-check
+alt: The dialog Filter rules as code with a pasted Sieve script and the line The code has no mistakes
+width: 732
+1 | 90.3 | 50 | Paste the script here
+2 | 19.6 | 90.2 | Checks it on the mail server
+3 | 36.2 | 78.7 | Save once it says this
+```
 
 In the test the script with one filter and an autoresponder validated on Stalwart without changes.
 
@@ -144,7 +149,3 @@ Text blocks (Mail settings, **Text blocks**) have no export. Recreate them as Bu
 ## What has no counterpart
 
 Quick actions, tags, trusted senders, snoozed messages, S/MIME certificates and the "important" classification are kept in Nextcloud's database, and no export for them was found. Bulwark has no snooze. In Bulwark, S/MIME comes from the [S/MIME plugin](/docs/guides/smime), which an admin installs; it isn't available in Bulwark Lite.
-
-## Next step
-
-See what Bulwark does with what you brought over: [Contacts](/docs/features/contacts), [Calendar](/docs/features/calendar) and [Filters](/docs/features/email#filters).

@@ -1,7 +1,6 @@
 ---
 title: manifest.json reference
 description: Required fields, permissions, and metadata for Bulwark extensions.
-order: 2
 edition: full
 editionNote: "Plugins and themes from the directory run in Bulwark (not Lite). Lite has its built-in themes but no plugin system."
 ---
@@ -48,8 +47,8 @@ Every extension has a `manifest.json` in its folder: the repository root, or for
 | `tier`           | Either `untrusted` (default) or `privileged`. Declaring `privileged` opts into the same-origin execution tier; it needs `crypto:full` and an admin install (see [Privileged tier](#privileged-tier-and-high-risk-permissions)). Most plugins should omit this. |
 | `settingsSchema` | Per-user settings, drawn by the host on the plugin's page under Settings > Add-ons. Keys are letters, digits and `_`, starting with a letter. Each field needs a `type` (`boolean`, `string`, `number`, `select`, and from 1.24 `secret` and `list`), a `label` and a `default` of that type. Options such as `placeholder`, `unit`, `group`, `visibleWhen`, `pattern` and `help` are on [Settings and configuration](/docs/extensions/plugins/settings). |
 | `configSchema`   | Settings only the admin sets, on the plugin's page in the admin console. The same fields as `settingsSchema`; `default` is optional. A `secret` is kept on the server and never reaches the plugin. See [Settings and configuration](/docs/extensions/plugins/settings). |
-| `credentials`    | Accounts and API keys the plugin uses through `api.proxy.fetch` (needs `http:proxy`). The server adds the secret to the request, so the plugin never sees it. An admin credential points at a `secret` field in `configSchema`; a user credential is one each user connects. A user credential with `appPassword` gets an app password the server makes on the user's own mail server, limited to the Stalwart permissions it lists; see [App passwords for the mail account](/docs/guides/plugins#app-passwords-for-the-mail-account). See [Accounts and API keys](https://github.com/bulwarkmail/plugins/blob/main/WRITING_PLUGINS.md#accounts-and-api-keys) in the plugin guide. |
-| `locales`        | Bundled translations keyed by BCP-47 locale tag (for example `"en"`, `"de"`, `"fr-CA"`). Registered automatically before `activate()` is called, so `api.i18n.t()` works out of the box. A `settingsSchema` label with an entry of the same name is shown translated, and from the release after 1.22.2 so is the plugin's `name` on its entry in Settings: `"de": { "Custom domains": "Eigene Domains" }` names the entry of a plugin called "Custom domains" "Eigene Domains" in German. From 1.24 the keys `plugin.name` and `plugin.description` translate the plugin's name and description wherever a user sees them (Settings, the More panel, toasts, notices, dialogs, consent): `"de": { "plugin.name": "Eigene Domains", "plugin.description": "..." }`. Without them the webmail falls back to the entry under the English name and then to the manifest text. Leave `plugin.name` out for a brand name. Admin pages show the manifest text. |
+| `credentials`    | Accounts and API keys the plugin uses through `api.proxy.fetch` (needs `http:proxy`). The server adds the secret to the request, so the plugin never sees it. An admin credential points at a `secret` field in `configSchema`; a user credential is one each user connects. A user credential with `appPassword` gets an app password the server makes on the user's own mail server, limited to the Stalwart permissions it lists; see [App passwords for the mail account](/docs/extensions/plugins/network#app-passwords-for-the-mail-account). See [Accounts and API keys](https://github.com/bulwarkmail/plugins/blob/main/WRITING_PLUGINS.md#accounts-and-api-keys) in the plugin guide. |
+| `locales`        | Bundled translations keyed by BCP-47 locale tag (for example `"en"`, `"de"`, `"fr-CA"`). Registered automatically before `activate()` is called, so `api.i18n.t()` works out of the box. A `settingsSchema` label with an entry of the same name is shown translated, and from 1.23 so is the plugin's `name` on its entry in Settings: `"de": { "Custom domains": "Eigene Domains" }` names the entry of a plugin called "Custom domains" "Eigene Domains" in German. From 1.24 the keys `plugin.name` and `plugin.description` translate the plugin's name and description wherever a user sees them (Settings, the More panel, toasts, notices, dialogs, consent): `"de": { "plugin.name": "Eigene Domains", "plugin.description": "..." }`. Without them the webmail falls back to the entry under the English name and then to the manifest text. Leave `plugin.name` out for a brand name. Admin pages show the manifest text. |
 | `frameOrigins`   | Array of origins the plugin needs to embed in iframes (for example `https://www.youtube-nocookie.com`; wildcards like `https://*.example.com:8443` are allowed). Validated at install time and merged into the host CSP `frame-src` only while the plugin is enabled. |
 | `httpOrigins`    | Array of HTTPS origins the plugin may call from the browser with `api.http.fetch()` and `api.http.eventSource()` (requires the `http:fetch` permission). Same syntax as `frameOrigins`. The remote host must serve CORS headers permitting the webmail origin. |
 | `apiPostPaths`   | Same-origin `/api/*` path prefixes the plugin may target via `api.http.post()` (requires the `http:post` permission). Without entries, `api.http.post` is rejected even with the permission.                                   |
@@ -72,11 +71,227 @@ Themes can go beyond raw CSS by declaring `"apiVersion": 2` and using structured
 | `extends`    | Inherit tokens and CSS from another installed (or built-in) theme by id.                             |
 | `tokens`     | Structured colour tokens, with optional `common`, `light`, and `dark` maps. Compiled into `--color-*` variables. |
 | `derive`     | When `true`, missing standard tokens are derived automatically (for example `*-foreground` from contrast). |
-| `density`    | Default UI density preset: `compact`, `normal`, or `touch`.                                          |
+| `density`    | Default UI density preset: `compact`, `normal`, or `touch`. With a `layout` block, set `layout.density` instead. |
 | `radii`      | Border-radius scale, emitted as `--radius-*` variables.                                              |
 | `typography` | Font stacks and base size, emitted as `--font-*` variables.                                          |
+| `layout`     | How the window, the list and the keys are arranged while the theme is on ([below](#layout), from 1.26). |
 
 A v2 theme may also ship a `skin.css` with component-level overrides on top of the compiled tokens.
+
+### Layout
+
+From 1.26 a theme can arrange the window as well as colour it. `layout` holds values for settings the user has anyway, by the names below. Bulwark lays them over the user's own settings while the theme is on and never writes them: they aren't stored, exported or synced, and picking another theme or removing this one brings back exactly what was there.
+
+```json
+"layout": {
+  "proInterface": true,
+  "cardLines": 3,
+  "density": "compact",
+  "toolbarPosition": "header"
+}
+```
+
+What counts, first to last: a setting the admin locked, what the user changed while the theme is on, the theme, the user's own setting. On phones and in simple mode only the colours count, and large touch targets keep the user's own spacing. A name or a value Bulwark doesn't know is left out with a warning, and older versions ignore the whole block, so the same package works there as a colour theme.
+
+| Name | Values | What it sets |
+| --- | --- | --- |
+| `proInterface` | `true`, `false` | Tabs |
+| `hideSingleTab` | `true`, `false` | No strip while Mail is the only tab |
+| `topBar` | `true`, `false` | A bar with the search and the app menu above the tabs |
+| `statusBar` | `true`, `false` | A bar at the foot of the window |
+| `folderHeader` | `true`, `false` | Get messages and New message above the folders, and each account as a row over its folders |
+| `folderModes` | a list of `all`, `unified`, `unread`, `favorites`, `recent`, `tags` | The sections of the folder pane |
+| `railFolded` | `true`, `false` | Starts without the rail of the apps |
+| `sidebarAccountSwitcher` | `true`, `false` | The account above the folders |
+| `showFolderTotalCount` | `true`, `false` | Total counts beside the folders |
+| `showTasksApp` | `true`, `false` | Tasks as an app of its own |
+| `mailLayout` | `split`, `horizontal`, `wide`, `focus` | Where the reading pane is: right, below the list, below everything, or none |
+| `emptyPane` | `true`, `false` | Keeps the reading pane below the list while nothing is open |
+| `paneSizes` | `{ "folders": 240, "list": 434, "listHeight": 349 }`, 100 to 800 each | Sizes in pixels |
+| `density` | `extra-compact`, `compact`, `regular`, `regular-no-avatars`, `comfortable` | Spacing |
+| `listHeader` | `true`, `false` | The bar above the list with the folder's name, the count and the quick filter |
+| `quickFilter` | `true`, `false` | Starts with the quick filter open |
+| `listColumns` | `true`, `false` | The list as a table |
+| `tableColumns` | a list of `{ "id": "subject", "width": 320 }` | The table's columns, in order |
+| `cardLines` | `0`, `2`, `3` | The list as cards of two or three lines; `0` keeps Bulwark's own rows. Counts while `listColumns` is off |
+| `desktopClicks` | `true`, `false` | A click on a message ends a selection, as in desktop programs |
+| `hoverActions` | a list of actions, or `[]` | The buttons that show when the pointer is on a row |
+| `showPreview` | `true`, `false` | The first lines of a message in the list |
+| `dateFormat` | `smart`, `relative`, `full` | Dates in the list |
+| `groupListByDate` | `true`, `false` | Groups in the list |
+| `disableThreading` | `true`, `false` | Single messages instead of conversations |
+| `messageListOrder` | a list of up to five sort levels, or `[]` | The order of the list |
+| `messageListOrderScope` | `inbox`, `all` | Where that order counts |
+| `toolbarPosition` | `top`, `below-subject`, `header` | The message's buttons; `header` puts them in its head |
+| `showToolbarLabels` | `true`, `false` | Words beside the icons |
+| `attachmentsBelow` | `true`, `false` | Attachments in a bar below the message |
+| `showConversationInReader` | `true`, `false` | The whole conversation around the open message |
+| `quickReplyEnabled` | `true`, `false` | The reply field under a message |
+| `selectionSummary` | `true`, `false` | Lists the selected messages in the reading pane |
+| `messageMenuIcons` | `true`, `false` | The main actions as icons on top of a message's menu |
+| `markAsReadDelay` | milliseconds, `0` at once, `-1` never | When an open message counts as read |
+| `composeInWindow` | `true`, `false` | New messages in a window of their own |
+| `keySet` | `bulwark`, `thunderbird` | The keys in Mail |
+
+The theme's card in the settings says which of these areas it changes. Nothing about privacy, security, the network or sync can be set.
+
+### Hooks for `skin.css`
+
+Hang your rules on these attributes. They stay the same from version to version, while class names don't. `body[data-theme-skin="<your id>"]` in front of every rule makes sure yours win.
+
+**Window and bars**
+
+| Attribute | On |
+| --- | --- |
+| `data-theme-skin` | On `<body>`: the id of the theme whose stylesheet is loaded |
+| `data-density` | On `<html>`: extra-compact, compact, regular or comfortable |
+| `data-top-bar` | The bar above the tabs |
+| `data-top-bar-part` | What stands in it: start, menu-bar or end |
+| `data-top-bar-search` | Its search field |
+| `data-app-menu-button` | Its app menu button |
+| `data-status-bar` | The bar at the bottom of the window |
+| `data-status-part` | A part of it: connection, activity or quota |
+| `data-side-panel` | A panel at the side: today, calendar, tasks, contacts, plugin, or contact beside a message |
+| `data-side-panel-head` | Its first line, also of the editors of Calendar and the details in Files |
+| `data-side-panel-title` | The name in it |
+| `data-side-panel-subtitle` | What stands beside the name |
+| `data-side-panel-bar` | A row of controls below it |
+| `data-side-panel-add` | The row that adds something |
+| `data-side-panel-person` | A person in it |
+| `data-person` | The person the contact panel is about |
+| `data-person-name` | Their name |
+| `data-person-actions` | The buttons for them |
+| `data-person-note` | The line for somebody who is not in the contacts |
+| `data-side-rail` | The strip of panel icons beside it |
+| `data-side-panel-toggle` | The button that shows and hides it, with its strip |
+
+**Controls**
+
+| Attribute | On |
+| --- | --- |
+| `data-button` | A button, by its look: default (the filled one), outline, ghost or destructive |
+| `data-button-size` | Its size: xs, sm, md, lg, icon, icon-sm or icon-lg |
+| `data-field` | A text field or a drop-down in a form |
+| `data-segments` | A row of buttons to choose one from |
+| `data-app-bar` | The first row of an app's sidebar, list, page or view |
+| `data-app-title` | The app's name in it |
+| `data-nav-row` | A row of an app's sidebar other than Mail's: a calendar filter, an address book, a folder of Files, a page of Settings |
+| `data-section-nav` | The names of a page's sections at its top, in Settings and the admin console |
+| `data-reader-empty` | The reading pane with no message open |
+| `data-reader-empty-icon` | The picture in it |
+| `data-empty-state` | A list or pane with nothing in it |
+| `data-field-icon` | The icon before a field that stands for its name |
+
+**Tabs**
+
+| Attribute | On |
+| --- | --- |
+| `data-tab-strips` | The row of the tab strips, `top` while it is the window's top row. Its `::after` is the line below them |
+| `data-window-frame` | On the window while one row runs across its top: the bar above the tabs, or the tabs. The rail and the side panel begin below it |
+| `data-pane-strip` | One pane's strip |
+| `data-tab-scroller` | The tabs in it, which scroll when there are many |
+| `data-pro-tab` | A tab |
+| `data-active` | On the tab in front |
+| `data-tab-close` | A tab's close button |
+| `data-tab-line` | The line that marks the tab in front |
+| `data-tab-bodies` | The panes below the strips |
+
+**The rail of the apps**
+
+| Attribute | On |
+| --- | --- |
+| `data-pro-rail` | The rail of the apps |
+| `data-rail-list` | top: the apps, foot: what stands below them |
+| `data-rail-entry` | An app: app:mail, app:calendar, app:tasks, app:contacts, app:files, page:…, sidebar-app:… or separator |
+| `data-rail-fixed` | An entry that never moves into the More menu |
+| `data-rail-button` | A button below the apps |
+| `data-rail-badge` | The number of unread messages on an app |
+| `data-rail-line` | A line between them |
+| `data-rail-accounts` | The accounts below the apps |
+| `data-account-button` | The button of the account switcher: rail, expanded or header |
+| `data-rail-fold` | The button that folds the rail away |
+
+**Folders**
+
+| Attribute | On |
+| --- | --- |
+| `data-folder-header` | The bar above the folders |
+| `data-folder-header-get` | Get messages |
+| `data-folder-header-accounts` | The arrow beside it |
+| `data-folder-header-new` | New message |
+| `data-folder-header-options` | The options menu |
+| `data-folder-section` | The head of a section of folders |
+| `data-folder-row` | A folder, and every row of the other apps' sidebars, which are drawn alike |
+| `data-folder-account` | On an account's row, above its folders |
+| `data-folder-role` | Its role, such as inbox or drafts |
+| `data-depth` | How deep it sits in the tree, 0 at the top |
+| `data-selected` | true on the open folder |
+| `data-has-unread` | On a folder with unread mail |
+| `data-folder-unread` | The number of unread messages |
+| `data-folder-rail` | On the list while it is folded to a strip |
+| `data-rail-icon` | A folder's icon in the strip |
+| `data-rail-labels` | On a folder's button while the strip shows the names |
+| `data-folder-mark` | The bar beside the open folder in the strip |
+
+**The list**
+
+| Attribute | On |
+| --- | --- |
+| `data-list-header` | The bar above the list |
+| `data-list-header-name` | The folder's name |
+| `data-list-header-count` | The number of messages |
+| `data-list-header-selected` | How many are selected |
+| `data-list-header-options` | The display options |
+| `data-quick-filter-button` | The Quick Filter button |
+| `data-quick-filter-bar` | The quick filter's bar |
+| `data-quick-filter` | A button in it: pin, unread, starred, contact, tags, attachment |
+| `data-quick-filter-text` | Its text field |
+| `data-list-date-group` | The head of a group |
+| `data-unread` | true on the row of an unread message |
+| `data-checked` | On a selected row |
+| `data-card` | A message as a card: 2 or 3 lines |
+| `data-card-level` | 1, or 2 for a reply below its first message |
+| `data-card-last` | On the last reply |
+| `data-card-line` | A line of it: sender, subject or info |
+| `data-card-name` | The sender |
+| `data-card-subject` | The subject |
+| `data-card-date` | The date |
+| `data-card-replies` | The number of replies |
+| `data-card-star` | The star's button |
+| `data-card-unread` | The unread dot |
+| `data-thread-line` | The line beside the replies |
+| `data-table-header` | The head of the table |
+| `data-column` | A column's head, by its name |
+| `data-table-row` | A message in the table |
+| `data-cell` | A cell, by its column's name |
+| `data-mark` | A mark that is on or off: star, unread or spam |
+| `data-on` | On a mark that is on |
+
+**The message**
+
+| Attribute | On |
+| --- | --- |
+| `data-reader-subject` | The head of the open message, or its subject's line while the buttons are in a toolbar |
+| `data-reader-subject-text` | The subject |
+| `data-reader-header` | The sender, the recipients and the date |
+| `data-reader-sender` | The sender's name and address |
+| `data-avatar` | A sender's picture |
+| `data-reader-header-actions` | The buttons in the header |
+| `data-reader-action` | A button: reply, reply_all, forward, archive, spam, delete, more … |
+| `data-reader-star` | The star in the header |
+| `data-message-recipients` | The recipients |
+| `data-conversation-date` | The date |
+| `data-attachment-bar` | The attachments below the message: folded or open |
+| `data-selection-summary` | The reading pane while several messages are selected |
+| `data-selection-summary-list` | The list shown for several selected messages |
+| `data-selection-summary-line` | A message in it |
+| `data-menu-icon-row` | The row of icons at the top of a message's menu |
+| `data-composer-header` | The first line of a message being written |
+| `data-notice-bar` | A bar above a message or a list: blocked pictures, a read receipt, a draft, offline … |
+| `data-reader-notice` | One notice in it: an icon, its words and its buttons |
+| `data-notice-detail` | The second, smaller line of a notice |
+| `data-selection-line` | A row of the buttons for several selected messages |
+| `data-composer-from` | The line with the sender of a message being written |
 
 ## Optional metadata
 
@@ -114,13 +329,13 @@ Bulwark uses a declarative permission model. Each permission string takes the fo
 | Security  | `security:read`                                                                                                                                                                                |
 | Account   | `account:read`                                                                                                                                                                                 |
 | Directory | `directory:read`                                                                                                                                                                               |
-| UI        | `ui:toolbar`, `ui:app-top-banner`, `ui:email-banner`, `ui:email-footer`, `ui:email-details`, `ui:composer-toolbar`, `ui:composer-sidebar`, `ui:sidebar-widget`, `ui:side-panel`, `ui:settings-section`, `ui:context-menu`, `ui:navigation-rail`, `ui:calendar-action`, `ui:admin-page`, `ui:keyboard`, `ui:download-file`, `ui:message-list-tabs`, `ui:contact-cryptokeys`, `ui:notifications`, `ui:notices`, `ui:message-list`, `ui:contacts`, `ui:tasks`, `ui:files`, `ui:commands`, `ui:app-page`, `ui:fullscreen` (from the release after 1.24.0; put it in `optionalPermissions`) |
+| UI        | `ui:toolbar`, `ui:app-top-banner`, `ui:email-banner`, `ui:email-footer`, `ui:email-details`, `ui:composer-toolbar`, `ui:composer-sidebar`, `ui:sidebar-widget`, `ui:side-panel`, `ui:settings-section`, `ui:context-menu`, `ui:navigation-rail`, `ui:calendar-action`, `ui:admin-page`, `ui:keyboard`, `ui:download-file`, `ui:message-list-tabs`, `ui:contact-cryptokeys`, `ui:notifications`, `ui:notices`, `ui:message-list`, `ui:contacts`, `ui:tasks`, `ui:files`, `ui:commands`, `ui:app-page`, `ui:fullscreen` (from 1.25; put it in `optionalPermissions`) |
 | Links     | `links:check`                                                                                                                                                                                  |
 | Translate | `translate` (from 1.24; put it in `optionalPermissions`)                                                                                                                                       |
 | Auth      | `auth:observe`, `auth:emit`, `auth:impersonation-return`                                                                                                                                       |
 | Admin     | `admin:config`                                                                                                                                                                                 |
 | HTTP      | `http:fetch` (paired with `httpOrigins`), `http:post` (paired with `apiPostPaths`), `http:proxy` (paired with `credentials`)                                                                    |
-| Media     | `media:microphone`, `media:camera`, `media:screen` (from the release after 1.24.0, for the privileged tier; put them in `optionalPermissions`) |
+| Media     | `media:microphone`, `media:camera`, `media:screen` (from 1.25, for the privileged tier; put them in `optionalPermissions`) |
 | Crypto    | `crypto:full` and `keystore` (for the privileged tier, see below)                                                                                                                              |
 
 `ui:observe` and `app:lifecycle` are granted to every plugin automatically. Listing them does nothing.
@@ -129,7 +344,7 @@ Naming a permission Bulwark doesn't know refuses the install, so put a permissio
 
 ### Privileged tier and high-risk permissions
 
-`"tier": "privileged"` runs the plugin same-origin with the webmail, for end-to-end encryption plugins that need WebCrypto and IndexedDB, and for plugins that use the [microphone, the camera or the screen](/docs/guides/plugins#microphone-camera-screen-and-full-screen). It needs the `crypto:full` permission and an admin install. The bundle is signed at install time and checked on every download, and a plugin a user uploaded is never privileged. `api.jmap.fetchBlob`, `sendRaw`, `submitRaw`, `importRaw`, `api.upfiles.save` and `api.crypto.*` only work in this tier.
+`"tier": "privileged"` runs the plugin same-origin with the webmail, for end-to-end encryption plugins that need WebCrypto and IndexedDB, and for plugins that use the [microphone, the camera or the screen](/docs/guides/plugins#microphone-camera-screen-and-full-screen). It needs the `crypto:full` permission and an admin install. The bundle is signed at install time and checked on every download, and a plugin a user uploaded is never privileged. `api.jmap.fetchBlob`, `sendRaw`, `submitRaw`, `importRaw`, `api.upfiles.save` and `api.crypto.*` only work in this tier. From 1.26, `importRaw` marks every message as imported.
 
 `email:raw-send`, `email:blob-read`, `email:blob-write` and `email:render-takeover` don't need the privileged tier. They are high-risk permissions, like `email:read`, `email:forward`, `http:fetch`, `http:proxy`, `translate` and `links:check`: the consent dialog lists them first and marks them. The full list is on [Permissions](/docs/extensions/plugins/permissions#high-risk).
 

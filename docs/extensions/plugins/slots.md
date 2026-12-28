@@ -1,7 +1,6 @@
 ---
 title: Slot catalog
 description: Every place a Bulwark plugin can draw, with its kind, its permission, and what becomes of it on a phone and on a tablet.
-order: 3
 edition: full
 editionNote: "Plugins run in Bulwark (not Lite)."
 ---
@@ -15,6 +14,14 @@ Every place a plugin can draw, as Bulwark 1.24 has them. The webmail keeps this 
 - **Phone and tablet:** decided once for every slot, so no plugin has to. `mounted` is where it is on a desktop, `moved` another place, `folded` behind a menu entry or a button. A tablet held upright is 600 to 1023 px wide; a tablet held sideways gets the desktop layout. [Slots on phones and tablets](/docs/extensions/plugins/phones-and-tablets) explains the full-screen views and sheets.
 
 Slots marked deprecated still work; [Deprecations](/docs/extensions/plugins/deprecations) names what replaces them.
+
+```picture
+name: plugin-places
+alt: The whole window while writing a message, with three places plugins draw in: a section in the mail sidebar, a button in the composer's tools row and a panel beside the composer
+1 | 10.2 | 64.4 | sidebar-section, below the folders
+2 | 57.9 | 29.4 | composer-toolbar-actions, a button in the tools row
+3 | 91.9 | 59.8 | composer-sidebar-right, a panel beside the message
+```
 
 ## App
 
@@ -62,7 +69,7 @@ Slots marked deprecated still work; [Deprecations](/docs/extensions/plugins/depr
 | `reader-above-quote` | frame | `ui:email-banner` | Between the new text and the quoted text | As `reader-header` | As on a desktop |
 | `reader-notices` | data | `ui:email-banner` | Notices from `onReaderNotices` or `api.ui.setReaderNotices`, above the attachments | In every unfolded message, the actions under the text | As on a desktop |
 | `email-footer` | frame | `ui:email-footer` | Below the message body | As `reader-header` | As on a desktop |
-| `thread-summary` | frame | `ui:email-banner` | Above the messages of an open conversation | Above the messages of the conversation | Above Mountain View's conversation; the default layout has none |
+| `thread-summary` | frame | `ui:email-banner` | Above the messages of an open conversation | Above the messages of the conversation | Above the conversation in the **Full width** layout; the **Default** layout has none |
 | `reader-actions` | action | `ui:toolbar` | Buttons in the message toolbar; those that don't fit at the end of its More menu | Folded: rows in the reader's More panel and entries in each conversation message's ⋮ | In the toolbar, giving way to More first |
 | `email-detail-sidebar` | frame | `ui:email-details` | A side panel next to the open message | Folded: an entry per plugin in the More panel and each conversation message's ⋮, opening a full-screen view | Beside the message while it keeps 480 px, else folded and opened over it |
 | `email-details-section` | frame | `ui:email-details` | A section in the message details | Moved: in the details of each conversation message (⋮, Show details) | As on a desktop |

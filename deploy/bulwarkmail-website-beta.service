@@ -1,0 +1,30 @@
+[Unit]
+Description=bulwarkmail-website-beta
+After=network.target
+# Keep trying after a few crashes in a row, so a rollback can always start it.
+StartLimitIntervalSec=0
+
+[Service]
+User=bw-web-beta
+Group=bw-web-beta
+UMask=0002
+WorkingDirectory=/opt/bulwarkmail-website-beta/current
+ExecStart=/usr/bin/node server.js
+Environment=NODE_ENV=production PORT=3012 HOSTNAME=127.0.0.1 NEXT_TELEMETRY_DISABLED=1
+Environment=SUPPORT_SIGNUP_DIR=/opt/bulwarkmail-website-beta/support-signups
+Environment=SUPPORT_FORM_FROM=noreply@bulwarkmail.org
+Environment=SUPPORT_SIGNUP_ORIGIN=https://beta.bulwarkmail.org
+EnvironmentFile=-/etc/bulwarkmail/website-beta.env
+Restart=always
+RestartSec=2
+# Node ends with 143 when systemd stops it, which is no failure.
+SuccessExitStatus=143
+MemoryMax=768M
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+ReadWritePaths=/opt/bulwarkmail-website-beta/support-signups /opt/bulwarkmail-website-beta/releases
+
+[Install]
+WantedBy=multi-user.target

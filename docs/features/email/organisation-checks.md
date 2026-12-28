@@ -1,8 +1,8 @@
 ---
 title: Link and send checks
 description: What the dialogs mean when your organisation checks links before they open and messages before they go out.
-order: 5
 edition: full
+editionNote: "These checks come from plugins, and plugins run in Bulwark (not Lite)."
 ---
 
 # Link and send checks

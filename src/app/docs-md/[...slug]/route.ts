@@ -1,9 +1,9 @@
 import { docPageMarkdown, MARKDOWN_HEADERS, sectionMarkdown } from "@/lib/agent-docs";
 import { getAllDocs, getDocSections } from "@/lib/docs";
-import { SITE_URL } from "@/lib/site";
+import { siteUrl } from "@/lib/site";
 
-// The markdown copy of a docs page or section. Nobody links here: next.config.ts
-// rewrites /docs/<slug>.md, and /docs/<slug> asked for as text/markdown, to it.
+// The markdown copy of a docs page or section. Nobody links here: lib/routing.ts
+// sends /<slug>.md on the docs host, and /<slug> asked for as text/markdown, to it.
 export const dynamic = "force-static";
 export const dynamicParams = false;
 
@@ -24,8 +24,8 @@ export async function GET(_request: Request, { params }: { params: Promise<{ slu
     headers: {
       ...MARKDOWN_HEADERS,
       // The HTML page is the one to index; this is a copy of it.
-      Link: `<${SITE_URL}/docs/${slug}>; rel="canonical"`,
-      // /docs/<slug> answers with HTML or markdown depending on Accept.
+      Link: `<${siteUrl(`/docs/${slug}`)}>; rel="canonical"`,
+      // The address answers with HTML or markdown depending on Accept.
       Vary: "Accept",
     },
   });

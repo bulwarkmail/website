@@ -1,7 +1,6 @@
 ---
 title: Manual deployment
 description: Deploy Bulwark manually on a server.
-order: 7
 edition: full
 editionNote: "This page installs Bulwark (not Lite) on Node.js without Docker. Lite needs no Node process; see Static hosting."
 ---
@@ -21,7 +20,7 @@ With the tarball, skip step 1 and use `ExecStart=/usr/bin/node /opt/bulwark/serv
 
 ## Prerequisites
 
-- Node.js 20.9 or later (the Docker image uses Node 24, the release tarballs are built with Node 22)
+- Node.js 22.23.4, 24.22.1 or 26.15.1, or a later release of one of these lines. Older ones have security holes that reach Bulwark, and Node.js 20 gets no fix. The Docker image brings its own Node.js
 - A process manager, PM2 or systemd
 - A reverse proxy: Nginx, Caddy, or whatever you already run
 
@@ -43,7 +42,7 @@ cp -r .next/static .next/standalone/.next/static
 cp -r public .next/standalone/public
 ```
 
-`npm start` (the PM2 route) runs `next start` from the checkout and doesn't need the copy.
+`npm start` (the PM2 route) runs `next start` from the checkout and doesn't need the copy. It listens on port 3000; `PORT=8080 npm start` changes that.
 
 ### 2. Configure the environment (optional)
 

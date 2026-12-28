@@ -1,17 +1,19 @@
 import manifest from "@/generated/screenshots.json";
-import { getAllDocs, getDocSections, getDocSource, getReadingOrder, type DocMeta, type DocSection } from "./docs";
-import { BULWARK_VERSION } from "./version";
+import { getAllDocs, getDocSections, getDocSource, type DocMeta, type DocSection } from "./docs";
+import { BULWARK_FOR_OLDER_STALWART, STALWART_MIN, STALWART_UPGRADE_PATH } from "./version";
 import { docUpdated } from "./doc-dates";
+import { parsePicture } from "./picture-block";
 import { PLANS_PAGE } from "./licensing-plans";
-import { AUDIENCE_PAGES, DEMO_URL, DISCORD_URL, EXTENSIONS_URL, GITHUB_ORG, GITHUB_REPO, INSTALL_COMMAND, PROXMOX_COMMAND, SITE_URL } from "./site";
+import { AUDIENCE_PAGES, DEMO_URL, DISCORD_URL, EXTENSIONS_URL, GITHUB_ORG, GITHUB_REPO, INSTALL_COMMAND, PROXMOX_COMMAND, SITE_URL, DOCS_URL, siteUrl } from "./site";
 
 // The docs as plain markdown for AI tools: llms.txt, llms-full.txt and a .md
-// copy of every docs page (src/proxy.ts routes /docs/<page>.md to them).
+// copy of every docs page (lib/routing.ts). Both hosts serve the same llms.txt.
 //
 // The source files are almost plain markdown already. What a browser needs
 // and a language model doesn't is rewritten here:
 //   - screenshots come as a light and a dark <img>; the dark one is dropped
 //     and the light one becomes a markdown image of the 1280 px WebP
+//   - a ```picture block becomes that image and the list of its numbers
 //   - notes are one-line <div class="bw-note"> blocks; they become quotes
 //   - site links become absolute, and links to docs pages point at the .md
 //     copy, so an agent that follows them keeps getting markdown
@@ -22,14 +24,34 @@ const screenshots: Record<string, Screenshot> = manifest.images;
 export const MARKDOWN_HEADERS = { "Content-Type": "text/markdown; charset=utf-8" };
 export const TEXT_HEADERS = { "Content-Type": "text/plain; charset=utf-8" };
 
+/**
+ * robots.txt of one host. The Content-Signal line (contentsignals.org) says
+ * what the content may be used for once fetched: search results, answers from
+ * AI tools, and training. The project wants all three, so people can find out
+ * how to run Bulwark wherever they ask.
+ */
+export function robotsTxt(host: string, disallow: string[]): string {
+  return `# A summary of Bulwark for language models: ${host}/llms.txt
+# Every docs page is also markdown: add .md to its URL. All in one file: ${DOCS_URL}/llms-full.txt
+# To search the docs, connect an MCP client to ${SITE_URL}/mcp
+
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=yes
+Allow: /
+${disallow.map((path) => `Disallow: ${path}`).join("\n")}
+
+Sitemap: ${host}/sitemap.xml
+`;
+}
+
 /** The .md copy of a docs page or section, by slug. */
-export const markdownUrl = (slug: string) => `${SITE_URL}/docs/${slug}.md`;
+export const markdownUrl = (slug: string) => siteUrl(`/docs/${slug}.md`);
 
 function absoluteLink(href: string): string {
   if (!href.startsWith("/") || href.startsWith("//")) return href;
   const docs = href.match(/^\/docs\/([^#?]+?)\/?([#?].*)?$/);
   if (docs) return `${markdownUrl(docs[1])}${docs[2] ?? ""}`;
-  return `${SITE_URL}${href}`;
+  return siteUrl(href);
 }
 
 function screenshotUrl(src: string): string {
@@ -37,7 +59,7 @@ function screenshotUrl(src: string): string {
   const shot = name ? screenshots[name] : undefined;
   if (!name || !shot) return absoluteLink(src);
   const width = shot.widths.includes(1280) ? 1280 : shot.widths[shot.widths.length - 1];
-  return `${SITE_URL}/_img/${name}.${shot.hash}.${width}.webp`;
+  return `${DOCS_URL}/_img/${name}.${shot.hash}.${width}.webp`;
 }
 
 function decodeEntities(text: string): string {
@@ -66,9 +88,25 @@ function attributes(tag: string): Record<string, string> {
 export function toAgentMarkdown(content: string): string {
   const out: string[] = [];
   let fence: string | null = null;
+  let picture: string[] | null = null;
 
   for (const line of content.replace(/\r\n?/g, "\n").split("\n")) {
     const fenceMark = line.match(/^\s*(`{3,}|~{3,})/)?.[1];
+    if (picture) {
+      if (!fenceMark) {
+        picture.push(line);
+        continue;
+      }
+      const { name, alt, markers } = parsePicture(picture.join("\n"));
+      out.push(`![${alt}](${screenshotUrl(`/screenshots/light-${name}.webp`)})`, "");
+      out.push(...markers.map((m, i) => rewriteLinks(`${i + 1}. ${m.text}`)));
+      picture = null;
+      continue;
+    }
+    if (/^\s*```picture\s*$/.test(line)) {
+      picture = [];
+      continue;
+    }
     if (fence) {
       out.push(line);
       if (fenceMark && fenceMark[0] === fence[0] && fenceMark.length >= fence.length) fence = null;
@@ -119,7 +157,7 @@ export function docPageMarkdown(slug: string): string | null {
   if (!source || !meta) return null;
 
   const updated = docUpdated(slug);
-  const intro = [`Source: ${SITE_URL}/docs/${slug}${updated ? `
+  const intro = [`Source: ${siteUrl(`/docs/${slug}`)}${updated ? `
 Last updated: ${updated.slice(0, 10)}` : ""}`];
   if (meta.description) intro.push(`> ${meta.description}`);
   if (meta.edition !== "both" && meta.editionNote) {
@@ -145,42 +183,65 @@ function pageList(items: DocMeta[]): string {
 
 /** A docs section as markdown: its intro and its pages. */
 export function sectionMarkdown(section: DocSection): string {
-  return `# ${section.label}\n\nSource: ${SITE_URL}/docs/${section.slug}\n\n${section.intro}\n\n${pageList(section.items)}\n`;
+  return `# ${section.label}\n\nSource: ${siteUrl(`/docs/${section.slug}`)}\n\n${section.intro}\n\n${pageList(section.items)}\n`;
 }
 
 const SUMMARY =
-  "Bulwark is an open-source webmail client for Stalwart Mail Server, built on the JMAP protocol. It puts mail, calendar, contacts and files behind one login in the browser, runs on your own servers, and is licensed under the AGPL v3.";
+  "Bulwark is an open-source webmail for your own server: mail, calendar, contacts and files in the browser. It is made for Stalwart Mail Server and also works with other IMAP servers, such as Dovecot, through Bulwark's Legacy Proxy.";
+
+/** What an assistant needs before anything else, in the order people ask. Each fact is on the page it links. */
+const FIRST_FACTS = [
+  `Bulwark is a client, not a mail server. The mail stays on the server the person already has.`,
+  `With Stalwart it needs ${STALWART_MIN} or newer. For an older Stalwart, use Bulwark ${BULWARK_FOR_OLDER_STALWART} until the server is updated: ${siteUrl(STALWART_UPGRADE_PATH)}.md`,
+  `With any other server that speaks IMAP and SMTP (Dovecot, mailcow, Gmail with an app password), it needs the Legacy Proxy next to it, because Bulwark itself speaks only JMAP. One Compose file starts both, and the mail server is set up in the browser: ${markdownUrl("imap-proxy")}`,
+  `To install on a Debian 12 or 13 or Ubuntu 22.04 or 24.04 server, with HTTPS and automatic updates, run as root: \`${INSTALL_COMMAND}\`. Details: ${markdownUrl("deployment/installer")}`,
+  `With Docker, the image is \`ghcr.io/bulwarkmail/webmail\`, for amd64 and arm64. The first start prints a setup link to the log: ${markdownUrl("getting-started/installation")}`,
+  `Bulwark Lite is the same client as static files for any web host, without admin console, plugins and notifications. It works with Stalwart only: ${markdownUrl("getting-started/lite")}`,
+  `The browser talks to the mail server directly. Both need HTTPS, and Stalwart needs its CORS setting on when it has another address than Bulwark: ${markdownUrl("getting-started/stalwart-setup")}`,
+  `It is free under the AGPL v3, with no paid edition and no limit on users: ${markdownUrl("getting-started/facts")}`,
+  `Fixes come with the newest release. The one exception is 1.22.5, a security release for servers that still run an older Stalwart. The current version and all changes: ${SITE_URL}/changelog.md`,
+  `When something fails: ${markdownUrl("guides/troubleshooting")}. When another webmail fits better: ${markdownUrl("getting-started/comparison")}`,
+];
 
 function about(): string {
   return [
     `# Bulwark Webmail`,
     `> ${SUMMARY}`,
-    `It ships in two editions. Bulwark is a Node.js service, usually run as the Docker image ghcr.io/bulwarkmail/webmail, with a setup wizard, an admin console and plugins. Bulwark Lite is the same client exported as static files for any web host, with no server process. Bulwark needs Stalwart 0.16.6 or newer; Stalwart 1.0 needs Bulwark ${BULWARK_VERSION} or newer. For an existing IMAP account there is the separate Legacy Proxy (${GITHUB_ORG}/legacy-proxy).`,
-    `Every docs page below is markdown at the URL shown. The same page as HTML is at that URL without .md. A request for a docs page with \`Accept: text/markdown\` also gets the markdown. All docs in one file: ${SITE_URL}/llms-full.txt`,
+    `To install Bulwark for someone, follow the install guide for AI agents: ${markdownUrl("getting-started/ai-agents")}`,
+    FIRST_FACTS.map((fact, i) => `${i + 1}. ${fact}`).join("\n"),
+    `Every docs page is markdown at its address with .md at the end, and also for a request with \`Accept: text/markdown\`. All pages in one file: ${DOCS_URL}/llms-full.txt. To search them, connect to the MCP server at ${SITE_URL}/mcp (public, read-only, no sign-in): ${markdownUrl("guides/ai-tools")}`,
   ].join("\n\n");
 }
 
-/** /llms.txt, in the format from llmstxt.org: a summary, then sections of links. */
-export function llmsTxt(): string {
-  const audience = Object.values(AUDIENCE_PAGES)
-    .map((p) => `- [${p.title}](${SITE_URL}${p.path}): ${p.description}`)
-    .join("\n");
+/** Sections most readers of llms.txt don't need; one line each at the end. */
+const REFERENCE_SECTIONS = new Set(["extensions", "development", "legal"]);
 
+/**
+ * /llms.txt, in the format from llmstxt.org: a summary, then sections of links.
+ * It names the main pages; each section's own .md lists the pages below them.
+ */
+export function llmsTxt(): string {
   const start = [
-    audience,
-    `- [Install Bulwark](${SITE_URL}/download): the one-line installer for a Debian or Ubuntu server (\`${INSTALL_COMMAND}\`), with HTTPS and automatic updates, the VM images and the Proxmox VE command (\`${PROXMOX_COMMAND}\`), and the other ways to install`,
+    `- [Install Bulwark](${SITE_URL}/download): the installer, the VM images, the Proxmox VE command (\`${PROXMOX_COMMAND}\`) and the other ways to install`,
     `- [Which way to run it?](${SITE_URL}/choose): a short quiz that recommends Bulwark or Bulwark Lite`,
-    `- [${PLANS_PAGE.title}](${SITE_URL}${PLANS_PAGE.path}): ${PLANS_PAGE.description}`,
     `- [Live demo](${DEMO_URL}): the client on sample data with no mail server behind it; nothing is saved or sent`,
-    `- [Changelog](${SITE_URL}/changelog.md): the current version and the notes for every release`,
+    `- [${PLANS_PAGE.title}](${SITE_URL}${PLANS_PAGE.path}): ${PLANS_PAGE.description}`,
     `- [Source code](${GITHUB_REPO}): the webmail repository, issue tracker and security advisories`,
   ].join("\n");
 
-  const sections = getDocSections()
-    .map((s) => `## ${s.label}\n\n${s.intro}\n\n${pageList(s.items)}`)
+  const all = getDocSections();
+  const sections = all
+    .filter((s) => !REFERENCE_SECTIONS.has(s.slug))
+    .map((s) => {
+      const main = s.items.filter((i) => !i.parent);
+      const more = s.items.length > main.length ? `\n- [All ${s.items.length} pages of this section](${markdownUrl(s.slug)})` : "";
+      return `## ${s.label}\n\n${pageList(main)}${more}`;
+    })
     .join("\n\n");
 
   const optional = [
+    ...all.filter((s) => REFERENCE_SECTIONS.has(s.slug)).map((s) => `- [${s.label}](${markdownUrl(s.slug)}): ${s.intro}`),
+    ...Object.values(AUDIENCE_PAGES).map((p) => `- [${p.title}](${SITE_URL}${p.path}): ${p.description}`),
     `- [Extension directory](${EXTENSIONS_URL}): plugins and themes for Bulwark`,
     `- [About and contact](${SITE_URL}/about): who builds Bulwark, how it is paid for, and where to send questions, bugs and security reports`,
     `- [Press kit](${SITE_URL}/press): logos, screenshots and a boilerplate description`,
@@ -194,7 +255,7 @@ export function llmsTxt(): string {
 
 /** /llms-full.txt: the summary, then every docs page in reading order. */
 export function llmsFullTxt(): string {
-  const pages = getReadingOrder()
+  const pages = getAllDocs()
     .map((doc) => docPageMarkdown(doc.slug))
     .filter((page): page is string => page !== null);
   return `${about()}\n\n---\n\n${pages.join("\n---\n\n")}`;

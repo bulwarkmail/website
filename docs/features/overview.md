@@ -1,13 +1,13 @@
 ---
 title: All features
 description: The complete feature list of Bulwark Webmail, section by section.
-order: 0
 edition: both
 ---
 
 # All features
 
-One line per feature, grouped by area, with links to the pages that explain them. The note in parentheses says what a feature needs beyond Bulwark and a supported Stalwart server, when it needs anything:
+This list is for looking up whether Bulwark can do something. It has one line per feature, grouped by area, with links to the pages that explain them. To compare Bulwark with other webmail, see [Bulwark and other webmail](/docs/getting-started/comparison).
+ The note in parentheses says what a feature needs beyond Bulwark and a supported Stalwart server, when it needs anything:
 
 - **not in Lite**: Bulwark Lite leaves it out, because it needs the Node.js server. The full list is under [what Lite leaves out](/docs/getting-started/lite#what-is-off).
 - **Stalwart 1.0**: it needs a feature of Stalwart 1.0. Every Stalwart Bulwark supports has it.
@@ -30,14 +30,14 @@ Related pages: [Email](/docs/features/email), [Composing](/docs/features/email/c
 - **Subject check**: sending without a subject asks first instead of refusing; the question can be switched off
 - **Read receipts**: ask for and answer them (MDN, RFC 8098)
 - **Quoted text**: lands in an editable block that keeps the original layout
-- **Batch actions**: select several messages to archive, delete, move or tag them
+- **Batch actions**: select several messages to archive, delete, move or tag them, with Undo
 - **Archive**: directly, by year or by month
 - **Tags**: colours, drag to reorder, drop a message on a tag to assign it, optional nesting, and each tag shown always, only with unread mail, or never
 - **Tags in other clients**: tags are JMAP keywords on the message, names and colours are kept in the browser, and a scan adds back keywords no local tag explains
 - **Stars and read state**: star or unstar, and a mark-as-read delay you can set
 - **List order**: presets (unread, starred or tagged first) or up to three sort levels, sorted on the server, for the Inbox or every folder
 - **Large mailboxes**: the list scrolls virtually, and the first page of mail loads at sign-in
-- **Refresh**: from the list's ⋮ menu or right-click menu, F5, Ctrl+R or pull-to-refresh; Mountain View has a toolbar button
+- **Refresh**: from the list's ⋮ menu or right-click menu, F5, Ctrl+R or pull-to-refresh; the **Full width** layout has a toolbar button
 - **Quick actions**: quick reply, hover actions and recipient popovers
 - **Sender pictures**: contact photos, BIMI logos or the sender's website icon (logos and icons not in Lite)
 - **Sender address**: override the From header; with "Reply from the address it was sent to" on, a reply to an alias on your domain uses that alias, even without an identity for it
@@ -115,7 +115,7 @@ Related pages: [Account security](/docs/guides/account-security), [S/MIME](/docs
 - **Sender checks**: SPF, DKIM and DMARC results, with the "via" badge dropped on spoofed mail
 - **Single sign-on**: OAuth2 / OIDC with PKCE against Keycloak, Authentik or Stalwart's own provider, OAuth-only mode, OAuth app passwords, and silent sign-in for embedded use (not in Lite, except Lite installed on Stalwart)
 - **Two-factor**: TOTP codes at sign-in
-- **Password and 2FA**: change your password and set up two-factor in Settings → Security, through Stalwart's account API (password sign-ins only; not in Lite)
+- **Password and 2FA**: change your password and set up two-factor in Settings → Password & sign-in, through Stalwart's account API (password sign-ins only; not in Lite)
 - **Sessions**: kept in an encrypted httpOnly cookie (AES-256-GCM); every sign-in is remembered unless the admin shows a "Remember me" box
 - **Browser hardening**: a CSP with a nonce per request, SSRF checks on redirects, sandboxed HTML and `.eml` previews, and protection against spoofed client IPs
 - **Plugin safety**: plugins run in a sandbox, uploads are checked for risky code, and plugins users upload need admin approval (not in Lite)
@@ -125,17 +125,18 @@ Related pages: [Account security](/docs/guides/account-security), [S/MIME](/docs
 Related pages: [Customization](/docs/guides/customization), [Keyboard shortcuts](/docs/guides/keyboard-shortcuts).
 
 - **Layouts**: split three-pane, focused list, or reading pane at the bottom, with resizable columns; for desktop, tablet and phone
+- **Interface layout**: **Default**, **Full width** with the list over the whole window and search at the top, or **Tabs** ([tabs](/docs/features/tabs))
 - **Dark mode**: email colours are remapped by luminance, so dark-on-white mail stays readable
 - **Themes**: Flat fields, Qui, Nord, Catppuccin, Solarized, Roundcube Elastic, Aurora Glass and Onyx, each previewed as a small mailbox in its own colours
 - **Keyboard**: full keyboard navigation
 - **Drag and drop**: to file mail and assign tags
 - **Guided tour**: for first-time users
-- **Menus and undo**: right-click menus, and toasts that offer an undo
+- **Menus and undo**: a right-click in Mail, Calendar, Tasks, Contacts and Files opens Bulwark's own menu (hold Shift for the browser's), and toasts offer an undo
 - **Links to every screen**: messages, threads, folders, calendar days, events, contacts, file folders and settings pages each have a URL, and "Copy link" is in the message, conversation and event menus
 - **Branding**: toolbar position, favicon and login page
 - **Sidebar apps**: add your own and reorder them in Settings → Add-ons; admins can pin apps for everyone (not in Lite)
-- **More in the navigation rail**: from the release after 1.22.2, entries that do not fit the window's height go into **More** at the end of the rail, with a dot while one of them has a count
-- **Settings sync**: settings follow you to other devices, stored encrypted on the webmail server, once the admin turns it on (not in Lite). On Stalwart 1.0 and later, the settings the mobile app has too also sync with the app, through the account; from the release after 1.22.1 Lite syncs those too, for the first account signed in on the browser. From the release after 1.21.3 plugins come along: whether a plugin the admin installed is on, each plugin's settings, and what plugins keep in sync
+- **More in the navigation rail**: entries that do not fit the window's height go into **More** at the end of the rail, with a dot while one of them has a count
+- **Settings sync**: settings follow you to other devices, stored encrypted on the webmail server, once the admin turns it on (not in Lite). On Stalwart 1.0 and later, the settings the mobile app has too also sync with the app, through the account; Lite syncs those too, for the first account signed in on the browser. Plugins come along: whether a plugin the admin installed is on, each plugin's settings, and what plugins keep in sync
 - **Storage quota**: shown in the app
 
 ## Accessibility
@@ -192,7 +193,7 @@ Related pages: [Organisation settings](/docs/guides/organisation), [Roll Bulwark
 - **Shared tags**: the members of a shared mailbox see the same tag names and colours (Stalwart 1.0) ([shared tags](/docs/guides/organisation/shared-tags))
 - **Delegates**: users give a colleague read or read-and-write access to their mail, calendars and contacts in one step ([delegates](/docs/guides/organisation/delegates))
 - **Recover deleted items**: users bring back mail deleted for good from Stalwart's archive (Stalwart Enterprise licence, archiving turned on) ([recover deleted items](/docs/guides/organisation/recover-deleted-items))
-- **Team inbox**: assign messages in a shared mailbox to a member and mark them done (plugin, uploaded as a ZIP until it is in the directory; not in Lite) ([team inbox](/docs/guides/organisation/team-inbox))
+- **Team inbox**: assign messages in a shared mailbox to a member and mark them done (plugin, uploaded as a ZIP until it is in the directory; not in Lite) ([team inbox](/docs/guides/organisation/team-mailboxes))
 - **Announcement**: one message across the top of every app, per language, with a start and an end; users can close it unless the admin says otherwise ([announcements](/docs/guides/organisation/announcements))
 - **Out-of-office templates**: reply texts users fill in with their dates and a deputy ([out-of-office](/docs/guides/organisation/out-of-office#reply-templates))
 - **Retention notice**: a line in Trash and Junk that says how long the server keeps mail there ([announcements](/docs/guides/organisation/announcements#how-long-trash-and-junk-keep-mail))
@@ -227,13 +228,13 @@ Related pages: [Add-ons](/docs/features/add-ons), [Plugins](/docs/guides/plugins
 
 ## Operations
 
-Related pages: [Installation](/docs/getting-started/installation), [Docker](/docs/deployment/docker), [Bulwark Lite](/docs/getting-started/lite), [Install on Stalwart](/docs/deployment/stalwart-app), [Progressive Web App](/docs/features/pwa), [Anonymous usage stats](/docs/features/telemetry), [Updating](/docs/deployment/updating).
+Related pages: [Installation](/docs/getting-started/installation), [Docker](/docs/deployment/docker), [Bulwark Lite](/docs/getting-started/lite), [Install on Stalwart](/docs/deployment/stalwart-app), [Progressive Web App](/docs/features/pwa), [Anonymous usage stats](/docs/legal/privacy/telemetry), [Updating](/docs/deployment/updating).
 
 - **Progressive Web App**: installs from the browser, with a dynamic manifest and install screenshots per domain; the install prompt and the notification prompt never compete, and neither shows on login, setup or settings screens
 - **Web push**: new-mail notifications through a push relay, the hosted one or your own (not in Lite)
 - **Update check**: logs new releases on the server, puts a dot on the admin button and a tag in the settings About card, and the sign-in page says "New version available", or "Security update available" in red; `BULWARK_UPDATE_CHECK=off` stops it (not in Lite)
 - **Logs**: `text` or `json` with one level (`LOG_LEVEL`), and a debug mode in the browser with categories to switch
-- **Anonymous telemetry**: off until you turn it on in the admin console, the installer or with `BULWARK_TELEMETRY=on`; no addresses, hostnames or IPs ([what it sends](/docs/features/telemetry))
+- **Anonymous telemetry**: off until you turn it on in the admin console, the installer or with `BULWARK_TELEMETRY=on`; no addresses, hostnames or IPs ([what it sends](/docs/legal/privacy/telemetry))
 - **Docker images**: on GHCR, `webmail` for releases and `webmail-beta` built from `main`, plus `webmail-lite` and `webmail-lite-beta`
 - **Bulwark Lite**: the client as static files (`bulwark-lite-<version>.zip` on every release) for any static host, with `config.json` read at runtime and cookie-free token sign-in against Stalwart ([Bulwark Lite](/docs/getting-started/lite))
 - **Lite on Stalwart**: `bulwark-lite-stalwart.zip` installs as a Stalwart Application and is served by Stalwart on the same origin; password sign-in needs no setup, and sign-in at an identity provider needs the bundle's redirect URI registered there ([Install on Stalwart](/docs/deployment/stalwart-app))

@@ -11,7 +11,7 @@ import {
   TriangleAlert,
 } from "@/components/icons";
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/site-link";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { InstallChoice } from "@/components/install-choice";

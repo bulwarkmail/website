@@ -1,7 +1,6 @@
 ---
 title: Moving from SnappyMail
 description: Contacts, filters, identities and settings from SnappyMail to Bulwark on Stalwart.
-order: 2
 ---
 
 # Moving from SnappyMail
@@ -11,7 +10,7 @@ SnappyMail keeps your contacts in its own database and your identities, signatur
 ## Before you start
 
 - Stalwart runs and has your account. See [Setting up Stalwart](/docs/getting-started/stalwart-setup).
-- Your mail is on Stalwart. If SnappyMail already talked to Stalwart, it's there. If it talked to another server, such as Dovecot, move the account with Stalwart's migration tool, Vandelay ([Stalwart's migration docs](https://stalw.art/docs/migration/)). Not tested.
+- Your mail is on Stalwart. If SnappyMail already talked to Stalwart, it's there. If it talked to another server, such as Dovecot, move the account with Stalwart's migration tool, Vandelay ([Stalwart's migration docs](https://stalw.art/docs/migration/)). Not tested. You can also keep the other server and [connect Bulwark to it over IMAP](/docs/imap-proxy).
 - You can sign in to Bulwark with that account.
 
 Keep SnappyMail running until you're done. Every step below starts there.
@@ -25,14 +24,15 @@ Export from SnappyMail:
 1. Open the Contacts window.
 2. Open its menu (☰) and choose **Export (vcf, vCard)**. SnappyMail saves your whole address book as `contacts.vcf`.
 
-The file is vCard 4.0 with a UID for each contact. **Export (csv)** in the same menu saves a CSV file, which Bulwark doesn't import.
+The file is vCard 4.0 with a UID for each contact. **Export (csv)** in the same menu saves a CSV file. Bulwark imports that too.
 
 Import in Bulwark:
 
 1. Open Contacts, click **+** next to the Contacts heading at the top of the sidebar and choose **Import contacts**. **Import contacts** in Settings > Contacts opens the same dialog.
-2. Click **Click to select a vCard file** and choose `contacts.vcf`. The file can be up to 5 MB.
-3. Bulwark lists the contacts it found. A contact whose email address is already in your contacts is marked **Duplicate** and left unticked.
-4. Click **Import**.
+2. Click **Click to select a vCard or CSV file** and choose `contacts.vcf`. It can be up to 5 MB.
+3. If you have more than one address book, **Import into** picks the one the contacts go to. It starts with the address book that is open in Contacts.
+4. Bulwark lists the contacts it found. A contact whose email address is already in your contacts is marked **Duplicate**. Above the list, choose **Skip them** or **Update the existing contacts**.
+5. Click **Import**. Bulwark says how many contacts it imported.
 
 <img class="theme-light-only" src="/screenshots/light-contacts-import.webp" alt="Bulwark's Import contacts dialog with the contacts found in a vCard file, each with a checkbox" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-contacts-import.webp" alt="Bulwark's Import contacts dialog with the contacts found in a vCard file, each with a checkbox" width="5120" height="2880" />
@@ -41,7 +41,6 @@ What to expect:
 
 - In the test every field arrived in Stalwart, the department included. SnappyMail adds an `X-CRYPTO` line to each contact; Bulwark ignores it.
 - The test used a contact SnappyMail had imported from a vCard. A contact created in SnappyMail's own editor was not exported. Not tested.
-- Bulwark imports into your default address book, whichever address book is selected.
 - Stalwart refuses a contact whose UID is already in your account, so importing the same file twice doesn't create copies. Bulwark counts those contacts as not imported.
 
 If your address book synced with a CardDAV server (Settings > Contacts > **Remote Synchronization (CardDAV)** in SnappyMail), the contacts are on that server too, and Vandelay can copy them from there over CardDAV ([Stalwart's CardDAV importer](https://stalw.art/docs/migration/import-export/import/carddav/)). Not tested.
@@ -65,8 +64,14 @@ Bulwark opens the active script, or the first script if none is active. Settings
 3. Paste the script into the text box and click **Check**.
 4. Click **Save**. If the script replaces rules you made in Bulwark's visual builder, Bulwark asks **Replace your visual rules?** first.
 
-<img class="theme-light-only" src="/screenshots/light-filters-sieve.webp" alt="Bulwark's Sieve script editor with a script from another webmail pasted in" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-filters-sieve.webp" alt="Bulwark's Sieve script editor with a script from another webmail pasted in" width="5120" height="2880" />
+```picture
+name: sieve-check
+alt: The dialog Filter rules as code with a pasted Sieve script and the line The code has no mistakes
+width: 732
+1 | 90.3 | 50 | Paste the script here
+2 | 19.6 | 90.2 | Checks it on the mail server
+3 | 36.2 | 78.7 | Save once it says this
+```
 
 SnappyMail's script starts with comments that hold its rules as encoded data. Copy them along; Stalwart accepts them. In the test the rule part looked like this, and Stalwart validated the whole script without changes:
 
@@ -112,7 +117,3 @@ If you added more mail accounts in SnappyMail (Settings > Accounts), add them ag
 - PGP keys are kept in your SnappyMail data folder. Bulwark has no built-in PGP.
 - S/MIME certificates are kept in your SnappyMail data folder too. In Bulwark, S/MIME comes from the [S/MIME plugin](/docs/guides/smime), which an admin installs; it isn't available in Bulwark Lite. Moving the certificates was not tried. Not tested.
 - SnappyMail 2.38.2.1 has no templates.
-
-## Next step
-
-See what Bulwark does with what you brought over: [Contacts](/docs/features/contacts) and [Filters](/docs/features/email#filters).

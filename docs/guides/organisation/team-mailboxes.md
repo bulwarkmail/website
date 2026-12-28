@@ -1,7 +1,6 @@
 ---
 title: Team mailboxes
 description: Let the members of a shared mailbox write notes beside its messages, mention each other, assign messages and mark them done.
-order: 9
 edition: both
 ---
 
@@ -78,7 +77,7 @@ Good to know:
 - **Anyone who can write to the team mailbox through IMAP can forge or delete notes there.** Stalwart doesn't check who a note is from. Team notes are for working together, not an audit log.
 - **Notes count against the group mailbox's quota**, about 1 KB each. When the mailbox is full, Bulwark says so and keeps the note in the field.
 - A folder that someone created by hand with the exact name **Team notes** at the top of a shared mailbox is hidden in Bulwark too.
-- If you share the team mailbox's Inbox with someone later, open the team mailbox once as a member: Bulwark brings the notes folder's sharing in line with the Inbox.
+- The notes follow the Inbox's sharing. If you share the team mailbox's Inbox with someone later, open the team mailbox once as a member: Bulwark brings the notes folder's sharing in line with the Inbox. Someone who loses the Inbox loses the notes too. When another app made that change, this happens the next time someone who may share the mailbox opens it in Bulwark.
 
 ## Read-only members
 
@@ -92,7 +91,7 @@ Stalwart sends no push for a note, so a mention reaches people while Bulwark (in
 
 ## Moving from the Team inbox plugin
 
-Bulwark's team mailboxes replace the [Team inbox plugin](/docs/guides/organisation/team-inbox). Assignments made with the plugin stay, and its names list is read too.
+From Bulwark 1.22 on, team mailboxes replace the official **Team inbox** plugin, which could assign a message to one member and mark it done. On an older Bulwark, keep the plugin: it is in the [extension directory](https://extensions.bulwarkmail.org/extension/team-inbox), and version 1.0 runs on Bulwark 1.19 to 1.23. Assignments made with the plugin stay, and its names list is read too.
 
 Once the switch is on for one of a user's team mailboxes, the plugin steps back for that user in all of them: Bulwark hides its buttons, chips and filters, and the plugin's last version stops on its own. So turn the switch on for every team that used the plugin at the same time, then remove the plugin.
 
@@ -106,7 +105,3 @@ Lite has notes, assignment, mentions in the open app and the filters. It has no 
 - Editing a note. Delete it and write a new one.
 - Notes in the native mobile app. It shows the **Team notes** folder like other mail apps would.
 - Pro folder tabs show the notes, chips and marks but have no filter chips; the filters are in the normal list.
-
-## Next step
-
-Back to [Organisation settings](/docs/guides/organisation) for the other settings.

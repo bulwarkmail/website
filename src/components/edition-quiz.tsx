@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import NextLink from "next/link";
+import SiteLink from "@/components/site-link";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Info } from "@/components/icons";
 import { BulwarkMark } from "@/components/bulwark-mark";
 import {
@@ -14,6 +14,7 @@ import {
   type Reason,
   type Verdict,
 } from "@/lib/edition-quiz";
+import { track } from "@/lib/click-events";
 import { ICON } from "@/lib/icon";
 
 // =============================================================================
@@ -34,6 +35,15 @@ export function EditionQuiz() {
   const shownTotal = QUESTIONS.length;
   const done = step >= questions.length;
   const verdict = done ? evaluate(answers) : null;
+  const result = verdict?.kind;
+
+  // Count each result once, also when the reader goes back and returns to it.
+  const counted = useRef<string | undefined>(undefined);
+  useEffect(() => {
+    if (!result || counted.current === result) return;
+    counted.current = result;
+    track({ name: "finish-quiz", data: { result } });
+  }, [result]);
 
   // Focus the new heading after a step change, so keyboard and screen-reader
   // users land on what just appeared, and keep the top of the quiz in view.
@@ -178,9 +188,9 @@ function ResultLink({ link, className }: { link: Link; className: string }) {
     );
   }
   return (
-    <NextLink href={link.href} className={className}>
+    <SiteLink href={link.href} className={className}>
       {link.label} <ArrowRight size={16} {...ICON} />
-    </NextLink>
+    </SiteLink>
   );
 }
 
@@ -264,9 +274,9 @@ function Result({ rootRef, verdict, headingRef, onBack, onRestart }: ResultProps
                   {c.link.label}
                 </a>
               ) : (
-                <NextLink href={c.link.href} className="bw-link">
+                <SiteLink href={c.link.href} className="bw-link">
                   {c.link.label}
-                </NextLink>
+                </SiteLink>
               )
             ) : null}
           </span>
@@ -287,9 +297,9 @@ function Result({ rootRef, verdict, headingRef, onBack, onRestart }: ResultProps
         <button type="button" className="bw-tlink" onClick={onRestart}>
           Start over
         </button>
-        <NextLink href="/docs/getting-started/editions" className="bw-tlink">
+        <SiteLink href="/docs/getting-started/editions" className="bw-tlink">
           Compare the two versions
-        </NextLink>
+        </SiteLink>
       </div>
     </div>
   );

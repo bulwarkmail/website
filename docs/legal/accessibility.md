@@ -1,7 +1,6 @@
 ---
 title: Accessibility law for operators
 description: What EN 301 549, BITV 2.0 and the BFSG mean if you host Bulwark in Germany or the EU, with templates for an accessibility statement and the BFSG information.
-order: 2
 edition: both
 ---
 

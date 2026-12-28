@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import Link from "@/components/site-link";
+import { ArrowRight } from "@/components/icons";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
 import { CodeBlock } from "@/components/code-block";
 import { FeatureRow, TableSection, TextSection } from "@/components/sections";
+import { ICON } from "@/lib/icon";
 import { pageMetadata } from "@/lib/og";
 import { INSTALL_COMMAND, LATEST_RELEASE, PROXMOX_COMMAND } from "@/lib/site";
 
@@ -38,12 +40,13 @@ const SETS_UP: [React.ReactNode, React.ReactNode][] = [
     </>,
   ],
   ["Security updates", "The system's security updates install every day; a reboot they need happens in the window."],
-  ["Firewall", "Lets in SSH and ports 80 and 443, and nothing else."],
+  ["Firewall", "Opens only SSH and ports 80 and 443."],
 ];
 
 const QUESTIONS: [React.ReactNode, React.ReactNode][] = [
-  ["Hostname for the webmail", "mail.example.com"],
-  ["Your mail server's JMAP URL", "https://mail.example.com"],
+  ["Which mail server you have: 1 for Stalwart, 2 for another one with IMAP", "1"],
+  ["Hostname for the webmail", "webmail.example.com"],
+  ["Your mail server's JMAP URL (Stalwart only)", "https://mail.example.com"],
 ];
 
 const SYSTEMS: [React.ReactNode, React.ReactNode][] = [
@@ -66,6 +69,7 @@ const IMAGES: [React.ReactNode, React.ReactNode][] = [
 const OTHER_WAYS: [React.ReactNode, React.ReactNode][] = [
   [link("/docs/deployment/docker", "Docker"), "The container on any Docker host, behind a proxy you run"],
   [link("/docs/deployment/docker/compose", "Docker Compose"), "Bulwark next to Stalwart in one Compose file"],
+  [link("/docs/imap-proxy", "With an IMAP server"), "Bulwark for Dovecot, mailcow or a hosting provider, in one Compose file"],
   [link("/docs/deployment/kubernetes", "Kubernetes"), "The project's manifests with several replicas, or a community Helm chart"],
   [link("/docs/deployment/manual", "Manual"), "The standalone Node.js build, without Docker"],
   [link("/docs/getting-started/lite", "Bulwark Lite"), "Static files on any web server or in Stalwart, with no server process"],
@@ -81,8 +85,8 @@ export default function DownloadPage() {
             <div className="bw-hero-text">
               <h1 className="bw-h1">{TITLE}</h1>
               <p className="bw-lead">
-                One command installs Bulwark on a Debian or Ubuntu server, with HTTPS and automatic updates. It installs
-                the webmail; you point it at the mail server you already run, such as Stalwart.
+                One command installs Bulwark on a Debian or Ubuntu server, with HTTPS and automatic
+                updates. You need a Stalwart server.
               </p>
               <div style={{ maxWidth: 720, width: "100%" }}>
                 <CodeBlock prompt code={INSTALL_COMMAND} label="Copy the install command" />
@@ -90,8 +94,12 @@ export default function DownloadPage() {
               <p className="bw-muted">
                 Run it as root, or put <code className="bw-icode">sudo</code> in front of{" "}
                 <code className="bw-icode">sh</code>. {link("/docs/deployment/installer", "Install with the installer")}{" "}
-                has the flags for unattended installs and what each check means.
+                has the flags for unattended installs and what each check means. An AI agent can follow the{" "}
+                {link("/docs/getting-started/ai-agents", "install guide for AI agents")}.
               </p>
+              <Link href="/docs/imap-proxy" className="bw-tlink">
+                I have an IMAP server <ArrowRight size={16} {...ICON} />
+              </Link>
             </div>
           </div>
         </section>
@@ -114,7 +122,7 @@ export default function DownloadPage() {
           heading="Or start from a VM image."
           text={
             <>
-              Debian 13 with Bulwark set up by the same installer, from 1.25 on. The first start asks the two questions
+              Debian 13 with Bulwark set up by the same installer, from 1.25 on. The first start asks for the answers
               on the console, or takes the answers from cloud-init. {link("/docs/deployment/installer/vm-image", "The VM image")}{" "}
               says how to import and start it.
             </>
@@ -147,7 +155,6 @@ export default function DownloadPage() {
 
         <TextSection
           heading="Everything about the installer."
-          text="Updates and their settings, the bulwark command on the host, backups, and how the updater is secured."
           links={[
             { label: "Automatic updates", href: "/docs/deployment/updates" },
             { label: "The bulwark command", href: "/docs/deployment/installer/command" },

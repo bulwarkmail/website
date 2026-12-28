@@ -2,7 +2,7 @@
 
 import { useState, useSyncExternalStore } from "react";
 import { ArrowRight, GitHub, Menu, Star, X, Sun, Moon } from "@/components/icons";
-import Link from "next/link";
+import Link from "@/components/site-link";
 import { useTheme } from "@/components/theme-provider";
 import { BulwarkMark } from "@/components/bulwark-mark";
 import { ICON } from "@/lib/icon";
@@ -68,6 +68,7 @@ export function Navbar() {
               <div className="bw-gh-wrap">
                 <a
                   href={GITHUB_REPO}
+                  data-star=""
                   className="bw-btn bw-btn-ghost bw-btn-sm bw-gh"
                   aria-label={stars === null ? "Star Bulwark on GitHub" : `Star Bulwark on GitHub, ${stars} stars`}
                 >

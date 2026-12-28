@@ -1,7 +1,6 @@
 ---
 title: Add-ons
 description: Where plugins show up in Bulwark, their pages in Settings, how they work on a phone, and the Translate and category tabs plugins.
-order: 11
 edition: full
 editionNote: "Plugins run in Bulwark (not Lite)."
 ---
@@ -59,6 +58,8 @@ On its page under Settings > Add-ons:
 - **Each tab** is a row you unfold, with a switch to show or hide it and a menu to move it up or down or remove it. Unfolded, it has its name, an icon, a colour, **From** (addresses, domains or words in the sender's name) and **Words in the subject**, both as entries you add one by one. With sorting as mail arrives, **Mailing lists and bulk mail** puts such mail into the tab.
 - **Moved senders:** senders you moved to a tab, with a button to forget each.
 - **Reset tabs** removes your own tabs, names, rules and moved senders.
+
+From the plugin version after 1.2.1, your category rules stay out of the filters of shared mailboxes, where they would show your senders to everyone who manages the mailbox and sort their mail. In a shared inbox, the tabs always sort as with **When the inbox opens**.
 
 Changes save on their own. Tab names follow the app's language until you rename a tab.
 

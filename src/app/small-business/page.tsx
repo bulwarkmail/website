@@ -4,14 +4,13 @@ import { Footer } from "@/components/footer";
 import { ANDROID_RELEASES, AUDIENCE_PAGES, TESTFLIGHT_URL } from "@/lib/site";
 import { pageMetadata } from "@/lib/og";
 import { EDITIONS_NOTE, FullEdition } from "@/components/edition-link";
-import Link from "next/link";
+import Link from "@/components/site-link";
 import { DockerSteps } from "@/components/install-steps";
 import { FeatureRow, PageHero, TableSection, TextSection, TileSection } from "@/components/sections";
 
 // =============================================================================
 // For two to fifty people with one person doing the IT. Two rows show
-// plugins that are not released yet; they say "coming" in the heading and
-// never present the plugin as available.
+// plugins; each says where an admin gets it.
 // =============================================================================
 
 const { title: TITLE, description: DESCRIPTION } = AUDIENCE_PAGES.smallBusiness;
@@ -57,13 +56,13 @@ export default function SmallBusinessPage() {
         <FeatureRow
           heading="Signatures, templates and out-of-office replies, set once."
           text="Give everyone the same signature with their own name and phone, keep templates for the replies you write every week, and schedule an automatic reply for the holidays. Stalwart sends it even when nobody has the browser open."
-          link={{ label: "Out of office", href: "/docs/features/email#vacation-responder" }}
+          link={{ label: "Out of office", href: "/docs/features/email/filters#vacation-responder" }}
           shot={{ name: "vacation", alt: "The out-of-office settings turned on, with dates and a short reply" }}
         />
         <FeatureRow
           flip
           heading="Edit office documents next to your mail."
-          text="Files keeps documents on the Stalwart server. Office editing needs a second server you run, Collabora Online or ONLYOFFICE; with it, Word, Excel and PowerPoint files open for editing in the browser. The public demo can't show this part."
+          text="Files keeps documents on the Stalwart server. Office editing needs a second server you run, Collabora Online or ONLYOFFICE; with it, Word, Excel and PowerPoint files open for editing in the browser."
           link={{ label: "Files", href: "/docs/features/files" }}
           shot={{ name: "files-office", alt: "A spreadsheet from Files open for editing in the office editor inside Bulwark" }}
         />
@@ -74,16 +73,16 @@ export default function SmallBusinessPage() {
           links={[{ label: "Moving from another webmail", href: "/docs/guides/migration" }]}
         />
         <FeatureRow
-          heading="Coming soon: assign a conversation to a colleague."
-          text="The team inbox plugin lets members assign a conversation, mark it done and filter for Assigned to me. It is coming to the extension directory; today an admin downloads team-inbox.zip from the plugins repository and uploads it in the admin console. It needs the full edition."
-          link={{ label: "Team inbox", href: "/docs/guides/organisation/team-inbox" }}
+          heading="Assign a conversation to a colleague."
+          text="In a shared mailbox, members leave notes only the team sees, assign a conversation, mark it done and filter for Assigned to me. An admin turns it on with one switch."
+          link={{ label: "Team mailboxes", href: "/docs/guides/organisation/team-mailboxes" }}
           shot={{ name: "team-inbox", alt: "The shared Support mailbox with conversations assigned to colleagues and one marked done" }}
         />
         <FeatureRow
           flip
-          heading="Coming with Bulwark 1.20: e-invoices you can read."
-          text="The e-invoice plugin shows XRechnung and ZUGFeRD invoices as a readable invoice, checks the sums, and forwards them to accounting. It needs Bulwark 1.20, which is not released yet."
-          shot={{ name: "e-invoice", alt: "An invoice mail with the e-invoice plugin showing the supplier, line items and checked totals" }}
+          heading="E-invoices you can read."
+          text="The e-invoice plugin shows XRechnung and ZUGFeRD invoices as a readable invoice, checks the sums, and forwards them to accounting. It isn't in the extension directory yet: an admin downloads e-invoice.zip from the plugins repository and uploads it in the admin console."
+          shot={{ name: "e-invoice", alt: "An invoice mail with the e-invoice plugin showing the supplier, the invoice's details and that the sums add up" }}
         />
 
         <TextSection
@@ -92,11 +91,11 @@ export default function SmallBusinessPage() {
             <>
               Bulwark is open source under AGPL-3.0, with no paid edition and no licence per user. You pay for the server
               it runs on. Some Stalwart features, such as recovering deleted mail, need a Stalwart Enterprise licence.
-              Support subscriptions are planned, and they will never unlock a feature: the{" "}
+              Support subscriptions are planned, and they will never unlock a feature. The{" "}
               <Link href="/support" className="bw-link">
                 support plans
               </Link>{" "}
-              page has the planned prices and a sign-up.
+              page has the planned prices and a free reminder.
             </>
           }
         />
@@ -126,11 +125,10 @@ export default function SmallBusinessPage() {
           columns={["Feature", "Needs"]}
           rows={[
             ["Shared mailbox", "A group with a mailbox in Stalwart"],
-            ["Shared templates and tag names", "Stalwart 1.0"],
-            ["Free/busy and people pickers", "On Stalwart 1.0, an admin turns on directory queries, the Stalwart setting that lets people look each other up"],
+            ["Free/busy and people pickers", "An admin turns on directory queries, the Stalwart setting that lets people look each other up"],
             ["Office editing", <>Collabora Online, ONLYOFFICE or EuroOffice, and <FullEdition /></>],
-            ["Team inbox (coming)", <>The team inbox plugin, uploaded in the admin console, and <FullEdition /></>],
-            ["E-invoices (coming)", "The e-invoice plugin and Bulwark 1.20"],
+            ["Assigning conversations", "A shared mailbox, and the switch under Team mailboxes. In Lite, a policy.json file you write"],
+            ["E-invoices", <>The e-invoice plugin, uploaded in the admin console, and <FullEdition /></>],
             ["Phone app", <>The beta app, from <a href={ANDROID_RELEASES} className="bw-link">GitHub</a> for Android or <a href={TESTFLIGHT_URL} className="bw-link">TestFlight</a> for iPhone; not yet for your main mail. Until then, the webmail in the phone&apos;s browser, installed to the home screen over HTTPS</>],
           ]}
         />

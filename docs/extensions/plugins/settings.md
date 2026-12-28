@@ -1,7 +1,6 @@
 ---
 title: Settings and configuration
 description: The settingsSchema and configSchema of a Bulwark plugin, every field type and option, and how the host draws and checks the forms.
-order: 7
 edition: full
 editionNote: "Plugins run in Bulwark (not Lite)."
 ---

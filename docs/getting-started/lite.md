@@ -1,16 +1,30 @@
 ---
 title: Bulwark Lite
 description: The same webmail as static files, with no Node.js process to run.
-order: 4
 edition: lite
 editionNote: "This page is about Bulwark Lite, the static build. Bulwark with its admin console and plugins is covered in Installation."
 ---
 
 # Bulwark Lite
 
-Bulwark Lite is Bulwark Webmail exported as static files: the same mail, calendar, contacts and files client with the same themes and keyboard shortcuts, minus the Node.js server. You upload a folder to any web host, tell it where your Stalwart is, and the browser does the rest. Or you skip the web host too, and let Stalwart serve it [as an Application](/docs/deployment/stalwart-app).
+Bulwark Lite is the webmail as static files: the same mail, calendar, contacts and files with the same themes and keyboard shortcuts, without a server process. You upload a folder to any web host, tell it where your Stalwart is, and the browser does the rest.
 
-It exists because the full edition's server does two different jobs. One is brokering things the browser cannot do alone: OAuth, the admin console, plugins, settings sync. The other is just serving files. If you don't need the first job, Lite lets you skip the process entirely and put the second one on the static host you already have.
+You need Stalwart 1.0.3 or newer and a web host with HTTPS. Without a web host, let [Stalwart serve it](/docs/deployment/stalwart-app).
+
+## Set it up
+
+1. Download `bulwark-lite-<version>.zip` from the [newest release](https://github.com/bulwarkmail/webmail/releases/latest) and unzip it.
+2. Open `config.json` in the folder and set your mail server:
+
+   ```json
+   "jmapServerUrl": "https://mail.example.com",
+   ```
+
+3. Upload the folder's contents to the root of your web host, `https://webmail.example.com` here.
+4. In Stalwart's web admin, turn on **Permissive CORS policy** under **Settings > Network > HTTP > Security**.
+5. Open `https://webmail.example.com` and sign in with a Stalwart address and its password. The inbox opens.
+
+If the sign-in page says the server blocks cross-origin requests, step 4 is missing or Stalwart hasn't reloaded its settings. For a folder such as `/webmail`, and for server rules that make deep links work, see [Static hosting](/docs/deployment/static).
 
 ## When to choose it
 
@@ -36,16 +50,13 @@ Everything that runs in the browser, which is most of the client:
 - Deep links: `/en/mail/thread/<id>`, `/en/calendar/day/2026-08-06` and the rest all open directly
 - Demo mode, with a built-in demo account and no server at all
 
-<img class="theme-light-only" src="/screenshots/light-lite-inbox.webp" alt="The Bulwark Lite inbox served from static files under /webmail" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-lite-inbox.webp" alt="The Bulwark Lite inbox served from static files under /webmail" width="5120" height="2880" />
-
 ## What is off
 
 These need the Node.js server, so the static build hides or disables them:
 
 - The setup wizard and the admin console. Configuration is a `config.json` file instead.
-- Plugins and users' own sidebar apps, and with them S/MIME, which is a plugin. Themes still work. The operator's `defaultSidebarApps` in `policy.json` are shown (from the release after 1.22.1); an inline one opens in a tab unless it is on the webmail's own origin, where it shares the webmail's storage and sign-in.
-- Settings sync across devices. Settings stay in the browser, and can be exported and imported by hand. From the release after 1.22.1, Lite on Stalwart 1.0 and later syncs the settings the mobile app shares through the account's private metadata, for the first account signed in on the browser. Other settings stay in the browser.
+- Plugins and users' own sidebar apps, and with them S/MIME, which is a plugin. Themes still work. The operator's `defaultSidebarApps` in `policy.json` are shown; an inline one opens in a tab unless it is on the webmail's own origin, where it shares the webmail's storage and sign-in.
+- Settings sync across devices. Settings stay in the browser, and can be exported and imported by hand. Lite on Stalwart 1.0 and later syncs the settings the mobile app shares through the account's private metadata, for the first account signed in on the browser. Other settings stay in the browser.
 - OAuth / OIDC configuration and embedded SSO. (Lite served by Stalwart can still send accounts that an external OpenID provider signs in to that provider.)
 - The account security tab: changing the password, enrolling TOTP, app passwords, API keys.
 - iCal / webcal URL subscriptions and CalDAV discovery. Importing an `.ics` file still works.
@@ -76,7 +87,7 @@ Branding keys (`loginLogoLightUrl`, `loginCompanyName`, the `loginShow*` toggles
 
 ## The one server-side requirement
 
-The browser talks to Stalwart directly, from the origin your static host serves. Stalwart has to allow that (unless Stalwart serves Lite itself as an [Application](/docs/deployment/stalwart-app): then it is the same origin and nothing needs allowing). Turn on **Permissive CORS policy** under **Settings > Network > HTTP > Security** in Stalwart's web admin, or use the CLI:
+The browser talks to Stalwart directly, from the address of your web host, and Stalwart has to allow that. Step 4 above does it; with the CLI it is:
 
 ```bash
 stalwart-cli update Http --field usePermissiveCors=true

@@ -1,22 +1,17 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import Link from "next/link";
+import Link from "@/components/site-link";
 import { Sun, Moon } from "@/components/icons";
 import { useTheme } from "@/components/theme-provider";
 import { BulwarkMark } from "@/components/bulwark-mark";
 import { ICON } from "@/lib/icon";
+import { siteUrl } from "@/lib/site";
 import { AccountControl } from "@/components/account-control";
 import { SupportNotice } from "@/components/support-notice";
 
 const links = [
   { label: "Docs", href: "/docs" },
-  { label: "Getting started", href: "/docs/getting-started/introduction" },
-  { label: "Deployment", href: "/docs/deployment/docker" },
-  { label: "Features", href: "/docs/features/email" },
-  { label: "Guides", href: "/docs/guides" },
-  // The page people look for when something is broken, one click from every docs page.
-  { label: "Troubleshooting", href: "/docs/guides/troubleshooting" },
   { label: "GitHub", href: "https://github.com/bulwarkmail/webmail" },
 ];
 
@@ -36,16 +31,17 @@ export function DocsNavbar() {
 
   return (
     <>
-      <SupportNotice wide />
+      <SupportNotice docs />
       <header className="bw-field bw-docs-nav">
         <div className="bw-w bw-w-docs">
           <div className="bw-nav-in">
             <Link
+              docs
               href="/"
               className="bw-brandmark"
               onContextMenu={(e) => {
                 e.preventDefault();
-                window.location.href = "/brand";
+                window.location.href = siteUrl("/brand");
               }}
             >
               <BulwarkMark size={24} color="currentColor" />
@@ -54,7 +50,7 @@ export function DocsNavbar() {
   
             <nav className="bw-nav-links" aria-label="Documentation">
               {links.map((link) => (
-                <Link key={link.href} href={link.href}>
+                <Link docs key={link.href} href={link.href}>
                   {link.label}
                 </Link>
               ))}

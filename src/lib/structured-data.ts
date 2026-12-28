@@ -1,4 +1,4 @@
-import { CONTACT_EMAIL, GITHUB_ORG, SITE_URL } from "./site";
+import { CONTACT_EMAIL, GITHUB_ORG, SITE_URL, siteUrl } from "./site";
 
 // schema.org data (JSON-LD) that search engines and AI tools read to tell what
 // a page is and who publishes it. Pages refer to the organisation and the
@@ -34,16 +34,19 @@ export function docsPageData({
   path,
   crumbs,
   updated,
+  questions = [],
 }: {
   title: string;
   description: string;
   path: string;
   /** The ISO date the page last changed, from git. */
   updated?: string;
+  /** The questions and answers on the page, when it is made of them. */
+  questions?: { question: string; answer: string }[];
   /** Docs, then the section, as on the page. */
   crumbs: { name: string; path: string }[];
 }) {
-  const url = `${SITE_URL}${path}`;
+  const url = siteUrl(path);
   const trail = [...crumbs, { name: title, path }];
   return {
     "@context": "https://schema.org",
@@ -60,13 +63,26 @@ export function docsPageData({
         about: { "@id": SOFTWARE_ID },
         ...(updated ? { dateModified: updated } : {}),
       },
+      ...(questions.length > 0
+        ? [
+            {
+              "@type": "FAQPage",
+              "@id": `${url}#questions`,
+              mainEntity: questions.map((q) => ({
+                "@type": "Question",
+                name: q.question,
+                acceptedAnswer: { "@type": "Answer", text: q.answer },
+              })),
+            },
+          ]
+        : []),
       {
         "@type": "BreadcrumbList",
         itemListElement: trail.map((c, i) => ({
           "@type": "ListItem",
           position: i + 1,
           name: c.name,
-          item: `${SITE_URL}${c.path}`,
+          item: siteUrl(c.path),
         })),
       },
     ],

@@ -1,7 +1,6 @@
 ---
 title: Embedded SSO
 description: Embed Bulwark in an iframe with automatic single sign-on managed by a parent portal.
-order: 5
 edition: full
 editionNote: "The server-side SSO flow on this page needs the full edition. Lite installed as a Stalwart Application can sign in through Stalwart's OpenID provider, but not silently in a frame. Lite's config.json accepts embeddedMode and parentOrigin for framing it."
 ---
@@ -96,7 +95,7 @@ With Auto-SSO and a provider session the portal already started, users see no lo
 
 ### iframe security
 
-By default Bulwark can only be framed by itself (`frame-ancestors 'self'`, `X-Frame-Options: SAMEORIGIN`). Origins in `ALLOWED_FRAME_ANCESTORS` are added to `'self'` and the X-Frame-Options header is dropped, so the CSP decides. The admin console and the setup wizard can never be framed.
+By default Bulwark can only be framed by itself (`frame-ancestors 'self'`, `X-Frame-Options: SAMEORIGIN`). Origins in `ALLOWED_FRAME_ANCESTORS` are added to `'self'` and the X-Frame-Options header is dropped, so the CSP decides. The admin console and the setup wizard can never be framed. While the webmail is framed, the admin console opens in a window of its own.
 
 Set `COOKIE_SAME_SITE=none` for cross-origin iframe cookies (requires HTTPS).
 
@@ -201,7 +200,3 @@ Completes the server-side OAuth flow. Requires the `sso_pending` cookie set by t
   "expires_in": 3600
 }
 ```
-
-## Next step
-
-[Authentication](/docs/getting-started/configuration/authentication) has the OIDC settings this flow builds on.

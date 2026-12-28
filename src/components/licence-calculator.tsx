@@ -1,12 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import NextLink from "next/link";
 import {
   ACTIVE_USER_DAYS,
   DISCOUNT,
   MAX_USERS,
-  SIGNUP_PATH,
   SPECIAL_TERMS_ABOVE,
   STANDARD,
   SUPPORT_ADDON,
@@ -17,6 +15,7 @@ import {
   formatUsers,
   standardPrice,
 } from "@/lib/licensing-plans";
+import { CONTACT_EMAIL } from "@/lib/site";
 
 // =============================================================================
 // The calculator on /support: enter a number of active users, see what
@@ -56,7 +55,8 @@ export function LicenceCalculator() {
         />
       </div>
       <p className="bw-help" id="calc-users-help" style={{ marginTop: -16 }}>
-        Accounts that signed in to the webmail in the last {ACTIVE_USER_DAYS} days. A Standard licence covers at least{" "}
+        Accounts that signed in to the webmail in the last {ACTIVE_USER_DAYS} days. A Standard licence covers
+        at least{" "}
         {formatUsers(STANDARD.minUsers)} users.
       </p>
       <label className="bw-check">
@@ -70,9 +70,9 @@ export function LicenceCalculator() {
         {tooMany ? (
           <p>
             For more than {formatUsers(MAX_USERS)} users,{" "}
-            <NextLink href={SIGNUP_PATH} className="bw-link">
-              tell us what you need
-            </NextLink>
+            <a href={`mailto:${CONTACT_EMAIL}`} className="bw-link">
+              write to us
+            </a>
             .
           </p>
         ) : price && addon ? (
@@ -110,15 +110,15 @@ export function LicenceCalculator() {
         )}
         {large ? (
           <p>
-            For more than {formatUsers(SPECIAL_TERMS_ABOVE)} users, special conditions are planned on request.{" "}
-            <NextLink href={SIGNUP_PATH} className="bw-link">
-              Tell us what you need
-            </NextLink>
+            Special conditions are planned for more than {formatUsers(SPECIAL_TERMS_ABOVE)} users.{" "}
+            <a href={`mailto:${CONTACT_EMAIL}`} className="bw-link">
+              Write to us
+            </a>
             .
           </p>
         ) : null}
       </div>
-      <p className="bw-help">Planned prices per year, net.</p>
+      <p className="bw-help">Planned prices, net.</p>
     </div>
   );
 }

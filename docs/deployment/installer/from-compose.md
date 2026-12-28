@@ -1,8 +1,8 @@
 ---
 title: Moving from a Compose install
 description: "Run the installer on a machine with a Docker Compose install of Bulwark: what it takes over, what it leaves in place, Watchtower, and how to go back."
-order: 3
 edition: full
+editionNote: "The installer sets up Bulwark (not Lite)."
 ---
 
 # Moving from a Compose install
@@ -21,7 +21,7 @@ Found bulwark (ghcr.io/bulwarkmail/webmail:latest, running)
   /app/data: volume bulwark_bulwark-data
   published on 127.0.0.1:3000
   environment: JMAP_SERVER_URL, SESSION_SECRET, OAUTH_ENABLED
-Setup takes over its data without copying it, stops bulwark (and keeps it, with restart policy "no") and starts webmail 1.25.0 from the same volumes.
+Setup takes over its data without copying it, stops bulwark (and keeps it, with restart policy "no") and starts webmail 1.26.1 from the same volumes.
 It published port 3000, so Caddy answers on http://127.0.0.1:3000 in its place and your proxy keeps working (--no-caddy).
 Take it over? (yes/no) [no]:
 ```
@@ -42,7 +42,7 @@ Before it stops the old container, the installer backs up its data, which shows 
 An install taken over this way stays behind your proxy until you move it. When Caddy should serve the webmail itself, with a Let's Encrypt certificate, point the hostname's DNS record at the machine and run:
 
 ```bash
-sudo bulwark setup --caddy --hostname mail.example.com
+sudo bulwark setup --caddy --hostname webmail.example.com
 ```
 
 The installer checks the DNS record and that ports 80 and 443 are free, then switches Caddy to the hostname, opens 80 and 443 in the firewall and restarts the webmail without dropping requests. Caddy keeps answering on `http://127.0.0.1:3000`, so your old proxy works until you turn it off; stop it before the move when it holds port 80 or 443. When a step fails, the install stays behind your proxy as before. `sudo bulwark setup --no-caddy` goes back.

@@ -1,13 +1,12 @@
 ---
-title: Updating
+title: Updating by hand
 description: Release channels, how to upgrade a Docker, Compose or manual install, notes for particular releases, and how the update notice works.
-order: 10
 edition: both
 ---
 
-# Updating
+# Updating by hand
 
-An install made with the [installer](/docs/deployment/installer) updates itself: [Automatic updates](/docs/deployment/updates) describes how, and the settings. This page covers every other install, and the notes for particular releases, which apply to both.
+An install made with the [installer](/docs/deployment/installer) updates itself: [Automatic updates](/docs/deployment/updates) describes how, and the settings. This page covers every other install. What to know before particular releases is in [Notes for 1.23 to 1.25](/docs/deployment/updating/release-notes), for both.
 
 ## Release channels
 
@@ -16,10 +15,11 @@ Two GHCR packages, built for `linux/amd64` and `linux/arm64` on native runners:
 | Image                                           | Channel | Built from                                          |
 | ----------------------------------------------- | ------- | --------------------------------------------------- |
 | `ghcr.io/bulwarkmail/webmail:latest`            | Stable  | each published release                              |
-| `ghcr.io/bulwarkmail/webmail:1.19.1`, `:1.19`, `:1` | Pinned  | one release, or the newest release of a minor or major line |
+| `ghcr.io/bulwarkmail/webmail:1.25.1`, `:1.25`, `:1` | Pinned  | one release, or the newest release of a minor or major line |
+| `ghcr.io/bulwarkmail/webmail:1.22.5`, `:1.22` | For older Stalwart | the security release for Stalwart 0.16.6 or later and 1.0.0 to 1.0.2 |
 | `ghcr.io/bulwarkmail/webmail-beta:latest`       | Beta    | every push to `main`                                |
 
-Run `:latest` unless you have a reason not to. Pin `:1.19.1` (or `:1.19`) when you need reproducible deploys. Use `ghcr.io/bulwarkmail/webmail-beta:latest` only where breakage is acceptable; it moves with every push to `main`. Every release tag also has an `-always` variant (for example `1.19.1-always`) built with `NEXT_PUBLIC_LOCALE_PREFIX=always`. The old `webmail:dev` tag is no longer built.
+Run `:latest` unless you have a reason not to. Pin `:1.25.1` (or `:1.25`) when you need reproducible deploys. Use `ghcr.io/bulwarkmail/webmail-beta:latest` only where breakage is acceptable; it moves with every push to `main`. Every release tag also has an `-always` variant (for example `1.25.1-always`) built with `NEXT_PUBLIC_LOCALE_PREFIX=always`. The old `webmail:dev` tag is no longer built.
 
 Each GitHub release also carries the standalone Node.js tarballs (`bulwark-standalone-<version>-linux-amd64.tar.gz`, `-arm64`) and, from 1.11 on, the [Bulwark Lite](/docs/deployment/static) zips `bulwark-lite-<version>.zip` and `bulwark-lite-stalwart.zip`. Every file has a `.sha256` next to it and a build provenance attestation: `gh attestation verify <file> --repo bulwarkmail/webmail`. Lite has no update channel of its own: download the new zip, keep your `config.json`, and re-upload. A Lite install hosted by Stalwart updates when Stalwart downloads `bulwark-lite-stalwart.zip` again, see [Install on Stalwart](/docs/deployment/stalwart-app#updating).
 
@@ -54,37 +54,9 @@ Bulwark reads its configuration at runtime, so an upgrade never requires rewriti
 
 ## Moving to Stalwart 1.0
 
-Bulwark releases after 1.22 need Stalwart 1.0.3 or newer. On an older server they stop at sign-in and say why. Bulwark 1.22 is the last release that works with Stalwart 0.16 and with Stalwart 1.0.0 to 1.0.2: keep it while the server moves, click **Set up with Stalwart** under **OAuth / OpenID Connect** on the admin **Authentication** page once the server runs 1.0.3 or newer, then update Bulwark. [Upgrading to Stalwart 1.0](/docs/deployment/updating/stalwart-1-0) has the order, the settings and the differences.
+Bulwark releases after 1.22 need Stalwart 1.0.3 or newer. On an older server they stop at sign-in and say why. While the server runs Stalwart 0.16 (0.16.6 or later) or 1.0.0 to 1.0.2, run Bulwark **1.22.5**, with the Docker tag `1.22.5` or `1.22`. It is 1.22.2 with security fixes, so update to it from any earlier 1.22. The admin console goes on offering the current release; leave that update until the server runs Stalwart 1.0.3.
 
-## Plugin signatures (1.23)
-
-Plugins installed with Bulwark 1.10.0 to 1.14.2 that were never loaded since have no signature yet. With the signing keys in the admin config dir or the shared store, the first start of this version signs them once. With `PLUGIN_SIGNING_KEY_FILE` or `PLUGIN_SIGNING_PQ_KEY_FILE`, nothing is signed automatically. Every installed plugin then stays refused until an admin signs it on the Plugins page or installs it again. Read each row before you sign it: it says what the plugin is now, with its permissions in words, and what its signature files show.
-
-The button that signs several plugins at once takes only plugins with no permission to read, send or change data: they only show something. Use it only right after the upgrade to this version. At any other time, a plugin without signatures may have been changed by someone who can write the server's files. Sign every other plugin on its own, such as one that reads mail, contacts, calendars, files or settings, counts mail in inbox tabs, or opens the composer. After that, Bulwark signs plugins only when they are installed, updated or rolled back, and browsers refuse any plugin without a valid signature.
-
-A key change signs plugins automatically only in one case: keys Bulwark keeps itself and a new hybrid key. The next start then signs every plugin whose Ed25519 signature still verifies, as the registry lists it at that moment, so check the Plugins page before you rotate. A new Ed25519 key, or keys from `*_FILE` variables, sign nothing: sign each plugin on its own. [Rotating the keys](/docs/guides/plugin-signing#rotating-the-keys) has the steps.
-
-A plugin installed with 1.14.2 or earlier whose package listed its permissions as text instead of a list shows "its registry entry is damaged" on the Plugins page, and browsers stop it. Install it again.
-
-Browsers now check at every start that a plugin's permissions, tier and reach are what its signature says. A plugin whose registry entry was changed without signing it again stops in every browser, with its data kept, until the entry matches its signature or the plugin is installed again.
-
-With `ADMIN_CONFIG_READONLY`, Bulwark can't write signatures. Plugins from 1.10.0 to 1.14.2 then stay refused until you start once with a writable config, or install them again with a writable config.
-
-Versions kept for rollback from before this release have no signatures and can't be restored; install the version you want instead.
-
-During a rolling update with several instances, plugins installed on an instance of the old version are refused once the update is done; install them again. Privileged plugins on a separate plugin origin may not start until every instance runs the new version; after 20 seconds they show "reload the page once the update is done".
-
-[Plugin signing](/docs/guides/plugin-signing) describes the keys and the Plugins page.
-
-## Translation (1.24)
-
-Bulwark 1.24 no longer sends message text to the public MyMemory service. Plugins translate only through your own LibreTranslate at `LIBRETRANSLATE_URL`. A server that relied on the old default, with no `LIBRETRANSLATE_URL` set, has no translation after the update: the Translate plugin tells users to ask their administrator. To keep translating, run a LibreTranslate and set `LIBRETRANSLATE_URL` (and `LIBRETRANSLATE_API_KEY` when it needs one). `TRANSLATION_PROVIDER=mymemory` now turns translation off; remove it. See [`TRANSLATION_PROVIDER`](/docs/getting-started/configuration/environment-reference#translation_provider).
-
-## Plugins (1.24)
-
-- Turning a plugin off keeps every user's data and connected accounts; removing it deletes the accounts all users connected for it at once. See [Lifecycle](/docs/guides/plugins#lifecycle).
-- A device wipe now removes every plugin from that browser. Plugins you installed come back at the next sign-in.
-- The official plugins need Bulwark 1.24 in their new versions. Update Bulwark first, then the plugins from the marketplace.
+For the move, click **Set up with Stalwart** under **OAuth / OpenID Connect** on the admin **Authentication** page once the server runs 1.0.3 or newer, then update Bulwark. [Upgrading to Stalwart 1.0](/docs/deployment/updating/stalwart-1-0) has the order, the settings and the differences.
 
 ## What survives an upgrade
 
@@ -124,7 +96,7 @@ BULWARK_UPDATE_CHECK_URL=https://updates.example.com/bulwark.json
 
 An empty value for that variable disables the check as well. State is kept in `VERSION_CHECK_DATA_DIR` (default `./data/version-check`).
 
-The check is separate from the [anonymous usage heartbeat](/docs/features/telemetry), which is off unless you turn it on.
+The check is separate from the [anonymous usage heartbeat](/docs/legal/privacy/telemetry), which is off unless you turn it on.
 
 ## Backing up the shared store
 

@@ -1,20 +1,19 @@
 ---
 title: Organisation settings
 description: Signatures, external mail warnings, sign-out times, shared templates and tags, delegates, announcements, device policies, and settings per domain or group.
-order: 2
 edition: both
 ---
 
 # Organisation settings
 
-The admin console's **Organisation** section holds the settings a company or a hoster makes for its users: what every message carries, what warns them, when they are signed out, and what teams share. Each page explains in one sentence what it does for users.
+The settings a company or a hoster makes for its users: what every message carries, what warns them, when they are signed out, and what teams share. They are in the admin console under **Users**. For a new installation, start with [Roll Bulwark out to an organisation](/docs/guides/organisation/rollout), which has the order.
 
-| Page | What it sets |
+| Page under **Users** | What it sets |
 | --- | --- |
 | [Domains and groups](/docs/guides/organisation/domains-and-groups) | Different settings for some domains or groups, the effective policy of a user, the policy file |
 | [Signatures](/docs/guides/organisation/signatures) | The organisation signature with each user's details, and the legal disclaimer |
 | Templates | [The template library every user sees, and what users may keep of their own](/docs/guides/organisation/templates), [out-of-office reply templates](/docs/guides/organisation/out-of-office#reply-templates) |
-| Security | [External sender label, external recipient warning](/docs/guides/organisation/external-mail), [sign-out times](/docs/guides/organisation/sessions), [third-party traffic](/docs/guides/organisation/third-party-traffic), [phishing reports](/docs/guides/organisation/phishing-reports) |
+| Security | [External sender label, external recipient warning](/docs/guides/organisation/external-mail), [data loss prevention](/docs/guides/organisation/external-mail#check-outgoing-messages-for-sensitive-data), [sign-out times](/docs/guides/organisation/sessions), [third-party traffic](/docs/guides/organisation/third-party-traffic), [phishing reports](/docs/guides/organisation/phishing-reports) |
 | [Classification](/docs/guides/organisation/classification-labels) | Labels users pick for outgoing mail (Internal, Confidential, VS-NfD), a default, whether a label is required |
 | Sharing | [Tags in shared mailboxes](/docs/guides/organisation/shared-tags), [delegates](/docs/guides/organisation/delegates), [recovering deleted items](/docs/guides/organisation/recover-deleted-items) |
 | Calendars | [Company calendars](/docs/guides/organisation/company-calendars), [free/busy sharing for Find a time](/docs/guides/organisation/find-a-time), [out-of-office blocks the calendar](/docs/guides/organisation/out-of-office) |
@@ -24,7 +23,7 @@ The admin console's **Organisation** section holds the settings a company or a h
 | [Mail import and export](/docs/guides/organisation/mail-import-export) | Stalwart's upload limit for migrations from mbox, PST and EML files, and turning export off |
 | [Team mailboxes](/docs/guides/organisation/team-mailboxes) | Notes beside messages, @ mentions, assigning messages and marking them done in shared group mailboxes |
 
-Assigning messages in a shared mailbox and marking them done is part of [Team mailboxes](/docs/guides/organisation/team-mailboxes) from Bulwark 1.22 on. Older versions get it from the [Team inbox plugin](/docs/guides/organisation/team-inbox).
+Assigning messages in a shared mailbox and marking them done is part of [Team mailboxes](/docs/guides/organisation/team-mailboxes) from Bulwark 1.22 on. Older versions get it from the [Team inbox plugin](/docs/guides/organisation/team-mailboxes#moving-from-the-team-inbox-plugin).
 
 Two official plugins add checks an organisation sets up under **Extensions > Plugins**, not on these pages: the [link check](/docs/guides/organisation/link-check) of links when users click them (company service or Google Safe Browsing), and [send checks](/docs/guides/organisation/send-checks) for IBANs, card numbers, keywords and attachment types before mail goes out.
 
@@ -32,11 +31,11 @@ Every setting has a default that works without configuration. An admin who does 
 
 ## Locking a setting
 
-For 26 settings the admin can lock the value users get or hide the option, and each setting offers only what fits it. Users then see the admin's value with **Set by your organisation** next to a locked setting, instead of a control that does nothing. Two settings have a limit of their own: Notification duration takes a minimum, and Rights users can give can be limited to read access. Most of the 26 are on the Features and settings page; the Organisation pages list theirs next to the settings they belong to.
+For 26 settings the admin can lock the value users get or hide the option, and each setting offers only what fits it. Users then see the admin's value with **Set by your organisation** next to a locked setting, instead of a control that does nothing. Two settings have a limit of their own: Notification duration takes a minimum, and Rights users can give can be limited to read access. Most of the 26 are on the Features and settings page; the other pages under **Users** list theirs next to the settings they belong to.
 
 Many more settings can be preset: users start with the admin's value and can change it. The accessibility reading aids, such as text size, contrast and motion, are among them. They can be preset but never locked or hidden.
 
-`policy.json` takes more than the console shows. Under `restrictions`, use the setting's key with `"locked": true` and a `value`, or with `"hidden": true`. From the release after 1.24.0, the setting's row in Settings always follows this: it shows **Set by your organisation**, or is left out.
+`policy.json` takes more than the console shows. Under `restrictions`, use the setting's key with `"locked": true` and a `value`, or with `"hidden": true`. From 1.25, the setting's row in Settings always follows this: it shows **Set by your organisation**, or is left out.
 
 The tags new users start with are preset the same way, under **Tags** in the **Defaults** section, or as `defaults.emailKeywords` in `policy.json`: a list of `{ "id", "label", "color" }`, at most 50 entries, with colours from the tag palette. It replaces the seven colour tags for users who haven't changed their tags; an empty list gives new users none. Users who had tags before this version keep theirs. The tag list can't be locked.
 
@@ -52,9 +51,9 @@ Some more settings can be preset in `policy.json` under `defaults`, at the top l
 }
 ```
 
-- `attachmentReminderKeywords` (from the release after 1.21.3): the words and phrases that make the composer warn about a missing attachment. Up to 50, each at most 40 characters, in any case. Your list replaces the built-in one, it doesn't add to it. A list that names the same word twice is ignored, as is one that breaks the limits; users then keep the built-in list.
-- `calendarWorkingDays` (from the release after 1.21.3): the working days, as numbers from 0 (Sunday) to 6 (Saturday), each once and at least one. They are the days **Hide non-working days** keeps and the days **Find a time** looks in.
-- `startApp` (from the release after 1.24.0): the app that opens at start, `mail`, `calendar`, `contacts` or `tasks`. See [Open at start](/docs/guides/customization#mail-behavior).
+- `attachmentReminderKeywords`: the words and phrases that make the composer warn about a missing attachment. Up to 50, each at most 40 characters, in any case. Your list replaces the built-in one, it doesn't add to it. A list that names the same word twice is ignored, as is one that breaks the limits; users then keep the built-in list.
+- `calendarWorkingDays`: the working days, as numbers from 0 (Sunday) to 6 (Saturday), each once and at least one. They are the days **Hide non-working days** keeps and the days **Find a time** looks in.
+- `startApp` (from 1.25): the app that opens at start, `mail`, `calendar`, `contacts` or `tasks`. See [Open at start](/docs/guides/customization#mail-behavior).
 
 The two lists reach every user who never changed the setting, also users who signed in before you set the default. A user who saved their own list keeps it.
 

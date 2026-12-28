@@ -1,7 +1,6 @@
 ---
 title: Configuration
 description: Configure Bulwark for your environment.
-order: 6
 edition: full
 editionNote: "This page configures Bulwark (not Lite) through environment variables and the admin console. Lite reads config.json instead; see Bulwark Lite."
 ---
@@ -18,6 +17,14 @@ A value the wizard or the admin console has saved wins; the environment fills in
 ## Configuration model
 
 Bulwark supports three configuration layers:
+
+```picture
+name: admin-server-sources
+alt: Two rows of the Server page in the admin console: the application name is marked admin, the JMAP server URL is marked env
+width: 728
+1 | 37.8 | 26.7 | Saved here. It wins over the environment
+2 | 44 | 73.3 | Comes from an environment variable
+```
 
 - **Admin-managed config:** written by the setup wizard or the admin console to `data/admin/config.json` (or `ADMIN_CONFIG_DIR/config.json`). Changes take effect on the next user session without a restart.
 - **Runtime environment variables:** read by the server at request time. Used for every key the admin config does not set. Work well for Docker and reverse-proxy deployments.
@@ -54,8 +61,10 @@ JMAP_SERVER_URL=https://mail.example.com
 | `JMAP_SERVER_URL`             | Yes¹            | -                                         | URL of your JMAP-compatible mail server                                                    |
 | `JMAP_SERVERS`                | No              | empty                                     | JSON array of servers to offer on the login form (`id`, `label`, `url`, optional `domains` and `oauth`) |
 | `JMAP_SERVER_AUTO_PICK_BY_DOMAIN` | No          | `false`                                   | Pick a server from `JMAP_SERVERS` by the domain the user types                             |
+| `LEGACY_PROXY_URL`            | No              | -                                         | Where Bulwark's server reaches the [Legacy Proxy](/docs/imap-proxy) for a mail server with IMAP |
+| `LEGACY_PROXY_TOKEN_FILE`     | With `LEGACY_PROXY_URL` | -                                 | File with the token of the proxy's admin API                                               |
 | `ALLOW_CUSTOM_JMAP_ENDPOINT`  | No              | `false`                                   | Show a "JMAP Server" field on the login form so users can specify their own server         |
-| `STALWART_FEATURES`           | No              | `true`                                    | Enables the Stalwart-only parts: the account Security tab (password, two-factor, app passwords, API keys) and deleted-mail recovery |
+| `STALWART_FEATURES`           | No              | `true`                                    | Enables the Stalwart-only parts: the account page Password & sign-in (password, two-factor, app passwords, API keys) and deleted-mail recovery |
 | `STALWART_JMAP_PASSTHROUGH_ENABLED` | No        | `true`                                    | Server-side switch for the credential-bearing Stalwart JMAP passthrough, independent of the UI flag above |
 | `STALWART_SPAM_HEADERS`       | No              | `false`                                   | Show Stalwart's spam score and AI verdict in the message details; users of the same server can forge them |
 | `STALWART_ADMIN_ACCESS`       | No              | `auto`                                    | What a Stalwart admin account grants in the admin console: `auto`, `password`, or `off`  |
@@ -85,7 +94,7 @@ JMAP_SERVER_URL=https://mail.example.com
 | `ADMIN_CONFIG_READONLY`       | No              | `false`                                   | Enforce read-only mode at the app layer (pair with `:ro` mount of the config volume)        |
 | `ADMIN_DATA_DIR`              | No              | -                                         | Legacy single dir used by pre-1.6.4 installs. Honoured when neither split var is set        |
 | `ADMIN_SESSION_TTL`           | No              | `3600`                                    | Admin session lifetime in seconds                                                          |
-| `ADMIN_SESSION_INVENTORY`     | No              | `false`                                   | List and end dashboard sessions under Organisation > Devices                               |
+| `ADMIN_SESSION_INVENTORY`     | No              | `false`                                   | List and end dashboard sessions under Users > Devices                               |
 | `BULWARK_TELEMETRY`           | No              | `off`                                     | Set to `on` to enable the anonymous daily heartbeat. Setting it either way locks the admin toggle |
 | `BULWARK_TELEMETRY_DISABLED`  | No              | -                                         | Legacy kill switch, honoured only when `BULWARK_TELEMETRY` is unset                         |
 | `BULWARK_TELEMETRY_ALLOW_PRIVATE` | No          | -                                         | Let heartbeats reach a private or loopback collector (development only)                      |
@@ -174,11 +183,11 @@ Bulwark uses JMAP's built-in authentication. Users log in with their email crede
 
 - **Basic Auth:** username and password
 - **OAuth 2.0:** if configured in Stalwart
-- **App passwords:** per-client credentials users create in Settings > Security for mail and calendar apps that can't do OAuth. They don't sign in to Bulwark itself.
+- **App passwords:** per-client credentials users create in Settings > Password & sign-in for mail and calendar apps that can't do OAuth. They don't sign in to Bulwark itself.
 
 ## Custom JMAP server endpoints
 
-With `ALLOW_CUSTOM_JMAP_ENDPOINT=true`, the login page shows a JMAP Server field so users can connect to another server without an environment variable change. It's off by default. For a fixed list of servers, use `JMAP_SERVERS` instead.
+With `ALLOW_CUSTOM_JMAP_ENDPOINT=true`, the login page shows a JMAP Server field so users can connect to another server without an environment variable change. It's off by default. People signed in only at such a server don't get your plugins, themes, company calendars or organisation settings (from 1.26.1). For a fixed list of servers, use `JMAP_SERVERS` instead.
 
 ## Theming
 

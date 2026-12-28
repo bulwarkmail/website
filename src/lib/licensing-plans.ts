@@ -14,7 +14,7 @@ export const PLANS_PAGE = {
   path: "/support",
   title: "Support plans",
   description:
-    "Planned support subscriptions for Bulwark Webmail: early security notices, an LTS release line and support requests, with the planned prices and a sign-up for the start. Bulwark stays free software, and a licence never unlocks a feature.",
+    "Planned support subscriptions for Bulwark Webmail: early security notices, an LTS release line and support requests, with the planned prices and a free reminder for the start. Bulwark stays free software, and a licence never unlocks a feature.",
 } as const;
 
 /** The sign-up form on the plans page. */

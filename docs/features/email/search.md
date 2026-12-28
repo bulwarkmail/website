@@ -1,7 +1,6 @@
 ---
 title: Search and filters
 description: Full-text search, structured filters, and search chips.
-order: 2
 edition: both
 ---
 
@@ -18,8 +17,14 @@ Type in the search bar or press `/` to focus it, then press Enter. While you typ
 
 ## Advanced search panel
 
-<img class="theme-light-only" src="/screenshots/light-search-filters.webp" alt="The advanced search panel over the results" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-search-filters.webp" alt="The advanced search panel over the results" width="5120" height="2880" />
+```picture
+name: search-form
+alt: The advanced search panel under the search bar with switches for unread, read, starred and attachments, the fields From to Search in, and the buttons Save search and Search
+width: 419
+1 | 31 | 22.2 | Narrow the results with one click
+2 | 20.8 | 48.2 | Fill in only what you know
+3 | 33.3 | 91.9 | Keeps the search in the sidebar
+```
 
 Click the filter icon next to the search bar to open the advanced search panel. It has these fields:
 
@@ -49,7 +54,7 @@ Filters combine with AND: every condition has to match. Pairing a text query wit
 
 ## Saved searches
 
-From the release after 1.22.1, **Save search** in the advanced search panel keeps the search text, the filters and the folder it searches. Saved searches appear in the sidebar under **Saved searches**; click one to run it again. While a saved search is open, **Update saved search** stores the current filters in it. The **…** menu next to a saved search renames or deletes it.
+**Save search** in the advanced search panel keeps the search text, the filters and the folder it searches. Saved searches appear in the sidebar under **Saved searches**; click one to run it again. While a saved search is open, **Update saved search** stores the current filters in it. The **…** menu next to a saved search renames or deletes it.
 
 Saved searches belong to the mail account they were made in and sync to your other browsers when settings sync is on. Dates are kept as the fixed dates you picked. A search that uses a plugin's filter can't be saved.
 
@@ -59,15 +64,11 @@ Installed [plugins](/docs/guides/plugins) can add their own results to a search,
 
 ## Global search
 
-<img class="theme-light-only" src="/screenshots/light-search-palette.webp" alt="The global search palette in the Pro interface" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-search-palette.webp" alt="The global search palette in the Pro interface" width="5120" height="2880" />
+<img class="theme-light-only" src="/screenshots/light-search-palette.webp" alt="The search palette over the mail app" width="5120" height="2880" />
+<img class="theme-dark-only" src="/screenshots/dark-search-palette.webp" alt="The search palette over the mail app" width="5120" height="2880" />
 
-Open "Search everything" from the command palette (`Ctrl/Cmd+K`), where it is among the first actions in Mail. In the Pro interface (Settings → Appearance → Experimental → Pro interface (experimental), shown with "Show advanced settings"), `Ctrl/Cmd+K` and the search entry at the top of the navigation rail open it directly. The palette queries mail, contacts, calendar events and files at once, across every account you are signed in to. Results are ranked and grouped by kind, each row carries an avatar or a tinted icon and a structured preview, and opening a hit goes through the login that owns it, so a message in a shared or secondary account opens in the right context. The same server object reached through several logins shows once.
+Press `Ctrl/Cmd+K` and type. With [tabs](/docs/features/tabs) the search entry at the top of the navigation rail opens it as well. The palette queries mail, contacts, calendar events and files at once, across every account you are signed in to. Results are ranked and grouped by kind, each row carries an avatar or a tinted icon and a structured preview, and opening a hit goes through the login that owns it, so a message in a shared or secondary account opens in the right context. The same server object reached through several logins shows once.
 
 To find mail without a tag here, type `is:untagged` (or `has:notag`).
 
-In the Pro interface the palette has a sibling: "Show all results" opens a search tab with facets and scope chips that stays open next to your other Pro tabs, for the searches you keep coming back to.
-
-## Next step
-
-Go on to [Keyboard shortcuts](/docs/guides/keyboard-shortcuts), for searching and moving through mail without the mouse.
+With tabs, "Show all results" opens a search tab with facets and scope chips that stays open next to your other tabs, for the searches you keep coming back to.

@@ -1,16 +1,12 @@
 ---
 title: Composing emails
 description: Rich text editor and composing features.
-order: 1
 edition: both
 ---
 
 # Composing emails
 
 The composer is a Tiptap rich-text editor. It has a plain-text mode for people who want one, signatures that follow the sending identity and reusable templates. With the S/MIME plugin installed, it can also sign and encrypt.
-
-<img class="theme-light-only" src="/screenshots/light-composer.webp" alt="Bulwark email composer" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-composer.webp" alt="Bulwark email composer" width="5120" height="2880" />
 
 ## Rich text editor
 
@@ -26,14 +22,16 @@ While a long message scrolls, the open toolbar stays pinned to the top of the ed
 - **Bold**, _italic_, ~~strikethrough~~, and underline
 - A font-size picker and text and background colors
 - Ordered and unordered lists
-- Inline hyperlinks. From the release after 1.21.3 a link address may contain spaces; they are sent as `%20`
+- Inline hyperlinks. A link address may contain spaces; they are sent as `%20`
 - Tables (insert and edit)
 - Block quotes
 - Code blocks
 - Inline images you can resize (sent as inline images, so a dropped image doesn't also become an attachment)
 - A format painter
 
-The **Format painter** copies formatting from one piece of text to another, from the release after 1.21.3. Select the text whose look you want, click the format painter button in the toolbar, then select the text to change. It copies bold, italic, underline, strikethrough, text and background colour, font size and a heading's level, and formatting the first text doesn't have comes off the second. Double-click the button to paint one selection after another, and press Escape or click the button again to stop. In a narrow window the button is under **More formatting**, which stays highlighted while the painter is on.
+From 1.26, the font menu next to the font size offers eight fonts most mail programs have, and **Default** takes the font off again. Settings > Accessibility offers the same fonts for new messages.
+
+The **Format painter** copies formatting from one piece of text to another. Select the text whose look you want, click the format painter button in the toolbar, then select the text to change. It copies bold, italic, underline, strikethrough, text and background colour, font, font size and a heading's level, and formatting the first text doesn't have comes off the second. Double-click the button to paint one selection after another, and press Escape or click the button again to stop. In a narrow window the button is under **More formatting**, which stays highlighted while the painter is on.
 
 ## Identity selection
 
@@ -50,7 +48,7 @@ Give an address a **Reply-to address** in Settings > Account > Addresses and sig
 
 ### Addresses for replies only
 
-From the release after 1.21.3, turn off **Use for new mail** in Settings > Account > Addresses and signatures on an address you only want to answer from, such as a group address. It no longer appears in From for new messages, but replies to mail sent to it still go out from it. The default address is always offered.
+Turn off **Use for new mail** in Settings > Account > Addresses and signatures on an address you only want to answer from, such as a group address. It no longer appears in From for new messages, but replies to mail sent to it still go out from it. The default address is always offered.
 
 ### From-header override and catch-all auto-reply
 
@@ -71,13 +69,13 @@ Turn on "Plain text only" in Settings > Composing to always write plain text, or
 
 ## Replying
 
-On desktop, a reply or forward opens in the reading pane under its message, which folds to one line above it with the sender, its first words and the time. Click that line to read the message again; the reply folds to a **Back to your reply** bar at the foot and keeps its text. Sending or discarding the reply brings the message back as it was. Turn off **Replies under the message** in Settings > Composing > Replying to have it take the whole reading pane instead, like a new message. A reply that is already open stays where it is when you change the setting. The setting doesn't apply on phones, and Mountain View doesn't show it. Your organisation can set it for everyone, or lock it.
+On desktop, a reply or forward opens in the reading pane under its message, which folds to one line above it with the sender, its first words and the time. Click that line to read the message again; the reply folds to a **Back to your reply** bar at the foot and keeps its text. Sending or discarding the reply brings the message back as it was. Turn off **Replies under the message** in Settings > Composing > Replying to have it take the whole reading pane instead, like a new message. A reply that is already open stays where it is when you change the setting. The setting doesn't apply on phones, and the **Full width** layout doesn't show it. Your organisation can set it for everyone, or lock it.
 
 Replying to or forwarding a message marks it read, unless you turn off **Mark as read after replying or forwarding**. The unread messages of the same conversation that came before it are marked read with it; newer ones, and those in Trash or Spam, stay unread.
 
-**Archive after replying** in Settings > Composing archives a message in your Inbox once your reply to it, or your forward of it, is sent (from the release after 1.21.3, off by default). Nothing is archived if you undo the send, and a reply that waits in the offline outbox leaves the original in the Inbox. Replies from other folders leave the original where it is. The setting is hidden when the admin turns off Archive.
+**Archive after replying** in Settings > Composing archives a message in your Inbox once your reply to it, or your forward of it, is sent (off by default). Nothing is archived if you undo the send, and a reply that waits in the offline outbox leaves the original in the Inbox. Replies from other folders leave the original where it is. The setting is hidden when the admin turns off Archive.
 
-**Reply with attachments** and **Reply all with attachments** start a reply that already has the message's files attached (from the release after 1.24.0). They are in the message's ⋮ menu, and under **More actions** when you right-click it in the list, on messages that have attachments. **Reply all with attachments** shows only when it reaches more people than a reply. Pictures inside the quoted text aren't attached, and the reply stays in its conversation. If the message has a saved reply draft, this starts a new reply and the draft stays in Drafts.
+**Reply with attachments** and **Reply all with attachments** start a reply that already has the message's files attached (from 1.25). They are in the message's ⋮ menu, and under **More actions** when you right-click it in the list, on messages that have attachments. **Reply all with attachments** shows only when it reaches more people than a reply. Pictures inside the quoted text aren't attached, and the reply stays in its conversation. If the message has a saved reply draft, this starts a new reply and the draft stays in Drafts.
 
 **Quoted text in replies** in Settings > Composing > Replying decides how the earlier messages quoted in a reply start out. Collapsed hides them behind •••. Expanded shows them in full when you open a reply. Either way, you can still fold and unfold them with •••. Admins can preset it for everyone in `policy.json`:
 
@@ -87,7 +85,9 @@ Replying to or forwarding a message marks it read, unless you turn off **Mark as
 
 ## Edit as new
 
-To send a message again with changes, open it in Sent and choose Edit as new from the ⋮ menu or the right-click menu. A new message opens with the same sender, recipients, subject, text and attachments. It is a new message, not a reply, and the original stays in Sent.
+To send a message again with changes, open it in Sent and choose Edit as new from the ⋮ menu, or under **More actions** in the right-click menu. A new message opens with the same sender, recipients, subject, text and attachments. It is a new message, not a reply, and the original stays in Sent.
+
+From 1.26, Edit as new is there for received messages too. A message someone else sent opens with its subject, text and attachments, and without recipients.
 
 ## Attachments
 
@@ -101,14 +101,20 @@ To send a message again with changes, open it in Sent and choose Edit as new fro
 
 ## Signatures
 
-<img class="theme-light-only" src="/screenshots/light-addresses.webp" alt="Addresses and signatures in Settings: the list of sending addresses, and the chosen one's name, signature and reply-to address beside it" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-addresses.webp" alt="Addresses and signatures in Settings: the list of sending addresses, and the chosen one's name, signature and reply-to address beside it" width="5120" height="2880" />
+```picture
+name: address-details
+alt: Addresses and signatures in Settings: the list of addresses, and the chosen one's name, signature and reply-to address beside it
+width: 728
+1 | 21.1 | 64.8 | Pick an address
+2 | 95.8 | 41.9 | Its signature. Every address has its own
+3 | 92.5 | 92.9 | Where replies go, if not to the address itself
+```
 
 Each address you send from has its own signature. Edit it together with the address in Settings > Account > Addresses and signatures: pick an address in the list, and its name, signature and reply-to address show beside it. Bulwark adds the signature of the address in From, and changing From changes the signature.
 
-With several addresses, set **Signature** to **Same as** another address to give an address that address's signature (from the release after 1.21.3). Edit it on that address; every change reaches the addresses that use it.
+With several addresses, set **Signature** to **Same as** another address to give an address that address's signature. Edit it on that address; every change reaches the addresses that use it.
 
-**Signature** in the row under the subject puts the signature into a message that has none: one written with the automatic signature turned off in Settings > Composing, or one where you deleted it (from the release after 1.22.2). It goes to the end of a new message, and above or below the quoted text of a reply as **Signature position** says. The button shows only while the message has no signature and gets none when it is sent.
+**Signature** in the row under the subject puts the signature into a message that has none: one written with the automatic signature turned off in Settings > Composing, or one where you deleted it. It goes to the end of a new message, and above or below the quoted text of a reply as **Signature position** says. The button shows only while the message has no signature and gets none when it is sent.
 
 ## Templates
 
@@ -125,7 +131,7 @@ Insert reusable email templates from **Templates** under the subject:
 
 ### Save a message as a template
 
-From the release after 1.22.1, any message can become one of your templates: pick **Save as template…** in its **⋮** menu in the reader (**More actions** on a phone), or under **More actions** in its right-click menu in the list. Give it a name and click **Save**, or click **Edit details…** to set the category, recipients and favourite first. The composer's own **Templates > Save as template…** works the same way for the message you're writing.
+Any message can become one of your templates: pick **Save as template…** in its **⋮** menu in the reader (**More actions** on a phone), or under **More actions** in its right-click menu in the list. Give it a name and click **Save**, or click **Edit details…** to set the category, recipients and favourite first. The composer's own **Templates > Save as template…** works the same way for the message you're writing.
 
 The template keeps the message's text and formatting, without what doesn't belong in a template:
 
@@ -144,6 +150,7 @@ These controls come from the S/MIME plugin in the extension directory, which an 
 - Enable encryption when every recipient has a known public certificate
 - Unlock protected keys on demand from the composer without leaving the draft
 - Keep default signing and encryption preferences in the S/MIME settings panel
+- Drafts are encrypted too while Encrypt is ticked, and Bcc recipients get copies of their own, from the plugin version after 1.7.0 (see [S/MIME](/docs/guides/smime#sending-signed-and-encrypted-mail))
 
 ## Proofreading
 
@@ -163,7 +170,7 @@ Next to "Request read receipt", the composer's Options menu has "Delivery notifi
 
 **Request delivery notifications by default**, under **Settings > Privacy > Read receipts**, turns on Delivery notification for every message you write, where your mail server offers it. You can still turn it off for one message in the composer's Options menu.
 
-**Require secure delivery by default**, under **Settings > Composing > Sending** with **Advanced** on, turns on "Only deliver over a secure connection" for every message you write, quick replies included (from the release after 1.24.0). It shows only when your mail server supports it, and you can turn it off for one message in the Options menu. Admins can set or lock it for everyone (`requireTlsDefault`).
+**Require secure delivery by default**, under **Settings > Composing > Sending** with **Advanced** on, turns on "Only deliver over a secure connection" for every message you write, quick replies included (from 1.25). It shows only when your mail server supports it, and you can turn it off for one message in the Options menu. Admins can set or lock it for everyone (`requireTlsDefault`).
 
 ## Classification labels
 
@@ -176,11 +183,11 @@ The label's prefix, such as `[Confidential]`, goes in front of the subject when 
 <img class="theme-light-only" src="/screenshots/light-scheduled.webp" alt="The Scheduled folder with a message waiting to be sent" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-scheduled.webp" alt="The Scheduled folder with a message waiting to be sent" width="5120" height="2880" />
 
-Drafts save themselves two seconds after you stop typing. They sync across devices over JMAP, and closing an unsaved draft asks for confirmation first.
+Drafts save themselves two seconds after you stop typing. They sync across devices over JMAP, and closing a message keeps it in Drafts, with **Discard** in the notice at the bottom. So does leaving it for another page or message. Bulwark asks only when the draft can't be saved.
 
 Click a draft in the Drafts folder to resume it: content, recipients, attachments, and the identity you had selected all come back.
 
-From the release after 1.22.1, a reply you saved as a draft shows on the message it answers, marked **Draft**, with **Edit draft** and **Discard**. **Reply** and **Reply all** open that draft instead of starting a second one. In Mountain View it sits above the Reply buttons. A draft moved to Trash no longer counts.
+A reply you started shows as a row of the conversation below the message it answers, marked **Draft**. A click opens it, and **Discard** is at its end. **Reply** and **Reply all** open that draft instead of starting a second one. A draft moved to Trash no longer counts.
 
 ## Keyboard shortcuts
 
@@ -194,7 +201,3 @@ From the release after 1.22.1, a reply you saved as a draft shows on the message
 | `Ctrl/Cmd+Shift+V`     | Paste as plain text  |
 | `Alt+F10`              | Open the formatting toolbar and move into it |
 | `Escape`               | Close the composer (or the proofreading popup) |
-
-## Next step
-
-Go on to [Search and filters](/docs/features/email/search).

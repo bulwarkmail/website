@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/site-link";
 
 const EDITIONS = "/docs/getting-started/editions";
 

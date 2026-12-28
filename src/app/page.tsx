@@ -1,13 +1,13 @@
 import { ArrowRight, ArrowUpRight, Calendar, Check, Code2, Contact, Folder, Globe, Mail, MapPin, Minus, Plus, Zap } from "@/components/icons";
 import { Navbar } from "@/components/navbar";
 import { Footer } from "@/components/footer";
-import Link from "next/link";
+import Link from "@/components/site-link";
 import { InstallChoice } from "@/components/install-choice";
-import { DockerSteps, InstallerSteps, LiteSteps } from "@/components/install-steps";
+import { DockerSteps, ImapSteps, InstallerSteps, LiteSteps } from "@/components/install-steps";
 import { Shot, Tile } from "@/components/ui";
 import { FeatureRow, TableSection, TileSection } from "@/components/sections";
 import { ICON } from "@/lib/icon";
-import { BULWARK_VERSION } from "@/lib/version";
+import { BULWARK_FOR_OLDER_STALWART, STALWART_MIN, STALWART_UPGRADE_PATH } from "@/lib/version";
 import { JsonLd } from "@/components/json-ld";
 import { ORGANIZATION, ORGANIZATION_ID, SOFTWARE_ID, WEBSITE } from "@/lib/structured-data";
 import { ANDROID_RELEASES, TESTFLIGHT_URL } from "@/lib/site";
@@ -28,7 +28,7 @@ const GITHUB_API = "https://api.github.com/repos/bulwarkmail/webmail";
 
 // Fallbacks for when the live lookups below fail. Refresh them with each
 // release: `ls locales | wc -l` in the webmail checkout.
-const FALLBACK = { instances: 6457, langs: 34, version: "1.23.0" };
+const FALLBACK = { instances: 6457, langs: 34, version: "1.25.1" };
 
 // The latest published release, not main's VERSION file, so the JSON-LD
 // never names a version that hasn't shipped.
@@ -103,8 +103,7 @@ function HeroSection() {
           <div className="bw-hero-text">
             <h1 className="bw-h1">Webmail for Stalwart Mail Server.</h1>
             <p className="bw-lead">
-              Bulwark puts mail, calendar, contacts and files in one browser client that talks JMAP to your own server,
-              for a household, a small team or a whole organisation.
+              Bulwark puts mail, calendar, contacts and files in one browser client that talks JMAP to your own server.
             </p>
             <div className="bw-btns">
               <Link href="/#install" className="bw-btn">
@@ -114,6 +113,9 @@ function HeroSection() {
                 Try the demo <ArrowUpRight size={16} {...ICON} />
               </a>
             </div>
+            <Link href="/docs/imap-proxy" className="bw-tlink">
+              I have an IMAP server <ArrowRight size={16} {...ICON} />
+            </Link>
           </div>
           <Shot
             name="inbox"
@@ -197,7 +199,7 @@ function FactsSection({ langs }: { langs: number }) {
     { icon: Code2, title: "Open source", text: "AGPL-3.0, developed in public on GitHub." },
     { icon: Zap, title: "Built on JMAP", text: "Stalwart pushes each change, and the client fetches only the difference." },
     { icon: Globe, title: `${langs} languages`, text: "Including German, French and Spanish, and Arabic, Hebrew and Persian right to left." },
-    { icon: MapPin, title: "Built in the EU", text: "Written and maintained in the EU." },
+    { icon: MapPin, title: "Built in the EU", text: "Every server the project runs is in Germany." },
   ];
   return (
     <section className="bw-sec-tight">
@@ -301,8 +303,7 @@ function EditionsSection() {
             <h2 className="bw-h2">Run it as a container, or as static files.</h2>
             <p>
               Bulwark runs as a Node.js container with an admin console. Bulwark Lite is the same client built as
-              static files, for any web host or for Stalwart to serve itself. Lite leaves out the admin console,
-              plugins, office editing and web push.
+              static files, for any web host or for Stalwart to serve itself.
             </p>
             <Link href="/docs/getting-started/editions" className="bw-tlink">
               Compare the two <ArrowRight size={16} {...ICON} />
@@ -352,14 +353,26 @@ function InstallSection() {
         <div className="bw-split bw-split-5-7">
           <div className="bw-stack">
             <h2 className="bw-h2">Install Bulwark in three steps.</h2>
-            <p>You need a Stalwart server, and a Debian or Ubuntu server for the installer, Docker for the container or any web host for Lite.</p>
+            <p>You need a mail server: Stalwart, or another one with IMAP. Your mail stays there.</p>
           </div>
           <InstallChoice
-            label="How to install"
+            label="Your mail server"
             choices={[
-              { id: "installer", label: "On a server", panel: <InstallerSteps /> },
-              { id: "docker", label: "With Docker", panel: <DockerSteps /> },
-              { id: "static", label: "As static files", panel: <LiteSteps /> },
+              {
+                id: "stalwart",
+                label: "I have Stalwart",
+                panel: (
+                  <InstallChoice
+                    label="How to install"
+                    choices={[
+                      { id: "installer", label: "On a server", panel: <InstallerSteps /> },
+                      { id: "docker", label: "With Docker", panel: <DockerSteps /> },
+                      { id: "static", label: "As static files", panel: <LiteSteps /> },
+                    ]}
+                  />
+                ),
+              },
+              { id: "imap", label: "I have an IMAP server", panel: <ImapSteps /> },
             ]}
           />
         </div>
@@ -385,9 +398,9 @@ function ProjectsSection() {
             text="Mail, calendar, contacts and files on Android and iOS, as a beta."
           />
           <Tile
-            href="https://github.com/bulwarkmail/legacy-proxy"
+            href="/docs/imap-proxy"
             title="Legacy Proxy"
-            text="Lets Bulwark use an existing IMAP account: mail, out-of-office replies and contacts."
+            text="Connects Bulwark to IMAP servers such as Dovecot: mail, filters, out-of-office replies, contacts and calendars."
           />
           <Tile
             href="https://github.com/bulwarkmail/homeassistant-jmap"
@@ -426,8 +439,7 @@ function OpenSourceSection({ instances }: { instances: number }) {
             >
               {instances.toLocaleString("en-US")} instances
             </a>{" "}
-            have sent it at least once. That counts every install that ever reported, not the ones running today,
-            and installs with the report off aren&apos;t counted at all. Sponsors pay for the work.
+            have sent it at least once. Sponsors pay for the work.
           </p>
           <div className="bw-btns" style={{ marginTop: 8 }}>
             <a href={GITHUB} target="_blank" rel="noopener noreferrer" className="bw-btn">
@@ -456,13 +468,13 @@ type Faq = { q: string; a: React.ReactNode };
 const FAQS: Faq[] = [
   {
     q: "Is Bulwark the mail server?",
-    a: "Bulwark is the client. Stalwart is the mail server: it holds the messages, speaks SMTP, and owns the accounts and the spam filtering. Install Stalwart first, then point Bulwark at it.",
+    a: "No, Bulwark is the client. The mail server holds the messages, speaks SMTP, and owns the accounts and the spam filtering. Install Stalwart first, then point Bulwark at it. If you already have another mail server, Bulwark can use it over IMAP.",
   },
   {
     q: "Who is Bulwark for?",
     a: (
       <>
-        Anyone who runs Stalwart: one person or a family at home, a small business with a shared mailbox, an IT
+        Anyone who runs a mail server: one person or a family at home, a small business with a shared mailbox, an IT
         department with an identity provider and many domains, or a hoster or email provider with many customers. The pages
         for{" "}
         <Link href="/hosting-providers" className="bw-link">
@@ -490,20 +502,34 @@ const FAQS: Faq[] = [
   },
   {
     q: "Bulwark or Bulwark Lite?",
-    a: "Choose Lite if you want static files and your users sign in with a password, or with Stalwart's own sign-in when Stalwart serves Lite. Choose Bulwark for single sign-on without Stalwart serving the client, plugins, settings sync, office editing or the admin console. Both build from the same code, and Stalwart keeps the mail either way, so you can switch later. Bulwark's admin settings and synced settings don't carry over to Lite.",
+    a: "Choose Lite if you want static files and your users sign in with a password, or with Stalwart's own sign-in when Stalwart serves Lite. Choose Bulwark for single sign-on without Stalwart serving the client, plugins, settings sync, office editing or the admin console. Stalwart keeps the mail either way, so you can switch later. Bulwark's admin settings and synced settings don't carry over to Lite.",
   },
   {
     q: "Does it work with a Stalwart server I already run?",
     a: (
       <>
-        Yes, if it runs Stalwart 0.16.6 or newer. Stalwart 0.16 works with any current Bulwark; Stalwart 1.0 needs
-        Bulwark {BULWARK_VERSION} or newer. Point Bulwark at the
-        JMAP endpoint and sign in with the accounts you have. Nothing migrates, and Stalwart stays the source of truth.
-        Before a server moves to 1.0, read the{" "}
-        <Link href="/docs/deployment/updating/stalwart-1-0" className="bw-link">
+        Yes, if it runs Stalwart {STALWART_MIN} or newer. Point Bulwark at the JMAP endpoint and sign in with the accounts
+        you have. Nothing migrates. On an older server, use Bulwark {BULWARK_FOR_OLDER_STALWART} until it is
+        updated. The{" "}
+        <Link href={STALWART_UPGRADE_PATH} className="bw-link">
           upgrade guide
-        </Link>
-        .
+        </Link>{" "}
+        has the steps.
+      </>
+    ),
+  },
+  {
+    q: "Does it work with Dovecot, mailcow or my hosting provider?",
+    a: (
+      <>
+        Yes, through the Legacy Proxy, which runs next to Bulwark and translates to IMAP and SMTP. One Compose
+        file starts both. Mail, folders and search work with any IMAP server. Filters, contacts and calendars need
+        ManageSieve, CardDAV and CalDAV on it. Files and single sign-on don&apos;t work this way. It is tested
+        with Dovecot, not yet with mailcow or a hosting provider.{" "}
+        <Link href="/docs/imap-proxy" className="bw-link">
+          Use Bulwark with an IMAP server
+        </Link>{" "}
+        has the steps.
       </>
     ),
   },
@@ -514,24 +540,32 @@ const FAQS: Faq[] = [
         Nothing. Bulwark is open source under AGPL-3.0 and there is no paid edition. If you change the code and let
         people use your version over a network, the AGPL asks you to offer them your changed source; the{" "}
         <code className="bw-icode">SOURCE_CODE_URL</code> setting points Settings &gt; About at it. Support
-        subscriptions are planned, and they will never unlock a feature: the{" "}
+        subscriptions are planned, and they will never unlock a feature. The{" "}
         <Link href="/support" className="bw-link">
           support plans
         </Link>{" "}
-        page has the planned prices and a sign-up.
+        page has the planned prices and a free reminder.
       </>
     ),
   },
   {
     q: "What does deployment look like?",
-    a: "A one-line installer for a Debian or Ubuntu server, which sets up HTTPS and automatic updates, one container next to Stalwart, behind the reverse proxy you already use, or Bulwark Lite as a folder on any web host. There are examples for Caddy, Traefik and nginx, a Compose file for Stalwart and Bulwark together, standalone builds on every release for installs without Docker, and the Lite zip.",
+    a: "There are three ways: a one-line installer for a Debian or Ubuntu server, which sets up HTTPS and automatic updates; one container next to Stalwart, behind the reverse proxy you already use; or Bulwark Lite as a folder on any web host. The docs have examples for Caddy, Traefik and nginx, and a Compose file for Stalwart and Bulwark together. Without Docker, use the standalone build that comes with every release.",
   },
   {
     q: "How do security fixes reach me?",
     a: (
       <>
-        Fixes ship as new releases, and the project has published 14 GitHub security advisories for fixed
-        vulnerabilities so far. Bulwark (not Lite) checks for a new release every hour and shows it on the login page
+        Fixes ship as new releases, and the project publishes{" "}
+        <a
+          href="https://github.com/bulwarkmail/webmail/security/advisories"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="bw-link"
+        >
+          security advisories
+        </a>{" "}
+        for the vulnerabilities it fixes. Bulwark (not Lite) checks for a new release every hour and shows it on the login page
         and in the admin console. Every release file has a <code className="bw-icode">.sha256</code> file, and since 1.12.0
         every image and download has a build attestation you can check with{" "}
         <code className="bw-icode">gh attestation verify</code> (it needs a GitHub login).{" "}
@@ -570,8 +604,12 @@ const FAQS: Faq[] = [
     q: "What does my server need?",
     a: (
       <>
-        Stalwart 0.16.6 or newer, or 1.0 with Bulwark {BULWARK_VERSION} or newer, and for the container Docker on
-        amd64 or arm64. On the project&apos;s test VM the
+        Stalwart {STALWART_MIN} or newer, and for the container Docker on amd64 or arm64. For an older Stalwart, use
+        Bulwark {BULWARK_FOR_OLDER_STALWART} and see the{" "}
+        <Link href={STALWART_UPGRADE_PATH} className="bw-link">
+          upgrade guide
+        </Link>
+        . On the project&apos;s test VM the
         container used about 70 MiB of memory at idle, signed out;{" "}
         <Link href="/docs/deployment/requirements" className="bw-link">
           Requirements

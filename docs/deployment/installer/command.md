@@ -1,8 +1,8 @@
 ---
 title: The bulwark command
 description: "Every command of bulwark, the updater's command line on an installer machine: status, update, rollback, backups, settings and --json."
-order: 1
 edition: full
+editionNote: "The installer sets up Bulwark (not Lite)."
 ---
 
 # The bulwark command
@@ -16,11 +16,14 @@ sudo bulwark status
 ```text
 Running 1.25.1 since 2026-12-20 03:04 CET (channel stable)
 Rollback goes to 1.25.0
+Mail proxy 1.2.0 since 2026-12-20 03:06 CET, healthy
 Update 1.25.2 available, installs 2026-12-23 03:00 CET
 Window 03:00-05:00 local, security updates right away
 OS security updates on, reboot in the window on
 Last run: 20261220T020412Z-update  update 1.25.0 to 1.25.1: ok
 ```
+
+The line about the mail proxy shows only on an install with an [IMAP server](/docs/imap-proxy).
 
 After a run that failed, a line below it says why:
 
@@ -35,10 +38,12 @@ Why: the new version could not read the admin configuration in the data volumes 
 | --- | --- |
 | `status` | What runs, what is available and when it installs, the last run and why it failed, skipped versions |
 | `check` | Asks the version server now, then shows the status |
-| `update` | Installs the newest release now, without waiting for the window or the 48 hours |
-| `update --version X` | Installs version X; `--force` retries a [skipped](/docs/deployment/updates#when-it-goes-wrong) version |
+| `update` | Installs the newest release now, without waiting for the window or the 48 hours. It updates the mail proxy too |
+| `update --version X` | Installs version X; `--force` retries a [skipped](/docs/deployment/updates#when-it-goes-wrong) version or installs an older beta build |
 | `rollback` | Goes back to the previous version; `--restore-data` also puts the data back as it was before the last update |
+| `rollback --mail-proxy` | Goes back to the previous version of the mail proxy and keeps its data; `--restore-data` also puts that data back as it was before the last update, and says which changes that undid. If the older version doesn't come up, the newer one runs again |
 | `restart` | Starts the webmail again without dropping requests, for example after editing `/etc/bulwark/webmail.env` |
+| `restart --mail-proxy` | Starts the mail proxy again, for example after editing `/etc/bulwark/legacy-proxy.env` |
 | `reboot` | Reboots the machine now |
 | `channel [stable\|beta\|off]` | Shows or sets the [update channel](/docs/deployment/updates#channels) |
 | `window [HH:MM-HH:MM] [--timezone Z]` | Shows or sets the [maintenance window](/docs/deployment/updates#the-maintenance-window); `--timezone` takes `local` or a zone such as `Europe/Berlin` |
@@ -94,6 +99,7 @@ The first word is the reason code. The console shows the same codes as sentences
 | `proxy-failed` | Caddy did not switch to the new container; the previous one runs |
 | `held` | The maintainers hold this version back |
 | `skipped` | The version failed before; retry it with `--force` |
+| `older-build` | The beta build was signed before the running one; `--force` installs it anyway |
 | `no-update`, `unknown-version`, `no-previous`, `no-backup` | Nothing to do, or nothing of that name |
 | `version-server-unreachable` | Check the machine's internet connection and DNS |
 | `busy`, `rate-limited` | Another run is in progress, or too many requests |
@@ -112,8 +118,8 @@ Every command takes `--json` and then prints one object on stdout, for scripts a
 
 | Command | `data` |
 | --- | --- |
-| `status`, `check` | The full status: `current`, `previous`, `available`, `nextRun`, `rebootPending`, `last`, `skipped`, `backups`, `settings` |
-| `update`, `rollback`, `restart`, `reboot`, `backup create`, `backup restore` | The finished run: `id`, `action`, `from`, `to`, `result`, `reason`, `startedAt`, `finishedAt`, and `dataRestored` (`backup`, `from`, `until`) when a failed update put the backup back |
+| `status`, `check` | The full status: `current`, `previous`, `available`, `nextRun`, `rebootPending`, `last`, `skipped`, `backups`, `settings`. With the mail proxy also `mailProxy`: `version`, `since`, `healthy`, `previous`, `available`, `last` |
+| `update`, `rollback`, `restart`, `reboot`, `backup create`, `backup restore` | The finished run: `id`, `action`, `from`, `to`, `result`, `reason`, `startedAt`, `finishedAt`, and `dataRestored` (`backup`, `from`, `until`) when a failed update or `rollback --mail-proxy --restore-data` put the backup back |
 | `backup list` | `[{id, at, version, bytes}]`, newest first |
 | `backup prune` | `{"removed": [ids]}` |
 | `channel`, `window`, `set` | The settings in effect |

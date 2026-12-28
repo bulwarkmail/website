@@ -1,7 +1,6 @@
 ---
 title: Plugin signing
 description: How Bulwark signs the plugins an admin installs, what browsers check, and what to do after an upgrade or a key change.
-order: 6.5
 edition: full
 editionNote: "Lite runs no plugins, so it signs and checks nothing."
 ---
@@ -95,5 +94,5 @@ Until a plugin is signed under the new key, browsers keep running it as they che
 ## Related pages
 
 - [Plugins](/docs/guides/plugins)
-- [Updating](/docs/deployment/updating#plugin-signatures-123)
+- [Updating](/docs/deployment/updating/release-notes#plugin-signatures-123)
 - [Several instances](/docs/deployment/multi-instance)

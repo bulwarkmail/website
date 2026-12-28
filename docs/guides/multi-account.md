@@ -1,7 +1,6 @@
 ---
 title: Multi-account support
 description: Manage multiple simultaneous email accounts in Bulwark.
-order: 8
 edition: both
 ---
 
@@ -34,16 +33,22 @@ SESSION_SECRET_FILE=/run/secrets/session_secret
 
 ### A server for extra accounts only
 
-From the release after 1.21.3, an admin can mark an entry of the server list **Only as an extra account** (`extraAccountOnly: true` in `JMAP_SERVERS`), for example a [legacy-proxy](https://github.com/bulwarkmail/legacy-proxy) for external mailboxes. It is then left off the sign-in page and can only be added next to a sign-in to your main server.
+An admin can mark an entry of the server list **Only as an extra account** (`extraAccountOnly: true` in `JMAP_SERVERS`), for example a [Legacy Proxy](/docs/imap-proxy#if-you-already-run-bulwark) for external mailboxes. It is then left off the sign-in page and can only be added next to a sign-in to your main server.
 
-Set the same `LOGIN_GRANT_SECRET` (at least 32 characters, `openssl rand -base64 32`) in Bulwark and in the legacy-proxy, so the proxy takes new addresses only from your users. `LOGIN_GRANT_SECRET_FILE` works too. Not available in Bulwark Lite.
+Set the same `LOGIN_GRANT_SECRET` (at least 32 characters, `openssl rand -base64 32`) in Bulwark and in the [Legacy Proxy](/docs/imap-proxy/configuration#only-for-users-of-your-webmail), so the proxy takes new addresses only from your users. `LOGIN_GRANT_SECRET_FILE` works too. Not available in Bulwark Lite.
 
 ## Switching accounts
 
-<img class="theme-light-only" src="/screenshots/light-account-switcher.webp" alt="The account switcher with two signed-in accounts" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-account-switcher.webp" alt="The account switcher with two signed-in accounts" width="5120" height="2880" />
+```picture
+name: account-menu
+alt: The account menu with All accounts, two accounts with their unread counts, the star on the default account, and Add account
+width: 326
+1 | 48.5 | 9.8 | One list for the mail of all accounts
+2 | 84.6 | 27 | The star marks the default account
+3 | 92.2 | 59.8 | Signs in to another account
+```
 
-Click any account in the account switcher to switch to it, or press `Alt+1` to `Alt+9` (`Option` on a Mac) for the account in that place of the menu, the default first. The shortcut does nothing in a text field, while a message is being written, or in a pop-out window. In the Mountain View layout, the top bar shows the active account's address in place of the app name while more than one account is signed in. Per-account state (mailboxes, contacts, calendar, filters, identities) is cached in memory, so the switch is immediate. If a per-account store is empty (first switch in a session), it's lazy-loaded on demand.
+Click any account in the account switcher to switch to it, or press `Alt+1` to `Alt+9` (`Option` on a Mac) for the account in that place of the menu, the default first. The shortcut does nothing in a text field, while a message is being written, or in a pop-out window. In the **Full width** layout, the top bar shows the active account's address in place of the app name while more than one account is signed in. Per-account state (mailboxes, contacts, calendar, filters, identities) is cached in memory, so the switch is immediate. If a per-account store is empty (first switch in a session), it's lazy-loaded on demand.
 
 ## Per-account state
 
@@ -56,6 +61,7 @@ Each account maintains its own:
 - Files (FileNode tree, recent files, favorites)
 - Sieve filters, vacation responder, identities, and templates
 - Settings (when settings sync is enabled, settings are scoped per account)
+- Plugin settings, and what a plugin's page shows (from 1.26)
 
 OAuth refresh tokens are stored encrypted in httpOnly cookies, scoped per account.
 
@@ -68,19 +74,19 @@ You can mark one account as the default. The default account loads on initial si
 <img class="theme-light-only" src="/screenshots/light-unified-inbox.webp" alt="The unified inbox: mail from both accounts and the shared mailbox in one list" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-unified-inbox.webp" alt="The unified inbox: mail from both accounts and the shared mailbox in one list" width="5120" height="2880" />
 
-Turn on **Unified mailbox** in Settings > Account > Multiple accounts to get one Inbox, Sent, Drafts and so on for the active account, its shared mailboxes and the folders shared with it. It is off by default. If your admin allows it (**Unified Mailbox: Cross-account** in the admin console, off on new installs), **Across all accounts** adds every signed-in account, and **All accounts** becomes the first choice in the account menu. Pick it to see the merged folders in place of the account's own folders, favourites, shared mailboxes and tags; pick an account, the open one included, to go back to its folders. Rows show the folder they come from, and **Tell accounts apart** marks each with its account's color. From the release after 1.22.1, each account gets a color none of your other accounts has, and red isn't used. Accounts added earlier whose colors were too close get a new one once. There's no color picker.
+Turn on **Unified mailbox** in Settings > Account > Multiple accounts to get one Inbox, Sent, Drafts and so on for the active account, its shared mailboxes and the folders shared with it. It is off by default. If your admin allows it (**Unified Mailbox: Cross-account** in the admin console, off on new installs), **Across all accounts** adds every signed-in account, and **All accounts** becomes the first choice in the account menu. Pick it to see the merged folders in place of the account's own folders, favourites, shared mailboxes and tags; pick an account, the open one included, to go back to its folders. Rows show the folder they come from, and **Tell accounts apart** marks each with its account's color. Each account gets a color none of your other accounts has, and red isn't used. Accounts added earlier whose colors were too close get a new one once. There's no color picker.
 
-The views across accounts (**All unread**, **All starred** and **All mail**, when you turn them on) come first, above the merged folders (from the release after 1.24.0).
+The views across accounts (**All unread**, **All starred** and **All mail**, when you turn them on) come first, above the merged folders (from 1.25).
 
-**Custom unified folders**, in the same settings section, merge folders that have different names in each account (from the release after 1.24.0). Choose **New view**, name it, tick folders of the open account and save. Then switch to the other account and make a view with the same name there; upper and lower case count. The view shows in the unified mailbox with the mail of all its folders, which stays where it is. Your admin must allow **All mail**, and views only span accounts with **Across all accounts** on. Folders of shared mailboxes can't be picked.
+**Custom unified folders**, in the same settings section, merge folders that have different names in each account (from 1.25). Choose **New view**, name it, tick folders of the open account and save. Then switch to the other account and make a view with the same name there; upper and lower case count. The view shows in the unified mailbox with the mail of all its folders, which stays where it is. Your admin must allow **All mail**, and views only span accounts with **Across all accounts** on. Folders of shared mailboxes can't be picked.
 
 To empty the Trash of every account the unified Trash shows, right-click it and choose **Empty trash (all accounts)**. That includes the shared and group accounts whose Trash you may delete from. The confirmation names those accounts, and the ones whose Trash stays as it is because you can't delete there.
 
-With **Include group inboxes** on and two or more shared mailboxes, untick a mailbox under **Shared mailboxes in the unified mailbox** to keep it out of the unified inbox, its counts and search (from the release after 1.21.3). It stays in the sidebar. The choice is per signed-in account.
+With **Include group inboxes** on and two or more shared mailboxes, untick a mailbox under **Shared mailboxes in the unified mailbox** to keep it out of the unified inbox, its counts and search. It stays in the sidebar. The choice is per signed-in account.
 
 ## Writing from the right account
 
-From the release after 1.21.3, with more than one account signed in, the composer's From row starts with the account the message goes out from, marked with that account's color (the same one **Tell accounts apart** uses). When two accounts have the same name, it shows the address instead.
+With more than one account signed in, the composer's From row starts with the account the message goes out from, marked with that account's color (the same one **Tell accounts apart** uses). When two accounts have the same name, it shows the address instead.
 
 When you reply from another account than the one the message came to, Bulwark asks before sending. **Change the sender** takes you back to the From field; **Send anyway** sends it as it is. Forwards aren't checked.
 
@@ -89,7 +95,7 @@ When you reply from another account than the one the message came to, Bulwark as
 <img class="theme-light-only" src="/screenshots/light-shared-mailbox.webp" alt="A shared Support mailbox under its own heading in the sidebar" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-shared-mailbox.webp" alt="A shared Support mailbox under its own heading in the sidebar" width="5120" height="2880" />
 
-A [shared mailbox](/docs/features/email#shared-mailboxes), a Stalwart group with its own address, shows under **Shared** in the sidebar. A folder that another person shares with you shows under that person's account. Both mirror the layout of your own folders, so navigation stays the same. In the Mountain View layout, **Shared** is always in the sidebar, below the labels, and no longer behind **More** (from the release after 1.24.0).
+A [shared mailbox](/docs/features/email#shared-mailboxes), a Stalwart group with its own address, shows under **Shared** in the sidebar. A folder that another person shares with you shows under that person's account. Both mirror the layout of your own folders, so navigation stays the same. In the **Full width** layout, **Shared** is always in the sidebar, below the labels, and no longer behind **More** (from 1.25).
 
 ## Connection status
 
@@ -145,7 +151,3 @@ Bulwark detects accounts whose JMAP session is no longer valid (password changed
 ### Mailbox tree appears empty
 
 On first login Bulwark retries mailbox fetch to handle Stalwart's lazy provisioning of new accounts. If you still see an empty tree, check the JMAP server logs for permission errors.
-
-## Next step
-
-Go on to [Account security](/docs/guides/account-security), for the password, two-factor and app passwords of each account.

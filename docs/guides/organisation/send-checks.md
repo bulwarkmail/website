@@ -1,8 +1,8 @@
 ---
 title: Send checks
 description: Warn or stop users before mail with bank account or card numbers, keywords, your own patterns or disallowed attachments goes out.
-order: 14
 edition: full
+editionNote: "Send checks are a plugin, and plugins run in Bulwark (not Lite)."
 ---
 
 # Send checks
@@ -12,7 +12,7 @@ The **Send Checks** plugin looks at a message when the user presses Send and war
 ## Set it up
 
 1. Install **Send Checks** 1.1.0 under **Admin > Extensions > Plugins** (from the marketplace, or upload its ZIP). It needs Bulwark 1.24.0.
-2. Open it in the plugin list and turn on **Force on for everyone** under **Availability**.
+2. Open it in the plugin list and choose **On for everyone, always** under **For users**.
 3. Check the rules on the plugin's page. With the defaults it warns about IBANs and card numbers in mail that goes outside the organisation, and does nothing else until you fill in the lists.
 
 Rules are global: the plugin can't use different rules per domain or group. Which recipients are outside the organisation does follow your domains and groups (see below).
@@ -20,6 +20,16 @@ Rules are global: the plugin can't use different rules per domain or group. Whic
 ## Rules
 
 The plugin's page has one group per check: IBANs, Payment card numbers, Keywords, Patterns and Attachments. In each, **When found** is **Warn** (the user confirms) or **Block** (the message can't be sent); IBANs and card numbers also have **Don't check**. **Only outside the organisation** makes a check count only when a recipient is outside; for IBANs and card numbers it shows only while the check is on.
+
+```picture
+name: send-check-rules
+alt: The rules for IBANs and payment card numbers on the plugin's page: both warn, and only when a recipient is outside the organisation
+width: 728
+1 | 66.5 | 21.6 | Warn asks the user, Block stops the message
+2 | 86.8 | 38 | Off: checks mail inside the organisation too
+```
+
+Every setting on the page, with its key in the plugin's configuration:
 
 | Setting | Key | Default | What it checks |
 | --- | --- | --- | --- |
@@ -64,13 +74,21 @@ The plugin fails closed. A blocking rule that couldn't be checked stops the send
 - Matches are named by rule and masked: "IBAN DE89 … 3000", "Card number ending 4242", "The word “confidential”". The full number is never shown.
 - When a rule counted only because a recipient is outside, a line under the list names up to three of them: "Checked because the message goes to dana@partner.example, outside your organisation."
 
+```picture
+name: send-check-warning
+alt: The dialog Check before sending, which found an IBAN in a message to accounts@designco.example
+width: 472
+1 | 36.6 | 52.3 | What the check found
+2 | 39.2 | 81.5 | Returns to the message, nothing is sent
+```
+
 ## Outside the organisation
 
 Bulwark decides which recipients are outside, with the same domains as the [external mail warning](/docs/guides/organisation/external-mail): the domains under **More organisation domains** for the account the message goes out from (with its domain and group settings) and the domains of that account's own addresses. This works whether or not the recipient warning itself is on. The plugin learns only which recipients are outside, not your domain list. Bcc counts too.
 
 ## Which sends are checked
 
-- The composer: new mail, replies, forwards, re-opened drafts, scheduled sends and sends with undo, inline, in a new window and in Pro tabs.
+- The composer: new mail, replies, forwards, re-opened drafts, scheduled sends and sends with undo, inline, in a new window and in tabs.
 - Quick replies under a message.
 - Forwards a plugin makes (`api.email.forward`).
 - S/MIME and PGP mail: the composer checks it before the crypto plugin signs or encrypts it.
@@ -85,6 +103,8 @@ Bulwark decides which recipients are outside, with the same domains as the [exte
 ## When the check isn't running
 
 A force-enabled send check that is still loading, failed to start or was turned off after repeated errors would let mail through. Bulwark waits a few seconds for it when the user presses Send, and then refuses to send: "Not sent. A check your organisation requires isn't running. Try again in a moment." This applies to every force-enabled plugin that checks mail before it is sent, not only Send Checks. A plugin Bulwark refuses on purpose (for example with [No third-party traffic](/docs/guides/organisation/third-party-traffic) on) doesn't hold sends; the Security page lists those.
+
+A plugin that isn't force-enabled holds sends only when it signed, encrypted or checked mail and was turned off after repeated errors. Bulwark says so when the user presses Send, and they turn it on again or choose **Leave off** to send without it.
 
 ## The policy file
 
@@ -108,7 +128,3 @@ Lite has no plugins, so it has no send checks.
 - **A guarantee against leaks.** The check is a safety net against mistakes. Someone who wants to get around it can write a number differently, or use another mail program.
 - **Checking on the server.** The mail server sends what other programs hand it unchecked. For that you need a filter on the mail server or the gateway.
 - **Per domain or group rules.** Plugin settings are global.
-
-## Next step
-
-Go back to the [Organisation settings](/docs/guides/organisation).

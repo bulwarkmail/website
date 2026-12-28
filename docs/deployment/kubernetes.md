@@ -1,7 +1,6 @@
 ---
 title: Kubernetes
 description: Run Bulwark on Kubernetes with the project's manifests (one or many replicas) or the community HelmForge chart.
-order: 6
 edition: full
 editionNote: "This page runs Bulwark (not Lite) on Kubernetes. Lite is static files and needs none of this; see Static hosting."
 ---
@@ -73,6 +72,10 @@ A Bulwark that ran with a volume (the HelmForge chart, Docker) moves over withou
 
 Change `newTag` to the new release and apply again. The Deployment replaces one pod at a time and waits for each new one to be ready, so users stay signed in. While two versions run side by side a page may need a reload.
 
+### A mail server with IMAP
+
+Run the [Legacy Proxy](/docs/imap-proxy) as a second Deployment, mount one token file into both and set [`LEGACY_PROXY_URL` and `LEGACY_PROXY_TOKEN_FILE`](/docs/getting-started/configuration/environment-reference#legacy_proxy_url-from-126) in Bulwark. Route `/.well-known/jmap`, `/jmap` and `/jmap/*` to the proxy. This was not tried on a cluster.
+
 ## The HelmForge chart
 
 ```sh
@@ -81,10 +84,10 @@ helm repo update helmforge
 helm upgrade --install bulwark-mail helmforge/bulwark-mail \
   --namespace mail \
   --create-namespace \
-  --set image.tag=1.19.1-always
+  --set image.tag=1.26.1-always
 ```
 
-Set `image.tag` yourself. The chart's default tag lags behind Bulwark's releases: chart 1.2.0 installs `1.15.0-always`. Use the current release with the `-always` suffix the chart's default carries, for example `1.19.1-always`. The `-always` images are the same release built so that every URL carries its language prefix (`/en/...`); the plain tags leave it out for the default language. Stalwart 1.0 needs {{BULWARK_VERSION}} or newer.
+Set `image.tag` yourself. The chart's default tag lags behind Bulwark's releases: chart 1.2.0 installs `1.15.0-always`. Use the current release with the `-always` suffix the chart's default carries, for example `1.26.1-always`. The `-always` images are the same release built so that every URL carries its language prefix (`/en/...`); the plain tags leave it out for the default language. Current releases need Stalwart 1.0.3 or newer. On an older Stalwart, use a Bulwark 1.22 tag until the server is updated; see [Upgrading to Stalwart 1.0](/docs/deployment/updating/stalwart-1-0).
 
 The chart runs one replica; it refuses more. For several, use Bulwark's manifests above.
 
@@ -112,7 +115,7 @@ For repeatable deployments, create a `values.yaml` file and switch to declarativ
 
 ```yaml
 image:
-  tag: "1.19.1-always"
+  tag: "1.26.1-always"
 config:
   mode: declarative
   jmap:
@@ -161,7 +164,3 @@ readinessProbe:
 ```
 
 A Stalwart outage then takes the pods out of the Service without restarting them. For Prometheus metrics, set `METRICS_TOKEN` from a Secret and scrape every pod (`kubernetes_sd_configs` with `role: pod`); for traces, set `OTEL_EXPORTER_OTLP_ENDPOINT`. See [Monitoring](/docs/deployment/monitoring).
-
-## Next step
-
-Before people sign in, work through [Roll Bulwark out to an organisation](/docs/guides/organisation/rollout), which lists what to set in Stalwart and in Bulwark.

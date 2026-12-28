@@ -1,14 +1,13 @@
 ---
 title: AI assistant
 description: "The AI Assistant plugin: a chat next to your mail, calendar, contacts and files, what it can do for you, what it sends to the AI service, and how admins set it up."
-order: 9
 edition: full
 editionNote: "The assistant is a plugin, and plugins don't run in Bulwark Lite."
 ---
 
 # AI assistant
 
-The AI Assistant is a plugin that puts a chat next to your mail. Ask it about the open message, let it write or rewrite yours, have it look things up in your mail, calendar and contacts, or let it do small tasks for you, such as filing a message or adding an event. It works with an OpenAI-compatible service (OpenAI, Ollama, LM Studio, vLLM and others) or the Anthropic Messages API. Your admin installs it and picks the service.
+The AI Assistant is a plugin that puts a chat next to your mail. Ask it about the open message, let it write or rewrite yours, have it look things up in your mail, calendar and contacts, or let it do small tasks for you, such as filing a message or adding an event. It works with an OpenAI-compatible service (OpenAI, Ollama, LM Studio, vLLM and others) or the Anthropic Messages API. Your admin [installs it and picks the service](/docs/features/ai-assistant/admin).
 
 Nothing goes to the AI service until you ask the assistant something. Before the first request to a service you see which service it is, which server your text goes to and which model answers, and you have to confirm. The notice says in one sentence what goes along, and **Read more** unfolds the full list, one point per thing that can be sent. It comes once more when an update makes the assistant send more.
 
@@ -22,6 +21,15 @@ Nothing goes to the AI service until you ask the assistant something. Before the
 - **In Calendar, Contacts, Files and Settings** (from 1.20): the panel button at the end of the toolbar row opens the assistant, in the same place as next to a message. It is the same chat as in Mail and knows what you have open there: the event, the contact, the selected files and the folder, or the settings page. A chip in the input says which. In Files the assistant and the details panel take turns.
 - **Alt+A** outside the composer opens and closes the panel of the view you are in, or the one next to the message. The composer keeps its own Alt+A.
 - **On phones** the assistant opens full screen, under the webmail's own title, with Back to return. In the reader it is an entry of the message's **More** panel, and a notice above the message offers **Summarize**, **To-dos and dates** and **Reply ideas**, which open the assistant with the answer. In the composer it is an entry of the **Options** menu. The panel button in the header of Calendar, Contacts, Files and Settings (and Settings on screens narrower than 1024 px) opens it too; in Contacts the button also sits over an open contact.
+
+```picture
+name: assistant-panel
+alt: An open message from Alice with the AI assistant's panel beside it: the question What does Alice need from me? and the answer as a list
+width: 800
+1 | 82.7 | 6.2 | The panel beside the message
+2 | 90.1 | 63.5 | The answer, from the open message
+3 | 77.1 | 79.4 | What goes along with the next question
+```
 
 ## Quick actions
 
@@ -53,8 +61,6 @@ It also knows the app itself: its name and version, your account and mail server
 The mail search filters by sender, recipient, subject, words, date, folder, tag, unread or read, starred and attachments. It says how many messages match in all, reads on past the first page (up to 50 messages at a time), and can count without listing ("how many mails did Carol send this year?"). Junk and Trash stay out unless you ask for them.
 
 With a team mailbox or one shared with you, the search looks in the mailbox whose folder is open, or in the one you name ("what came into info@ today?"): in all its folders, or in the folder you name.
-
-This needs a webmail release after 1.22.2. On 1.22.2 and older the search lists up to 10 messages, filters by sender, subject, words, date and folder, and searches one folder at a time in a team or shared mailbox, the inbox unless you name another.
 
 ### How far one answer goes
 
@@ -153,7 +159,7 @@ One read takes 20,000 characters unless the model asks for more. Everything one 
 Two more things go along with every request you type in the chat, so you don't have to explain where you are:
 
 - **Your folders and tags**: your folders with how many messages each has and how many are unread, your tags, and your team and shared mailboxes with their folders. "How much is unread in Projects?" or "file this where the other invoices go" then need no lookup. The counts are read when you ask, so they are current. Junk and Trash are named but not counted. A big account sends its main folders and the ones with the most unread mail (40 of your own, 8 per other mailbox, 5,000 characters at most), and the assistant lists the rest when it needs them. **Know my folders and tags** turns this off.
-- **What you are looking at**: next to your mail, the other messages of the open conversation, the message list next to the panel (its folder, your search or filter, its first 25 rows) and the rows you ticked; in the composer, who the draft goes to and what is attached. "What was decided here?", "which of these are still unread?" or "answer the second one" then work without explaining. The conversation goes along while **Read the whole conversation** is on, and the message list needs a webmail release after 1.22.2. **See what I am looking at** turns this off: the assistant then gets the open message only and reads the rest when your question needs it.
+- **What you are looking at**: next to your mail, the other messages of the open conversation, the message list next to the panel (its folder, your search or filter, its first 25 rows) and the rows you ticked; in the composer, who the draft goes to and what is attached. "What was decided here?", "which of these are still unread?" or "answer the second one" then work without explaining. The conversation goes along while **Read the whole conversation** is on. **See what I am looking at** turns this off: the assistant then gets the open message only and reads the rest when your question needs it.
 
 You can switch reading attachments, looking at pictures, reading whole conversations and these two off in the plugin's settings.
 
@@ -213,7 +219,7 @@ Only what a request needs, and only when you ask something. The privacy notice b
 | Ask about your tasks (lookups on, **Look at your tasks** on) | The tasks the lookup finds, up to 100: title, notes (the first 200 characters), due date, priority, whether it is done and its id, and the names of your task lists |
 | Let it add, change, tick off or delete tasks | The titles and ids of the tasks it changed, the names of your task lists when it names one that doesn't exist, and what could not be done |
 | Ask anything with a message open (more context on) | The names, types and sizes of its attachments, the descriptions of its pictures, and how many messages its conversation has; with messages ticked in the list, how many |
-| Type a request in the chat next to your mail (**See what I am looking at** on, the default) | The other messages of the open conversation, while **Read the whole conversation** is on: sender, recipients, date, subject and text without quotes, up to 24,000 characters in all, the newest when they don't all fit. The message list on screen (a webmail release after 1.22.2): its folder, the search and filters in effect or the tag, how many messages it has, and the id, date, sender, subject, read state, star and attachment mark of its first 25 rows and of up to 25 rows you ticked, and which of them is open |
+| Type a request in the chat next to your mail (**See what I am looking at** on, the default) | The other messages of the open conversation, while **Read the whole conversation** is on: sender, recipients, date, subject and text without quotes, up to 24,000 characters in all, the newest when they don't all fit. The message list on screen: its folder, the search and filters in effect or the tag, how many messages it has, and the id, date, sender, subject, read state, star and attachment mark of its first 25 rows and of up to 25 rows you ticked, and which of them is open |
 | Type a request in the composer (**See what I am looking at** on, the default) | The draft's recipients (To, Cc, Bcc, up to 20 each), its subject and the names of up to 20 attachments; when you work on a selected part, also the rest of your draft (up to 12,000 characters, without signature and quote) |
 | Ask about an attachment (more context on) | Its text (up to 20,000 characters, more when the model asks, at most 60,000 per round of lookups with everything else it reads), or the picture itself, made smaller, when the model can see images (otherwise its name and description) |
 | Ask when or where a photo was taken (with **Send a photo's date and place** on) | The date and place stored in the photo |
@@ -263,87 +269,21 @@ Settings > AI Assistant shows which service and model you use. There you can:
 - under **Other views and Catch me up** (from 1.20): Show in Calendar, Contacts, Files and Settings, Offer Catch me up, Look for mail waiting for a reply
 - connect your own API key, when your admin allows it. You type the key into the webmail's own dialog, so the plugin never sees it; it is stored encrypted on the server. With your own key you also set **My model can see images**.
 
-Where Bulwark syncs plugin settings (from the release after 1.21.3), these settings follow your account to your other browsers, including your own key's service, address and model. The key itself stays on the server.
+Where Bulwark syncs plugin settings, these settings follow your account to your other browsers, including your own key's service, address and model. The key itself stays on the server.
 
 ## Changing the key from an error
 
 When another key is the fix, the error in the chat says whose key it was, yours or the one your admin set up, and has a **Change key** button next to Try again. That is the case when the AI service refused the key, the key may not use the model, its account has no credit left, or no key is set up. The button opens a dialog with up to two choices:
 
-<img class="theme-light-only" src="/screenshots/light-assistant-change-key.webp" alt="The Change the API key dialog with the two choices For everyone and Only for me" width="640" height="780" />
-<img class="theme-dark-only" src="/screenshots/dark-assistant-change-key.webp" alt="The Change the API key dialog with the two choices For everyone and Only for me" width="640" height="780" />
-
-- **Only for me**, when your admin allows own keys: the service, the address and the model, filled in with what is in use. **Enter key** opens the webmail's own dialog for the key, as connecting your key in the settings does, so the assistant never sees the key and a stored one is never shown back. Once it is saved, the question is asked again by itself. With your own key in use you can also go back to the admin's key here.
-- **For everyone**, when this browser has an open session in the admin console: **Open admin settings** opens the plugin's page there in a new tab. When you come back to the mail tab, the question is asked again by itself. If the failed answer had already done something, Try again is left to you, so nothing happens twice. This choice needs a webmail release after 1.22.2.
-
-Without an admin session the dialog says to ask your administrator. Where you can change nothing yourself (no own keys, no admin session), the error says so and has no button. Try again always reads the admin's settings fresh, so a model or address changed in the admin console is used without reloading the page.
-
-## For administrators
-
-Install the plugin in the admin console under Plugins, from the [marketplace](/docs/guides/marketplace) or as `ai-assistant.zip` from the [plugins repository](https://github.com/bulwarkmail/plugins), then fill in its settings on its page. Set up one or both services.
-
-| Setting | Key | What it does |
-| --- | --- | --- |
-| Default service | `defaultProvider` | Which service users get when both are set up: `openai` (default) or `anthropic` |
-| OpenAI-compatible API address | `openaiBaseUrl` | Up to and including `/v1`, such as `https://api.openai.com/v1` or `http://ollama:11434/v1`. Empty: not offered |
-| OpenAI-compatible API key | `openaiKey` | The key; stays on the server. Ollama needs none, but the field must not be empty: enter any text |
-| OpenAI-compatible model | `openaiModel` | Such as `gpt-4o-mini`, or `qwen2.5:7b` on Ollama (default `gpt-4o-mini`). Users may pick another |
-| OpenAI-compatible: API | `openaiApi` | `auto` (default): the Responses API for api.openai.com, Chat Completions for other servers such as Ollama. `chat` always uses Chat Completions. `responses` is for a gateway in front of OpenAI that supports it; OpenAI's newer models only call tools there. Nothing is stored at OpenAI. Users' own keys always use `auto` |
-| OpenAI-compatible: extra headers | `openaiHeaders` | Optional JSON object of headers the service needs besides the key, such as `{"x-opencode-session": "{{CHAT_ID}}"}` for OpenCode Go. `{{CHAT_ID}}` becomes the conversation's id. Only sent to this service, never to a user's own key's server. Users' browsers can read it, so no secrets |
-| Anthropic API address | `anthropicBaseUrl` | `https://api.anthropic.com/v1`, or a gateway that speaks the Messages API. Empty: not offered |
-| Anthropic API key | `anthropicKey` | The key; stays on the server |
-| Anthropic model | `anthropicModel` | Such as `claude-haiku-4-5` (the default). Users may pick another |
-| Anthropic: extra headers | `anthropicHeaders` | The same for the Anthropic service |
-| Instructions for the assistant | `instructions` | Standing instructions for everyone, added to every request: house style, sign-offs, languages, things never to say. Several lines from 1.20; on older versions one line, so separate them with semicolons |
-| Actions | `actions` | The most users may choose: `off`, `manual` (ask first) or `auto` (automatic allowed, the default). Each user starts with actions off |
-| Let users connect their own API key | `allowUserKeys` | Off by default. A user's key is stored encrypted on the server and replaces yours for them |
-| More context | `allowContext` | Attachments and pictures of the open message, the whole conversation, the messages selected in the list, @ mentions, the user's folders and tags, and what the user is looking at. On by default |
-| Anthropic: images | `anthropicImages` | Whether the Anthropic model gets images: `auto` (default; yes), `yes` or `no` (file name only) |
-| OpenAI-compatible: images | `openaiImages` | The same for the OpenAI-compatible model. `auto`: yes for api.openai.com apart from text-only models (o3-mini, gpt-oss, gpt-3.5), no for other servers such as Ollama, vLLM or LM Studio |
-| More actions | `allowMoreActions` | Answer invitations, change and delete events, tag messages, set the out-of-office reply, create filters, act on many messages at once, change contacts, and the out-of-office and filter lookups. All but changing an event and tags always ask the user first. Off hides them and their switches. On by default |
-| Most messages per batch | `batchLimit` | How many messages one batch action may change, 1 to 200, default 50. A larger batch is refused before the user is asked |
-| Most lookup rounds per answer | `maxToolRounds` | How often the assistant may go back to its lookups for one answer, 1 to 100, default 30. Every round is one more request to the AI service that carries the conversation again, so a higher number finds more and costs more. At the limit the assistant answers from what it has and says that it stopped looking |
-| Change settings | `allowSettingsChanges` | Let users allow the assistant to change their app settings (appearance, reading, composing, list, notifications, calendar view). Never account, security, sharing, forwarding or plugin settings, and never one your policy locks. Each change asks first and can be undone. Off by default |
-| Files | `allowFiles` | Find and read the user's files, attach them to drafts, save attachments to Files, create text files and folders, replace a text file, move and rename. Never deletes or shares. Off hides the lookups, the actions, @ files and the user's Files settings. On by default. The webmail's own Files switch and the server's Files support decide whether there are files at all |
-| Chat tools | `allowChatTools` | Earlier chats, saved prompts, `/` commands, Edit and Answer again, notes and templates. Off switches all of them off, notes and templates included, and the reader keeps one chat that never moves to Earlier chats. On by default |
-| Prompts for everyone | `prompts` | Saved prompts every user gets, one per line: `Name: what to ask`. Lines without a name, empty lines and lines starting with `#` are left out; at most 30 |
-| Remember notes | `allowMemory` | Let users have the assistant keep short notes about them, which go with every request. Off: no remember action, no notes sent, the settings hide them. On by default |
-| Every view | `allowEverywhere` | The assistant in Calendar, Contacts, Files and Settings, and Catch me up. Off hides both and their user settings. On by default |
-| Tasks | `allowTasks` | The Add to tasks button on the to-dos the assistant suggests (the user's own click, so it also works while actions are off), looking at the user's tasks, and adding, changing, ticking off and deleting them as actions. Deleting always asks first. Off: the assistant does nothing with tasks. On by default |
-
-When the images setting is automatic and a model refuses an image anyway, the assistant asks once more with the file names only and says so. OpenAI-compatible servers other than api.openai.com get pictures at 1,024 px on the long edge instead of 1,568.
-
-Lookups need a model that supports tool calls; small local models often answer without them. An address on your own network, such as Ollama on the same host, is only reachable when its origin is listed in `PLUGIN_PROXY_PRIVATE_ORIGINS` on the webmail server:
-
-```sh
-PLUGIN_PROXY_PRIVATE_ORIGINS=http://ollama:11434
+```picture
+name: assistant-change-key
+alt: The dialog Change the API key with the choices For everyone and Only for me
+width: 504
+1 | 48.3 | 25.9 | Changes the key for all users. Only admins see this
+2 | 33.6 | 83.9 | Uses a key of your own
 ```
 
-### Webmail versions
+- **Only for me**, when your admin allows own keys: the service, the address and the model, filled in with what is in use. **Enter key** opens the webmail's own dialog for the key, as connecting your key in the settings does, so the assistant never sees the key and a stored one is never shown back. Once it is saved, the question is asked again by itself. With your own key in use you can also go back to the admin's key here.
+- **For everyone**, when this browser has an open session in the admin console: **Open admin settings** opens the plugin's page there in a new tab. When you come back to the mail tab, the question is asked again by itself. If the failed answer had already done something, Try again is left to you, so nothing happens twice.
 
-Version 2.6 needs Bulwark 1.24 or newer. Version 2.5 runs on Bulwark 1.17.0 and newer and shows only what the webmail offers. On 1.19.1 it has the composer and reader panels, quick actions, lookups, actions, chat tools, @ mentions, Catch me up in Mail, and of the more actions changing events, tags and contacts. These need Bulwark 1.20 or newer:
-
-- reading attachments and pictures, whole conversations and the messages selected in the list
-- the panel in Calendar, Contacts, Files and Settings, Alt+A there, and Catch me up in that panel
-- the check for sent mail waiting for a reply in Catch me up
-- answering invitations, deleting events, the out-of-office reply, filters, many messages at once and changing settings
-- everything in [Files](#files): finding, reading, attaching and saving files
-- several lines in the instructions field
-
-These need Bulwark 1.23 or newer:
-
-- the mail search with totals, paging, counting and the filters by recipient, tag, read state, star and attachment, the search across all folders of a team or shared mailbox, and the message counts in the lookup of a person
-- the message list on screen as part of what you are looking at
-- Undo after deleting a task, opening a task in the task editor from the mail view, and the link to the message in Bulwark's task editor
-- **For everyone** in the [Change key](#changing-the-key-from-an-error) dialog
-
-Version 2.4 asks for no new permissions. The check for an admin session and the link to the plugin's admin page use `admin:config`, which the plugin already has to read your settings: the webmail answers yes or no, never who is signed in.
-
-The panel in the other views needs the `ui:side-panel` permission, answering invitations `calendar:respond`, and changing settings `settings:change`. The plugin asks for these three as optional permissions, so older webmails, which don't know them, still install it. The consent dialog marks `calendar:respond` and `settings:change` as high risk. The templates tools need `templates:read` and `templates:write`, the out-of-office and filters `vacation:read`, `vacation:write`, `filters:read` and `filters:write`, and Files `files:read` and `files:write`.
-
-A plugin that was turned on before an update added a permission doesn't have it yet, and the assistant hides those parts until the user turns the plugin off and on in Settings > Add-ons, or you install it again. For the panel in the other views its settings say so.
-
-Every permission and what the plugin uses it for is listed in the plugin's [README](https://github.com/bulwarkmail/plugins/tree/main/ai-assistant).
-
-## Next step
-
-To install plugins and control what they may do, see [Plugins](/docs/guides/plugins).
+Without an admin session the dialog says to ask your administrator. Where you can change nothing yourself (no own keys, no admin session), the error says so and has no button. Try again always reads the admin's settings fresh, so a model or address changed in the admin console is used without reloading the page.

@@ -1,7 +1,6 @@
 ---
 title: Presets and locks for admins
 description: Preset any accessibility option for your users, lock the few that are safe to lock, and do the same in Bulwark Lite.
-order: 1
 edition: both
 ---
 

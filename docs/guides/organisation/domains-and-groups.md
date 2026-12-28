@@ -1,23 +1,47 @@
 ---
 title: Domains and groups
 description: Give the users of some domains, or the members of some groups, their own settings.
-order: 1
 edition: both
 ---
 
 # Domains and groups
 
-By default every user gets the same settings. To give some of them different ones, for a customer on a shared instance, a department, or a team, add an entry on **Admin > Users > Domains and groups**:
+By default every user gets the same settings. With an entry for a domain or a group, some of them get different ones: a customer on a shared instance, a department or a team.
 
-- **Domains** match users by the domain of the address they sign in with. `example.com` matches `anna@example.com`; `*.example.com` matches `anna@eu.example.com` but not `anna@example.com`.
+You need the admin console, and for a group its address in Stalwart, such as `support@example.com`. The group has to have a mailbox.
+
+## Example: one rule for the support team
+
+The people in the group `support@example.com` get a question before every mail leaves, and can't switch it off. Everyone else keeps their choice.
+
+1. Open **Admin > Users > Domains and groups** and click **Add groups**. Name the entry **Support team**, enter `support@example.com` under **Groups**, and save.
+2. Open **Users > Features and settings**. In the **Applies to** bar at the top, pick **Support team**. What you change now is for this entry only.
+3. Under **Locked settings**, set **Confirm before sending** to on and lock it.
+4. Check it before anybody gets it: open **Policy simulation** on the same page, enter `anna@example.com` and, under **Groups**, `support@example.com`. The setting shows as locked, set by **Support team**. Then take the group out: for an Anna outside the team the setting is not locked.
+5. Click **Save policy**. Users get the change within 15 minutes, or when they reload Bulwark.
+6. **Set Applies to back to Everyone** before you change anything else. The bar keeps its choice when you go to the next page under **Users**, and a company signature you write now would reach the support team only.
+
+To see it as a user, sign in as someone from the group and write a mail: Bulwark asks before it sends, and in **Settings > Accessibility** the setting says **Set by your organisation**. For someone outside the group nothing has changed.
+
+```picture
+name: domains-groups
+alt: Domains and groups in the admin console with the entry Staff for the domain example.com and the entry Support team for the group support@example.com
+width: 728
+1 | 39 | 27.5 | Adds an entry for a domain or a group
+2 | 44.7 | 53.2 | Matches everyone with an address in this domain
+3 | 90.4 | 86.3 | Matches the members of this group
+```
+
+## Entries
+
+- **Domains** match users by the domain of their address. From 1.26 that is the address the mail server reports for the account, not the name or alias typed at sign-in; where the server's account names have no domain, the typed name decides. `example.com` matches `anna@example.com`; `*.example.com` matches `anna@eu.example.com` but not `anna@example.com`.
 - **Groups** match the members of a Stalwart group, by the group's address (`sales@example.com`). A user counts as a member when the group's mailbox is in their session, which is the case for every group Stalwart lets them use. Groups without a mailbox are invisible to Bulwark.
 
-Then pick the entry in the **Applies to** bar at the top of any other Organisation page and change the settings there. A value the entry doesn't set comes from **Everyone**; the page shows it as "From Everyone: …". When the entry sets its own value, the page shows Everyone's value next to it, with **Use Everyone's value** to go back to it.
+With [custom JMAP servers](/docs/getting-started/configuration/environment-reference#allow_custom_jmap_endpoint) allowed, only logins at a server you configured get domain and group entries (from 1.26).
 
-The Features and settings page has the same **Applies to** choice for its locked settings and defaults, once an entry exists.
+The **Applies to** bar at the top of the other pages under **Users** picks whose settings you change. A value the entry doesn't set comes from **Everyone**; the page shows it as "From Everyone: …". When the entry sets its own value, the page shows Everyone's value next to it, with **Use Everyone's value** to go back to it.
 
-<img class="theme-light-only" src="/screenshots/light-admin-policy.webp" alt="The Features and settings page in the admin console, with some features switched off and settings locked to a value" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-admin-policy.webp" alt="The Features and settings page in the admin console, with some features switched off and settings locked to a value" width="5120" height="2880" />
+The Features and settings page has the same bar once an entry exists.
 
 ## When several apply
 
@@ -55,11 +79,14 @@ History keeps up to 20 distinct versions or 8 MiB, whichever comes first. If one
 
 **Effective policy** on the same page takes an address and the groups the user belongs to, and lists every setting that isn't at Bulwark's default with the entry that set it. It works on the settings as they are on the page, saved or not, so you can check a change before saving it.
 
-<img class="theme-light-only" src="/screenshots/light-admin-domains-effective.webp" alt="The Effective policy for nora@meridianlabs.example in the Support group, listing each setting with the entry that set it" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-admin-domains-effective.webp" alt="The Effective policy for nora@meridianlabs.example in the Support group, listing each setting with the entry that set it" width="5120" height="2880" />
-
-<img class="theme-light-only" src="/screenshots/light-admin-domains.webp" alt="Domains and groups in the admin console, with an entry for the Meridian Labs domain and one for the Support group" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-admin-domains.webp" alt="Domains and groups in the admin console, with an entry for the Meridian Labs domain and one for the Support group" width="5120" height="2880" />
+```picture
+name: effective-policy
+alt: Effective policy for nora@example.com as a member of support@example.com: each setting with its value and the entry that set it
+width: 728
+1 | 44.7 | 29.9 | The user, and the groups they are in
+2 | 51 | 40.5 | Later entries win
+3 | 91.8 | 85.2 | The entry this value comes from
+```
 
 In Settings, users see each locked value with **Set by your organisation** next to it, in place of a control they can't use.
 
@@ -68,9 +95,9 @@ In Settings, users see each locked value with **Set by your organisation** next 
 
 ## What can't be set per domain or group
 
-- Plugins, themes, push relays and sidebar apps are installation-wide.
+- Plugins, themes and push relays are installation-wide. Default sidebar apps can differ: pick the entry under **Applies to** on **Features and settings** and click **Set apps for this scope**.
 - The plugin switches (plugins, user uploads, approval) and the account list backup are checked by the server for requests it can't tie to a user, so they stay global.
-- **No third-party traffic** (Organisation > Security) is a server setting.
+- **No third-party traffic** (Users > Security) is a server setting.
 
 ## Who sees which entries
 
@@ -82,7 +109,7 @@ Locks from domain entries also hold when settings are saved to the server (setti
 
 ## The policy file
 
-Everything on the Organisation pages and the Features and settings page is stored in `policy.json` in `ADMIN_CONFIG_DIR`, except the No third-party traffic switch, which is in `config.json`. Export and import don't carry it.
+Everything on the pages under **Users** is stored in `policy.json` in `ADMIN_CONFIG_DIR`, except the No third-party traffic switch, which is in `config.json`. Export and import don't carry it.
 
 - **Export policy.json** downloads the file as the server uses it.
 - **Import a file** shows what the file would change (entries, organisation settings, locked settings, features, defaults) and replaces the policy only when you confirm. The file goes through the same checks as a `policy.json` read from disk: anything invalid is dropped.
@@ -118,10 +145,6 @@ The entries look like this in the file:
 }
 ```
 
-An entry's `policy` takes the same `features`, `restrictions` and `defaults` as the top level of the file, and the `organisation` settings described on the other Organisation pages. `id` is lowercase letters, digits and dashes.
+An entry's `policy` takes the same `features`, `restrictions` and `defaults` as the top level of the file, and the `organisation` settings described on the other pages of this section. `id` is lowercase letters, digits and dashes.
 
 The old `sessionTimeout` setting did nothing. When the top level of the file locks or presets it to a number of minutes, that number moves to `organisation.session.idleMinutes` when the file is loaded, unless `idleMinutes` is already set. Inside an entry it isn't moved.
-
-## Next step
-
-Go on to [Signatures and disclaimers](/docs/guides/organisation/signatures), which can differ per domain or group too.

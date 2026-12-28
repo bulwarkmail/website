@@ -1,7 +1,6 @@
 ---
 title: Extension marketplace
 description: Browse and install plugins and themes from a configurable extension directory.
-order: 10
 edition: full
 editionNote: "Lite has no admin console to browse from, and plugins don't run in Lite at all."
 ---
@@ -18,6 +17,8 @@ The marketplace lets an admin browse and install plugins and themes from inside 
 EXTENSION_DIRECTORY_URL=https://extensions.example.com
 ```
 
+A directory on your own network works this way too. When its address is saved in the admin console instead, set [`EXTENSION_DIRECTORY_ALLOW_PRIVATE=true`](/docs/getting-started/configuration/environment-reference#extension_directory_allow_private).
+
 An empty value also means the official directory. The admin console has a **Marketplace** page under Extensions, next to Plugins and Themes, and it is always there. If the directory can't be reached, the page says it failed to connect and offers **Retry**; direct ZIP uploads keep working.
 
 With `NO_THIRD_PARTY_TRAFFIC` on, Bulwark doesn't contact the official directory, and the Marketplace page says so. Only a self-hosted directory works then.
@@ -26,8 +27,14 @@ With `NO_THIRD_PARTY_TRAFFIC` on, Bulwark doesn't contact the official directory
 
 ## Using the marketplace
 
-<img class="theme-light-only" src="/screenshots/light-admin-marketplace.webp" alt="The marketplace in the admin console" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-admin-marketplace.webp" alt="The marketplace in the admin console" width="5120" height="2880" />
+```picture
+name: marketplace-install
+alt: The Marketplace page in the admin console, filtered to plugins and sorted by downloads, with the first extensions and their Quick install buttons
+width: 752
+1 | 92.6 | 26 | Show plugins or themes only
+2 | 59.5 | 93.4 | Opens the description, permissions and changelog
+3 | 22.7 | 92.7 | Installs it
+```
 
 1. Sign in to the admin console.
 2. Open **Marketplace**.

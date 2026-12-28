@@ -1,22 +1,33 @@
 ---
 title: Reverse proxy
 description: Set up a reverse proxy in front of Bulwark.
-order: 2
 edition: full
 editionNote: "These examples put a proxy in front of Bulwark (not Lite). The server snippets for Lite are on Static hosting."
 ---
 
 # Reverse proxy
 
-For production deployments, place Bulwark behind a reverse proxy for TLS termination and custom domains.
+A reverse proxy gives Bulwark HTTPS and its own name. Browsers need HTTPS for notifications and for installing the webmail, and passwords must not travel without it.
+
+The examples serve `webmail.example.com`. Stalwart keeps its own name, `mail.example.com`, and the browser talks to it directly, so it needs HTTPS too.
+
+Which address the proxy uses for Bulwark depends on where the proxy runs:
+
+| The proxy | Publish Bulwark's port as | Address of Bulwark |
+| --- | --- | --- |
+| runs on the machine itself | `127.0.0.1:3000:3000` | `127.0.0.1:3000` |
+| is a container on the same Docker network | not at all | `bulwark:3000` |
+| runs on another machine | `10.0.0.5:3000:3000`, with the machine's private address and a firewall that lets only the proxy in | `10.0.0.5:3000` |
+
+Don't publish the port as `3000:3000` on a server on the internet. Anyone could then use Bulwark without HTTPS and claim any client address.
 
 ## Caddy
 
-The simplest option, with automatic HTTPS from Let's Encrypt:
+The simplest option, with automatic certificates from Let's Encrypt. In `/etc/caddy/Caddyfile`:
 
 ```caddy
-mail.example.com {
-    reverse_proxy bulwark:3000
+webmail.example.com {
+	reverse_proxy 127.0.0.1:3000
 }
 ```
 
@@ -26,48 +37,82 @@ mail.example.com {
 server {
     listen 443 ssl;
     http2 on; # nginx 1.25.1+; older versions: listen 443 ssl http2;
-    server_name mail.example.com;
+    server_name webmail.example.com;
 
-    ssl_certificate /etc/ssl/cert.pem;
-    ssl_certificate_key /etc/ssl/key.pem;
+    ssl_certificate /etc/letsencrypt/live/webmail.example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/webmail.example.com/privkey.pem;
 
     client_max_body_size 100m;
 
     location / {
-        proxy_pass http://localhost:3000;
+        proxy_pass http://127.0.0.1:3000;
         proxy_http_version 1.1;
-        proxy_set_header Upgrade $http_upgrade;
-        proxy_set_header Connection 'upgrade';
         proxy_set_header Host $host;
         proxy_set_header X-Real-IP $remote_addr;
         proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
         proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
         proxy_cache_bypass $http_upgrade;
     }
 }
 ```
 
-Plugin uploads to Nextcloud and saves from ONLYOFFICE or Collabora send up to 100 MB per request through Bulwark. nginx refuses bodies over 1 MB by default, hence `client_max_body_size`.
+The certificate paths are certbot's. Plugin uploads to Nextcloud and saves from ONLYOFFICE or Collabora send up to 100 MB per request through Bulwark. nginx refuses bodies over 1 MB by default, hence `client_max_body_size`.
 
 ## Traefik
 
-Using Docker labels:
+With Docker labels, on a network Traefik shares with Bulwark:
 
 ```yaml
-bulwark:
-  image: ghcr.io/bulwarkmail/webmail:latest
-  labels:
-    - "traefik.enable=true"
-    - "traefik.http.routers.bulwark.rule=Host(`mail.example.com`)"
-    - "traefik.http.routers.bulwark.tls.certresolver=letsencrypt"
-    - "traefik.http.services.bulwark.loadbalancer.server.port=3000"
+services:
+  bulwark:
+    image: ghcr.io/bulwarkmail/webmail:1
+    volumes:
+      - bulwark-data:/app/data
+    networks: [proxy]
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.bulwark.rule=Host(`webmail.example.com`)"
+      - "traefik.http.routers.bulwark.tls.certresolver=letsencrypt"
+      - "traefik.http.services.bulwark.loadbalancer.server.port=3000"
+
+networks:
+  proxy:
+    external: true
+
+volumes:
+  bulwark-data:
 ```
+
+`proxy` and `letsencrypt` are the names of the network and the certificate resolver in your Traefik.
+
+## A proxy in a container
+
+Put the proxy and Bulwark on one Docker network. The proxy then reaches Bulwark by its container name, and no port of Bulwark is published. For a Bulwark started with `docker run`:
+
+```bash
+docker network create proxy
+docker network connect proxy bulwark
+docker network connect proxy your-proxy-container
+```
+
+In the proxy, use `bulwark:3000` in place of `127.0.0.1:3000`. With one Compose file for everything the network is there already, as on [Docker Compose](/docs/deployment/docker/compose).
+
+## Check it
+
+```bash
+curl -sI https://webmail.example.com | head -1
+curl -s https://webmail.example.com/api/health
+```
+
+The first line shows a 200 or a redirect, not a 502, and the second command answers `{"status":"healthy"}` with the time. A 502 means the proxy doesn't reach Bulwark: check the address in the table above and that the container runs.
 
 ## Proxy requirements
 
 ### Required headers
 
-Whatever reverse proxy you use, make sure to forward these headers:
+Every reverse proxy has to forward these headers:
 
 - `X-Forwarded-For` - Client IP address
 - `X-Forwarded-Proto` - Original protocol (http/https)
@@ -75,11 +120,11 @@ Whatever reverse proxy you use, make sure to forward these headers:
 
 ### EventSource support
 
-Push notifications ride on a JMAP EventSource that the browser opens to Stalwart directly, not through the proxy in front of Bulwark. If Stalwart sits behind nginx, that proxy must keep long connections open and not buffer them: add `proxy_buffering off;` and a long `proxy_read_timeout` to its JMAP location.
+Push notifications use a JMAP EventSource that the browser opens to Stalwart directly, not through the proxy in front of Bulwark. If Stalwart sits behind nginx, that proxy must keep long connections open and not buffer them: add `proxy_buffering off;` and a long `proxy_read_timeout` to its JMAP location.
 
 ### Firewalls that inspect responses
 
-Bulwark reads a 4xx answer to a whole JMAP request as a request Stalwart never ran. A web application firewall such as ModSecurity that blocks a response answers 403 after Stalwart has already run the request, so a message that went out can show as not sent, and sending it again delivers it twice. Turn response inspection off for Stalwart's `/jmap` paths.
+Turn response inspection off for Stalwart's `/jmap` paths. A web application firewall such as ModSecurity that blocks a response answers 403 after Stalwart has already run the request. Bulwark takes any 4xx answer to a whole JMAP request to mean that Stalwart never ran it. A message that went out can then show as not sent, and sending it again delivers it twice.
 
 ### Post-quantum key exchange
 
@@ -97,8 +142,8 @@ To mount Bulwark under a URL prefix (e.g. `https://example.com/webmail`):
    ```bash
    docker build --build-arg NEXT_PUBLIC_BASE_PATH=/webmail --build-arg NEXT_PUBLIC_LOCALE_PREFIX=always -t bulwark-webmail .
    ```
-   The published `-always` images (for example `ghcr.io/bulwarkmail/webmail:1.19.1-always`) are built with the locale prefix mode but without a base path, so they don't replace this build for a subpath.
-2. Point your reverse proxy at the container **without stripping the prefix**. The app expects to receive requests under `/webmail/...` and serves all routes (`/webmail/api/...`, `/webmail/_next/static/...`, `/webmail/sw.js`, etc.) accordingly.
+   The published `-always` images (for example `ghcr.io/bulwarkmail/webmail:1.26.1-always`) are built with the locale prefix mode but without a base path, so they don't replace this build for a subpath.
+2. Point your reverse proxy at the container **without stripping the prefix**. The app expects to receive requests under `/webmail/...` and serves all routes there (`/webmail/api/...`, `/webmail/_next/static/...`, `/webmail/sw.js`, etc.).
 
 ```caddy
 example.com {
@@ -119,14 +164,10 @@ location /webmail/ {
 
 ## PWA paths
 
-If Bulwark serves a PWA, make sure these paths are forwarded as-is and not aggressively cached at the proxy:
+If Bulwark serves a PWA, forward these paths unchanged and don't cache them aggressively at the proxy:
 
 - `/manifest.webmanifest` - dynamic manifest
 - `/sw.js` - service worker (scope is automatically adjusted under a subpath)
 - `/api/pwa-icon/*` - auto-generated PWA icons
 - `/branding/*` - branding assets
 - `/api/push/preview` - fetches the text of a push notification for the service worker
-
-## Next step
-
-With Bulwark on HTTPS, users can install it as a [Progressive Web App](/docs/features/pwa) and get web push. To keep it current, see [Updating](/docs/deployment/updating).

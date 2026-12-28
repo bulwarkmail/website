@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/site-link";
 import { ArrowRight } from "@/components/icons";
 import type { Metadata } from "next";
 import { Navbar } from "@/components/navbar";

@@ -1,7 +1,6 @@
 ---
 title: Offline mode
 description: What Bulwark keeps on a device when users turn on offline mode, how it is protected, when it is deleted, and how to forbid it.
-order: 20
 edition: full
 editionNote: "Offline mode needs Bulwark's service worker, which Bulwark Lite doesn't register. Lite has no offline mode."
 ---
@@ -99,6 +98,14 @@ Or for a group only:
 }
 ```
 
+```picture
+name: device-offline
+alt: Offline mode on the Devices page: people may keep mail for 30 days, up to 25 MB per file and 500 MB per account
+width: 728
+1 | 86.8 | 20 | On: nobody keeps mail on a device
+2 | 67.6 | 33.4 | How far back the kept mail goes
+```
+
 ## Started offline
 
 When the browser opens Bulwark without a connection (or the mail server can't be reached at all) and the account keeps mail on the device, Bulwark starts from what it kept: the app from the service worker, the mail from the device, and the organisation's settings from the last policy it fetched (never the defaults, so a lock can't be lifted by going offline). Changes wait as usual; new mail only when the user has no plugins on (see above). When the server answers again, Bulwark signs in by itself and sends what waited. If a message is being written at that moment, it asks the user to reload instead, so the message isn't lost.
@@ -109,7 +116,7 @@ The service worker keeps the files of each Bulwark version apart. A tab that is 
 
 ## What isn't possible
 
-- **No protection against the unlocked profile:** see above. Bulwark doesn't ask for a password to open the mail kept offline.
+- **No protection against the unlocked profile:** see above. Bulwark asks for nothing to open the mail kept offline unless the user turns on **App lock** under **Settings > Privacy & security**, which asks for a PIN after a time without use. A forgotten PIN can't be recovered. Removing the local data to get back in deletes the mail kept on the device, and also the templates and plugin data that are only there, and signs out every account.
 - **Not everything:** older mail, folders the user never opened, search, calendar, contacts and files need the server.
 - **Browser storage can be cleared:** a browser that runs low on space, or a user who clears site data, deletes the cache and an unsent outbox. Bulwark asks the browser to keep it, but browsers decide.
 - **Other mail apps:** this only concerns the Bulwark web app. The Bulwark mobile app and other mail clients have their own storage.
@@ -117,7 +124,3 @@ The service worker keeps the files of each Bulwark version apart. A tab that is 
 ## Bulwark Lite
 
 Lite has no offline mode: it registers no service worker. The switch doesn't show there. The reload prompt after a deploy does work in Lite; it compares the build with `lite-build.json`.
-
-## Next step
-
-Go back to [device policies](/docs/guides/organisation/device-policies) for the other switches on the Devices page.

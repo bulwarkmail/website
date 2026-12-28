@@ -1,10 +1,10 @@
-import Link from "next/link";
+import Link from "@/components/site-link";
 import { CodeBlock } from "@/components/code-block";
-import { INSTALL_COMMAND } from "@/lib/site";
+import { IMAP_COMMANDS, INSTALL_COMMAND } from "@/lib/site";
 
 const GITHUB = "https://github.com/bulwarkmail/webmail";
 
-/** The installer: run it, answer two questions, open the setup link. */
+/** The installer: run it, answer its questions, open the setup link. */
 export function InstallerSteps() {
   return (
     <ol className="bw-steps">
@@ -18,7 +18,7 @@ export function InstallerSteps() {
       <li>
         <span className="bw-steps-n">2</span>
         <div>
-          Give it the hostname for the webmail and your Stalwart server&apos;s address. It sets up Docker, HTTPS with
+          Tell it which mail server you have, the hostname for the webmail and your Stalwart server&apos;s address. It sets up Docker, HTTPS with
           Let&apos;s Encrypt, a firewall and{" "}
           <Link href="/docs/deployment/updates" className="bw-link">
             automatic updates
@@ -70,6 +70,38 @@ export function DockerSteps() {
             reverse proxy
           </Link>{" "}
           in front for HTTPS. The docs have examples for Caddy, nginx and Traefik.
+        </div>
+      </li>
+    </ol>
+  );
+}
+
+/** For Dovecot, mailcow and other IMAP servers: Bulwark with the Legacy Proxy. The page it links has every step. */
+export function ImapSteps() {
+  return (
+    <ol className="bw-steps">
+      <li>
+        <span className="bw-steps-n">1</span>
+        <div>
+          Start Bulwark and its IMAP proxy on a server with Docker. Replace webmail.example.com with your own name.
+          <CodeBlock code={IMAP_COMMANDS} label="Copy the commands" />
+        </div>
+      </li>
+      <li>
+        <span className="bw-steps-n">2</span>
+        <div>
+          Open <code className="bw-icode">/setup</code> at that name and enter an email address. The setup finds your mail
+          server and tests it.
+        </div>
+      </li>
+      <li>
+        <span className="bw-steps-n">3</span>
+        <div>
+          Choose an admin password and sign in with your mail password.{" "}
+          <Link href="/docs/imap-proxy" className="bw-link">
+            Use Bulwark with an IMAP server
+          </Link>{" "}
+          has every step and the limits.
         </div>
       </li>
     </ol>

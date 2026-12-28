@@ -1,8 +1,8 @@
 ---
 title: Backup and restore
 description: "What the updater backs up before each update, where the backups are, how many it keeps, and how to restore one or copy it off the machine."
-order: 2
 edition: full
+editionNote: "The installer sets up Bulwark (not Lite)."
 ---
 
 # Backup and restore
@@ -19,7 +19,9 @@ The updater makes a backup:
 - when you run `bulwark backup create`,
 - before it takes over a Compose install.
 
-It checks the free space first and stops the update with `disk-full`, changing nothing, when the backup wouldn't fit.
+It checks the free space first and stops the update with `disk-full`, changing nothing, when the backup wouldn't fit. It also stops with `disk-full` when the data holds files that say they are far larger than the space they take.
+
+The mail proxy of an install with an [IMAP server](/docs/imap-proxy) has backups of its own in `/var/lib/bulwark/backups/legacy-proxy/`, one before each of its updates. `bulwark backup` doesn't list them; `bulwark rollback --mail-proxy --restore-data` uses the last one.
 
 ## How many are kept
 
@@ -52,9 +54,9 @@ A backup restores only into the install it was made for: a backup of another lay
 The backups live on the same disk as the data, so they protect against a bad update, not against losing the machine. Copy them somewhere else with the tool you already use, for example:
 
 ```bash
-rsync -a --delete root@mail.example.com:/var/lib/bulwark/backups/ /srv/backup/bulwark/
+rsync -a --delete root@webmail.example.com:/var/lib/bulwark/backups/ /srv/backup/bulwark/
 ```
 
-Restic, Borg or your hoster's snapshots work as well. Copy `/etc/bulwark` too: `webmail.env` holds the session secret and every setting from the environment, and without it the restored data needs a new configuration. Both are readable by root only; keep the copies as private.
+Restic, Borg or your hoster's snapshots work as well. Copy `/etc/bulwark` too: `webmail.env` holds the session secret and every setting from the environment, and without it the restored data needs a new configuration. `legacy-proxy.env` holds the keys to the mail logins the proxy keeps; without it everyone signs in again. They are readable by root only; keep the copies as private.
 
 To move an install to a new machine, put `webmail.env` into `/etc/bulwark/` and the latest backup folder into `/var/lib/bulwark/backups/` on the new machine, both owned by root, then run the installer and restore the backup with `bulwark backup restore`. The installer keeps an existing `webmail.env` with its secrets. This works for backups of the one `bulwark-data` volume a fresh install has; a backup of an install taken over from Compose with seven volumes only restores into that layout.

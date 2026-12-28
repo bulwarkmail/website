@@ -1,157 +1,116 @@
 ---
 title: Installation
-description: How to install and run Bulwark.
-order: 3
-edition: full
-editionNote: "This page installs Bulwark (not Lite). For static files with no Node process, see Bulwark Lite."
+description: Pick the way to install Bulwark that fits your server, and see what each one needs and leaves to you.
+edition: both
 ---
 
 # Installation
 
-On a Debian or Ubuntu server of its own, one command installs Bulwark with HTTPS and automatic updates:
+Bulwark is the webmail for a mail server you already have, Stalwart or [another one with IMAP](/docs/imap-proxy). Pick the row that describes your server.
 
-```bash
-curl -fsSL https://bulwarkmail.org/install.sh | sh
+| You have | Use | What you do yourself |
+| --- | --- | --- |
+| A Debian or Ubuntu server for the webmail | [The installer](/docs/deployment/installer): one command, with HTTPS and automatic updates, also with an IMAP server | answer its questions |
+| Proxmox VE, or another place for virtual machines | [Proxmox VE](/docs/deployment/installer/proxmox) or [the VM image](/docs/deployment/installer/vm-image), with the installer inside | answer two questions |
+| Docker, and a Stalwart that runs | [Docker](/docs/deployment/docker) | HTTPS with a reverse proxy, and updates |
+| Docker, and no mail server yet | [Docker Compose](/docs/deployment/docker/compose): Stalwart, Bulwark and HTTPS from one file | updates |
+| Docker, and Dovecot, mailcow, a hosting provider or another IMAP server | [Use Bulwark with an IMAP server](/docs/imap-proxy): Bulwark, the Legacy Proxy and HTTPS from one file | updates |
+| A web host for files only | [Bulwark Lite](/docs/getting-started/lite) | upload the new files for an update |
+| Only Stalwart, and no other server | [Install on Stalwart](/docs/deployment/stalwart-app): Stalwart serves Bulwark Lite itself | set the new version for an update |
+| Kubernetes | [Kubernetes](/docs/deployment/kubernetes) | the cluster |
+| Node.js without Docker | [Manual deployment](/docs/deployment/manual) | HTTPS, the service and updates |
+
+If two rows fit, take the upper one. [A few questions](/choose) help you decide, and [Editions](/docs/getting-started/editions) says what Bulwark Lite leaves out.
+
+## What every way needs
+
+- **A mail server.** Every way except the one for IMAP servers needs **Stalwart 1.0.3 or newer**. The devices people read mail on have to reach it over HTTPS, because the browser loads the mail straight from there. On an older Stalwart, [use Bulwark 1.22.5](/docs/deployment/updating/stalwart-1-0) until you update it.
+- **Two host names**, one for the mail server and one for the webmail. These docs use `mail.example.com` for Stalwart and `webmail.example.com` for Bulwark.
+- **One setting in Stalwart**, if that is your mail server, so that it accepts the webmail's address: see [Stalwart setup](/docs/getting-started/stalwart-setup).
+
+To look at Bulwark without a server, open the [demo](https://demo.bulwarkmail.org) or start the container in [demo mode](/docs/getting-started/demo-mode).
+
+## The setup wizard
+
+Bulwark (not Lite) is set up in the browser on its first start. It prints a link with a one-time token: the installer shows it at the end, and with Docker it is in `docker logs bulwark`. The token is valid for an hour; restart the container for a new one.
+
+### The token
+
+Paste the token, or open the whole link and it is filled in.
+
+```picture
+name: setup-token
+alt: The setup wizard's first screen with the setup token pasted into the field
+width: 668
+1 | 3 | 67.4 | The setup token from the container's log
+2 | 75.7 | 87.6 | Checks the token and opens the first step
 ```
 
-[Install with the installer](/docs/deployment/installer) says what it sets up and what it asks. The rest of this page is for running the container or the Node.js build yourself.
+### Mail server
 
-You configure Bulwark with the **web setup wizard**, the right choice for a fresh install, or with environment variables, when the config has to be immutable or checked into a repository. This page gets you to the point where either one applies.
+Choose **Stalwart** or **Another mail server**. For any other mail server, go on with [Use Bulwark with an IMAP server](/docs/imap-proxy#2-connect-your-mail-server).
 
-If you want no server process at all, skip this page: [Bulwark Lite](/docs/getting-started/lite) is the same client as a folder of static files, and its own install is three steps on the [static hosting](/docs/deployment/static) page.
+For Stalwart, enter its address, `https://mail.example.com`, and click **Test**. It has to say **Connected.** Bulwark's server and your browser both try the address, because mail goes straight from the mail server to the browser. Any other message says what stands in the way and how to fix it.
 
-## Prerequisites
-
-- A running **Stalwart Mail Server** with JMAP enabled, or the built-in demo backend if you're only poking at the UI. Bulwark needs Stalwart 1.0.3 or newer; Bulwark 1.22 is the last release for older servers ([supported versions](/docs/getting-started/stalwart-setup#supported-versions)). If you don't run Stalwart yet, follow the [official installation guide](https://stalw.art/docs/install/), then [Stalwart setup](/docs/getting-started/stalwart-setup) for the Bulwark-specific parts.
-- **Node.js 20.9 or later**, for a manual install only. The Docker image ships its own Node 24 runtime, so ignore this if you're using the container.
-
-## Quickest path: Docker + setup wizard
-
-<img class="theme-light-only" src="/screenshots/light-setup-server.webp" alt="The setup wizard's Mail server step, with the connection test passed" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-setup-server.webp" alt="The setup wizard's Mail server step, with the connection test passed" width="5120" height="2880" />
-
-The published Docker image is the shortest route to a working inbox, and there is nothing to write to `.env.local` first.
-
-```bash
-docker run -d --name bulwark -p 3000:3000 \
-  -v bulwark-data:/app/data \
-  ghcr.io/bulwarkmail/webmail:latest
+```picture
+name: setup-mail-server
+alt: The wizard's Mail server step with Stalwart chosen, its address entered and the test saying Connected
+width: 668
+1 | 2.8 | 28.9 | Also for another server with JMAP
+2 | 2.8 | 50.4 | The address has to work in people's browsers too
+3 | 2.8 | 59.6 | Has to be there before you click **Next**
+4 | 2.8 | 79.3 | Leave it on for Stalwart
 ```
 
-The one volume keeps everything the app writes under `/app/data`: the admin config, its runtime state (session secret, setup token, audit log), synced user settings, the credentials users connect for plugins, the telemetry id and the update-check state. If you plan to mount the admin config read-only after setup (see Review below), give it a volume of its own from the start by adding `-v bulwark-config:/app/data/admin`. The repository's `docker-compose.yml` mounts the directories one by one instead. Docker fills a new named volume from the image, owned by the app's user. If you use a bind mount to a host directory instead, make that directory writable by uid 1001.
 
-The wizard is locked behind a one-time setup token, which the container prints to its log:
-
-```bash
-docker logs bulwark
-```
-
-Open the link it prints (`http://<host>:3000/setup#token=…`), or open `http://localhost:3000` and paste the token on the first screen. The token is valid for an hour; restart the container to get a new one. After the token the wizard takes three steps:
-
-| Step | What it does |
+| The setup says | What to do |
 | --- | --- |
-| Mail server | Probes the JMAP server URL, takes optional extra servers with auto-pick by email domain, and toggles the Stalwart-specific features |
-| Sign-in | Turns OAuth2 / OIDC sign-in on or off and takes the client ID, secret and issuer URL; password sign-in stays available unless you make OAuth the only method |
-| Admin password | The password for `/admin`, and **More settings** for everything else |
+| … works, but browsers can't use it from here | Turn on [CORS in Stalwart](/docs/getting-started/stalwart-setup#2-allow-the-webmails-address), or give the mail server HTTPS. The message says which |
+| Bulwark's server reaches …, but your browser doesn't | The name works only inside the server's network, or the browser doesn't trust the certificate |
+| Your browser reaches …, but Bulwark's own server doesn't | Set [`JMAP_INTERNAL_SERVER_URL`](/docs/getting-started/configuration/environment-reference#jmap_internal_server_url-from-122) to an address that works from there, and restart Bulwark |
+| Bulwark finds no mail server at …, the address in `JMAP_INTERNAL_SERVER_URL` | That variable is wrong. Correct or remove it and restart Bulwark |
+| A web server asks for a password before … answers | Turn that prompt off for `/.well-known/jmap` and `/jmap` |
+| This Stalwart is older than 1.0.3 | Update Stalwart, or [use Bulwark 1.22.5](/docs/deployment/updating/stalwart-1-0) until then |
 
-**More settings** on the last step holds what nearly everyone leaves as it is, and its line spells out the current values: the session secret (generated for you), settings sync, anonymous usage stats (off by default), the log format and level, branding with the application name, logos and company details, and **Lock the configuration after setup**, which drops a `.config-locked` marker so the config volume can be remounted read-only. All of it is saved when you click **Apply and finish**; if a part can't be saved, More settings opens and names the part and the reason.
+### Sign-in
 
-The wizard writes to `ADMIN_CONFIG_DIR` (`/app/data/admin` in the container). Setting `JMAP_SERVER_URL` in the environment skips the wizard entirely and hands configuration to the environment.
+Click **Next** without changing anything if people sign in with their mail password. Single sign-on can be added at any time, see [Authentication](/docs/getting-started/configuration/authentication). With an IMAP server, this step isn't there.
 
-After that, users sign in on the login page with their Stalwart account.
+```picture
+name: setup-sign-in
+alt: The wizard's Sign-in step with single sign-on turned on, the client ID and issuer URL filled in and the redirect URI to register
+width: 668
+1 | 2.7 | 30.7 | Turns on single sign-on. Leave it off to sign in with mail passwords only
+2 | 3 | 44.5 | Register this address at the provider
+3 | 3 | 57.4 | From your identity provider
+```
 
-<img class="theme-light-only" src="/screenshots/light-login.webp" alt="The login page with the email and password fields" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-login.webp" alt="The login page with the email and password fields" width="5120" height="2880" />
+### Admin password
 
-## Script install from source
+Choose the password for the admin console at `/admin`, at least 8 characters.
 
-An older interactive script, `setup.sh`, still ships in the repository. It installs from a checkout with Node.js, Docker or Docker Compose, whichever you pick, and sets up no updates. For a server, use the [installer](/docs/deployment/installer) instead. The script still works:
+```picture
+name: setup-admin-password
+alt: The wizard's last step with the admin password typed twice, More settings folded and the Apply and finish button
+width: 668
+1 | 3 | 44.2 | The password for the admin console at /admin
+2 | 2.7 | 76.5 | Optional settings. The defaults are fine
+3 | 69.2 | 92.5 | Saves everything. Then **Sign in to your mailbox** opens the login page, and the admin console is one click away
+```
+
+**More settings** has the session secret (generated for you), settings sync, usage stats (off), logs, branding and **Lock the configuration after setup**. If a part can't be saved, More settings opens and names the part and the reason.
+
+After that, people sign in at `https://webmail.example.com` with their email address and mail password.
+
+To configure Bulwark from a file or your deployment tool instead, set `JMAP_SERVER_URL` in its environment. That skips the wizard; [Configuration](/docs/getting-started/configuration) has the rest.
+
+## The older setup script
+
+`setup.sh` installs from a checkout with Node.js, Docker or Docker Compose and sets up no updates. For a server, use the [installer](/docs/deployment/installer) instead. From 1.26, the script refuses Node.js 26.0.0 to 26.15.0, and with Docker or Docker Compose it publishes the port on `127.0.0.1` only, for a reverse proxy on the same machine.
+
+The address below serves the script of the latest release:
 
 ```bash
+curl -fsSL https://bulwarkmail.org/install | bash -s -- --dry-run   # shows what it would do
 curl -fsSL https://bulwarkmail.org/install | bash
 ```
-
-Read it before you pipe it into a shell, as you would with any install script. It also has a preview mode that changes nothing:
-
-```bash
-curl -fsSL https://bulwarkmail.org/install | bash -s -- --dry-run
-```
-
-## Manual install
-
-Every release also attaches a prebuilt standalone tarball (`bulwark-standalone-<version>-linux-amd64.tar.gz` and `-arm64`) to the [GitHub release](https://github.com/bulwarkmail/webmail/releases), which skips the clone and build below: unpack it and run `node server.js`. The [manual deployment](/docs/deployment/manual) page has the service file.
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/bulwarkmail/webmail.git
-cd webmail
-```
-
-### 2. Install dependencies
-
-```bash
-npm install
-```
-
-### 3. Pre-seed the environment (optional)
-
-You can skip this step and let the setup wizard configure the install on first launch. Only set environment variables when you want env-driven, immutable configuration:
-
-```bash
-cp .env.example .env.local
-```
-
-Edit `.env.local` and set at minimum:
-
-```env
-JMAP_SERVER_URL=https://your-stalwart-server.com
-APP_NAME=Bulwark
-```
-
-Bulwark reads environment variables at runtime, so you can reconfigure Docker deployments without rebuilding. When `JMAP_SERVER_URL` is set, the setup wizard is hidden.
-
-### 4. Start the server
-
-```bash
-npm run build
-npm start
-```
-
-Open [http://localhost:3000](http://localhost:3000) in your browser. If no `JMAP_SERVER_URL` is set, the setup wizard will walk you through the rest.
-
-### Developing without a mail server
-
-To work on the UI with no mail server anywhere in sight, copy the development environment. It starts a built-in mock JMAP server:
-
-```bash
-cp .env.dev.example .env.local
-npm run dev
-```
-
-Log in with any username and password. The mock server has its own test data. For the demo data set instead, set `DEMO_MODE=true`; [Demo mode](/docs/getting-started/demo-mode) covers what's in it and what it deliberately doesn't do.
-
-## Production build
-
-```bash
-npm run build
-npm start
-```
-
-The production server starts on port 3000 by default. Use the `PORT` environment variable to change it:
-
-```bash
-PORT=8080 npm start
-```
-
-## Updating
-
-For a source install:
-
-```bash
-git pull origin main
-npm install
-npm run build
-```
-
-Bulwark checks for a newer release at startup and shows an update notice in the app when one exists; a release that fixes a security advisory is flagged in red. Release channels, container upgrades, and which directories have to persist are on the [Updating](/docs/deployment/updating) page. An install made with the installer updates itself, see [Automatic updates](/docs/deployment/updates).

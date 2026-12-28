@@ -1,7 +1,6 @@
 ---
 title: Static hosting
 description: Build inputs, config.json, the CORS setting on Stalwart, and host snippets for Bulwark Lite.
-order: 2
 edition: lite
 editionNote: "This page is about Bulwark Lite on a static web host. Bulwark with its admin console is covered in Installation."
 ---
@@ -24,9 +23,6 @@ Bulwark Lite is a folder. This page is about getting that folder built the way y
    Or an equivalent reverse-proxy rule that allows your Lite origin with the `Authorization` and `Content-Type` headers on `/.well-known/jmap`, `/jmap/*`, `/api/auth`, `/auth/token` and, for Stalwart 1.0, `/auth/register`.
 
 That is the whole install. The rest of this page is for the cases where the defaults aren't right.
-
-<img class="theme-light-only" src="/screenshots/light-lite-inbox.webp" alt="The Bulwark Lite inbox served from static files under /webmail" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-lite-inbox.webp" alt="The Bulwark Lite inbox served from static files under /webmail" width="5120" height="2880" />
 
 ## config.json
 
@@ -58,11 +54,11 @@ The file is read by the browser at runtime, so edits take effect on the next pag
 
 These are the full edition's branding variables, camel-cased. Whatever the file says, the flags that only work with a server behind them are pinned off: OAuth, auto-SSO, settings sync, the Stalwart account features, the JMAP passthrough, dev mode.
 
-An optional `policy.json` next to it carries the same settings policy the admin console would write in the full edition (default settings, restrictions, theme policy). Plugins and sidebar apps stay off regardless of what it says.
+An optional `policy.json` next to it carries the same settings policy the admin console would write in the full edition (default settings, restrictions, theme policy). Plugins and sidebar apps stay off regardless of what it says. Without the file (a 404), the default settings apply. From 1.26, a request that fails on a first visit is not taken for a missing file: downloads, export and printing are off until the file loads.
 
 ### Your own themes
 
-From the release after 1.21.3, Lite can offer your own themes. Add a `themes.json` next to `policy.json`:
+Lite can offer your own themes. Add a `themes.json` next to `policy.json`:
 
 ```json
 {

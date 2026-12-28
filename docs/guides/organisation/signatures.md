@@ -1,7 +1,6 @@
 ---
 title: Signatures and disclaimers
 description: Give every message the organisation's signature, filled in with each user's details, and a legal disclaimer.
-order: 2
 edition: both
 ---
 
@@ -11,15 +10,20 @@ On **Admin > Users > Signatures** you write one signature for the organisation, 
 
 ## Set up a signature
 
-1. Pick who it is for in the **Applies to** bar: Everyone, or a domain or group from [Domains and groups](/docs/guides/organisation/domains-and-groups).
+1. Open **Admin > Users > Signatures** and look at the **Applies to** bar. For a signature the whole company uses, it has to say **Everyone**. For one domain or group, pick its entry from [Domains and groups](/docs/guides/organisation/domains-and-groups).
 2. Write the **HTML signature**. Click a placeholder to insert it at the cursor. The preview shows it with sample values; tick **For a user who filled in no details** to see what a user without a phone number gets.
 3. Optionally write a **Plain-text signature** for plain-text mail. Without one, Bulwark makes the text from the HTML.
-4. Save.
+4. Decide whether people may change it, in the **Signatures** row at the end of the section. Without a lock, the signature is a default: an address that has a signature of its own keeps it. **Lock** it when every mail has to carry it.
+5. Click **Save**. Users get it within 15 minutes, or when they reload Bulwark.
+6. Check it with two people: send a mail from each to yourself. Both carry the signature, each with their own name and address. With an entry for a group, take one person from the group and one from outside.
 
-Without a lock, the organisation signature is the default: an address that has no signature of its own gets it, and users can still write their own. To make it the signature of everyone, lock it (see below).
-
-<img class="theme-light-only" src="/screenshots/light-admin-signatures.webp" alt="The Signatures page in the admin console, with the organisation signature, its placeholders and a disclaimer" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-admin-signatures.webp" alt="The Signatures page in the admin console, with the organisation signature, its placeholders and a disclaimer" width="5120" height="2880" />
+```picture
+name: org-signature
+alt: The Signatures page in the admin console with an HTML signature, its plain-text version and the list of placeholders
+width: 728
+1 | 91.6 | 17.5 | The signature, with placeholders for each user's details
+2 | 55.7 | 60 | Click one to insert it at the cursor
+```
 
 ### Placeholders
 
@@ -48,8 +52,13 @@ Use `{full_name}` where the signature should show titles such as "Dr." or "PhD".
 
 **User details** on the same page lists the details the signature asks for. Users fill them in once under **Settings > Account > Your details**, which shows the fields the signatures and disclaimers of any of their addresses use (a group address can have its group's), with a preview of the signature their main address sends. The details count for every address the user sends from.
 
-<img class="theme-light-only" src="/screenshots/light-composer-org-signature.webp" alt="A new message with the organisation signature filled in with the sender's name, job title, department and phone number" width="5120" height="2880" />
-<img class="theme-dark-only" src="/screenshots/dark-composer-org-signature.webp" alt="A new message with the organisation signature filled in with the sender's name, job title, department and phone number" width="5120" height="2880" />
+```picture
+name: composer-signature
+alt: A message being written: Nora's name, job title, company and phone number stand in the organisation signature, and the disclaimer below it is marked Added when you send
+width: 577
+1 | 49.7 | 62.6 | The organisation signature with Nora's details
+2 | 26 | 86.7 | The disclaimer, below every message
+```
 
 ### Lock or hide it
 
@@ -60,9 +69,17 @@ The **Signatures** row at the end of the section sets what users may change:
 
 A lock without an organisation signature only stops users from changing the signatures they have.
 
+```picture
+name: org-signature-lock
+alt: The preview of the organisation signature for Alex Example, and the Signatures row with Lock ticked
+width: 728
+1 | 13.8 | 9.9 | What a user's signature looks like
+2 | 76.8 | 76.6 | Lock: replaces every user's own signature
+```
+
 ### Which signature an address gets
 
-The signature follows the user's domain and groups, like every Organisation setting. An address of a group the user is a member of (sending as `sales@example.com`) gets the signature of the group's entry when a group entry names that group; every other address of the user, an alias in another domain included, gets the user's. With several accounts signed in, a message gets the signature of the account it is sent from.
+The signature follows the user's domain and groups, like every setting under **Users**. An address of a group the user is a member of (sending as `sales@example.com`) gets the signature of the group's entry when a group entry names that group; every other address of the user, an alias in another domain included, gets the user's. With several accounts signed in, a message gets the signature of the account it is sent from.
 
 ## Set up a disclaimer
 

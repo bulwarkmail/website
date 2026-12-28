@@ -1,7 +1,6 @@
 ---
 title: Deprecations
 description: Plugin slots, kit parts and API routes that still work in Bulwark, and what replaces each.
-order: 12
 edition: full
 editionNote: "Plugins run in Bulwark (not Lite)."
 ---

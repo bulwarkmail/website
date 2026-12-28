@@ -1,7 +1,6 @@
 ---
 title: Master-user impersonation
 description: Land platform admins directly inside a tenant's mailbox via signed JWT handoff, without storing tenant passwords.
-order: 11
 edition: full
 editionNote: "Impersonation goes through Bulwark's server (not Lite). Lite has no way to open another user's mailbox."
 ---
@@ -143,6 +142,7 @@ The banner takes its colours from the theme, and **Back to platform** signs out.
 - **Lifetime ceiling:** `exp - iat` may not exceed 300 seconds regardless of what the signer asks for.
 - **Injection-safe mailbox parsing:** any `%` or `:` in the mailbox claim causes the token to be rejected, since either character would otherwise corrupt the master-user auth string.
 - **Session-only cookies:** the impersonated session does not survive a browser quit, and it ends after 8 hours at the latest.
+- **No admin rights:** from 1.26, a support session can't open the admin dashboard with the mailbox's rights, even when the mailbox is an admin's. The admin password still works there.
 - **Server log line** per accepted handoff (`impersonation_granted`), with `jti`, `mailbox`, `tenant_id`, `actor_user_id`, `iss`, the expiry, client IP, referer, user agent and whether a way back was kept (`restorable`). Returning is logged as `impersonation_returned`. Neither appears in the admin console's audit log.
 - **Return handle:** the kept session never reaches the browser. The handle in `jmap_impersonation_restore` only opens it together with the same impersonation's `jmap_impersonation` cookie, works once, and expires with the impersonation. A copy tried in another browser is refused and leaves the way back intact.
 
@@ -175,7 +175,3 @@ Errors other than the 404 come as JSON, `{"error": "..."}`; the 404 is plain tex
 - **Way back after a restart:** without `REDIS_URL` the kept session lives in the process's memory, so after a restart during an impersonation you sign in again.
 - **Single master account:** all impersonations go through one master user. Per-tenant master accounts and JWKS-based rotation are not yet supported; open an issue if you need them.
 - **HS256 only:** nobody has asked for RS256 or EdDSA yet. Open an issue if you would use it.
-
-## Next step
-
-[Running Bulwark for customers](/docs/deployment/hosting-providers) covers the rest of a hosting setup: servers picked by domain, branding per web address and several replicas.

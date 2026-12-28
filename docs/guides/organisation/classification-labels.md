@@ -1,7 +1,6 @@
 ---
 title: Classification labels
 description: Let users mark outgoing mail as Internal, Confidential or VS-NfD, require a label, and show the label of received mail.
-order: 12
 edition: both
 ---
 
@@ -30,7 +29,7 @@ Remove every label to turn the feature off. With no labels, the composer shows n
 
 | Field | What it does |
 | --- | --- |
-| Name and colour | What users see in the picker and on received mail. |
+| Name and colour | What users see in the picker and on received mail. The colour on received mail is for your organisation's own mail. |
 | Description | Shown under the label in the picker. |
 | Marking | The text in the `SIO-Label` header. Empty uses the name. Received mail is matched by it. |
 | Sensitivity | The `Sensitivity` header (RFC 2156) Outlook shows above the message: none, Personal, Private or Company-Confidential (Outlook calls it Confidential). |
@@ -55,7 +54,7 @@ A quick reply has no picker. It sends with the original's label (by the same rul
 
 A message from a plugin's forward (`api.email.forward`, used by the e-invoice plugin) gets the original's label or the default the same way. If a label is required and there is neither, the forward isn't sent and the user is told to forward it from the composer.
 
-Received mail with a known label shows a coloured chip next to the sender, in the reader and in conversations, for example "Classification: Confidential". The message list doesn't show it. Anyone can write these headers, so the chip is information only: Bulwark never relaxes anything because of a received label.
+Received mail with a known label shows a chip next to the sender, in the reader and in conversations. The message list doesn't show it. From 1.26, the chip has the label's colour, for example "Classification: Confidential", only on mail that someone in your organisation handed in on your own mail server. Other mail shows a plain chip that says "Sender's label: Confidential". Anyone can write these headers, so the chip is information only: Bulwark never relaxes anything because of a received label.
 
 ## What goes into the message
 
@@ -82,7 +81,7 @@ These don't carry a label: calendar invitations and replies to them, read receip
 
 The labels of a domain or group scope replace Everyone's as a whole: list, default, requirement and extra header together. In a scope, click **Set labels for this scope** to start from Everyone's labels and change them, or **Use Everyone's labels** to go back.
 
-The labels come from the account and address the message goes out from. A user who sends from a group mailbox whose group has its own scope gets the group's labels; in the Pro interface, a message from another account's identity gets that account's labels.
+The labels come from the account and address the message goes out from. A user who sends from a group mailbox whose group has its own scope gets the group's labels; with [tabs](/docs/features/tabs), a message from another account's identity gets that account's labels.
 
 ## The policy file
 
@@ -111,7 +110,7 @@ Each label also takes `description`. `sensitivity` is `""`, `Personal`, `Private
 
 ## Require encryption for a label
 
-Expand a label under **Organisation → Classification**, enable **Require encryption** and save. For file-based configuration, add `"requireEncryption": true` to that label in `organisation.labels.list`. Existing labels keep their current behaviour unless you enable this setting.
+Expand a label under **Users → Classification**, enable **Require encryption** and save. For file-based configuration, add `"requireEncryption": true` to that label in `organisation.labels.list`. Existing labels keep their current behaviour unless you enable this setting.
 
 Install a trusted S/MIME or OpenPGP plugin and provision keys for the sender and every recipient. Test the rule with a synthetic message before rollout. Select the label and try sending with encryption off. Bulwark should keep the message open. Then enable encryption in the composer and send to a recipient who can decrypt the test message.
 

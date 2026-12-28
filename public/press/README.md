@@ -23,6 +23,6 @@ The screenshots are captured by script, not edited by hand: the scripts in the [
 - Source: https://github.com/bulwarkmail/webmail
 - Licence: GNU AGPL v3
 - Mail server: Stalwart Mail Server, over JMAP
-- Stalwart versions: 0.16.6 or newer, and 1.0 with Bulwark 1.18.0 or newer
+- Stalwart versions: 1.0.3 or newer. On an older server, use Bulwark 1.22 until it is updated: https://bulwarkmail.org/docs/deployment/updating/stalwart-1-0
 - Contact: dev@bulwarkmail.org
 - Trademarks: Stalwart is a trademark of Stalwart Labs. Bulwark is an independent project.

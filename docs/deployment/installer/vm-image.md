@@ -1,20 +1,19 @@
 ---
 title: The VM image
 description: "Bulwark as a ready VM image for KVM, Proxmox, VirtualBox, VMware and Hyper-V: which file to take, the first start on the console or through cloud-init, SSH, and disk size."
-order: 0.5
 edition: full
 editionNote: "The VM image runs Bulwark (not Lite). For static files with no Node process, see Bulwark Lite."
 ---
 
 # The VM image
 
-Each release from 1.25 on comes with a VM image: Debian 13 with Bulwark set up by the same [installer](/docs/deployment/installer). Import it, start it, answer two questions on the console or pass them through cloud-init, and the webmail runs with HTTPS and [automatic updates](/docs/deployment/updates). The image holds the webmail only, not a mail server: you point it at a JMAP server you already run, such as [Stalwart](/docs/getting-started/stalwart-setup).
+Each release from 1.25 on comes with a VM image: Debian 13 with Bulwark set up by the same [installer](/docs/deployment/installer). Import it, start it, answer two questions on the console or pass them through cloud-init, and the webmail runs with HTTPS and [automatic updates](/docs/deployment/updates). The image holds the webmail only, not a mail server: you point it at a [Stalwart](/docs/getting-started/stalwart-setup) you already run, or at a [mail server with IMAP](/docs/imap-proxy).
 
 On Proxmox VE, one command on the host does the download and the import for you, see [Proxmox VE](/docs/deployment/installer/proxmox).
 
 ## Which file
 
-The files are on the [latest release](https://github.com/bulwarkmail/webmail/releases/latest). Their names carry the version, such as `bulwark-webmail-1.25.0-amd64.qcow2`.
+The files are on the [latest release](https://github.com/bulwarkmail/webmail/releases/latest). Their names carry the version, such as `bulwark-webmail-1.26.1-amd64.qcow2`.
 
 | File | For |
 | --- | --- |
@@ -32,7 +31,7 @@ No image has a password or a key in it. Nobody can log in until you set one, see
 `SHA256SUMS` on the release lists every file's checksum:
 
 ```bash
-v=1.25.0
+v=1.26.1
 gh release download $v -R bulwarkmail/webmail -p "bulwark-webmail-$v-amd64.qcow2" -p SHA256SUMS
 sha256sum -c --ignore-missing SHA256SUMS
 ```
@@ -40,7 +39,7 @@ sha256sum -c --ignore-missing SHA256SUMS
 Each image also has a build provenance attestation, which shows that the release workflow in `bulwarkmail/webmail` built it. Check it with the [GitHub CLI](https://cli.github.com/):
 
 ```bash
-gh attestation verify bulwark-webmail-1.25.0-amd64.qcow2 --repo bulwarkmail/webmail --source-ref refs/tags/1.25.0
+gh attestation verify bulwark-webmail-1.26.1-amd64.qcow2 --repo bulwarkmail/webmail --source-ref refs/tags/1.26.1
 ```
 
 For the Hyper-V file, verify the `.vhdx.zip` before you unzip it.
@@ -50,7 +49,7 @@ For the Hyper-V file, verify the `.vhdx.zip` before you unzip it.
 The first start runs once and takes a few minutes. Until it is through, the machine serves nothing and the console shows no login prompt. Open the VM's console to follow it; the questions appear on the screen and on the serial console at the same time, and the first answer counts.
 
 ```text
-Bulwark Webmail 1.25.0: first start of this machine
+Bulwark Webmail 1.26.1: first start of this machine
 
 ok    new SSH host keys
 This machine needs a few answers before it serves the webmail.
@@ -72,14 +71,15 @@ When a step fails, the console shows `FAIL` with the reason and tries again afte
 Without cloud-init, the console asks:
 
 ```text
-Hostname for the webmail (like mail.example.com):
+Hostname for the webmail (like webmail.example.com):
 Network: dhcp or static [dhcp]:
+With another mail server than Stalwart (Dovecot, mailcow, a hosting provider), answer imap.
 Your mail server's JMAP URL (like https://mail.example.com):
 ```
 
 - **Hostname**: the name the webmail is served on. Behind your own proxy (`"proxy": "local"`) it isn't asked.
 - **Network** is only asked when cloud-init didn't configure it. Press Enter for DHCP. `static` asks for the interface (when there is more than one), the address with prefix length such as `192.0.2.10/24`, the gateway and the DNS servers, and applies them right away.
-- **JMAP URL**: the console checks it from the machine before it goes on, like the installer does. A pasted `/.well-known/jmap` at the end is dropped.
+- **JMAP URL**: the console checks it from the machine before it goes on, like the installer does. A pasted `/.well-known/jmap` at the end is dropped. With another mail server than Stalwart, answer `imap`. You then enter the mail server in the setup wizard.
 
 Then it offers SSH:
 
@@ -103,14 +103,14 @@ Without internet, it tries again every 15 seconds for 10 minutes from the first 
 The console prints the address and the setup link, the same as the installer:
 
 ```text
-Bulwark Webmail 1.25.0 runs at https://mail.example.com
+Bulwark Webmail 1.26.1 runs at https://webmail.example.com
 
 Finish the setup in your browser (the link works for one hour):
 
-  https://mail.example.com/setup#token=…
+  https://webmail.example.com/setup#token=…
 ```
 
-Open the link to set the admin password in the [setup wizard](/docs/getting-started/installation#quickest-path-docker--setup-wizard). The address stays above the console's login prompt after every start, with the machine's IP address, and so does the setup link while the wizard is still open. It is refreshed every 10 minutes, so a new link shows there when the old one ran out.
+Open the link to set the admin password in the [setup wizard](/docs/getting-started/installation#the-setup-wizard). The address stays above the console's login prompt after every start, with the machine's IP address, and so does the setup link while the wizard is still open. It is refreshed every 10 minutes, so a new link shows there when the old one ran out. From 1.26, only root can read the file behind that text.
 
 Point the hostname's A (and AAAA) record at the machine before the first start, or answer `s` when the DNS check fails:
 
@@ -127,7 +127,7 @@ Every cloud and most hypervisors pass cloud-init data, and the image takes its a
 ```yaml
 #cloud-config
 hostname: mail
-fqdn: mail.example.com
+fqdn: webmail.example.com
 ssh_authorized_keys:
   - ssh-ed25519 AAAA... you@laptop
 write_files:
@@ -146,11 +146,12 @@ Every key is optional. An unknown key or a wrong value makes the console show wh
 | Key | Default | What it does |
 | --- | --- | --- |
 | `jmapUrl` | | Your mail server's JMAP URL. Without it, the console asks. |
+| `mailServer` | `stalwart` | `other` for a mail server with IMAP. The mail proxy is installed too, and `jmapUrl` isn't needed. |
 | `hostname` | cloud-init's `fqdn` | The name the webmail is served on, when it differs from the machine's name. |
 | `proxy` | `caddy` | `local` puts the machine behind your own proxy, like the installer's `--no-caddy`: the webmail answers on `http://127.0.0.1:3000` and no hostname is needed. |
 | `email` | | Contact address for Let's Encrypt. |
 | `channel` | `stable` | The [update channel](/docs/deployment/updates#channels): `stable`, `beta` or `off`. |
-| `version` | the newest release | Install this webmail version, such as `1.25.0`, instead of the newest. Any version but the image's own needs internet: without it, the first start shows `FAIL` and tries again every minute. |
+| `version` | the newest release | Install this webmail version, such as `1.26.1`, instead of the newest. Any version but the image's own needs internet: without it, the first start shows `FAIL` and tries again every minute. |
 | `skipDnsCheck` | `false` | Don't check that the hostname points at this machine. |
 | `updateWait` | `600` | Seconds to wait for the internet before starting without updates, 0 to 86400. |
 
@@ -164,7 +165,7 @@ SSH is off on a new machine, and port 22 is closed in the firewall. It turns on 
 The user is `admin`, and it may use `sudo`:
 
 ```bash
-ssh admin@mail.example.com
+ssh admin@webmail.example.com
 ```
 
 When you skip SSH on the console and cloud-init gave no key, the machine has no login at all. The webmail and its admin console work as usual, and updates run by themselves.
@@ -176,7 +177,7 @@ When you skip SSH on the console and cloud-init gave no key, the machine has no 
 Copy the image to the libvirt storage, grow it and import it. `--cloud-init` takes the user-data above:
 
 ```bash
-cp bulwark-webmail-1.25.0-amd64.qcow2 /var/lib/libvirt/images/bulwark.qcow2
+cp bulwark-webmail-1.26.1-amd64.qcow2 /var/lib/libvirt/images/bulwark.qcow2
 qemu-img resize /var/lib/libvirt/images/bulwark.qcow2 20G
 virt-install --name bulwark --memory 2048 --vcpus 2 --import \
   --disk /var/lib/libvirt/images/bulwark.qcow2,bus=virtio \
@@ -203,16 +204,16 @@ On ESXi, **Create / Register VM > Deploy a virtual machine from an OVF or OVA fi
 Unzip the `.vhdx.zip` and create a generation 2 machine with the disk. Secure Boot needs the **Microsoft UEFI Certificate Authority** template, not the default Windows one:
 
 ```powershell
-Expand-Archive bulwark-webmail-1.25.0-amd64.vhdx.zip -DestinationPath C:\VMs
-Resize-VHD -Path C:\VMs\bulwark-webmail-1.25.0-amd64.vhdx -SizeBytes 20GB
+Expand-Archive bulwark-webmail-1.26.1-amd64.vhdx.zip -DestinationPath C:\VMs
+Resize-VHD -Path C:\VMs\bulwark-webmail-1.26.1-amd64.vhdx -SizeBytes 20GB
 New-VM -Name bulwark -Generation 2 -MemoryStartupBytes 2GB -SwitchName "Default Switch" `
-  -VHDPath C:\VMs\bulwark-webmail-1.25.0-amd64.vhdx
+  -VHDPath C:\VMs\bulwark-webmail-1.26.1-amd64.vhdx
 Set-VMProcessor -VMName bulwark -Count 2
 Set-VMFirmware -VMName bulwark -SecureBootTemplate MicrosoftUEFICertificateAuthority
 Start-VM bulwark
 ```
 
-`New-VM` gives the machine one CPU, so `Set-VMProcessor` sets two. `Default Switch` exists on Windows 10 and 11 only. On Windows Server, put in the name of an external virtual switch. In Hyper-V Manager, the template is under **Settings > Security > Template**. With the default Windows template the machine doesn't start, and its screen says "The signed image's hash is not allowed (DB)".
+`New-VM` gives the machine one CPU, so `Set-VMProcessor` sets two. `Default Switch` exists on Windows 10 and 11 only. On Windows Server, put in the name of an external virtual switch. In Hyper-V Manager, the template is under **Settings > Password & sign-in > Template**. With the default Windows template the machine doesn't start, and its screen says "The signed image's hash is not allowed (DB)".
 
 Connect to the machine to answer on its console. Its IP address shows there and above the login prompt. Hyper-V Manager shows it too, under **Networking**, once the machine is up.
 

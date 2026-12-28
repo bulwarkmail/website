@@ -1,7 +1,6 @@
 ---
 title: Third-party traffic
 description: Stop Bulwark and your users' browsers from contacting any service outside your own servers, and check what stays reachable.
-order: 6
 edition: both
 ---
 
@@ -51,11 +50,11 @@ Every outside host Bulwark knows about, and what happens to it:
 | `extensions.bulwarkmail.org` | Marketplace, installs and update checks in the admin console (server) | `EXTENSION_DIRECTORY_URL` pointing at your own directory | Off, unless `EXTENSION_DIRECTORY_URL` points at another host |
 | `connector.bulwarkmail.org` | Links in the docs and the directory that open your instance; the connector asks your server what it can open | `CONNECTOR_ENABLED=false` | The capabilities endpoint answers 404 |
 | `icons.duckduckgo.com` | Sender logos next to messages, fetched by your server | Users can turn sender icons off in **Settings > Message list** | Avatars show initials; `/api/favicon` answers 403 |
-| `<sender domain>` (BIMI) | Brand logos for messages that pass DMARC: DNS records at the sender's domain, then the logo and certificate they name (server) | Users can turn sender icons off in **Settings > Message list** | Avatars show no brand logos; `/api/bimi` answers 403 |
-| `www.google.com` | Tapping the address of a calendar event opens Google Maps, the default map service (browser) | Nothing; it's a link the user taps. From the release after 1.22.2, **Maps for event addresses** under **User policy > Locked settings** picks another service, or locks one | The address is plain text with a copy button |
-| `www.openstreetmap.org` | From the release after 1.22.2, tapping the address of a calendar event opens OpenStreetMap, when the user or the admin chose it (browser) | Nothing; it's a link the user taps. **Maps for event addresses** under **User policy > Locked settings** can lock another service | The address is plain text with a copy button |
-| `cartes.app` | From the release after 1.22.2, tapping the address of a calendar event opens cartes.app, when the user or the admin chose it (browser) | Nothing; it's a link the user taps. **Maps for event addresses** under **User policy > Locked settings** can lock another service | The address is plain text with a copy button |
-| `openpgpkey.<recipient domain>` | OpenPGP key lookup (WKD) for PGP plugins: your server fetches the key, from the release after 1.22.2 (up to 1.22.2 the browser does) | Don't install a PGP plugin that looks keys up | The lookup is refused; `/api/wkd-lookup` answers 403 |
+| `<sender domain>` (BIMI) | Brand logos for messages that pass DMARC: DNS records at the sender's main domain (at a subdomain only when the message's remote pictures may load, from 1.26), then the logo and certificate they name (server) | Users can turn sender icons off in **Settings > Message list** | Avatars show no brand logos; `/api/bimi` answers 403 |
+| `www.google.com` | Tapping the address of a calendar event opens Google Maps, the default map service (browser) | Nothing; it's a link the user taps. **Maps for event addresses** under **User policy > Locked settings** picks another service, or locks one | The address is plain text with a copy button |
+| `www.openstreetmap.org` | Tapping the address of a calendar event opens OpenStreetMap, when the user or the admin chose it (browser) | Nothing; it's a link the user taps. **Maps for event addresses** under **User policy > Locked settings** can lock another service | The address is plain text with a copy button |
+| `cartes.app` | Tapping the address of a calendar event opens cartes.app, when the user or the admin chose it (browser) | Nothing; it's a link the user taps. **Maps for event addresses** under **User policy > Locked settings** can lock another service | The address is plain text with a copy button |
+| `openpgpkey.<recipient domain>` | OpenPGP key lookup (WKD) for PGP plugins: your server fetches the key | Don't install a PGP plugin that looks keys up | The lookup is refused; `/api/wkd-lookup` answers 403 |
 | `redirector.gvt1.com` | Desktop app only: a spellcheck dictionary from Google, for a language the operating system has no checker for. The text being written isn't sent | Answer no when the composer asks. It asks once, and nothing is fetched before a yes | The composer doesn't ask, and the app has no address to fetch dictionaries from |
 | `randomuser.me`, `img.freepik.com` | Sample photos with the built-in mock server only (`DEV_MOCK_JMAP=true`) | Don't run the mock server | Not shown |
 
@@ -121,7 +120,7 @@ Lite has no server, so most of the table doesn't apply: there is no telemetry, v
 
 [Company calendars](/docs/guides/organisation/company-calendars) are fetched by the browser in Lite, from the address in `policy.json`. The switch doesn't stop them, but the page security policy of a build made with `LITE_NO_THIRD_PARTY_TRAFFIC=true` allows only the JMAP server, so a feed on any other host is refused there.
 
-A static build made with `LITE_NO_THIRD_PARTY_TRAFFIC=true` ships with the switch on, and every page carries a security policy that allows only its own origin and the JMAP server from `LITE_JMAP_SERVER_URL`; the `_headers`, nginx and Caddy examples in the zip carry the same policy. Without a server URL, or with custom servers allowed, the policy lets the browser connect to any host, while images, fonts and media stay limited to the page's own origin. The bundle for installing Lite as a Stalwart Application doesn't get the per-page policy.
+A static build made with `LITE_NO_THIRD_PARTY_TRAFFIC=true` ships with the switch on, and every page carries a security policy that allows only its own origin and the JMAP server from `LITE_JMAP_SERVER_URL`; the `_headers`, nginx and Caddy examples in the zip carry the same policy. Without a server URL, or with custom servers allowed, the policy lets the browser connect to any host, while images, fonts and media stay limited to the page's own origin. In the bundle for installing Lite as a Stalwart Application, the policy limits pictures, fonts and media to the bundle's own origin and the configured mail server; connections stay open for the sign-in provider.
 
 If you turn the switch on in `config.json` of a build made without it, Lite relies on its in-app checks. Add the policy in your web server to get the browser's backstop too, for example in nginx (replace the JMAP server with yours):
 
@@ -134,7 +133,3 @@ add_header Content-Security-Policy "default-src 'self'; script-src 'self' 'unsaf
 - **Per domain or group:** the server's own requests belong to no user, so the switch can't follow the domain and group entries. Settings users can change, like external content, can be locked per domain or group as usual.
 - **Remote images in mail with the switch on:** loading them would contact the sender's servers, which is what the switch stops.
 - **Network-level enforcement:** Bulwark stops its own requests and tells the browser what to refuse; it doesn't filter the network. If you need a guarantee against anything Bulwark doesn't know about, add an egress firewall that lets the server reach only your mail server and lets browsers reach only Bulwark and the mail server.
-
-## Next step
-
-Go on to [Shared tags](/docs/guides/organisation/shared-tags).

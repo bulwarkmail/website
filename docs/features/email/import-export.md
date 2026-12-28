@@ -1,7 +1,6 @@
 ---
 title: Import and export mail
 description: Bring in mail from Thunderbird, Outlook, Gmail or .eml files, and save a folder or your whole mailbox as a file.
-order: 4
 edition: both
 ---
 
@@ -11,7 +10,7 @@ You can move old mail into Bulwark from files, and save your mail as files to ke
 
 ## Import
 
-Right-click the folder the mail should go into and choose **Import mail…**, or open **Settings > Backup & import** and click **Import…** next to **Import mail** under **Mail files**. Then click **Choose files…** and pick one or more files:
+Right-click the folder the mail should go into and choose **More actions > Import mail…**, or open **Settings > Backup & import** and click **Import…** next to **Import mail** under **Mail files**. Then click **Choose files…** and pick one or more files:
 
 <img class="theme-light-only" src="/screenshots/light-backup.webp" alt="Settings, Backup & import: importing and exporting mail files" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-backup.webp" alt="Settings, Backup & import: importing and exporting mail files" width="5120" height="2880" />
@@ -29,11 +28,13 @@ Click **Import**. The dialog shows how far it got. **Run in background** hides i
 
 <div class="bw-note"><b>Note.</b> Mail servers take only so much at once. With the usual settings that is about 1000 messages or 50 MB an hour. A larger import pauses, says until when, and goes on by itself. Ask your administrator to raise the limit if you are moving a large mailbox.</div>
 
+A file in a ZIP that unpacks to more than the ZIP says it holds is left out, and the summary names it.
+
 **Cancel import** stops it. What was imported stays. To go on later, even after closing the browser, import the same file into the same folder again: Bulwark offers to continue where the last import stopped. Messages already imported are skipped, and messages that failed are tried again.
 
 ## Export
 
-Right-click a folder and choose **Export folder…** to save that folder, or open **Settings > Backup & import** and click **Export…** next to **Export all mail** under **Mail files** to save every folder of your account.
+Right-click a folder and choose **More actions > Export folder…** to save that folder, or open **Settings > Backup & import** and click **Export…** next to **Export all mail** under **Mail files** to save every folder of your account.
 
 Pick a format:
 

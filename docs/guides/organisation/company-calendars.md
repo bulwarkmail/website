@@ -1,7 +1,6 @@
 ---
 title: Company calendars
 description: Give every user in a domain or group read-only calendars such as holidays, office closures or company events.
-order: 15
 edition: both
 ---
 
@@ -61,7 +60,7 @@ Only that host, on that port, gets the exception: not a redirect to another port
 
 A feed that can't be fetched keeps showing what it had. A feed that failed and was never fetched answers with its error for a minute before Bulwark asks again. Users whose scope no longer has the feed lose its events the next time their calendar checks it.
 
-The hosts stay reachable with [No third-party traffic](/docs/guides/organisation/third-party-traffic) on, and **Organisation > Security** lists each one under **Still reachable** as "Company calendar".
+The hosts stay reachable with [No third-party traffic](/docs/guides/organisation/third-party-traffic) on, and **Users > Security** lists each one under **Still reachable** as "Company calendar".
 
 ## The upload limit
 
@@ -101,7 +100,7 @@ In `policy.json` the calendars are `organisation.calendars.feeds`. Each has an `
 
 Members of `sales@example.com` see both calendars; everyone else sees the holidays.
 
-Company calendars need Bulwark's session secret (`SESSION_SECRET`, or the one it writes on first start): the server fetches a feed for the signed-in user it reads from their session. Without a secret, users get the feeds without addresses and can't load them; only the admin console sees the addresses.
+Company calendars need Bulwark's session secret (`SESSION_SECRET`, or the one it writes on first start): the server fetches a feed for the signed-in user it reads from their session. Without a secret, users get the feeds without addresses and can't load them; only the admin console sees the addresses. From 1.26, the webmail's server also has to reach the mail server, which confirms the sign-in before a feed goes out.
 
 ## Bulwark Lite
 
@@ -118,7 +117,3 @@ Lite has no server, so the browser fetches the feed address itself:
 - **Free/busy:** the events live only in the browser, so they don't make anyone busy in the event editor's free time or other people's free/busy. That is on purpose: a holiday calendar shouldn't block everyone.
 - **Answering:** attendees in a feed are dropped. A company calendar shows events, never invitations to answer.
 - **Other apps:** the calendars exist only in Bulwark. Phone and desktop calendar apps that use CalDAV don't see them; subscribe to the feed there instead.
-
-## Next step
-
-Go on to [Find a time](/docs/guides/organisation/find-a-time).

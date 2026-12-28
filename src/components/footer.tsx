@@ -1,4 +1,4 @@
-import Link from "next/link";
+import Link from "@/components/site-link";
 import { BulwarkMark } from "@/components/bulwark-mark";
 import { MadeInEuBadge } from "@/components/eu-badge";
 
@@ -57,14 +57,14 @@ const COLUMNS: { h: string; links: { label: string; href: string }[] }[] = [
   },
 ];
 
-export function Footer() {
+export function Footer({ docs = false }: { docs?: boolean }) {
   const year = new Date().getFullYear();
   return (
     <footer className="bw-foot">
       <div className="bw-w">
         <div className="bw-foot-in">
           <div className="bw-foot-brand">
-            <Link href="/" className="bw-brandmark">
+            <Link docs={docs} href="/" className="bw-brandmark">
               <BulwarkMark size={24} />
               <span>Bulwark</span>
             </Link>
@@ -79,7 +79,7 @@ export function Footer() {
               <ul>
                 {c.links.map((l) => (
                   <li key={l.label}>
-                    <Link href={l.href}>{l.label}</Link>
+                    <Link docs={docs} href={l.href}>{l.label}</Link>
                   </li>
                 ))}
               </ul>

@@ -5,7 +5,10 @@ import "./globals.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { StarsProvider } from "@/components/stars-provider";
 import { fetchStars } from "@/lib/github-stars";
+import { ClickEvents } from "@/components/click-events";
+import { CLEAN_VISIT } from "@/lib/click-events";
 import { OG_IMAGES } from "@/lib/og";
+import { SITE_URL } from "@/lib/site";
 
 // One family for everything and a mono for code. Hanken Grotesk (OFL) is a
 // variable font, so one file per subset covers 400, 500 and 600. The files are
@@ -70,8 +73,6 @@ const jetbrainsMono = JetBrains_Mono({
   weight: ["400", "500"],
   display: "swap",
 });
-
-const SITE_URL = "https://bulwarkmail.org";
 
 const PRE_PAINT = `(function(){var h=document.documentElement,k=document.cookie;try{var c=k.match(/(?:^|;\\s*)bw_theme=(light|dark)(?:;|$)/),t=c?c[1]:null;if(!t){try{t=localStorage.getItem('theme')}catch(e){}}if(t==='dark'||(t!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches))h.classList.add('dark')}catch(e){}try{var m=k.match(/(?:^|;\\s*)bw_account=([A-Za-z0-9_-]+={0,2})(?:;|$)/);if(m&&m[1].length<=2048){var b=m[1].replace(/=+$/,'').replace(/-/g,'+').replace(/_/g,'/');b+='==='.slice((b.length+3)%4);var s=atob(b),a=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(Uint8Array.from(s,function(x){return x.charCodeAt(0)})));if(a&&a.v===1&&typeof a.n==='string'&&a.n.trim())h.setAttribute('data-bw-account','')}}catch(e){}try{localStorage.removeItem('edition')}catch(e){}})()`;
 
@@ -175,17 +176,22 @@ export default async function RootLayout({
             older version of the site stored. */}
         <script dangerouslySetInnerHTML={{ __html: PRE_PAINT }} />
         {process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID ? (
-          <script
-            defer
-            src={process.env.NEXT_PUBLIC_UMAMI_SCRIPT_URL ?? 'https://umami.bulwarkmail.org/script.js'}
-            data-website-id={process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID}
-            data-do-not-track="true"
-          />
+          <>
+            <script dangerouslySetInnerHTML={{ __html: CLEAN_VISIT }} />
+            <script
+              defer
+              src={process.env.NEXT_PUBLIC_UMAMI_SCRIPT_URL ?? 'https://umami.bulwarkmail.org/script.js'}
+              data-website-id={process.env.NEXT_PUBLIC_UMAMI_WEBSITE_ID}
+              data-do-not-track="true"
+              data-before-send="bwCleanVisit"
+            />
+          </>
         ) : null}
       </head>
       {/* The font variables sit on <html> because the tokens in globals.css
           resolve them on :root. */}
       <body className="antialiased">
+        <ClickEvents />
         <ThemeProvider>
           <StarsProvider stars={stars}>{children}</StarsProvider>
         </ThemeProvider>

@@ -1,7 +1,6 @@
 ---
 title: Proxmox VE
 description: "One command in the Proxmox VE node's shell creates a Bulwark VM from the release's image: what it asks, its flags, the VM it creates, cloud-init and snippets, errors, and the same by hand with qm."
-order: 0.6
 edition: full
 editionNote: "The Proxmox VM runs Bulwark (not Lite). For static files with no Node process, see Bulwark Lite."
 ---
@@ -28,14 +27,14 @@ Bridges: vmbr0
 Bridge [vmbr0]:
 
 Optional, for cloud-init. Left empty, the VM's console asks on the first start.
-Hostname for the webmail (like mail.example.com):
+Hostname for the webmail (like webmail.example.com):
 Your mail server's JMAP URL (like https://mail.example.com):
 SSH public key file for the user admin:
 ```
 
 Press Enter to take the value in brackets. The VM id defaults to the next free one, the storage to `local-lvm`, `local-zfs` or `local`, whichever takes VM disks, and the bridge to `vmbr0`.
 
-The last three go to the VM through cloud-init. Leave them empty and the VM's console asks for the hostname and the JMAP URL on the first start. The SSH key can be a file such as `/root/.ssh/id_ed25519.pub` or the key line itself. Without a key, SSH stays off, see [SSH](/docs/deployment/installer/vm-image#ssh).
+The last three go to the VM through cloud-init. Leave them empty and the VM's console asks for the hostname and the JMAP URL on the first start. For a mail server with IMAP, leave the JMAP URL empty and answer `imap` on the VM's console. The SSH key can be a file such as `/root/.ssh/id_ed25519.pub` or the key line itself. Without a key, SSH stays off, see [SSH](/docs/deployment/installer/vm-image#ssh).
 
 ## Unattended runs
 
@@ -43,7 +42,7 @@ Pass the answers as flags after `proxmox.sh`:
 
 ```bash
 bash -c "$(curl -fsSL https://bulwarkmail.org/proxmox.sh)" proxmox.sh \
-  --vmid 120 --hostname mail.example.com --jmap-url https://mail.example.com \
+  --vmid 120 --hostname webmail.example.com --jmap-url https://mail.example.com \
   --ssh-key /root/.ssh/id_ed25519.pub --yes
 ```
 
@@ -85,7 +84,7 @@ The hostname reaches the VM as the VM's name: Proxmox's cloud-init passes the VM
 On a bridge without DHCP, give the address:
 
 ```bash
-bash -c "$(curl -fsSL https://bulwarkmail.org/proxmox.sh)" proxmox.sh --hostname mail.example.com --ip 192.0.2.10/24 --gateway 192.0.2.1 --yes
+bash -c "$(curl -fsSL https://bulwarkmail.org/proxmox.sh)" proxmox.sh --hostname webmail.example.com --ip 192.0.2.10/24 --gateway 192.0.2.1 --yes
 ```
 
 Without `--ip` the VM's console asks for the address on the first start.
@@ -93,11 +92,11 @@ Without `--ip` the VM's console asks for the address on the first start.
 At the end it prints the VM's address, which the guest agent reports once the VM is up:
 
 ```text
-VM 120 (mail.example.com) is ready.
+VM 120 (webmail.example.com) is ready.
 Its console shows the first start: the web UI > VM 120 > Console, or `qm terminal 120` (Ctrl+O leaves it).
-The first start installs updates and the webmail; then point mail.example.com at the VM's address.
+The first start installs updates and the webmail; then point webmail.example.com at the VM's address.
 The VM's address: 192.0.2.10
-The webmail will be at https://mail.example.com once that name points at 192.0.2.10.
+The webmail will be at https://webmail.example.com once that name points at 192.0.2.10.
 ```
 
 Follow the [first start](/docs/deployment/installer/vm-image#the-first-start) on the console. It ends with the setup link, which also stays above the console's login prompt.
@@ -141,6 +140,8 @@ The command stops with `bulwark proxmox:` and the reason. Nothing stays behind: 
 | /var/tmp has … MB free; the download needs about 4 GB | Free some space there, or run it with `TMPDIR` set to a directory with room. |
 | could not download …/SHA256SUMS | Check the node's internet access, and with `--version` that the release exists. |
 | the release has no machine image for … | The release is older than 1.25. Leave `--version` out or pick a newer one. |
+| could not check the signature of … | The GitHub CLI couldn't get the keys: the node is offline, a firewall is in the way or there is a rate limit. Allow the hosts the message names and run it again. |
+| --version is a release like 1.25.0 | Give a release number. |
 | the checksum of … does not match SHA256SUMS | The download is broken or was changed. Run the command again. |
 | … is not a hostname / JMAP server URL / SSH public key | Correct the value; the message shows an example. |
 
@@ -161,7 +162,7 @@ The snippet with the JMAP URL stays when the VM goes; the last line removes it f
 The same steps without the script, for an amd64 node. Download the image and the checksums, and check them:
 
 ```bash
-v=1.25.0
+v=1.26.1
 cd /var/tmp
 curl -fLO https://github.com/bulwarkmail/webmail/releases/download/$v/bulwark-webmail-$v-amd64.qcow2
 curl -fLO https://github.com/bulwarkmail/webmail/releases/download/$v/SHA256SUMS
@@ -171,7 +172,7 @@ sha256sum -c --ignore-missing SHA256SUMS
 Create the VM, import the disk and grow it:
 
 ```bash
-qm create 120 --name mail.example.com --ostype l26 --cores 2 --memory 2048 \
+qm create 120 --name webmail.example.com --ostype l26 --cores 2 --memory 2048 \
   --machine q35 --bios seabios --cpu x86-64-v2-AES \
   --scsihw virtio-scsi-single --net0 virtio,bridge=vmbr0 \
   --serial0 socket --vga serial0 --agent enabled=1 --onboot 1 --tags bulwark
