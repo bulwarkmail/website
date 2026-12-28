@@ -127,11 +127,19 @@ From 1.26.1, on/off settings accept `true`, `1`, `yes`, `on` and `false`, `0`, `
 
 ### `STALWART_VERSION`
 
-- **Purpose:** the Stalwart version the anonymous telemetry heartbeat reports as `stalwart_version`.
+- **Purpose:** the Stalwart version the anonymous telemetry heartbeat reports as `stalwart_version`. In the next release, Bulwark also checks this version for `STALWART_FREE_BUSY_SHARING`, even with telemetry off.
 - **Required:** no.
 - **Default:** empty, and the heartbeat reports `null`: Stalwart doesn't publish its version, so Bulwark doesn't look it up. Before {{BULWARK_VERSION}}, Bulwark read the JMAP server's `Server` response header when this was unset. Stalwart sends no such header, so those releases reported `null` or the version of a reverse proxy in front of it.
-- **When to set it:** when telemetry is on and you want the heartbeat to include your Stalwart version, for example `1.2.4`. Change it when you upgrade Stalwart.
+- **When to set it:** when you set `STALWART_FREE_BUSY_SHARING=true` or want the heartbeat to include your Stalwart version. Change it when you upgrade Stalwart.
 - **See also:** [Telemetry privacy](/docs/legal/privacy/telemetry).
+
+### `STALWART_FREE_BUSY_SHARING`
+
+- **Purpose:** in the next release, **Find a time** shows an attendee as available when Stalwart returns an empty list of busy times.
+- **Required:** no.
+- **Default:** `false`. Accepts `true`, `1` or `yes`.
+- **When to set it:** only if you have enabled free/busy sharing on Stalwart and set `STALWART_VERSION` to the installed version, 1.3.2 or later. This setting does not turn sharing on. It works only with one fixed JMAP server, without a server list, a server assigned by domain or a custom server at sign-in.
+- **See also:** [Find a time](/docs/guides/organisation/find-a-time).
 
 ### `STALWART_API_URL` _(deprecated in 1.5.0)_
 
@@ -501,6 +509,14 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 - **Default:** `false`. Accepts `true`, `1`, `yes` or `on`.
 - **Precedence:** also a switch in the admin console (Security > Third-party traffic). When the environment turns it on, the admin console can't turn it off.
 - **When to set it:** when the server and its users' browsers must not contact anything you don't run yourself. Self-hosted replacements, such as your own extension directory or push relay, keep working.
+
+### `FAVICON_UPSTREAM_URL`
+
+- **Purpose:** in the next release, the address Bulwark asks for sender icons. The server replaces `{domain}` with the sender's main domain.
+- **Required:** no.
+- **Default:** `https://icons.duckduckgo.com/ip3/{domain}.ico`.
+- **When to set it:** if your network can't reach DuckDuckGo or you run your own icon service. Use an HTTP or HTTPS address such as `https://icons.example.com/{domain}.ico`. Put `{domain}` in the path or query, never in the host name.
+- **Privacy:** with [No third-party traffic](/docs/guides/organisation/third-party-traffic) on, Bulwark still sends domains to a custom host. Choose a service you trust.
 
 ### `CONNECTOR_ENABLED`
 

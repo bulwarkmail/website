@@ -27,7 +27,9 @@ With it off, Stalwart still answers free/busy for people the user already shares
 
 ## Free/busy has to be shared
 
-Stalwart shows a person's busy times only from calendars shared with the person asking, with free/busy or read access, by name or through a group they are in. For everyone else it answers with no busy time at all, which looks exactly like a free day. So Bulwark never counts an attendee without any busy time as free, unless the organiser can see their calendar. It marks them as "busy times unknown", says so under the timeline, and still finds free times for the others.
+Stalwart shows busy times only for calendars shared with the organiser, directly or through a group, with free/busy or read access. An empty answer can mean the person is free or hasn't shared their calendar. Unless the organiser can see the calendar, Bulwark then shows "busy times unknown" and finds times for the others.
+
+In the next release, if you run one fixed Stalwart server, version 1.3.2 or later, with free/busy sharing enabled (`Calendar.shareFreeBusy`), set `STALWART_VERSION` and `STALWART_FREE_BUSY_SHARING=true` in Bulwark. Use the installed Stalwart version. With sharing enabled, Stalwart refuses requests for hidden busy times, so Bulwark can show **Available** for an empty answer. Leave the flag off if sharing is off, or people who haven't shared can look free.
 
 Attendees outside the organisation can't be checked at all and are listed as "outside your organisation".
 
@@ -70,5 +72,4 @@ Both work the same in Lite: the lookups and the share are plain JMAP from the br
 ## What isn't possible
 
 - **People outside your server:** JMAP can only ask for the free/busy of accounts on the same server.
-- **Telling free from not shared:** Stalwart's answer is the same for both, so an attendee without visible busy time stays "unknown".
 - **Working hours of the attendees:** only the organiser's hours count. Stalwart doesn't publish other people's working hours.

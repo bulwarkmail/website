@@ -44,7 +44,9 @@ width: 400
 
 When you organise an event with attendees, **Find a time** under the attendee list opens More options on **Availability**: a timeline of the event's day with a row for you and for each attendee, their busy times in grey and the event marked over them. Click the timeline to move the event. Under it, Bulwark says who is busy at the chosen time and lists up to three free times nearest the event; click one and the event moves there. The arrow keys move the event on the timeline by 15 minutes, and with Shift they change its length. When no time on that day is free for everyone, **Find the next free time** moves the event to the first free time in the next ten working days. It uses your working days and day hours from Settings > Calendar and your time zone, and treats tentative time as busy.
 
-Bulwark can only see busy times in calendars that are shared with you, or with a group you are in. When it can't tell for some people, a note under the timeline says so, and pointing at a name says why: outside your organisation, not found on the server, or "busy times unknown" when it sees no busy time at all and can't tell whether they are free or haven't shared. Your administrator can set up the sharing for everyone; see [Find a time](/docs/guides/organisation/find-a-time).
+Bulwark can only see busy times in calendars that are shared with you, or with a group you are in. When it can't tell for some people, a note under the timeline says so, and pointing at a name says why: outside your organisation, not found on the server, or "busy times unknown" when it sees no busy time at all and can't tell whether they are free or haven't shared.
+
+In the next release, if your organisation uses a single Stalwart server with free/busy sharing enabled, your administrator can set `STALWART_FREE_BUSY_SHARING=true` in Bulwark and `STALWART_VERSION` to the installed version (1.3.2 or later). An empty list then means **Available**. For setup instructions, see [Find a time](/docs/guides/organisation/find-a-time).
 
 ## Share your free/busy
 

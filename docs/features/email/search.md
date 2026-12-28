@@ -33,7 +33,7 @@ Click the filter icon next to the search bar to open the advanced search panel. 
 | **From**           | Sender name or address             |
 | **To**             | Recipient name or address          |
 | **Subject**        | Text in the subject line           |
-| **Has the words**  | Text in the message body           |
+| **Has the words**  | In the next release, the text from the search bar. Editing it here also changes the search bar |
 | **Date**           | Any time, past week, month or year, or a custom range |
 | **Size**           | Larger than a few MB, or a custom range in KB |
 | **Search in**      | All folders except Spam and Trash, all folders, or one folder |
