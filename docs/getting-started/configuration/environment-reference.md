@@ -289,10 +289,9 @@ Stalwart's own scopes (`urn:stalwart:oauth:scope:security`, `urn:stalwart:oauth:
 
 ### `COOKIE_SECURE`
 
-- **Purpose:** force cookies to be marked as `Secure`.
-- **Required:** no.
-- **Default:** `true` when `COOKIE_SAME_SITE=none` or `NODE_ENV=production`, otherwise `false`.
-- **When to set it:** override when reverse-proxying terminates TLS in front of an `http://` Bulwark and you need explicit control.
+- **Purpose:** sets the `Secure` flag on cookies. An explicit value overrides the defaults below. Only `true` turns it on.
+- **Mailbox:** on when `COOKIE_SAME_SITE=none` or `NODE_ENV=production`, otherwise off.
+- **Admin console and setup wizard:** on for HTTPS requests. Bulwark checks `X-Forwarded-Proto` first, then the request URL. Without a request, it uses `NODE_ENV=production`.
 
 ## Settings sync
 
@@ -1310,7 +1309,7 @@ If both the env var (e.g., `SESSION_SECRET`) and the `_FILE` variant (e.g., `SES
 - `BULWARK_SOURCE_MAPS` _(from 1.20)_ - Read at build time (a Docker build argument). `1` builds browser source maps with debug IDs for an error tracker; the build moves them out of what ships (the Docker `sourcemaps` stage, or `SOURCEMAPS_OUT` for the Lite build) and fails if one would ship. Default off. See [Readable stack traces](/docs/deployment/monitoring#readable-stack-traces).
 - `BULWARK_BASE_PATH` _(from 1.20)_ - Set in the image from the `NEXT_PUBLIC_BASE_PATH` build argument, for the Docker health check. Don't set it.
 - `KUBERNETES_SERVICE_HOST` - Set by Kubernetes. The telemetry heartbeat reports the platform as `k8s` when it's present.
-- `NODE_ENV` - `production` in the image. Decides the `COOKIE_SECURE` default.
+- `NODE_ENV` - `production` in the image. See [cookie defaults](#cookie_secure).
 - `NEXT_TURBOPACK_ROOT` - Overrides the Turbopack root folder for `next build` and `next dev`. Default: the project folder.
 - `NEXT_PUBLIC_APP_VERSION`, `NEXT_PUBLIC_GIT_COMMIT`, `NEXT_PUBLIC_DEV_MOCK_JMAP`, `NEXT_PUBLIC_BULWARK_LITE`, `NEXT_PUBLIC_LITE_BUILD_ID` and `NEXT_PUBLIC_LITE_TARGET` - Filled in by the build itself (the version from the `VERSION` file, the others from the variables above and the Lite build). Don't set them.
 - `NEXT_RUNTIME` and `NEXT_TELEMETRY_DISABLED` - Belong to Next.js. The image turns Next.js telemetry off.

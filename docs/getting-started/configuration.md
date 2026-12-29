@@ -84,7 +84,7 @@ JMAP_SERVER_URL=https://mail.example.com
 | `SESSION_SECRET`              | No              | generated on first start                  | Encrypts Remember-me, settings sync, multi-account, and embedded SSO                       |
 | `SESSION_SECRET_FILE`         | No              | empty                                     | Path to a file containing the session secret                                               |
 | `COOKIE_SAME_SITE`            | No              | `lax`                                     | Cookie `SameSite` attribute (`lax`, `none`, `strict`)                                      |
-| `COOKIE_SECURE`               | No              | derived from env                          | Force `Secure` flag on cookies                                                             |
+| `COOKIE_SECURE`               | No              | [depends on the cookie](/docs/getting-started/configuration/environment-reference#cookie_secure) | Override the `Secure` flag on mailbox, admin and setup cookies                                                             |
 | `SETTINGS_SYNC_ENABLED`       | No              | `false`                                   | Enables encrypted server-side settings sync across devices and accounts                    |
 | `SETTINGS_DATA_DIR`           | No              | `./data/settings`                         | Directory for encrypted settings storage (resolves to `/app/data/settings` in Docker)      |
 | `PLUGIN_SECRETS_DIR`          | No              | `plugin-secrets` next to the settings dir | Credentials users save for plugins, encrypted (`/app/data/plugin-secrets` in Docker)       |
