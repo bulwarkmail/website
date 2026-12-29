@@ -27,24 +27,35 @@ Each GitHub release also carries the standalone Node.js tarballs (`bulwark-stand
 
 ## Upgrading
 
-Before a Docker or Compose update, [check the volumes](#what-survives-an-upgrade). Recreating the container discards any data stored only inside it.
+Before a Docker or Compose update, [check the volumes](#what-survives-an-upgrade) and back up your data volumes and configuration files. Recreating the container discards any data stored only inside it.
 
 **Docker Compose**
 
-If you pinned a version or digest, change it in the Compose file first.
+Use the same Docker account and context that created the Compose project. If you pinned a version or digest, change it in `docker-compose.yml` first.
 
-```bash
-docker compose pull
-docker compose up -d
-```
+1. Pull the new images and recreate containers only if the pull succeeds:
+
+   ```bash
+   docker compose pull && docker compose up -d
+   ```
+
+   You should see the updated images pulled and the containers recreated. If `docker compose pull` fails (for example a typo in a pinned tag, a network error or a full disk), the chain stops before `up -d` and the running containers stay up.
+
+2. Check that every service is running:
+
+   ```bash
+   docker compose ps
+   ```
+
+   All services should show **Up** (and `bulwark` healthy). Check sign-in and admin settings. If startup fails, inspect `docker compose logs bulwark`, pin the previous tag in `docker-compose.yml`, restore your pre-update backup if needed and run `docker compose up -d`.
 
 **Plain Docker**
 
-[Pull your chosen tag or rebuild your own image](/docs/deployment/docker#updating), then recreate the container with its original volumes and environment.
+[Pull your chosen tag or rebuild your own image](/docs/deployment/docker#updating), stop and rename the old container instead of removing it, then start the replacement with its verified volumes and original environment.
 
 **Manual install**
 
-Follow [Updating a manual install](/docs/deployment/manual#updating). If you run the standalone server with systemd, copy the static files after each build and before restarting.
+Follow [Updating a manual install](/docs/deployment/manual#updating). Build the new tag in a fresh checkout beside `/opt/bulwark`, copy `.env.local` and (for systemd) the static files there, and swap directories only after the build succeeds.
 
 Keep `.env.local` across upgrades. Most settings take effect at runtime. If you build your own images, check the [build settings](/docs/getting-started/configuration/environment-reference) for the base path, locales and push relay. Use the same `BULWARK_BUILD_SEED` for all platforms of a build and change it for the next one.
 
@@ -98,15 +109,16 @@ The check is separate from the [anonymous usage heartbeat](/docs/legal/privacy/t
 
 With [several instances](/docs/deployment/multi-instance), keep the environment and secret files, including the original session secret. If `ADMIN_CONFIG_READONLY=true`, back up the mounted admin directory separately, including plugins, themes and branding. Back up the shared store before an upgrade.
 
-- Valkey or Redis with AOF or RDB: copy the persistence files from its data directory (`BGSAVE` first for an RDB snapshot), or snapshot its volume.
-- A managed service: take a snapshot in its console.
-- To [go back to one instance](/docs/deployment/multi-instance#going-back-to-one-instance), export the stored data to an empty, writable volume with `SHARED_STORE_EXPORT=1`. Before starting from it, remove `REDIS_URL`, `REDIS_URL_FILE` and `SHARED_STORE_EXPORT` and restore your original settings and mounts.
+- **Valkey or Redis with RDB**: run `BGSAVE` and wait for it to finish successfully (confirm with `LASTSAVE` or the store log) before copying the snapshot to a new file or directory.
+- **Valkey or Redis with AOF**: take a consistent snapshot of the entire persistence volume.
+- **Managed service**: take a snapshot in its console.
+- **Going back to one instance**: follow [Going back to one instance](/docs/deployment/multi-instance#going-back-to-one-instance). Run `SHARED_STORE_EXPORT=1` as a one-off job with automatic restarts disabled into an empty, writable volume, check for `Export from the shared store done` and a successful exit, remove `REDIS_URL`, `REDIS_URL_FILE` and `SHARED_STORE_EXPORT`, and keep the shared store intact until you can read saved settings and plugin credentials.
 
 Rolling updates work: replace replicas one at a time. While two versions run side by side a page may need a reload.
 
 ## Downgrading
 
-Pin the earlier tag and restart. Config files are read forwards and backwards for anything within a minor series, but a downgrade across a release that changed the config layout may leave keys the older build ignores. Take a copy of the config volume before a major upgrade.
+Back up all data volumes before upgrading. To downgrade, pin the earlier tag and restart. Config files are read forwards and backwards for anything within a minor series, but a downgrade across a release that changed the config or data layout may leave keys the older build ignores or cannot read; restore the matching pre-upgrade backup before starting the older version.
 
 ## Related pages
 
