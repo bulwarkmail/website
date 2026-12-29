@@ -112,6 +112,8 @@ Lite reads the switch from `config.json` next to `index.html`:
 }
 ```
 
+For the [Lite container image](/docs/deployment/static#container-image), set this in the mounted `config.json`. The Dockerfile doesn't take `LITE_NO_THIRD_PARTY_TRAFFIC` as a build argument.
+
 If `config.json` is missing or can't be read, Lite behaves as if the switch were on.
 
 An error tracker set in `policy.json` (`errorReporting`, from 1.20) is your own host and stays allowed by the in-app switch. The per-page policy of a build made with `LITE_NO_THIRD_PARTY_TRAFFIC=true` allows only the JMAP server, though, so in such a build browsers can't reach the tracker.

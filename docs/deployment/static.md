@@ -90,16 +90,17 @@ From 1.20, `policy.json` can also name an error tracker (Bugsink, GlitchTip, Sen
 
 ## Build inputs
 
-The release zip is built for the site root with no server URL. To bake in different defaults, dispatch the **Lite: Static bundle** workflow in the repository with its inputs, or build locally. Either way the knobs are environment variables read at build time:
+The release zip is built for the site root with no server URL. The **Lite: Static bundle** workflow lets you choose the server URL, app name, static base path, locales and demo mode. For the full set of options, set these variables when you run `npm run build:lite`.
 
 | Variable | Effect |
 | --- | --- |
+| `LITE_TARGET` | `static` by default. Choose `stalwart` for a [Stalwart Application zip](/docs/deployment/stalwart-app) and leave `NEXT_PUBLIC_BASE_PATH` empty. An explicit `--target` wins. |
 | `LITE_JMAP_SERVER_URL` | Default `jmapServerUrl` written into `config.json` (still editable afterwards) |
 | `LITE_APP_NAME` | Default `appName` |
 | `LITE_ALLOW_CUSTOM_ENDPOINT` | Default `allowCustomJmapEndpoint`; on by default when no server URL is given |
 | `LITE_REMEMBER_ME` | Default `rememberMeEnabled` |
 | `LITE_DEMO_MODE` | `true` builds the static demo, which needs no server |
-| `LITE_NO_THIRD_PARTY_TRAFFIC` | Default `noThirdPartyTraffic` |
+| `LITE_NO_THIRD_PARTY_TRAFFIC` | Sets `noThirdPartyTraffic` for a direct Lite build. With Docker, set it in the mounted `config.json`. |
 | `LITE_LOCALES` | Comma-separated subset of locales to export, e.g. `en,de`. Default: all 29 |
 | `NEXT_PUBLIC_BASE_PATH` | Mount the app under a sub-path, e.g. `/webmail`. Baked into every asset URL, so it can't be changed after the build |
 | `NEXT_PUBLIC_DEFAULT_LOCALE` | Locale the root page falls back to when the browser's languages match nothing exported |
@@ -278,7 +279,9 @@ The nginx config is generated from the same routing rules as `nginx.conf.example
 - The image serves from `/`, so give it a host of its own rather than a sub-path.
 - The browser still talks to the mail server directly, so the [CORS setting](#three-steps) applies as for any static host.
 
-To bake in different defaults or a locale subset, build the image yourself. The build args are the `LITE_*` [build inputs](#build-inputs):
+The Docker image always builds the `static` target for `/`. To turn off third-party traffic, set `"noThirdPartyTraffic": true` in the mounted `config.json`. The Dockerfile ignores `LITE_NO_THIRD_PARTY_TRAFFIC`.
+
+To build your own image, use `--build-arg` with `LITE_JMAP_SERVER_URL`, `LITE_APP_NAME`, `LITE_ALLOW_CUSTOM_ENDPOINT`, `LITE_REMEMBER_ME`, `LITE_DEMO_MODE`, `LITE_LOCALES`, `NEXT_PUBLIC_DEFAULT_LOCALE` or `GIT_COMMIT`. For example, to include English and German only, run the following command.
 
 ```bash
 docker build -f Dockerfile.lite --build-arg LITE_LOCALES=en,de -t bulwark-lite .
