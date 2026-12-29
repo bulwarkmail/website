@@ -54,8 +54,8 @@ This applies to Bulwark Lite too. It has the same version numbers.
 | --- | --- |
 | 1.4 and newer | Supported with Bulwark 1.26.3 or newer |
 | 1.0.3 to 1.3 | Supported |
-| 1.0.0 to 1.0.2 | Use Bulwark 1.22.7 until Stalwart is updated |
-| 0.16.6 and newer 0.16 | Use Bulwark 1.22.7 until Stalwart is updated |
+| 1.0.0 to 1.0.2 | Use Bulwark 1.22.8 until Stalwart is updated |
+| 0.16.6 and newer 0.16 | Use Bulwark 1.22.8 until Stalwart is updated |
 | 0.16.5 and older | Not supported |
 
 On an older server, current releases say so at sign-in: "Bulwark needs Stalwart 1.0.3 or later. Update Stalwart, or use Bulwark 1.22 until then." [Upgrading to Stalwart 1.0](/docs/deployment/updating/stalwart-1-0) covers the move.
