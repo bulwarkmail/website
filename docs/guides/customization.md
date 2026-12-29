@@ -109,7 +109,9 @@ When not set, the default Bulwark favicon is used.
 
 ## PWA branding
 
-When users install Bulwark as a Progressive Web App, the manifest is generated dynamically from the runtime config. You can customize the install experience and the splash screen:
+On a static host, [Bulwark Lite](/docs/deployment/static#configjson) uses `manifest.webmanifest`. To change the install name, edit `name` and `short_name` in that file too, or rebuild with `LITE_APP_NAME`.
+
+Full webmail generates the manifest from its runtime settings. You can customize the install experience and the splash screen.
 
 ```env
 APP_NAME=Acme Mail

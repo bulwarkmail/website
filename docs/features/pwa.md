@@ -36,7 +36,9 @@ Then turn on notifications: **Settings > Notifications > Turn on for this device
 
 ## Branding the installed app
 
-Bulwark builds the whole manifest at request time from configuration, so you can rebrand the installed app without rebuilding the image. Set the values below as environment variables or in the admin console under Branding → Progressive web app; the admin console wins over environment variables, and per-domain branding wins over both.
+On a static host, [Lite](/docs/deployment/static#configjson) uses a separate `manifest.webmanifest`. To change the install name, edit `name` and `short_name` there or rebuild with `LITE_APP_NAME`.
+
+Full webmail builds the manifest at request time, so you can rebrand the installed app without rebuilding the image. Set the values below as environment variables or in the admin console under Branding → Progressive web app; the admin console wins over environment variables, and per-domain branding wins over both.
 
 ```env
 APP_NAME=Acme Mail                 # Used in the manifest, browser tab, and SoftwareApplication metadata
@@ -135,7 +137,7 @@ Under **Settings > Files on this computer**, the desktop app can keep folders on
 
 If Bulwark sits behind a reverse proxy, make sure these paths are forwarded as-is:
 
-- `/manifest.webmanifest` - dynamic manifest
+- `/manifest.webmanifest` - dynamic in full webmail, a static file in Lite
 - `/sw.js` - service worker (must NOT be cached aggressively at the proxy; the query string carries the build id)
 - `/api/version` - the build the server runs, for the reload prompt after a deploy
 - `/api/offline/shell` - the files of the running build, for offline mode

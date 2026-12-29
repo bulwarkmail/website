@@ -753,7 +753,7 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
   - A provider that writes its Authentication-Results above its own Received line, such as GMX: list both its name and the host after `by` in its Received line, for GMX `TRUSTED_AUTHSERV_IDS="gmx.net mx-ha.gmx.net"`.
   - A filtering gateway in front of Stalwart: list the gateway's name. Stalwart must not add its own results to what the gateway relays, or those come first. In Stalwart, under SMTP DATA Stage, Add Headers, make Authentication-Results false for the gateway's addresses (`remote_ip`). Keep it on for everyone else, or let only the gateway reach port 25, or a sender can write the gateway's header themselves.
 - **How it's checked:** a listed server's results count only when they are the newest Authentication-Results in the message and every server that handled the message after them is your Stalwart or in the list. A server that took the message in from another one counts by the name after `by` in its Received line, so a hop such as `by localhost` has to be listed too. When no Received line sits above the results, they count only when the Received line right below them is a listed server taking the message in. Mail from an imported file never gets a verdict.
-- **Lite:** reads the same list from `trustedAuthservIds` in `config.json`, as a list or a comma-separated string.
+- **Lite:** reads `trustedAuthservIds` in `config.json` as an array of hostnames or a string separated by commas or spaces.
 
 ### `STALWART_SPAM_HEADERS`
 
