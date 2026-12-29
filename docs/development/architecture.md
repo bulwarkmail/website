@@ -89,9 +89,9 @@ webmail/
 │   ├── identity-store.ts
 │   ├── plugin-store.ts
 │   └── ...
-├── locales/                   # One directory per language, 29 of them:
-│                              #   ar ca cs da de en es et fa fr he hu it ja ko
-│                              #   lv mn nb nl pl pt ro ru sk th tr uk zh zh-TW
+├── locales/                   # One directory per locale, 34 in all
+│                              #   ar ca cs da de el en es et fa fr he hu it ja ko lv
+│                              #   mn nb nl nn pl pt ro ru sk sl sv th tr uk vi zh zh-TW
 ├── scripts/lite/              # Bulwark Lite: prepare, build, postbuild, verify
 ├── i18n/                      # next-intl configuration
 ├── public/                    # Static assets, branding, PWA icons, service worker

@@ -1078,7 +1078,7 @@ See [Running several instances](/docs/deployment/multi-instance) for the setup.
 
 - **Purpose:** fallback UI locale when the visitor's `Accept-Language` header matches no supported locale and no preference cookie is set.
 - **Default:** `en`. An unsupported value falls back to `en`.
-- **Supported:** `ar`, `ca`, `cs`, `da`, `de`, `en`, `es`, `et`, `fa`, `fr`, `he`, `hu`, `it`, `ja`, `ko`, `lv`, `mn`, `nb`, `nl`, `pl`, `pt`, `ro`, `ru`, `sk`, `th`, `tr`, `uk`, `zh`, `zh-TW`.
+- **Supported:** `ar`, `ca`, `cs`, `da`, `de`, `el`, `en`, `es`, `et`, `fa`, `fr`, `he`, `hu`, `it`, `ja`, `ko`, `lv`, `mn`, `nb`, `nl`, `nn`, `pl`, `pt`, `ro`, `ru`, `sk`, `sl`, `sv`, `th`, `tr`, `uk`, `vi`, `zh`, `zh-TW`.
 - **Docker note:** build your own image with `--build-arg NEXT_PUBLIC_DEFAULT_LOCALE=de`.
 
 ### `NEXT_PUBLIC_LOCALE_PREFIX` _(build-time)_

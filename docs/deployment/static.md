@@ -105,7 +105,7 @@ The release zip is built for the site root with no server URL. The **Lite: Stati
 | `LITE_REMEMBER_ME` | Default `rememberMeEnabled` |
 | `LITE_DEMO_MODE` | `true` builds the static demo, which needs no server |
 | `LITE_NO_THIRD_PARTY_TRAFFIC` | Sets `noThirdPartyTraffic` for a direct Lite build. With Docker, set it in the mounted `config.json`. |
-| `LITE_LOCALES` | Comma-separated subset of locales to export, e.g. `en,de`. Default: all 29 |
+| `LITE_LOCALES` | Comma-separated list such as `en,de`. The default includes all 34 [supported locales](/docs/getting-started/configuration/environment-reference#next_public_default_locale-build-time). |
 | `NEXT_PUBLIC_BASE_PATH` | Mount the app under a sub-path, e.g. `/webmail`. Baked into every asset URL, so it can't be changed after the build |
 | `NEXT_PUBLIC_DEFAULT_LOCALE` | Locale the root page falls back to when the browser's languages match nothing exported |
 | `GIT_COMMIT` | Commit shown in `lite-build.json` and the About screen |
