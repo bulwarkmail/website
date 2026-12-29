@@ -186,4 +186,5 @@ With [several instances](/docs/deployment/multi-instance) the licence is in the 
 | --- | --- | --- |
 | `BULWARK_LICENSE_SYNC` | on | `off` stops the daily sync and locks the switch on the Licence page |
 | `LICENSE_DATA_DIR` | `./data/license` | Where the licence and its sync state are stored |
+| `BULWARK_LICENSE_SERVER_URL` | `https://license.bulwarkmail.org` | Base URL of the licence server. Leave blank for the default. |
 | `BULWARK_LICENSE_PUBLIC_KEYS` | unset | Extra keys to check licences with, for testing against a licence server of your own _(from 1.23)_ |

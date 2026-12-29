@@ -101,8 +101,10 @@ JMAP_SERVER_URL=https://mail.example.com
 | `TELEMETRY_DATA_DIR`          | No              | `./data/telemetry`                        | Where the instance id and consent live; mount a volume to survive upgrades                   |
 | `BULWARK_UPDATE_CHECK`        | No              | `on`                                      | Set to `off` to stop the startup release check and the in-app update notice                 |
 | `BULWARK_UPDATE_CHECK_URL`    | No              | project release feed                      | Point the check at your own feed; an empty value disables it                                |
+| `BULWARK_UPDATER_DIR` | No | unset | Absolute path shared with the update agent. The installer sets `/run/bulwark-updater`. |
 | `VERSION_CHECK_DATA_DIR`      | No              | `./data/version-check`                    | Where the update check stores its state                                                     |
 | `BULWARK_LICENSE_SYNC`        | No              | `on`                                      | Set to `off` to stop the daily sync of an installed licence with the licence server         |
+| `BULWARK_LICENSE_SERVER_URL` | No | `https://license.bulwarkmail.org` | Base URL of the licence server |
 | `LICENSE_DATA_DIR`            | No              | `./data/license`                          | Where an installed licence and its sync state are stored                                    |
 | `TRUSTED_PROXY_DEPTH`         | No              | `1`                                       | Number of `X-Forwarded-For` hops to trust                                                  |
 | `REQUEST_BODY_BUDGET_MB`      | No              | `128`                                     | Megabytes of request bodies held in memory at once; over it, large requests get 503. `0` turns it off |

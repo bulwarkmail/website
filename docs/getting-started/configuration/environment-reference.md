@@ -541,6 +541,11 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 - **Purpose:** where the check stores its state.
 - **Default:** `./data/version-check`
 
+### `BULWARK_UPDATER_DIR`
+
+- **Purpose:** absolute path to the directory shared with the [update agent](/docs/deployment/updates). It contains `in/` for requests and `out/` for the agent's replies.
+- **Default:** unset. Bulwark looks for the agent only with an absolute path. The installer mounts the directory and sets this to `/run/bulwark-updater` in the container.
+
 ## Licence
 
 ### `BULWARK_LICENSE_SYNC` _(from 1.23)_
@@ -550,6 +555,11 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 - **Default:** on, and nothing is sent without a licence. It is also off whenever no third-party traffic is on.
 - **When to set it:** `off` (or `false`, `0`, `no`) on a server that must not contact the licence server. The switch on the Licence page is then locked, activation codes and support requests from the page are refused, and the licence is renewed by uploading the new file.
 - **See also:** [Licences and support](/docs/guides/licensing#daily-sync).
+
+### `BULWARK_LICENSE_SERVER_URL`
+
+- **Purpose:** base URL of the licence server. Bulwark strips trailing slashes.
+- **Default:** `https://license.bulwarkmail.org`. A blank value uses the default.
 
 ### `LICENSE_DATA_DIR` _(from 1.23)_
 
