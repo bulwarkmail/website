@@ -9,7 +9,9 @@ editionNote: "These variables configure Bulwark (not Lite). Lite reads config.js
 
 Every environment variable the Bulwark server reads in this release: the ones in `.env.example`, and the ones the code reads without advertising them there. Order and grouping follow the code's config map (`lib/admin/types.ts`) rather than the example file. Variables that only the test and build tooling read are listed at the end.
 
-Nearly all variables are evaluated at runtime, so Docker deployments can be reconfigured without rebuilding. The exceptions are `NEXT_PUBLIC_BASE_PATH`, `NEXT_PUBLIC_LOCALE_PREFIX`, `NEXT_PUBLIC_DEFAULT_LOCALE` and `NEXT_PUBLIC_PUSH_RELAY_URL`, which Next.js bakes in at build time. The Dockerfile takes the first three as `--build-arg`. For the push relay it has no build argument; add an `ARG`/`ENV` line for it before `next build`, or offer your relay under Features and settings > Push relays in the admin console instead.
+Most settings take effect at runtime. Next.js builds `NEXT_PUBLIC_BASE_PATH`, `NEXT_PUBLIC_LOCALE_PREFIX`, `NEXT_PUBLIC_DEFAULT_LOCALE` and `NEXT_PUBLIC_PUSH_RELAY_URL` into the app. Docker accepts the first three as build arguments. To offer another push relay, add it under **Features and settings > Push relays** in the admin console.
+
+If you build images for several platforms, use the same `BULWARK_BUILD_SEED` for all of them. See [Build and platform variables](#build-and-platform-variables).
 
 Bulwark normally checks the saved settings in `ADMIN_CONFIG_DIR/config.json` first, then the environment, then the defaults. Some environment settings take priority over a saved choice.
 
@@ -1105,6 +1107,11 @@ See [Running several instances](/docs/deployment/multi-instance) for the setup.
 - **Default:** off.
 - **Build-time:** the mock also needs `DEV_MOCK_JMAP` at build time, so it works under `npm run dev` or a build of your own. Release images and tarballs can't switch it on.
 
+### `DEV_MOCK_JMAP_TODAY` _(development only)_
+
+- **Purpose:** fixes the date the mock calendar counts from. Use `YYYY-MM-DD`.
+- **Default:** today.
+
 ## Translation proxy
 
 ### `LIBRETRANSLATE_URL` / `LIBRETRANSLATE_API_KEY` / `LIBRETRANSLATE_API_KEY_FILE`
@@ -1293,9 +1300,10 @@ If both the env var (e.g., `SESSION_SECRET`) and the `_FILE` variant (e.g., `SES
 
 ## Build and platform variables
 
-These aren't configuration, but the code reads them:
-
-- `GIT_COMMIT` - Read at build time (a Docker build argument). The commit shown in the login footer and Settings > About; without it, the build asks `git`.
+- `GIT_COMMIT` - The commit shown after sign-in under **Settings > About**. Docker accepts it as a build argument. Local builds ask `git` if you leave it unset.
+- `BULWARK_BUILD_SEED` - Give every platform of one build the same nonempty value. Change it for the next build. Docker accepts it as a build argument. Without it, each build gets a fresh ID and switching between replicas can trigger repeated update notices.
+- `BULWARK_BUILD_ID` - Used internally during the build. The browser bundle gets the same ID as `NEXT_PUBLIC_BUILD_ID`.
+- `NEXT_PUBLIC_BULWARK_DESKTOP` - The desktop build sets this to `1`. A regular webmail build compiles it to an empty string.
 - `BULWARK_BUILD` - Build label in the telemetry heartbeat. Default `release`.
 - `BULWARK_SOURCE_MAPS` _(from 1.20)_ - Read at build time (a Docker build argument). `1` builds browser source maps with debug IDs for an error tracker; the build moves them out of what ships (the Docker `sourcemaps` stage, or `SOURCEMAPS_OUT` for the Lite build) and fails if one would ship. Default off. See [Readable stack traces](/docs/deployment/monitoring#readable-stack-traces).
 - `BULWARK_BASE_PATH` _(from 1.20)_ - Set in the image from the `NEXT_PUBLIC_BASE_PATH` build argument, for the Docker health check. Don't set it.

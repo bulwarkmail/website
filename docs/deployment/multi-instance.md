@@ -177,6 +177,8 @@ Everything recovers by itself when the store is back. If the store comes back em
 
 ## Rolling updates
 
+When building your own images, pass the same nonempty `--build-arg BULWARK_BUILD_SEED=...` for every platform of one build. Pick a new value for the next build. Otherwise a tab that reaches a different replica can keep reporting an update.
+
 Replacing replicas one at a time works: sessions, settings and admin state live in the store. While replicas of two different versions run side by side, a page loaded from the new version may fetch a script from an old replica and need a reload; keep the overlap short (Kubernetes' default rolling update does).
 
 ## Securing the store
