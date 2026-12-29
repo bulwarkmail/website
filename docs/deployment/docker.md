@@ -94,8 +94,8 @@ The images are on GitHub Container Registry only, for `linux/amd64` and `linux/a
 
 | Image                                           | Channel | Built from                                          |
 | ----------------------------------------------- | ------- | --------------------------------------------------- |
-| `ghcr.io/bulwarkmail/webmail:latest`            | Stable  | each published release                              |
-| `ghcr.io/bulwarkmail/webmail:1.26.2`, `:1.26`, `:1` | Pinned  | one release, or the newest release of a minor or major line |
+| `ghcr.io/bulwarkmail/webmail:latest`            | Stable  | newest stable release                              |
+| `ghcr.io/bulwarkmail/webmail:1.26.2`, `:1.26`, `:1` | Version | one release, or a moving minor or major tag |
 | `ghcr.io/bulwarkmail/webmail:1.22.6`, `:1.22` | For older Stalwart | the last release for Stalwart 0.16.6 or later and 1.0.0 to 1.0.2, see [Upgrading to Stalwart 1.0](/docs/deployment/updating/stalwart-1-0) |
 | `ghcr.io/bulwarkmail/webmail-beta:latest`       | Beta    | every push to `main`, for testing                   |
 
@@ -104,9 +104,9 @@ Every release tag also has an `-always` variant (for example `1.26.2-always` or 
 ### Which tag to run
 
 - `:1` takes every 1.x release, fixes and features, and never a 2.0 with breaking changes. The examples use it.
-- `:latest` moves to every release, a 2.0 included.
+- `:latest` follows the newest stable release, a 2.0 included.
 - `:1.26` stays on 1.26 until you change the tag.
-- `:1.26.2` never changes, for deploys that have to be reproducible. You then upgrade by hand, so watch the [releases](/changelog) for security fixes.
+- `:1.26.2` selects one release. Pin the image by digest if you need identical contents even after a rebuild. Watch the [releases](/changelog) for security fixes.
 
 Bulwark (not Lite) shows a notice in the admin console when a newer release is out, whatever tag you run.
 
@@ -131,7 +131,7 @@ To mount the config read-only after the wizard, give `/app/data/admin` a volume 
 ## Build the image yourself
 
 ```bash
-git clone https://github.com/bulwarkmail/webmail.git
+git clone --branch 1.26.2 https://github.com/bulwarkmail/webmail.git
 cd webmail
 docker build -t bulwark .
 docker run -d --name bulwark --restart unless-stopped \
@@ -226,8 +226,8 @@ When `config.json`, `policy.json` or `admin.json` in the admin config directory 
 
 First check that [all the data is on volumes](#adding-missing-volumes).
 
-- For the image in step 2, run `docker pull ghcr.io/bulwarkmail/webmail:1`. If you chose another tag, use that tag.
-- If you built the image yourself, update your checkout and rebuild with `docker build -t bulwark .` and the same build arguments.
+- For the image in step 2, run `docker pull ghcr.io/bulwarkmail/webmail:1`. Pull the tag you plan to run. If you pinned a version or digest, update it in the pull and run commands.
+- If you built the image yourself, [switch to the new release tag](/docs/deployment/manual#updating) and rebuild with `docker build -t bulwark .` and the same build arguments.
 
 Once the image is ready, run `docker stop bulwark && docker rm bulwark`. Repeat your original `docker run` command with the same image name, volumes, ports and environment.
 

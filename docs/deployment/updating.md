@@ -14,12 +14,14 @@ Two GHCR packages, built for `linux/amd64` and `linux/arm64` on native runners:
 
 | Image                                           | Channel | Built from                                          |
 | ----------------------------------------------- | ------- | --------------------------------------------------- |
-| `ghcr.io/bulwarkmail/webmail:latest`            | Stable  | each published release                              |
-| `ghcr.io/bulwarkmail/webmail:1.25.1`, `:1.25`, `:1` | Pinned  | one release, or the newest release of a minor or major line |
+| `ghcr.io/bulwarkmail/webmail:latest`            | Stable  | newest stable release                              |
+| `ghcr.io/bulwarkmail/webmail:1.26.2`, `:1.26`, `:1` | Version | one release, or a moving minor or major tag |
 | `ghcr.io/bulwarkmail/webmail:1.22.6`, `:1.22` | For older Stalwart | the security release for Stalwart 0.16.6 or later and 1.0.0 to 1.0.2 |
 | `ghcr.io/bulwarkmail/webmail-beta:latest`       | Beta    | every push to `main`                                |
 
-Run `:latest` unless you have a reason not to. Pin `:1.25.1` (or `:1.25`) when you need reproducible deploys. Use `ghcr.io/bulwarkmail/webmail-beta:latest` only where breakage is acceptable; it moves with every push to `main`. Every release tag also has an `-always` variant (for example `1.25.1-always`) built with `NEXT_PUBLIC_LOCALE_PREFIX=always`. The old `webmail:dev` tag is no longer built.
+Use `:latest` for the newest stable release. `:1` follows the 1.x line and `:1.26` takes new patches in 1.26. To stay on one release, use its exact tag, such as `:1.26.2`. Pin the digest if you need identical image contents even after a rebuild.
+
+The beta image follows `main`. Every release tag also has an `-always` variant (for example `1.26.2-always`) built with `NEXT_PUBLIC_LOCALE_PREFIX=always`. The old `webmail:dev` tag is no longer built.
 
 Each GitHub release also carries the standalone Node.js tarballs (`bulwark-standalone-<version>-linux-amd64.tar.gz`, `-arm64`) and, from 1.11 on, the [Bulwark Lite](/docs/deployment/static) zips `bulwark-lite-<version>.zip` and `bulwark-lite-stalwart.zip`. Every file has a `.sha256` next to it and a build provenance attestation: `gh attestation verify <file> --repo bulwarkmail/webmail`. Lite has no update channel of its own: download the new zip, keep your `config.json`, and re-upload. A Lite install hosted by Stalwart updates when Stalwart downloads `bulwark-lite-stalwart.zip` again, see [Install on Stalwart](/docs/deployment/stalwart-app#updating).
 
@@ -27,7 +29,9 @@ Each GitHub release also carries the standalone Node.js tarballs (`bulwark-stand
 
 Before a Docker or Compose update, [check the volumes](#what-survives-an-upgrade). Recreating the container discards any data stored only inside it.
 
-**Docker Compose:**
+**Docker Compose**
+
+If you pinned a version or digest, change it in the Compose file first.
 
 ```bash
 docker compose pull

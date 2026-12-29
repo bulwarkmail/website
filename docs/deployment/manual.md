@@ -28,9 +28,13 @@ With the tarball, skip step 1 and use `ExecStart=/usr/bin/node /opt/bulwark/serv
 
 ### 1. Clone and build
 
+Use a release tag for a stable install. The systemd unit below expects the checkout at `/opt/bulwark`. Start with an empty directory your build user can write to.
+
 ```bash
-git clone https://github.com/bulwarkmail/webmail.git
-cd webmail
+sudo mkdir -p /opt/bulwark
+sudo chown "$(id -u):$(id -g)" /opt/bulwark
+git clone --branch 1.26.2 https://github.com/bulwarkmail/webmail.git /opt/bulwark
+cd /opt/bulwark
 npm install
 npm run build
 ```
@@ -114,11 +118,12 @@ sudo systemctl start bulwark
 
 ## Updating
 
-If you built from source, update the checkout and rebuild.
+If you built from source, switch to the new release tag and rebuild. This example updates an older install to 1.26.2. Use `main` only for development.
 
 ```bash
 cd /opt/bulwark
-git pull origin main
+git fetch origin --tags
+git switch --detach 1.26.2
 npm install
 npm run build
 ```

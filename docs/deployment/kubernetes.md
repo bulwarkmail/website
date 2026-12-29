@@ -19,7 +19,7 @@ Both need a running Stalwart (or other JMAP) server that the pods and users' bro
 Prerequisites: Kubernetes 1.30 or later, `kubectl`, and a default StorageClass for Valkey's volume.
 
 ```sh
-git clone --depth 1 https://github.com/bulwarkmail/webmail.git
+git clone --branch 1.26.2 --depth 1 https://github.com/bulwarkmail/webmail.git
 cd webmail/deploy/kubernetes
 cp base/secrets.env.example base/secrets.env
 ```
