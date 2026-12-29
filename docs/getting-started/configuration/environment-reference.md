@@ -956,6 +956,13 @@ Available from 1.20. All of them are off until set; the [monitoring guide](/docs
 - **Accepted values:** an http(s) URL. Any other value shows no link.
 - **When to set it:** your users reset a password somewhere else, such as an account portal or your identity provider's reset page.
 
+### `LOGIN_WELCOME_TITLE` / `LOGIN_WELCOME_TEXT`
+
+- **Purpose:** your own words to users on the login page: in the sign-in card under the heading, or beside the card with `LOGIN_LAYOUT=split` on screens 1024px and wider. Same as **Welcome title** and **Welcome text** in the admin dashboard under Branding > Login page, which can also set them per domain.
+- **Default:** unset shows nothing. Either one can be set without the other. Not shown while adding another account.
+- **Accepted values:** plain text, one version for all languages. In the text, an empty line starts a new paragraph, and a written `\n` counts as a line break. `**bold**`, `*italic*` and `[links](https://example.com)` with an http(s) or mailto address work. HTML is shown as text. Available in Bulwark releases after 1.26.3.
+- **When to set it:** to introduce your service, or to show service, privacy or support information before users sign in.
+
 ### `SOURCE_CODE_URL`
 
 - **Purpose:** where users get the source code of this build, linked from Settings > About.
@@ -1034,7 +1041,7 @@ Available from 1.20. All of them are off until set; the [monitoring guide](/docs
 ### `DOMAIN_BRANDING`
 
 - **Purpose:** per-hostname overrides for the branding fields above when one deployment serves several hostnames. Matched on the request `Host` (or `X-Forwarded-Host`); `*.example.com` matches any subdomain. Exact matches win over wildcards.
-- **Format:** a JSON array of objects, each with `host` and any subset of `appName`, `appShortName`, `appDescription`, `faviconUrl`, `pwaIconUrl`, `pwaThemeColor`, `pwaBackgroundColor`, `appLogoLightUrl`, `appLogoDarkUrl`, `loginLogoLightUrl`, `loginLogoDarkUrl`, `loginCompanyName`, `loginImprintUrl`, `loginPrivacyPolicyUrl`, `loginWebsiteUrl`, `loginUsernamePlaceholder`, `loginForgotPasswordUrl`, `pwaScreenshotMobileUrl`, `pwaScreenshotDesktopUrl`, `accessibilityStatementUrl`, `accessibilityFeedbackUrl`, `helpUrl`, `easyReadUrl`, `signLanguageUrl`, and `palette` for the [button colours](/docs/deployment/hosting-providers#branding-per-web-address).
+- **Format:** a JSON array of objects, each with `host` and any subset of `appName`, `appShortName`, `appDescription`, `faviconUrl`, `pwaIconUrl`, `pwaThemeColor`, `pwaBackgroundColor`, `appLogoLightUrl`, `appLogoDarkUrl`, `loginLogoLightUrl`, `loginLogoDarkUrl`, `loginCompanyName`, `loginImprintUrl`, `loginPrivacyPolicyUrl`, `loginWebsiteUrl`, `loginUsernamePlaceholder`, `loginForgotPasswordUrl`, `loginWelcomeTitle`, `loginWelcomeText`, `pwaScreenshotMobileUrl`, `pwaScreenshotDesktopUrl`, `accessibilityStatementUrl`, `accessibilityFeedbackUrl`, `helpUrl`, `easyReadUrl`, `signLanguageUrl`, and `palette` for the [button colours](/docs/deployment/hosting-providers#branding-per-web-address).
 - **Sign-in server:** `loginServerId` (from 1.25) is the `id` of a `JMAP_SERVERS` entry. The login page on that host offers this server only, for example `{"host":"mail.org1.com","loginServerId":"org1"}`. An id that isn't in the list, or that belongs to an `extraAccountOnly` server, is ignored with a line in the log. It decides what the host offers and is no access rule. See [One sign-in provider per web address](/docs/deployment/hosting-providers#one-sign-in-provider-per-web-address).
 - **When to set it:** stateless deployments; the admin console manages the same list.
 

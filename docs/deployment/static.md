@@ -42,6 +42,7 @@ The file is read by the browser at runtime, so edits take effect on the next pag
 | `loginCompanyName`, `loginImprintUrl`, `loginPrivacyPolicyUrl`, `loginWebsiteUrl` | empty | Login page footer |
 | `loginUsernamePlaceholder` | translated example | Placeholder of the login email field, in every language |
 | `loginForgotPasswordUrl` | empty | "Forgot your password?" link under the password field, to where users reset it. An http(s) URL |
+| `loginWelcomeTitle`, `loginWelcomeText` | empty | A [welcome title and text](/docs/guides/customization#welcome-text) on the login page |
 | `loginLogoMaxHeight`, `loginLogoMaxWidth` | natural size | Any CSS length |
 | `loginShowHeading`, `loginShowSubtitle`, `loginShowTotp` | `true` | Hide parts of the login page |
 | `loginShowTokenLogin` | `false` | Show the access token sign-in |

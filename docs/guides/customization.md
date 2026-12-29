@@ -173,6 +173,17 @@ LOGIN_PRIVACY_POLICY_URL=https://yourcompany.com/privacy
 LOGIN_FORGOT_PASSWORD_URL=https://account.yourcompany.com/reset
 ```
 
+### Welcome text
+
+Tell users about your service before they sign in. Set it in **Admin > Branding > Login page**, also per domain, or in the environment:
+
+```env
+LOGIN_WELCOME_TITLE=Welcome to Example Mail
+LOGIN_WELCOME_TEXT="Your mail is stored in **Denmark**.\n\nQuestions? [Contact us](https://example.com/support)."
+```
+
+The text sits in the sign-in card. With the split layout below, it sits beside the card on screens 1024px and wider. An empty line (or `\n\n`) starts a new paragraph; `**bold**`, `*italic*` and http(s) or mailto links work, HTML does not. The same text shows in every language.
+
 ### Layout and background
 
 Without further settings the form sits in a card on the app's own sidebar colour. You can put a picture behind it and choose how the form sits on the page. Set it in **Admin > Branding > Login page**, where you can also upload the pictures, see a preview and set all of it per domain, or in the environment:
