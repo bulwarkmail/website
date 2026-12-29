@@ -1,13 +1,15 @@
 // The webmail repo's star count for the GitHub button in the nav.
 // Fetched at most once an hour, like the releases on /changelog.
 
+import { githubHeaders } from "./github-headers.ts";
+
 const API = "https://api.github.com/repos/bulwarkmail/webmail";
 
 /** The star count, or null when GitHub can't be reached. */
 export async function fetchStars(): Promise<number | null> {
   try {
     const res = await fetch(API, {
-      headers: { Accept: "application/vnd.github+json" },
+      headers: githubHeaders(),
       next: { revalidate: 3600 },
     });
     if (!res.ok) return null;

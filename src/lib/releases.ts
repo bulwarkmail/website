@@ -4,6 +4,7 @@ import remarkGfm from "remark-gfm";
 import remarkRehype from "remark-rehype";
 import rehypeStringify from "rehype-stringify";
 import type { Element, Root, RootContent } from "hast";
+import { githubHeaders } from "./github-headers.ts";
 import { rehypeSafeHtml } from "./safe-html.ts";
 import { GITHUB_REPO } from "./site.ts";
 import { newestVersionFirst } from "./version.ts";
@@ -37,7 +38,7 @@ type GitHubRelease = {
 export async function fetchReleases(): Promise<Release[]> {
   try {
     const res = await fetch(API, {
-      headers: { Accept: "application/vnd.github+json" },
+      headers: githubHeaders(),
       next: { revalidate: 3600 },
     });
     if (!res.ok) return [];

@@ -7,6 +7,7 @@ import { DockerSteps, ImapSteps, InstallerSteps, LiteSteps } from "@/components/
 import { Shot, Tile } from "@/components/ui";
 import { FeatureRow, TableSection, TileSection } from "@/components/sections";
 import { ICON } from "@/lib/icon";
+import { githubHeaders } from "@/lib/github-headers";
 import { BULWARK_FOR_OLDER_STALWART, STALWART_MIN, STALWART_UPGRADE_PATH } from "@/lib/version";
 import { JsonLd } from "@/components/json-ld";
 import { ORGANIZATION, ORGANIZATION_ID, SOFTWARE_ID, WEBSITE } from "@/lib/structured-data";
@@ -35,7 +36,7 @@ const FALLBACK = { instances: 6457, langs: 34, version: "1.25.1" };
 async function fetchLatestVersion(): Promise<string> {
   try {
     const res = await fetch(`${GITHUB_API}/releases/latest`, {
-      headers: { Accept: "application/vnd.github+json" },
+      headers: githubHeaders(),
       next: { revalidate: 3600 },
     });
     if (res.ok) {
@@ -54,7 +55,7 @@ async function fetchLatestVersion(): Promise<string> {
 async function fetchLocaleCount(tag: string): Promise<number | null> {
   try {
     const res = await fetch(`${GITHUB_API}/contents/locales?ref=${encodeURIComponent(tag)}`, {
-      headers: { Accept: "application/vnd.github+json" },
+      headers: githubHeaders(),
       next: { revalidate: 3600 },
     });
     if (!res.ok) return null;

@@ -91,6 +91,8 @@ jobs:
         env:
           NEXT_OUTPUT_STANDALONE: 1
           NEXT_TELEMETRY_DISABLED: 1
+          # For the release list and the version (src/lib/github-headers.ts).
+          GITHUB_TOKEN: ${{ github.token }}
           # Both hosts are built into the pages (src/lib/site.ts).
           NEXT_PUBLIC_SITE_URL: ${{ env.SITE_ADDRESS }}
           NEXT_PUBLIC_DOCS_URL: ${{ env.DOCS_ADDRESS }}
