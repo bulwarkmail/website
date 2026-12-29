@@ -70,7 +70,7 @@ Only what you mounted. Everything Bulwark writes lives under `/app/data`, split 
 
 The repository's `docker-compose.yml` mounts all seven directories. Older four-volume examples leave out `plugin-secrets`, `version-check` and `license`. Keep the existing volumes and [copy the missing directories into new volumes](/docs/deployment/docker#adding-missing-volumes) before recreating the container. If you switch to one volume, copy all seven directories into it first.
 
-Lose the config volume and Bulwark starts as a fresh install: the setup wizard runs again (the token is in the log), or, with `JMAP_SERVER_URL` set, the admin console stays off until `ADMIN_PASSWORD` is set. Lose the settings volume and users get defaults back. Neither loses mail, because Bulwark stores no mail.
+Without the config volume, Bulwark starts as a fresh install. The wizard runs again unless you set `JMAP_SERVER_URL` or enable demo mode. With no saved admin password, supply `ADMIN_PASSWORD` for password sign-in. By default, [eligible mail accounts](/docs/guides/admin/signing-in) can still open the console. Losing the settings volume resets user preferences. Mail stays on the mail server.
 
 ## The in-app update notice
 

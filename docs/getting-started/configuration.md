@@ -90,7 +90,7 @@ JMAP_SERVER_URL=https://mail.example.com
 | `SETTINGS_SYNC_ENABLED`       | No              | `false`                                   | Enables encrypted server-side settings sync across devices and accounts                    |
 | `SETTINGS_DATA_DIR`           | No              | `./data/settings`                         | Directory for encrypted settings storage (resolves to `/app/data/settings` in Docker)      |
 | `PLUGIN_SECRETS_DIR`          | No              | `plugin-secrets` next to the settings dir | Credentials users save for plugins, encrypted (`/app/data/plugin-secrets` in Docker)       |
-| `ADMIN_PASSWORD`              | No              | set via wizard; admin console disabled without one | Bootstrap admin password, read only while `admin.json` does not exist yet             |
+| `ADMIN_PASSWORD`              | No              | none | Initial admin password. With `STALWART_ADMIN_ACCESS=auto`, [eligible mail accounts](/docs/guides/admin/signing-in) can open the console without it. |
 | `ADMIN_CONFIG_DIR`            | No              | `ADMIN_DATA_DIR` or `./data/admin` | Config, policy, admin password hash, plugins, themes and branding. Set a separate writable `ADMIN_STATE_DIR` before mounting a custom path read-only. |
 | `ADMIN_STATE_DIR`             | No              | `ADMIN_CONFIG_DIR/state`, then `ADMIN_DATA_DIR/state`, then `./data/admin-state` | Writable directory for login times, the audit log, setup token and generated session secret |
 | `ADMIN_CONFIG_READONLY`       | No              | `false`                                   | Enforce read-only mode at the app layer (pair with `:ro` mount of the config volume)        |

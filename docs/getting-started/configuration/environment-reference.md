@@ -329,8 +329,8 @@ Stalwart's own scopes (`urn:stalwart:oauth:scope:security`, `urn:stalwart:oauth:
 
 - **Purpose:** sets the initial admin password for the admin console. The admin console manages plugins, themes, runtime config overrides, and policy.
 - **Required:** no. The setup wizard prompts for an initial password instead.
-- **Default:** none. Without it, and without the setup wizard, the admin console stays disabled.
-- **When to set it:** env-driven deployments that skip the wizard. It is a bootstrap value: read only while `admin.json` does not exist, then hashed into it.
+- **Default:** none. Without a saved or supplied password, admin password sign-in is unavailable. With `STALWART_ADMIN_ACCESS=auto` (the default), [eligible mail accounts](/docs/guides/admin/signing-in) on a configured server can still open the console when custom endpoints are off.
+- **When to set it:** when you skip the wizard and want an admin password. Bulwark saves the hash in `admin.json` and uses that file on later starts. With `ADMIN_CONFIG_READONLY=true` and no `admin.json`, the hash stays in memory. Supply `ADMIN_PASSWORD` on every start.
 
 ### `ADMIN_CONFIG_DIR`
 

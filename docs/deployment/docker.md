@@ -112,7 +112,7 @@ Bulwark (not Lite) shows a notice in the admin console when a newer release is o
 
 ## Configure it from the environment
 
-To set Bulwark up without the wizard, give it the mail server's address in the environment. The admin console is then off until you set `ADMIN_PASSWORD` as well:
+To set Bulwark up without the wizard, give it the mail server's address in the environment. Set `ADMIN_PASSWORD` if you want to sign in to the admin console with a password. With the default `STALWART_ADMIN_ACCESS=auto`, [eligible mail accounts](/docs/guides/admin/signing-in) can open it without that password.
 
 ```bash
 docker run -d --name bulwark --restart unless-stopped \

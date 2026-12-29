@@ -104,7 +104,7 @@ Upgrade Bulwark, or Lite, to {{BULWARK_VERSION}} or newer. Photos an older relea
 
 ## The setup wizard comes back after every restart
 
-`ADMIN_CONFIG_DIR` isn't on a persistent volume, so the saved configuration and the admin password are lost with the container. Bulwark never generates an admin password: without a saved one and without `ADMIN_PASSWORD`, only a Stalwart administrator can open the admin console, and only while `STALWART_ADMIN_ACCESS` is `auto` (the default). If `JMAP_SERVER_URL` isn't set either, the setup wizard comes back and Bulwark prints a new setup token in the log. Mount the directory, then run the wizard once more or set `ADMIN_PASSWORD`.
+`ADMIN_CONFIG_DIR` isn't on a persistent volume, so the saved configuration and the admin password are lost with the container. Without a saved password or `ADMIN_PASSWORD`, admin password sign-in is unavailable. With `STALWART_ADMIN_ACCESS=auto` (the default), [eligible mail accounts](/docs/guides/admin/signing-in) can still open the console. If `JMAP_SERVER_URL` is unset and demo mode is off, the wizard comes back and Bulwark prints the setup link in the log. Mount the directory, then run the wizard again or configure the server and admin password in the environment.
 
 ## A Lite deep link lands on the wrong page
 

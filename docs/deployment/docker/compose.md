@@ -170,7 +170,7 @@ For an install without the wizard, put the settings in an environment file. Down
 ```
 
 - Any value in `JMAP_SERVER_URL` turns the wizard off, the placeholder in the example file too.
-- The admin console is off until you also set `ADMIN_PASSWORD`.
+- Set `ADMIN_PASSWORD` for admin password sign-in. With `STALWART_ADMIN_ACCESS=auto` (the default), [eligible mail accounts](/docs/guides/admin/signing-in) can also open the console.
 - `HOSTNAME` is the address Bulwark listens on: `0.0.0.0`, or `::` for IPv6. `PORT` is 3000.
 
 ## Persistent volumes
