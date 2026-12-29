@@ -193,7 +193,14 @@ Use the same Docker context and account for every step. For system Docker, use a
    You should see the data directories (`admin`, `admin-state`, `settings`, `plugin-secrets`, `telemetry`, `version-check`, `license`) with your files inside. If copying fails (for example because the disk filled up), free space and restart the untouched container with `docker start bulwark`.
 
 4. Populate the missing volumes from `./bulwark-backup/data/`, keeping ownership (uid 1001, gid 0) and permissions:
-   - If you had no mounts, create `bulwark-data` (`docker volume create bulwark-data`) and copy the contents of `./bulwark-backup/data/` into it.
+   - If you had no mounts, create `bulwark-data` and copy everything into it. The last command lists what arrived:
+
+     ```bash
+     docker volume create bulwark-data &&
+       docker run --rm -v bulwark-data:/to -v "$PWD/bulwark-backup/data":/from:ro alpine:3.22 \
+         sh -c 'cp -a /from/. /to/ && chown -R 1001:0 /to && ls -la /to'
+     ```
+
    - If you already mount individual directories, keep those volumes untouched, create only the missing ones and copy each matching directory from `./bulwark-backup/data/` into its volume.
 
    Verify the copied files exist inside the new volume before moving on.
