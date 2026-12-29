@@ -96,7 +96,7 @@ The images are on GitHub Container Registry only, for `linux/amd64` and `linux/a
 | ----------------------------------------------- | ------- | --------------------------------------------------- |
 | `ghcr.io/bulwarkmail/webmail:latest`            | Stable  | newest stable release                              |
 | `ghcr.io/bulwarkmail/webmail:1.26.3`, `:1.26`, `:1` | Version | one release, or a moving minor or major tag |
-| `ghcr.io/bulwarkmail/webmail:1.22.7`, `:1.22` | For older Stalwart | the last release for Stalwart 0.16.6 or later and 1.0.0 to 1.0.2, see [Upgrading to Stalwart 1.0](/docs/deployment/updating/stalwart-1-0) |
+| `ghcr.io/bulwarkmail/webmail:1.22.8`, `:1.22` | For older Stalwart | the last release for Stalwart 0.16.6 or later and 1.0.0 to 1.0.2, see [Upgrading to Stalwart 1.0](/docs/deployment/updating/stalwart-1-0) |
 | `ghcr.io/bulwarkmail/webmail-beta:latest`       | Beta    | every push to `main`, for testing                   |
 
 Every release tag also has an `-always` variant (for example `1.26.3-always` or `latest-always`), built with `NEXT_PUBLIC_LOCALE_PREFIX=always` so every URL carries the locale. The old `webmail:dev` tag is no longer built; don't use it.
