@@ -58,7 +58,7 @@ To change the name in the install prompt and on the home screen, also edit `name
 
 The branding keys are the full edition's variables in camel case. Whatever the file says, the flags that only work with a server behind them are pinned off: OAuth, auto-SSO, settings sync, the Stalwart account features, the JMAP passthrough, dev mode.
 
-An optional `policy.json` next to it carries the same settings policy the admin console would write in the full edition (default settings, restrictions, theme policy). Plugins and sidebar apps stay off regardless of what it says. Without the file (a 404), the default settings apply. From 1.26, a request that fails on a first visit is not taken for a missing file: downloads, export and printing are off until the file loads.
+An optional `policy.json` next to it carries the same settings policy the admin console would write in the full edition (default settings, restrictions, theme policy). Use `defaultSidebarApps` to pin apps for everyone or for a domain or group. Inline apps on another origin open in a browser tab. Plugins and users' own sidebar apps stay off. Without the file (a 404), the default settings apply. From 1.26, a request that fails on a first visit is not taken for a missing file: downloads, export and printing are off until the file loads.
 
 ### Your own themes
 

@@ -2,7 +2,7 @@
 title: Plugins
 description: What plugins can add to Bulwark, and how admins install and control them.
 edition: full
-editionNote: "Plugins and sidebar apps need the sandbox routes and the admin server, so the static export pins both off. Its built-in themes still work."
+editionNote: "Lite supports themes and sidebar apps supplied by the operator. Plugins and users' own sidebar apps need full webmail."
 ---
 
 # Plugins
