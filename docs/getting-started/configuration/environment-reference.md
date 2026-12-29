@@ -106,7 +106,8 @@ From 1.26.1, on/off settings accept `true`, `1`, `yes`, `on` and `false`, `0`, `
 - **Purpose:** offers a fixed list of JMAP servers on the login form instead of a free-text field.
 - **Required:** no.
 - **Default:** empty.
-- **Format:** a JSON array. Each entry needs `id`, `label` and `url`, and may carry `domains` (a list of email domains it serves), its own `oauth` block, an `internalUrl` (see `JMAP_INTERNAL_SERVER_URL`) and `extraAccountOnly: true` for a server users can only add as an extra account (see `LOGIN_GRANT_SECRET`).
+- **Format:** a JSON array. Each entry needs a unique `id` and an HTTP or HTTPS `url`. Use 1 to 64 ASCII letters, digits, underscores or hyphens for the ID. Start with a letter or digit. Bulwark skips invalid entries and repeated IDs. The optional `label` defaults to `id`.
+- **Other fields:** `domains` lists the email domains served. Each entry can have its own `oauth` block, `internalUrl` (see `JMAP_INTERNAL_SERVER_URL`) and `extraAccountOnly: true` for a server users can only add as an extra account (see `LOGIN_GRANT_SECRET`).
 - **Example:** `[{"id":"eu","label":"Europe","url":"https://eu.example.com","domains":["example.com"]},{"id":"us","label":"US","url":"https://us.example.com"}]`
 - **When to set it:** when accounts are on several servers. For a fresh install without the wizard, set `JMAP_SERVER_URL` too.
 

@@ -59,7 +59,7 @@ JMAP_SERVER_URL=https://mail.example.com
 | `APP_SHORT_NAME`              | No              | falls back to `APP_NAME`                  | Short name for the PWA install prompt and home screen                                      |
 | `APP_DESCRIPTION`             | No              | generic Bulwark description               | Description shown in the PWA manifest                                                      |
 | `JMAP_SERVER_URL`             | Yes¹            | -                                         | URL of your JMAP-compatible mail server                                                    |
-| `JMAP_SERVERS`                | No              | empty                                     | JSON array of servers to offer on the login form (`id`, `label`, `url`, optional `domains` and `oauth`) |
+| `JMAP_SERVERS`                | No              | empty                                     | [JSON list of servers](/docs/getting-started/configuration/environment-reference#jmap_servers). Each needs a unique `id` and HTTP(S) `url`. `label` defaults to `id`. |
 | `JMAP_SERVER_AUTO_PICK_BY_DOMAIN` | No          | `false`                                   | Pick a server from `JMAP_SERVERS` by the domain the user types                             |
 | `LEGACY_PROXY_URL`            | No              | -                                         | Where Bulwark's server reaches the [Legacy Proxy](/docs/imap-proxy) for a mail server with IMAP |
 | `LEGACY_PROXY_TOKEN_FILE`     | With `LEGACY_PROXY_URL` | -                                 | File with the token of the proxy's admin API                                               |

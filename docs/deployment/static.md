@@ -33,7 +33,7 @@ The file is read by the browser at runtime, so edits take effect on the next pag
 | `appName` | `Bulwark Webmail` in the shipped file (`Webmail` if the key is missing) | Name in the tab, the login page and the manifest |
 | `jmapServerUrl` | empty | Your mail server, e.g. `https://mail.example.com` |
 | `allowCustomJmapEndpoint` | `true` when no server is configured, else `false` | Show a server field on the login page |
-| `jmapServers` | `[]` | A fixed list of servers to offer instead; entries need `id`, `label`, `url` and may carry `domains` |
+| `jmapServers` | `[]` | A fixed list of servers. Each needs `id` and `url` as strings. `label` defaults to `id`. `domains` is optional. |
 | `jmapServerAutoPickByDomain` | `false` | Pick from `jmapServers` by the domain of the typed address |
 | `rememberMeEnabled` | `true` | Remember sign-ins; `false` ends every session with the tab. Servers without Stalwart's token login are never remembered |
 | `loginShowRememberMe` | `false` | Show the "remember me" box so users choose |
