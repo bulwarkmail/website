@@ -21,7 +21,7 @@ Bulwark normally checks the saved settings in `ADMIN_CONFIG_DIR/config.json` fir
 - `BULWARK_LICENSE_SYNC=off` keeps licence sync off.
 - Setting `BULWARK_TELEMETRY` locks the telemetry switch to that choice.
 
-From 1.26.1, on/off settings accept `true`, `1`, `yes`, `on` and `false`, `0`, `no`, `off`, also in quotes or followed by a comment. Before, most of them were on only with exactly `true`, so check yours before you update: `OAUTH_ONLY=1` now refuses password sign-in, and `ADMIN_CONFIG_READONLY=yes` refuses saving in the admin console. `COOKIE_SECURE` is on only with exactly `true`, `SHARED_STORE_EXPORT` only with exactly `1`. The log at start says how a value that isn't plainly `true` or `false` is read. The `NEXT_PUBLIC_*` build variables aren't part of this.
+From 1.26.1, on/off settings accept `true`, `1`, `yes`, `on` and `false`, `0`, `no`, `off`, also in quotes or followed by a comment. Before, most of them were on only with exactly `true`, so check yours before you update: `OAUTH_ONLY=1` now turns on OAuth only when OAuth is enabled, and `ADMIN_CONFIG_READONLY=yes` refuses saving in the admin console. `COOKIE_SECURE` is on only with exactly `true`, `SHARED_STORE_EXPORT` only with exactly `1`. The log at start says how a value that isn't plainly `true` or `false` is read. The `NEXT_PUBLIC_*` build variables aren't part of this.
 
 <div class="bw-note"><b>Note.</b> None of this applies to Bulwark Lite, which has no server to read an environment. Lite is configured by the <code>LITE_*</code> build inputs and the shipped <code>config.json</code>; both are on the <a href="/docs/deployment/static">static hosting</a> page.</div>
 
@@ -157,10 +157,15 @@ From 1.26.1, on/off settings accept `true`, `1`, `yes`, `on` and `false`, `0`, `
 
 ### `OAUTH_ONLY`
 
-- **Purpose:** makes OAuth the only login method and hides the username/password form.
-- **Required:** no.
+- **Purpose:** shows the SSO button and hides the password form. Password sign-in is off unless you enable **Password fallback**.
+- **Default:** `false`
 - **Dependency:** requires `OAUTH_ENABLED=true`.
-- **When to set it:** use this when all users should authenticate through your identity provider only.
+
+### `OAUTH_PASSWORD_FALLBACK_ENABLED`
+
+- **Purpose:** adds **Sign in with a password** below the SSO button and allows password sign-in through the API.
+- **Default:** `false`
+- **Dependency:** requires both `OAUTH_ENABLED=true` and `OAUTH_ONLY=true`.
 
 ### `OAUTH_CLIENT_ID`
 
@@ -997,6 +1002,11 @@ Available from 1.20. All of them are off until set; the [monitoring guide](/docs
 - **Purpose:** offers "Sign in with an access token" on the login form, which signs in with Bearer auth instead of a password.
 - **Default:** `false`
 - **When to set it:** for JMAP servers that authenticate API tokens instead of passwords, such as Fastmail (`JMAP_SERVER_URL=https://api.fastmail.com`).
+
+### `DESKTOP_BROWSER_SIGN_IN`
+
+- **Purpose:** lets users sign in to the desktop app through the webmail in their browser. This is **Desktop app: sign in with the browser** under **Server > Login page**.
+- **Default:** `true` in full webmail. Set to `false` to turn off this handoff. `BROWSER_SESSION_SIGN_IN` controls how long a browser sign-in lasts.
 
 ### `LOGIN_SHOW_REMEMBER_ME`
 

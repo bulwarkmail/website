@@ -72,7 +72,8 @@ JMAP_SERVER_URL=https://mail.example.com
 | `ADMIN_GROUPS_CLAIM`          | No              | `groups`                                  | The userinfo claim that lists a user's groups                                              |
 | `ADMIN_PASSWORD_LOGIN`        | No              | `true`                                    | Whether the shared admin password still opens the admin console                            |
 | `OAUTH_ENABLED`               | No              | `false`                                   | Enables OAuth2 / OpenID Connect login                                                      |
-| `OAUTH_ONLY`                  | No              | `false`                                   | Hides the username/password login form and requires OAuth                                  |
+| `OAUTH_ONLY`                  | No              | `false`                                   | Shows SSO and hides the password form when OAuth is on |
+| `OAUTH_PASSWORD_FALLBACK_ENABLED` | No | `false` | With OAuth only, offer **Sign in with a password** and accept passwords through the API |
 | `OAUTH_CLIENT_ID`             | OAuth only      | -                                         | OAuth client ID                                                                            |
 | `OAUTH_CLIENT_SECRET`         | No              | empty                                     | OAuth client secret for confidential clients                                               |
 | `OAUTH_CLIENT_SECRET_FILE`    | No              | empty                                     | Path to a file containing the OAuth client secret (Docker / Kubernetes secrets)            |
@@ -141,6 +142,7 @@ JMAP_SERVER_URL=https://mail.example.com
 | `LOGIN_BACKGROUND_LIGHT_URL` / `_DARK_URL` | No | none                                     | Picture behind the login form; dark mode falls back to the light one                       |
 | `LOGIN_BACKGROUND_DIM` / `_BLUR` | No           | `0`                                       | Darken (0-80 %) and blur (0-24 px) the login background                                    |
 | `LOGIN_SHOW_HEADING` / `_SUBTITLE` / `_TOTP` | No | `true`                        | Hide individual login page elements                                                        |
+| `DESKTOP_BROWSER_SIGN_IN` | No | `true` | Let users sign in to the desktop app through the webmail in their browser |
 | `LOGIN_SHOW_REMEMBER_ME`      | No              | `false`                                   | Show the "Remember me" box instead of remembering every sign-in                          |
 | `DOMAIN_BRANDING`             | No              | empty                                     | JSON array of per-hostname branding and sign-in server, matched on `Host`; `*.` wildcards allowed |
 | `NEXT_PUBLIC_DEFAULT_LOCALE`  | Build-time      | `en`                                      | Fallback UI locale when `Accept-Language` matches nothing supported                        |
