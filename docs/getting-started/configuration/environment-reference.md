@@ -732,6 +732,13 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 - **Default:** `false` (a logo shows when only the DNS record backs it, as Yahoo does).
 - **When to set it:** set to `true` to show only logos backed by a Verified Mark or Common Mark Certificate, as Gmail and Apple Mail do.
 
+## Composing mail
+
+### `SUB_ADDRESSING_ENABLED`
+
+- **Purpose:** lets users add a tag such as `+shop` to the address in the composer's **From** menu.
+- **Default:** `true`. A saved `features.subAddressingEnabled` in `policy.json` takes priority.
+
 ## Sender check
 
 ### `TRUSTED_AUTHSERV_IDS`
