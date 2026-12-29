@@ -160,16 +160,14 @@ Or give the container Stalwart's address inside the network with [`JMAP_INTERNAL
 
 ## Configure it from a file
 
-For an install without the wizard, put the settings in an environment file. Download [.env.example](https://github.com/bulwarkmail/webmail/blob/main/.env.example) as `.env.local` next to `docker-compose.yml`, set `JMAP_SERVER_URL` in it, and name it in the service. Compose refuses to start when the file is missing.
+For an install without the wizard, put the settings in an environment file. Download [.env.example](https://github.com/bulwarkmail/webmail/blob/main/.env.example) as `.env.local` next to `docker-compose.yml`, and set `JMAP_SERVER_URL` in it. Add `env_file` to the existing `bulwark` service. Keep its volumes and other settings. Compose refuses to start when the file is missing.
 
 ```yaml
-  bulwark:
-    image: ghcr.io/bulwarkmail/webmail:1
     env_file:
       - .env.local
 ```
 
-- Any value in `JMAP_SERVER_URL` turns the wizard off, the placeholder in the example file too.
+- Any nonblank `JMAP_SERVER_URL` skips the wizard, including the placeholder in the example file.
 - Set `ADMIN_PASSWORD` for admin password sign-in. With `STALWART_ADMIN_ACCESS=auto` (the default), [eligible mail accounts](/docs/guides/admin/signing-in) can also open the console.
 - `HOSTNAME` is the address Bulwark listens on: `0.0.0.0`, or `::` for IPv6. `PORT` is 3000.
 

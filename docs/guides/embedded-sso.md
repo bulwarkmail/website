@@ -58,6 +58,8 @@ NEXT_PUBLIC_PARENT_ORIGIN=https://portal.example.com
 services:
   webmail:
     image: ghcr.io/bulwarkmail/webmail:latest
+    volumes:
+      - bulwark-data:/app/data
     environment:
       - JMAP_SERVER_URL=https://mail.example.com
       - OAUTH_ENABLED=true
@@ -69,6 +71,9 @@ services:
       - ALLOWED_FRAME_ANCESTORS=https://portal.example.com
       - COOKIE_SAME_SITE=none
       - NEXT_PUBLIC_PARENT_ORIGIN=https://portal.example.com
+
+volumes:
+  bulwark-data:
 ```
 
 ## How it works

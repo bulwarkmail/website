@@ -1300,6 +1300,8 @@ Several variables that hold secrets accept a corresponding `*_FILE` variant poin
 services:
   bulwark:
     image: ghcr.io/bulwarkmail/webmail:latest
+    volumes:
+      - bulwark-data:/app/data
     environment:
       JMAP_SERVER_URL: https://mail.example.com
       SESSION_SECRET_FILE: /run/secrets/session_secret
@@ -1307,6 +1309,9 @@ services:
     secrets:
       - session_secret
       - oauth_secret
+
+volumes:
+  bulwark-data:
 
 secrets:
   session_secret:
