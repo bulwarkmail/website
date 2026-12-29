@@ -45,9 +45,9 @@ The version is the one that ran when the backup was taken.
 
 ## Restoring
 
-`bulwark backup restore <id>` checks every file of the backup against its manifest first, then stops the webmail, writes the backup into the data volume and starts the webmail again. The webmail is down while it runs, usually a few seconds. The running version stays; to go back to the version before the last update together with its data, use `sudo bulwark rollback --restore-data` instead (see [Rolling back](/docs/deployment/updates#rolling-back)).
+Allow for downtime even if the restore fails. `sudo bulwark backup restore <id>` reads the manifest, then stops the webmail. It checks the layout, volume names and checksums of all the archives before writing any data. A different layout or volume name gives `no-backup`. If a check fails, the updater starts the webmail again with the existing data.
 
-A backup restores only into the install it was made for: a backup of another layout or other volumes stops with `no-backup`.
+After a successful restore, the same version starts on the restored data. To go back to the previous version and its data together, use `sudo bulwark rollback --restore-data` (see [Rolling back](/docs/deployment/updates#rolling-back)).
 
 ## Copying backups off the machine
 
@@ -59,4 +59,12 @@ rsync -a --delete root@webmail.example.com:/var/lib/bulwark/backups/ /srv/backup
 
 Restic, Borg or your hoster's snapshots work as well. Copy `/etc/bulwark` too: `webmail.env` holds the session secret and every setting from the environment, and without it the restored data needs a new configuration. `legacy-proxy.env` holds the keys to the mail logins the proxy keeps; without it everyone signs in again. They are readable by root only; keep the copies as private.
 
-To move an install to a new machine, put `webmail.env` into `/etc/bulwark/` and the latest backup folder into `/var/lib/bulwark/backups/` on the new machine, both owned by root, then run the installer and restore the backup with `bulwark backup restore`. The installer keeps an existing `webmail.env` with its secrets. This works for backups of the one `bulwark-data` volume a fresh install has; a backup of an install taken over from Compose with seven volumes only restores into that layout.
+## Moving to another machine
+
+Use the same volume names and mount points on both machines. A fresh install uses one volume named `bulwark-data`. For a backup from a seven-volume Compose install, [set up the same layout](/docs/deployment/installer/from-compose) on the new machine first.
+
+1. Run `sudo bulwark backup create` on the old machine. Stop the old install and keep it stopped while the new one runs.
+2. Copy `/etc/bulwark/webmail.env` and the new backup folder under `/var/lib/bulwark/backups/` to the same paths on the new machine. Keep both owned by root and readable only by root.
+3. **For IMAP**, also copy `/etc/bulwark/legacy-proxy.env`. With the proxy stopped, copy the contents of `bulwark-legacy-proxy-data` into a volume of the same name on the new machine. Preserve ownership and permissions. This database holds the mail servers and saved logins. The webmail backup leaves it out, and setup stops if the volume is there without the keys in `legacy-proxy.env`.
+4. Run the [installer](/docs/deployment/installer) on the new machine. For IMAP, pass `--mail-server other`. The installer keeps the settings in `webmail.env`.
+5. Find the copied backup with `sudo bulwark backup list`. Run `sudo bulwark backup restore <id>` with its ID, then check sign-in and the mail server settings.
