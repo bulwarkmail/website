@@ -24,7 +24,7 @@ cd webmail/deploy/kubernetes
 cp base/secrets.env.example base/secrets.env
 ```
 
-Fill in `base/secrets.env` (generate each value with `openssl rand -base64 32`):
+Run `openssl rand -hex 32` once for each value in `base/secrets.env`. The manifest puts `VALKEY_PASSWORD` directly into `REDIS_URL`, so it needs a password that works in a URL without escaping.
 
 ```env
 SESSION_SECRET=...
