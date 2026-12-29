@@ -21,7 +21,9 @@ Bulwark normally checks the saved settings in `ADMIN_CONFIG_DIR/config.json` fir
 - `BULWARK_LICENSE_SYNC=off` keeps licence sync off.
 - Setting `BULWARK_TELEMETRY` locks the telemetry switch to that choice.
 
-From 1.26.1, on/off settings accept `true`, `1`, `yes`, `on` and `false`, `0`, `no`, `off`, also in quotes or followed by a comment. Before, most of them were on only with exactly `true`, so check yours before you update: `OAUTH_ONLY=1` now turns on OAuth only when OAuth is enabled, and `ADMIN_CONFIG_READONLY=yes` refuses saving in the admin console. `COOKIE_SECURE` is on only with exactly `true`, `SHARED_STORE_EXPORT` only with exactly `1`. The log at start says how a value that isn't plainly `true` or `false` is read. The `NEXT_PUBLIC_*` build variables aren't part of this.
+From 1.26.1, on/off settings accept `true`, `1`, `yes`, `on` and `false`, `0`, `no`, `off`, also in quotes or followed by a comment. Earlier versions required exactly `true` for most switches. Check your settings before updating. With OAuth enabled, `OAUTH_ONLY=1` now hides the password form. Turn on **Password fallback** to offer **Sign in with a password**. `ADMIN_CONFIG_READONLY=yes` prevents saving changes in the admin console.
+
+`COOKIE_SECURE` still requires exactly `true` and `SHARED_STORE_EXPORT` requires exactly `1`. The startup log shows how Bulwark reads values other than `true` and `false`. These rules don't apply to `NEXT_PUBLIC_*` build variables.
 
 <div class="bw-note"><b>Note.</b> None of this applies to Bulwark Lite, which has no server to read an environment. Lite is configured by the <code>LITE_*</code> build inputs and the shipped <code>config.json</code>; both are on the <a href="/docs/deployment/static">static hosting</a> page.</div>
 
