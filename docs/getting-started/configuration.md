@@ -65,7 +65,7 @@ JMAP_SERVER_URL=https://mail.example.com
 | `LEGACY_PROXY_TOKEN_FILE`     | With `LEGACY_PROXY_URL` | -                                 | File with the token of the proxy's admin API                                               |
 | `ALLOW_CUSTOM_JMAP_ENDPOINT`  | No              | `false`                                   | Show a "JMAP Server" field on the login form so users can specify their own server         |
 | `STALWART_FEATURES`           | No              | `true`                                    | Enables the Stalwart-only parts: the account page Password & sign-in (password, two-factor, app passwords, API keys) and deleted-mail recovery |
-| `STALWART_JMAP_PASSTHROUGH_ENABLED` | No        | `true`                                    | Server-side switch for the credential-bearing Stalwart JMAP passthrough, independent of the UI flag above |
+| `STALWART_JMAP_PASSTHROUGH_ENABLED` | No        | `true`                                    | The JMAP passthrough needs both switches on. Turn this one off to keep the Stalwart interface without the passthrough. |
 | `STALWART_SPAM_HEADERS`       | No              | `false`                                   | Show Stalwart's spam score and AI verdict in the message details; users of the same server can forge them |
 | `STALWART_ADMIN_ACCESS`       | No              | `auto`                                    | What a Stalwart admin account grants in the admin console: `auto`, `password`, or `off`  |
 | `ADMIN_GROUPS`                | No              | empty                                     | Identity provider groups whose members get the same access, as a JSON list of names      |

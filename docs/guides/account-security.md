@@ -90,11 +90,11 @@ If the section is missing, see the next section.
 
 ### "Account security management is not available for this mail server"
 
-This message appears when the account doesn't get Stalwart's `urn:stalwart:jmap` capability (the server isn't Stalwart, or Bulwark isn't registered with Stalwart), or when the operator set `STALWART_JMAP_PASSTHROUGH_ENABLED=false`. To resolve:
+This message appears when the account doesn't get Stalwart's `urn:stalwart:jmap` capability (the server isn't Stalwart, or Bulwark isn't registered with Stalwart), or when Stalwart features or the JMAP passthrough are off. To resolve:
 
 1. **Confirm Stalwart is on 1.0.3 or newer.** On an older server Bulwark stops at sign-in and says so.
 2. **On Stalwart 1.0, run Set up with Stalwart** once on the **Authentication** page of Bulwark's admin console, so Bulwark's client gets access to the account settings. Until then, users who signed in with single sign-on or a two-factor code see this message.
-3. **Check that `STALWART_JMAP_PASSTHROUGH_ENABLED`** isn't set to `false`.
+3. Check that `STALWART_FEATURES` and `STALWART_JMAP_PASSTHROUGH_ENABLED` are both on.
 
 ### Bulwark talks to the wrong endpoint
 

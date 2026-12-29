@@ -131,7 +131,7 @@ From 1.26.1, on/off settings accept `true`, `1`, `yes`, `on` and `false`, `0`, `
 - **Purpose:** server-side switch for the credential-bearing passthrough route that Stalwart-specific features use to reach the mail server through Bulwark.
 - **Required:** no.
 - **Default:** `true`
-- **When to set it:** set to `false` to keep the client-side Stalwart features but block the passthrough entirely. Independent of `STALWART_FEATURES`; also editable in the admin console.
+- **When to set it:** set to `false` to keep the Stalwart interface and turn off the passthrough. The route requires both this setting and `STALWART_FEATURES`. If either is off, it returns 404.
 
 ### `STALWART_VERSION`
 
