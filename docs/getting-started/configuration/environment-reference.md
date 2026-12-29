@@ -763,6 +763,8 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 
 ## Logging
 
+Values saved under **Server > Logging** in the admin console take priority over these variables. Remove the saved overrides to use the environment again.
+
 ### `LOG_FORMAT`
 
 - **Purpose:** controls server log output format.

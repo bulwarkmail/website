@@ -262,7 +262,7 @@ Settings has its pages in three groups: Account, Password & sign-in, Privacy & s
 
 ## Structured logging
 
-Configure log output format and verbosity:
+Change the log level and format under **Server > Logging** in the admin console. Saved values take priority over the environment. To use the variables below, remove the corresponding overrides first.
 
 ```env
 LOG_FORMAT=text   # "text" or "json"
@@ -270,5 +270,3 @@ LOG_LEVEL=info    # "debug", "info", "warn", "error"
 ```
 
 `LOG_LEVEL` applies to the whole server. Use `LOG_FORMAT=json` for log collectors such as Loki, Elastic or Splunk.
-
-Set both as environment variables. In 1.19.1 the log format and level that the setup wizard and the admin console's Server page save have no effect.

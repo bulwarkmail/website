@@ -130,13 +130,13 @@ Bulwark recolors HTML mail by luminance in dark mode, and some senders produce s
 
 ## Getting help
 
-Set `LOG_LEVEL=debug` (and `LOG_FORMAT=json` for a log collector) as environment variables while you reproduce the problem, then set it back:
+Under **Server > Logging** in the admin console, set the log level to `debug`. For a log collector, choose `json`. To use environment variables instead, remove any saved overrides for these settings first.
 
 ```env
 LOG_LEVEL=debug
 LOG_FORMAT=json
 ```
 
-The level applies to the whole server. In 1.19.1 the log settings in the admin console have no effect, so use the environment variables.
+The level applies to the whole server. Restore the previous settings once you've reproduced the problem.
 
 Then open an issue on the [tracker](https://github.com/bulwarkmail/webmail/issues) with your Bulwark version, your Stalwart version, the browser, and what you expected instead. The version numbers matter more than anything else in the report.
