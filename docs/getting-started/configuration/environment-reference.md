@@ -1068,7 +1068,7 @@ See [Running several instances](/docs/deployment/multi-instance) for the setup.
 
 - **Purpose:** set to `1` with a store URL to export the stored data to an empty, writable volume and exit. Other files on the volume stay in place.
 - **Default:** off.
-- **When to set it:** [going back to one instance](/docs/deployment/multi-instance#going-back-to-one-instance). Keep the original environment, session secret and secret files. With `ADMIN_CONFIG_READONLY=true`, keep the mounted admin and plugin files separately. Remove `REDIS_URL`, `REDIS_URL_FILE` and `SHARED_STORE_EXPORT` before starting on the exported volume.
+- **When to set it:** [going back to one instance](/docs/deployment/multi-instance#going-back-to-one-instance). Run it as a one-off job with automatic restarts disabled and check for `Export from the shared store done` and exit status `0`. Keep the original environment, session secret and secret files, and keep the shared store intact until you can read saved settings and plugin credentials on the single instance. With `ADMIN_CONFIG_READONLY=true`, keep the mounted admin and plugin files separately. Remove `REDIS_URL`, `REDIS_URL_FILE` and `SHARED_STORE_EXPORT` before starting on the exported volume.
 
 ### Readiness check
 
