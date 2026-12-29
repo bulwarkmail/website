@@ -47,7 +47,7 @@ One command turns a Debian or Ubuntu server into a running Bulwark with HTTPS, a
      https://webmail.example.com/setup#token=…
    ```
 
-   With Stalwart, the address is already filled in: click **Test**, and it has to say **Connected.** With another mail server, enter an email address and follow [Connect your mail server](/docs/imap-proxy#2-connect-your-mail-server) from step 3. Then choose the password for the admin console and click **Apply and finish**. For a new link, run `sudo bulwark restart`; `sudo bulwark setup` prints the link again while the wizard is still open.
+   With Stalwart, the address is already filled in: click **Test**, and it has to say **Connected.** With another mail server, enter an email address and follow [Connect your mail server](/docs/imap-proxy#2-connect-your-mail-server) from step 3. Then choose the password for the admin console and click **Apply and finish**. While setup is open, `sudo bulwark setup` prints the link again. If the token is missing or expired, run `sudo bulwark restart` first. Restarting early keeps the same token and expiry.
 
 4. Check the updater:
 

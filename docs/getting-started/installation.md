@@ -32,7 +32,9 @@ To look at Bulwark without a server, open the [demo](https://demo.bulwarkmail.or
 
 ## The setup wizard
 
-Bulwark (not Lite) is set up in the browser on its first start. It prints a link with a one-time token: the installer shows it at the end, and with Docker it is in `docker logs bulwark`. The token is valid for an hour; restart the container for a new one.
+On first start, full webmail opens the wizard unless you set `JMAP_SERVER_URL` or enable demo mode. The installer prints a link with a one-time token. With Docker, look in `docker logs bulwark`.
+
+The token lasts an hour from when Bulwark first issues it. Restarting prints the link again without extending that hour. Bulwark issues a new token if the old one has expired or is missing.
 
 ### The token
 

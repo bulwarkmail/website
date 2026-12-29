@@ -134,7 +134,7 @@ In the web admin:
 docker compose logs bulwark | grep "Token:"
 ```
 
-Open `https://webmail.example.com/setup` and paste the token. It is valid for an hour; `docker compose restart bulwark` makes a new one.
+Open `https://webmail.example.com/setup` and paste the token. It lasts an hour. `docker compose restart bulwark` prints the link in the log again. It replaces a missing or expired token and keeps the original expiry otherwise.
 
 1. **Mail server:** choose **Stalwart**, enter `https://mail.example.com` and click **Test**. It has to say **Connected.**
 2. **Sign-in:** click **Next**.

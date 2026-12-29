@@ -76,7 +76,7 @@ It has to print `access-control-allow-origin: *`. If it prints nothing, reload S
 docker logs bulwark
 ```
 
-Look for **SETUP REQUIRED**. Open `https://webmail.example.com/setup` and paste the token from there, or use the printed link with `https://webmail.example.com` in place of `http://<host>:3000`. The token is valid for an hour; `docker restart bulwark` makes a new one.
+Look for **SETUP REQUIRED**. Open `https://webmail.example.com/setup` and paste the token from there, or use the printed link with `https://webmail.example.com` in place of `http://<host>:3000`. The token lasts an hour. `docker restart bulwark` prints the link in the log again. It replaces a missing or expired token and keeps the original expiry otherwise.
 
 1. **Mail server:** choose **Stalwart**, enter `https://mail.example.com` and click **Test**. It has to say **Connected.**
 2. **Sign-in:** click **Next**. You can add single sign-on later.
