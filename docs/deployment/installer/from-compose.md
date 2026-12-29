@@ -64,7 +64,7 @@ The installer stops before changing anything when the install can't be carried o
 | found several webmail containers | Leave only the one to take over running. Stop the others without removing them. |
 | keeps its data inside the container | Stop the container and [copy its data to a volume](/docs/deployment/docker#adding-missing-volumes) before recreating it. |
 | has no volume on … | Keep the existing mounts and [fill the missing volumes](/docs/deployment/docker#adding-missing-volumes) from a verified copy of the stopped container's data. |
-| mounts /app/data and directories inside it | Back up all the mounts. Copy the data into one volume on `/app/data` or the seven separate volumes before changing the layout. |
+| mounts /app/data and directories inside it | Back up all the mounts. Copy the data into one volume on `/app/data` or the seven separate volumes and keep the old container and volumes intact until the new layout is verified. |
 | has mounts outside /app/data | The updater carries over the data volumes only. Remove the other mounts; a custom CA certificate can go into the environment instead. |
 | runs webmail …, newer than … | Run the newest installer, or pass `--version` with the running version. |
 
@@ -74,11 +74,28 @@ Only containers of the `ghcr.io/bulwarkmail/webmail` and `webmail-beta` images a
 
 ## Going back
 
-Uninstall keeps the data and the old container:
+Uninstall keeps the data volumes, backups and the old stopped container. If you are already root, leave out `sudo`.
 
-```bash
-sudo bulwark uninstall
-docker update --restart unless-stopped bulwark && docker start bulwark
-```
+1. If a newer Bulwark release ran after the takeover and changed data the old version cannot read, restore the takeover backup before uninstalling (uninstall removes the `bulwark` command):
 
-with your container's name in place of `bulwark`; the uninstall prints the exact command. The old container starts on the same volumes, now with the data the newer version wrote. When an update in between changed the data in a way the old version doesn't read, restore the backup taken at the takeover first: `bulwark backup restore <id>` before you uninstall.
+   ```bash
+   sudo bulwark backup list
+   ```
+
+   Find the backup taken at the takeover and run `sudo bulwark backup restore` with its ID (see [Restoring](/docs/deployment/installer/backups#restoring)). Skip this step if the old version can still read the current data.
+
+2. Uninstall the updater without `--purge-data` (`--purge-data` deletes the volumes, backups and old container):
+
+   ```bash
+   sudo bulwark uninstall
+   ```
+
+   You should see the exact `docker` command with your old container's name printed at the end.
+
+3. Re-enable and start the old container using the exact name printed by `uninstall` and the same Docker account (or `sudo`) that manages that container:
+
+   ```bash
+   docker update --restart unless-stopped bulwark && docker start bulwark
+   ```
+
+   Check `docker ps` and sign in to confirm the old container is serving. If `docker update` prints `No such container`, check the exact name with `docker ps -a` and run the command again.
