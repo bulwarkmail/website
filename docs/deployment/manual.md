@@ -125,6 +125,20 @@ pm2 restart bulwark
 # sudo systemctl restart bulwark
 ```
 
-With the tarball, unpack the new release to a fresh `/opt/bulwark`, copy your `.env.local` across if you have one, and restart the service. The data stays in `/var/lib/bulwark`.
+With the tarball, swap the whole folder:
+
+```bash
+sudo systemctl stop bulwark
+sudo mv /opt/bulwark /opt/bulwark.old
+sudo tar -xzf bulwark-standalone-*.tar.gz -C /opt
+sudo mv /opt/bulwark-standalone /opt/bulwark
+# only if you have one:
+sudo cp -p /opt/bulwark.old/.env.local /opt/bulwark/
+sudo systemctl start bulwark
+```
+
+Don't copy the new files over the old folder with `cp -r bulwark-standalone/* /opt/bulwark/`: `*` leaves out the hidden `.next` folder, so the old version keeps running. **Updates** in the admin dashboard shows the version that runs.
+
+The data stays in `/var/lib/bulwark` if the service file sets the data directories as above. Any you didn't set are in `/opt/bulwark.old/data`; copy that folder to `/opt/bulwark/data` before you start the service. Delete `/opt/bulwark.old` once the new version works.
 
 [Updating](/docs/deployment/updating) covers release channels and which directories have to persist.
