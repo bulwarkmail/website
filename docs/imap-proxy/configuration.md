@@ -24,6 +24,7 @@ The Compose file for the proxy alone also reads a `.env` file next to it, if the
 | `ADMIN_API_TOKEN`, `ADMIN_API_TOKEN_FILE` | unset (off)         | turns on the [admin API](/docs/imap-proxy/admin-api); a missing file is made with a new token |
 | `NODE_EXTRA_CA_CERTS`      | unset                              | file with the certificate of your own authority      |
 | `LOGIN_GRANT_SECRET`       | unset (off)                        | 32+ characters, same value as in Bulwark; new addresses need a grant, see [Only for users of your webmail](#only-for-users-of-your-webmail) |
+| `GMAIL_LABEL_TAGS` | `true` | Show [Gmail](/docs/imap-proxy/gmail) user labels as tags as well as folders. Only `false` turns tags off. |
 | `DEFAULT_PROVIDER`         | `generic`, or on the page the server for every address | provider key when `/api/login` omits one |
 | `PROVIDERS_FILE`           | `providers.json` in the working folder, then `/etc/legacy-proxy/providers.json` | mail servers by file |
 | `DISCOVERY`                | unset (off)                        | `autoconfig`, `srv` or both; see [Discovery](#discovery) |

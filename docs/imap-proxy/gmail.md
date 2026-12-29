@@ -18,6 +18,10 @@ JMAP through the Gmail API, with read-only consent by default. The `gmail` IMAP
 provider stays available next to it. The backend is experimental and doesn't
 implement all of RFC 8621.
 
+Gmail user labels appear as folders and, by default, as tags on messages.
+Clients can filter by tag. Set `GMAIL_LABEL_TAGS=false` to keep the folders
+without the tags. Only the exact value `false` turns them off.
+
 ## Google Cloud setup (done once per deployment)
 
 You bring your own OAuth client, and Google's rules for it decide who can connect
@@ -186,7 +190,9 @@ Moving a message to All mail removes Inbox/Spam/Trash while retaining its user
 labels. The All mail view still contains every message, including Inbox and
 Trash. Other full mailbox replacements replace writable folder memberships;
 keyword-backed/system memberships remain managed by their corresponding fields.
-The server returns normalized `mailboxIds`/`keywords` after an update.
+With label tags on, adding or removing a tag on a message also adds or removes
+the matching Gmail label. The label must already exist. The server returns
+normalized `mailboxIds` and `keywords` after an update.
 
 Writes are serialized per account and limited to 20 objects per set call. Each
 patch is validated before sending one Gmail modify request per message. Set
@@ -405,7 +411,7 @@ readable names, and labels hidden in Gmail's label list are unsubscribed. Only
 strict timestamp ordering is not guaranteed by the list API. Supported search
 conditions are `inMailbox`, `inMailboxOtherThan` (treated as "in none of these",
 because every message is also in All mail), the four standard mapped keywords,
-address fields, subject, free text (every word must match; quoted phrases stay
+user label tags (`$label:` keywords), address fields, subject, free text (every word must match; quoted phrases stay
 phrases), dates, sizes and attachment presence, combined with AND/OR/NOT. Searches
 inherit Gmail token matching and date granularity; other conditions are rejected.
 Header/body projections and on-demand MIME part downloads are supported; downloads
