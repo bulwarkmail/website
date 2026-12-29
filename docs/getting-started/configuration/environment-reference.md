@@ -11,7 +11,13 @@ Every environment variable the Bulwark server reads in this release: the ones in
 
 Nearly all variables are evaluated at runtime, so Docker deployments can be reconfigured without rebuilding. The exceptions are `NEXT_PUBLIC_BASE_PATH`, `NEXT_PUBLIC_LOCALE_PREFIX`, `NEXT_PUBLIC_DEFAULT_LOCALE` and `NEXT_PUBLIC_PUSH_RELAY_URL`, which Next.js bakes in at build time. The Dockerfile takes the first three as `--build-arg`. For the push relay it has no build argument; add an `ARG`/`ENV` line for it before `next build`, or offer your relay under Features and settings > Push relays in the admin console instead.
 
-A value saved by the setup wizard or the admin console (in `ADMIN_CONFIG_DIR/config.json`) wins over the environment, and the environment wins over the built-in default. Two exceptions: `SESSION_SECRET` and `SESSION_SECRET_FILE` win over a session secret saved in the admin config, and `NO_THIRD_PARTY_TRAFFIC=true` in the environment can't be switched off from the admin console.
+Bulwark normally checks the saved settings in `ADMIN_CONFIG_DIR/config.json` first, then the environment, then the defaults. Some environment settings take priority over a saved choice.
+
+- `SESSION_SECRET` or `SESSION_SECRET_FILE` supplies the session secret even if the wizard saved one.
+- `ADMIN_PASSWORD_LOGIN=true` turns admin password sign-in back on.
+- `NO_THIRD_PARTY_TRAFFIC=true` keeps third-party traffic off.
+- `BULWARK_LICENSE_SYNC=off` keeps licence sync off.
+- Setting `BULWARK_TELEMETRY` locks the telemetry switch to that choice.
 
 From 1.26.1, on/off settings accept `true`, `1`, `yes`, `on` and `false`, `0`, `no`, `off`, also in quotes or followed by a comment. Before, most of them were on only with exactly `true`, so check yours before you update: `OAUTH_ONLY=1` now refuses password sign-in, and `ADMIN_CONFIG_READONLY=yes` refuses saving in the admin console. `COOKIE_SECURE` is on only with exactly `true`, `SHARED_STORE_EXPORT` only with exactly `1`. The log at start says how a value that isn't plainly `true` or `false` is read. The `NEXT_PUBLIC_*` build variables aren't part of this.
 

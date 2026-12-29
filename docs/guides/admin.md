@@ -84,7 +84,7 @@ Override runtime config without redeploying. These pages write to `ADMIN_CONFIG_
 - `stalwartSpamHeaders`, **Show Stalwart's spam score** under **Sender check**, [off by default](/docs/getting-started/configuration/environment-reference#stalwart_spam_headers)
 - `searchEngineIndexing` - allow search engines to index the webmail. Off by default (emits `noindex`/`nofollow` in the page head); recommended off for private deployments. Env override: `SEARCH_ENGINE_INDEXING`.
 
-Order of precedence: **admin config > env var > legacy build-time fallback > built-in default**. A value saved here wins over the same key in `.env.local`; the admin console shows where each value currently comes from (admin, environment, or default). Changes from the admin console take effect on the next user session without a restart.
+The console shows where each value comes from. The usual order is **admin config > env var > legacy build-time fallback > built-in default**. The environment can override a saved session secret, restore admin password sign-in (`ADMIN_PASSWORD_LOGIN=true`), block third-party traffic, turn off licence sync or set telemetry. See the [environment reference](/docs/getting-started/configuration/environment-reference). Changes from the admin console take effect on the next user session without a restart.
 
 #### IMAP mail servers
 

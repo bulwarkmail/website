@@ -12,7 +12,7 @@ Bulwark has two configuration surfaces:
 1. The **web setup wizard** and **admin console**, which is what new installs should use. The wizard runs on first launch when no `JMAP_SERVER_URL` is set in the environment and writes JSON config to `ADMIN_CONFIG_DIR`. The admin console manages the same file afterwards.
 2. **Environment variables** in `.env.local` (or your container's env). Still fully supported, and the right choice for immutable / read-only / env-as-code deployments.
 
-A value the wizard or the admin console has saved wins; the environment fills in every key the admin config leaves unset. The session secret is the exception: `SESSION_SECRET` or `SESSION_SECRET_FILE` in the environment wins over one the wizard saved. Setting `JMAP_SERVER_URL` in the environment before the first launch skips the wizard, which is how an env-only deployment stays env-only.
+To configure a fresh install from the environment, set `JMAP_SERVER_URL` before the first launch. This skips the wizard.
 
 ## Configuration model
 
@@ -30,9 +30,9 @@ width: 728
 - **Runtime environment variables:** read by the server at request time. Used for every key the admin config does not set. Work well for Docker and reverse-proxy deployments.
 - **Legacy build-time variables:** `NEXT_PUBLIC_*` fallbacks still supported for older deployments, but new setups should prefer the wizard or runtime variables.
 
-The order of precedence is **admin config > env var > build-time fallback > built-in default**. If an environment variable seems to be ignored, look for the same key in `ADMIN_CONFIG_DIR/config.json`: a value saved there, even `false`, takes priority until you remove it.
+The usual order is **admin config > env var > build-time fallback > built-in default**. If an environment variable seems to be ignored, check `ADMIN_CONFIG_DIR/config.json` for a saved value, even `false`.
 
-Besides the session secret (see above), `NO_THIRD_PARTY_TRAFFIC` is the other exception: set to `true` in the environment, it can't be switched off from the admin console.
+`SESSION_SECRET` and `SESSION_SECRET_FILE` override the saved session secret. `ADMIN_PASSWORD_LOGIN=true`, `NO_THIRD_PARTY_TRAFFIC=true`, `BULWARK_LICENSE_SYNC=off` and an explicit `BULWARK_TELEMETRY` also override saved choices. See the [environment reference](/docs/getting-started/configuration/environment-reference).
 
 ## Minimal setup
 
