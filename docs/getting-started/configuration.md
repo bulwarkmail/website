@@ -89,10 +89,10 @@ JMAP_SERVER_URL=https://mail.example.com
 | `SETTINGS_DATA_DIR`           | No              | `./data/settings`                         | Directory for encrypted settings storage (resolves to `/app/data/settings` in Docker)      |
 | `PLUGIN_SECRETS_DIR`          | No              | `plugin-secrets` next to the settings dir | Credentials users save for plugins, encrypted (`/app/data/plugin-secrets` in Docker)       |
 | `ADMIN_PASSWORD`              | No              | set via wizard; admin console disabled without one | Bootstrap admin password, read only while `admin.json` does not exist yet             |
-| `ADMIN_CONFIG_DIR`            | No              | `./data/admin`                            | Operator-authored: `config.json`, `policy.json`, `admin.json` (passwordHash), plugins, themes, branding uploads. Safe to mount read-only after setup |
-| `ADMIN_STATE_DIR`             | No              | `./data/admin-state`                      | Runtime: `admin-state.json` (login timestamps), `audit.log`, setup token. Always read-write |
+| `ADMIN_CONFIG_DIR`            | No              | `ADMIN_DATA_DIR` or `./data/admin` | Config, policy, admin password hash, plugins, themes and branding. Set a separate writable `ADMIN_STATE_DIR` before mounting a custom path read-only. |
+| `ADMIN_STATE_DIR`             | No              | `ADMIN_CONFIG_DIR/state`, then `ADMIN_DATA_DIR/state`, then `./data/admin-state` | Writable directory for login times, the audit log, setup token and generated session secret |
 | `ADMIN_CONFIG_READONLY`       | No              | `false`                                   | Enforce read-only mode at the app layer (pair with `:ro` mount of the config volume)        |
-| `ADMIN_DATA_DIR`              | No              | -                                         | Legacy single dir used by pre-1.6.4 installs. Honoured when neither split var is set        |
+| `ADMIN_DATA_DIR`              | No              | -                                         | Legacy config directory. Used for config unless `ADMIN_CONFIG_DIR` is set        |
 | `ADMIN_SESSION_TTL`           | No              | `3600`                                    | Admin session lifetime in seconds                                                          |
 | `ADMIN_SESSION_INVENTORY`     | No              | `false`                                   | List and end dashboard sessions under Users > Devices                               |
 | `BULWARK_TELEMETRY`           | No              | `off`                                     | Set to `on` to enable the anonymous daily heartbeat. Setting it either way locks the admin toggle |

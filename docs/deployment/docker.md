@@ -188,7 +188,7 @@ Random `instance_id`, admin consent choice, HMAC'd login fingerprints. Default: 
 
 ### Legacy single-volume installs (`ADMIN_DATA_DIR`)
 
-Installs from before 1.6.4 used one `ADMIN_DATA_DIR` volume for both config and state. Bulwark still uses that variable when neither split variable is set, so existing installs keep working.
+Installs from before 1.6.4 used one `ADMIN_DATA_DIR` volume for both config and state. It still supplies the config path if `ADMIN_CONFIG_DIR` is unset. State goes in `ADMIN_STATE_DIR` if set, otherwise under `state` in the explicitly configured admin directory. If you set `ADMIN_CONFIG_DIR` and mount it read-only, set a separate writable `ADMIN_STATE_DIR` too.
 
 ### Example
 

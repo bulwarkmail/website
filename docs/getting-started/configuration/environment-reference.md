@@ -321,9 +321,9 @@ Stalwart's own scopes (`urn:stalwart:oauth:scope:security`, `urn:stalwart:oauth:
 
 ### `ADMIN_CONFIG_DIR`
 
-- **Purpose:** operator-authored admin state. Holds `config.json`, `policy.json`, `admin.json` (passwordHash only), `plugin-config/`, `plugins/`, `themes/`, and uploaded branding assets. Safe to mount **read-only** after the setup wizard finishes.
+- **Purpose:** operator-authored admin state. Holds `config.json`, `policy.json`, `admin.json` (passwordHash only), `plugin-config/`, `plugins/`, `themes/`, and uploaded branding assets. If you set this path and mount it read-only after setup, also set `ADMIN_STATE_DIR` to a separate writable directory.
 - **Required:** no.
-- **Default:** `./data/admin` (resolves to `/app/data/admin` in Docker). Falls back to `ADMIN_DATA_DIR` for back-compat.
+- **Default:** `ADMIN_DATA_DIR` if set, otherwise `./data/admin` (`/app/data/admin` in Docker).
 - **Docker note:** mount a persistent volume, read/write during initial setup and optionally read-only afterwards:
   ```yaml
   volumes:
@@ -335,7 +335,7 @@ Stalwart's own scopes (`urn:stalwart:oauth:scope:security`, `urn:stalwart:oauth:
 
 - **Purpose:** runtime admin state that must stay writable forever: `admin-state.json` (login timestamps), `audit.log`, and the bootstrap setup token.
 - **Required:** no.
-- **Default:** `./data/admin-state` (resolves to `/app/data/admin-state` in Docker). When `ADMIN_DATA_DIR` is set without the split vars, Bulwark uses `<ADMIN_DATA_DIR>/state` for back-compat.
+- **Default:** If you leave `ADMIN_STATE_DIR` unset, Bulwark uses `ADMIN_CONFIG_DIR/state` when you set `ADMIN_CONFIG_DIR`, then `ADMIN_DATA_DIR/state` when you set `ADMIN_DATA_DIR`. With none of these set, it uses `./data/admin-state` (`/app/data/admin-state` in Docker).
 - **Docker note:** always read-write:
   ```yaml
   volumes:
@@ -354,7 +354,7 @@ Stalwart's own scopes (`urn:stalwart:oauth:scope:security`, `urn:stalwart:oauth:
 - **Purpose:** single directory containing both config and state for pre-1.6.4 installs.
 - **Required:** no.
 - **Default:** not set.
-- **Behavior:** honoured only when neither `ADMIN_CONFIG_DIR` nor `ADMIN_STATE_DIR` is set. New installs should use the split variables.
+- **Behavior:** supplies the config directory when `ADMIN_CONFIG_DIR` is unset. Its `state` subdirectory holds runtime data only when both `ADMIN_CONFIG_DIR` and `ADMIN_STATE_DIR` are unset.
 
 ### `ADMIN_SESSION_TTL`
 

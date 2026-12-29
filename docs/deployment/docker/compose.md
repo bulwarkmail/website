@@ -181,9 +181,9 @@ One volume at `/app/data` keeps everything Bulwark writes: the admin config, its
 - Docker fills a new named volume from the image, owned by the app's user (uid 1001). If you bind-mount a host directory instead, make it writable by uid 1001.
 - `SETTINGS_DATA_DIR` defaults to `./data/settings` → `/app/data/settings` in the container.
 - `ADMIN_CONFIG_DIR` defaults to `./data/admin` → `/app/data/admin`. To make it read-only after setup, mount `bulwark-config:/app/data/admin` before running the wizard. Afterwards, add `:ro` and set `ADMIN_CONFIG_READONLY=true`. On an existing install, [copy the config into the new volume first](/docs/deployment/docker#adding-missing-volumes).
-- `ADMIN_STATE_DIR` defaults to `./data/admin-state` → `/app/data/admin-state`. Always read-write.
+- `ADMIN_STATE_DIR` defaults to `/app/data/admin-state` in this example. If you set `ADMIN_CONFIG_DIR`, state moves to its `state` subdirectory unless you set `ADMIN_STATE_DIR` too. Keep state on a writable mount.
 - `PLUGIN_SECRETS_DIR` defaults to `/app/data/plugin-secrets` and `VERSION_CHECK_DATA_DIR` to `/app/data/version-check`, both inside the one volume.
-- `ADMIN_DATA_DIR` from older single-volume installs still works when neither split variable is set.
+- `ADMIN_DATA_DIR` from older installs supplies the config path if `ADMIN_CONFIG_DIR` is unset. Its `state` subdirectory still holds state unless you set one of the split paths.
 
 ## Logs
 
