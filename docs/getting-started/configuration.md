@@ -9,7 +9,7 @@ editionNote: "This page configures Bulwark (not Lite) through environment variab
 
 Bulwark has two configuration surfaces:
 
-1. The **web setup wizard** and **admin console**, which is what new installs should use. The wizard runs on first launch when no `JMAP_SERVER_URL` is set in the environment and writes JSON config to `ADMIN_CONFIG_DIR`. The admin console manages the same file afterwards.
+1. The **web setup wizard** and **admin console**, which is what new installs should use. On a fresh install, the wizard runs unless `JMAP_SERVER_URL` has a nonblank value or [demo mode](/docs/getting-started/demo-mode) is on. It writes JSON config to `ADMIN_CONFIG_DIR`. The admin console manages the same file afterwards.
 2. **Environment variables** in `.env.local` (or your container's env). Still fully supported, and the right choice for immutable / read-only / env-as-code deployments.
 
 To configure a fresh install from the environment, set `JMAP_SERVER_URL` before the first launch. This skips the wizard.
@@ -161,7 +161,7 @@ JMAP_SERVER_URL=https://mail.example.com
 | `NEXT_PUBLIC_APP_NAME`        | Legacy fallback | -                                         | Legacy build-time fallback for `APP_NAME`                                                  |
 | `NEXT_PUBLIC_JMAP_SERVER_URL` | Legacy fallback | -                                         | Legacy build-time fallback for `JMAP_SERVER_URL`                                           |
 
-¹ Needed for env-only deployments. Otherwise the setup wizard stores the URL in the admin config, and with `ALLOW_CUSTOM_JMAP_ENDPOINT=true` users can supply it on the login form.
+¹ For a fresh install outside demo mode, set `JMAP_SERVER_URL` to skip the wizard. `JMAP_SERVERS`, `ALLOW_CUSTOM_JMAP_ENDPOINT` and `NEXT_PUBLIC_JMAP_SERVER_URL` change the login page but don't skip setup.
 
 ## Full reference
 

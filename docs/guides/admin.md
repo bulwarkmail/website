@@ -17,7 +17,7 @@ API keys and app passwords are not here. Each user manages their own under **Set
 
 ## First-time setup
 
-The web setup wizard runs on first launch. It asks for the mail server, the kind of sign-in and the admin password; branding, the session secret and the rest are under **More settings**. Point a browser at the running container and follow the steps; nothing needs to be in `.env.local` beforehand.
+On first launch the web setup wizard runs unless you supply `JMAP_SERVER_URL` or enable demo mode. It asks for the mail server, the kind of sign-in and the admin password; branding, the session secret and the rest are under **More settings**. Point a browser at the running container and follow the steps; nothing needs to be in `.env.local` beforehand.
 
 `ADMIN_PASSWORD` in the environment is a bootstrap value for env-driven deployments: it is read only while `admin.json` does not exist yet, then hashed and written there. Once a password exists, change it from the admin console.
 

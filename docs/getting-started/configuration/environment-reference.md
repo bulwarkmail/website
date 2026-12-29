@@ -26,7 +26,7 @@ From 1.26.1, on/off settings accept `true`, `1`, `yes`, `on` and `false`, `0`, `
 <div class="bw-note"><b>Note.</b> None of this applies to Bulwark Lite, which has no server to read an environment. Lite is configured by the <code>LITE_*</code> build inputs and the shipped <code>config.json</code>; both are on the <a href="/docs/deployment/static">static hosting</a> page.</div>
 
 > **First-launch tip**
-> Most new installs don't need to set environment variables by hand. Launch the container without `JMAP_SERVER_URL` and the [web setup wizard](/docs/getting-started/installation#the-setup-wizard) writes the equivalent values to `ADMIN_CONFIG_DIR`. Use env vars when you want env-driven, immutable, or read-only configuration.
+> Most new installs don't need to set environment variables by hand. On a fresh install with demo mode off, leave `JMAP_SERVER_URL` unset and the [web setup wizard](/docs/getting-started/installation#the-setup-wizard) writes the settings to `ADMIN_CONFIG_DIR`. Use env vars when you want env-driven, immutable, or read-only configuration.
 
 ## Server listen address
 
@@ -67,7 +67,7 @@ From 1.26.1, on/off settings accept `true`, `1`, `yes`, `on` and `false`, `0`, `
 ### `JMAP_SERVER_URL`
 
 - **Purpose:** points Bulwark to your JMAP-compatible mail server. Setting this also disables the first-launch setup wizard.
-- **Required:** no. The setup wizard can write this value to admin config instead. Required only when you want env-driven configuration, when `ALLOW_CUSTOM_JMAP_ENDPOINT=true` is not set, or when you rely on the legacy `NEXT_PUBLIC_JMAP_SERVER_URL` fallback.
+- **Required:** to skip the wizard on a fresh install, supply a nonblank `JMAP_SERVER_URL`. `JMAP_SERVERS`, `ALLOW_CUSTOM_JMAP_ENDPOINT` and the legacy `NEXT_PUBLIC_JMAP_SERVER_URL` alone won't skip it. The wizard also stays off in demo mode and after setup is complete.
 - **Example:** `https://mail.example.com`
 - **When to set it:** for env-driven deployments. A server URL already saved by the wizard or the admin console takes priority over this variable. For several servers, see `JMAP_SERVERS` below.
 
@@ -108,7 +108,7 @@ From 1.26.1, on/off settings accept `true`, `1`, `yes`, `on` and `false`, `0`, `
 - **Default:** empty.
 - **Format:** a JSON array. Each entry needs `id`, `label` and `url`, and may carry `domains` (a list of email domains it serves), its own `oauth` block, an `internalUrl` (see `JMAP_INTERNAL_SERVER_URL`) and `extraAccountOnly: true` for a server users can only add as an extra account (see `LOGIN_GRANT_SECRET`).
 - **Example:** `[{"id":"eu","label":"Europe","url":"https://eu.example.com","domains":["example.com"]},{"id":"us","label":"US","url":"https://us.example.com"}]`
-- **When to set it:** deployments sharded across servers, and stateless installs that can't use the admin console, which manages the same list.
+- **When to set it:** when accounts are on several servers. For a fresh install without the wizard, set `JMAP_SERVER_URL` too.
 
 ### `JMAP_SERVER_AUTO_PICK_BY_DOMAIN`
 
@@ -1116,7 +1116,7 @@ See [Running several instances](/docs/deployment/multi-instance) for the setup.
 
 - **Purpose:** serve fixture data instead of talking to a mail server. Any credentials log in.
 - **Default:** `false`
-- **Note:** without `JMAP_SERVER_URL` or a finished setup wizard, the wizard still comes first. Set `JMAP_SERVER_URL` to any address; demo mode doesn't use it.
+- **Note:** `DEMO_MODE=true` skips the setup wizard. No `JMAP_SERVER_URL` is needed.
 - **When to set it:** demos and UI work. See [Demo mode](/docs/getting-started/demo-mode).
 
 ### `DEV_MOCK_JMAP` / `DEV_MOCK_JMAP_BULK` _(development only)_
@@ -1191,7 +1191,7 @@ These variables still work, but they exist for compatibility with older deployme
 
 ### `NEXT_PUBLIC_JMAP_SERVER_URL`
 
-- **Purpose:** legacy fallback for `JMAP_SERVER_URL`.
+- **Purpose:** legacy fallback for `JMAP_SERVER_URL` on the login page. It doesn't skip the setup wizard.
 - **Required:** no.
 - **When to use it:** only if you still depend on build-time configuration.
 

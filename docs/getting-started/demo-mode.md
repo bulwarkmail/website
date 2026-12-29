@@ -10,14 +10,13 @@ Demo mode swaps the JMAP client for a fixture backend. Every screen has plausibl
 
 ## Turning it on
 
-Set `DEMO_MODE=true`. On a fresh install with no `JMAP_SERVER_URL`, the setup wizard comes first, so also set `JMAP_SERVER_URL` to any address (demo mode doesn't use it) or finish the wizard:
+Demo mode skips the setup wizard. On a fresh install you only need one setting.
 
 ```env
 DEMO_MODE=true
-JMAP_SERVER_URL=https://mail.example.com
 ```
 
-For development, put these two lines in `.env.local` and run `npm run dev`. The shipped `.env.dev.example` starts a different helper: a mock JMAP server that also accepts any password, with its own test data instead of the set described below.
+For development, put this line in `.env.local` and run `npm run dev`. The shipped `.env.dev.example` starts a different helper: a mock JMAP server that also accepts any password, with its own test data instead of the set described below.
 
 Then log in with anything at all. The credentials are not checked because there is nothing to check them against.
 
@@ -37,7 +36,7 @@ Demo mode is not a sandbox around a real account, and it is not a read-only mode
 - Sending mail does nothing. No SMTP transaction happens.
 - Settings > Password & sign-in (password, two-factor, app passwords, API keys) says account security management isn't available, because no Stalwart is behind the demo. Filters, Sieve scripts included, work on sample data and are reset on reload like everything else.
 
-Never point a public demo at real data by leaving `DEMO_MODE` off and hoping. The two states are unrelated: `DEMO_MODE=true` means fixtures, and anything else means a live mail server.
+`DEMO_MODE` accepts `true`, `1`, `yes` or `on`. Leave `JMAP_SERVER_URL` unset for a public demo.
 
 ## The hosted demo
 

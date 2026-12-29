@@ -203,7 +203,7 @@ Related pages: [Organisation settings](/docs/guides/organisation), [Roll Bulwark
 
 Related pages: [Admin console](/docs/guides/admin), [Configuration](/docs/getting-started/configuration). None of this is in Lite.
 
-- **Setup wizard**: on a fresh install without `JMAP_SERVER_URL`, asks for the setup token from the server log, then for the mail server, the sign-in method and the admin password; the session secret, settings sync, usage stats, logging and branding wait under More settings on the last step. It writes to the admin config directory, not `.env.local`
+- **Setup wizard**: on a fresh install without `JMAP_SERVER_URL` or demo mode, asks for the setup token from the server log, then for the mail server, the sign-in method and the admin password; the session secret, settings sync, usage stats, logging and branding wait under More settings on the last step. It writes to the admin config directory, not `.env.local`
 - **Admin console**: at `/admin`, one page per area: server, authentication, branding, features and settings, organisation, plugins, themes, marketplace, updates, usage stats and the audit log. Each entry in the sidebar shows its state, and `/admin` opens the page that needs attention
 - **Admin sign-in**: Stalwart administrators sign in without a separate admin password
 - **Unified mailbox switches**: All mail, Unread and Starred each on or off for everyone, and the cross-account mode on its own switch (off by default, turned on at upgrade for installs that already used it); a view that is allowed still follows the user's own toggle
