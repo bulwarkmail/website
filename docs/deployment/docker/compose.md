@@ -175,12 +175,12 @@ For an install without the wizard, put the settings in an environment file. Down
 
 ## Persistent volumes
 
-One volume at `/app/data` keeps everything Bulwark writes: the admin config, its runtime state, synced user settings, the credentials users save for plugins, the telemetry id and the update-check state.
+One volume at `/app/data` keeps everything Bulwark writes: the admin config, its runtime state, synced user settings, the credentials users save for plugins, the telemetry id, the update-check state and any installed licence.
 
 - `SESSION_SECRET` must be at least 32 characters; generate one with `openssl rand -hex 32`. Leave it out and Bulwark generates one in the state directory.
 - Docker fills a new named volume from the image, owned by the app's user (uid 1001). If you bind-mount a host directory instead, make it writable by uid 1001.
 - `SETTINGS_DATA_DIR` defaults to `./data/settings` → `/app/data/settings` in the container.
-- `ADMIN_CONFIG_DIR` defaults to `./data/admin` → `/app/data/admin`. After the setup wizard runs you may remount this `:ro` and set `ADMIN_CONFIG_READONLY=true`; that needs a volume of its own, `bulwark-config:/app/data/admin`, next to the other one.
+- `ADMIN_CONFIG_DIR` defaults to `./data/admin` → `/app/data/admin`. To make it read-only after setup, mount `bulwark-config:/app/data/admin` before running the wizard. Afterwards, add `:ro` and set `ADMIN_CONFIG_READONLY=true`. On an existing install, [copy the config into the new volume first](/docs/deployment/docker#adding-missing-volumes).
 - `ADMIN_STATE_DIR` defaults to `./data/admin-state` → `/app/data/admin-state`. Always read-write.
 - `PLUGIN_SECRETS_DIR` defaults to `/app/data/plugin-secrets` and `VERSION_CHECK_DATA_DIR` to `/app/data/version-check`, both inside the one volume.
 - `ADMIN_DATA_DIR` from older single-volume installs still works when neither split variable is set.
@@ -193,6 +193,8 @@ docker compose logs -f stalwart
 ```
 
 ## Updating
+
+If you started with an older Compose file, [check the data volumes](/docs/deployment/updating#what-survives-an-upgrade) before recreating the container.
 
 ```bash
 docker compose pull

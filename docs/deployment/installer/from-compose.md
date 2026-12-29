@@ -59,12 +59,14 @@ The installer stops before changing anything when the install can't be carried o
 
 | Message | What to do |
 | --- | --- |
-| found several webmail containers | Keep the one to take over running and remove the others with `docker rm` (their volumes stay). |
-| keeps its data inside the container | The container has no volume on `/app/data`, so its data would be lost. Add the volumes from the current `docker-compose.yml`, run `docker compose up -d`, then the installer. |
-| has no volume on … | The seven-volume layout is missing one. Add it the same way. |
-| mounts /app/data and directories inside it | Use either one volume on `/app/data` or the seven, not both. |
+| found several webmail containers | Leave only the one to take over running. Stop the others without removing them. |
+| keeps its data inside the container | Stop the container and [copy its data to a volume](/docs/deployment/docker#adding-missing-volumes) before recreating it. |
+| has no volume on … | Keep the existing mounts and [fill the missing volumes](/docs/deployment/docker#adding-missing-volumes) from a verified copy of the stopped container's data. |
+| mounts /app/data and directories inside it | Back up all the mounts. Copy the data into one volume on `/app/data` or the seven separate volumes before changing the layout. |
 | has mounts outside /app/data | The updater carries over the data volumes only. Remove the other mounts; a custom CA certificate can go into the environment instead. |
 | runs webmail …, newer than … | Run the newest installer, or pass `--version` with the running version. |
+
+After changing mounts, start the container and check the configuration, plugins and user settings before running the installer again.
 
 Only containers of the `ghcr.io/bulwarkmail/webmail` and `webmail-beta` images are taken over. Bulwark Lite and standalone Node.js installs are not.
 

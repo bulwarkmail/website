@@ -126,7 +126,7 @@ docker run -d --name bulwark --restart unless-stopped \
 - Bulwark reads the environment when it starts, so a change needs a new container and no rebuild. The [environment reference](/docs/getting-started/configuration/environment-reference) lists every variable.
 - `-e HOSTNAME=::` makes Bulwark listen on IPv6 as well.
 
-After the wizard you can mount the config read-only; give `/app/data/admin` a volume of its own for that (see [Persistent volumes](#persistent-volumes)). Set `ADMIN_CONFIG_READONLY=true` as well, so the app refuses config writes with a clear message. A read-only config can't hold new plugin signing keys: if you install plugins, set `PLUGIN_SIGNING_PQ_KEY_FILE` (see [Plugin signing](/docs/guides/plugin-signing)). The wizard's "Lock the configuration after setup" box only leaves a `.config-locked` reminder file; it doesn't lock anything by itself.
+To mount the config read-only after the wizard, give `/app/data/admin` a volume of its own before setup. On an existing install, [copy the config into the new volume first](#adding-missing-volumes). Set `ADMIN_CONFIG_READONLY=true` as well, so the app refuses config writes with a clear message. A read-only config can't hold new plugin signing keys: if you install plugins, set `PLUGIN_SIGNING_PQ_KEY_FILE` (see [Plugin signing](/docs/guides/plugin-signing)). The wizard's "Lock the configuration after setup" box only leaves a `.config-locked` reminder file; it doesn't lock anything by itself.
 
 ## Build the image yourself
 
@@ -134,7 +134,11 @@ After the wizard you can mount the config read-only; give `/app/data/admin` a vo
 git clone https://github.com/bulwarkmail/webmail.git
 cd webmail
 docker build -t bulwark .
-docker run -d --name bulwark -p 127.0.0.1:3000:3000 -e JMAP_SERVER_URL=https://mail.example.com bulwark
+docker run -d --name bulwark --restart unless-stopped \
+  -p 127.0.0.1:3000:3000 \
+  -v bulwark-data:/app/data \
+  -e JMAP_SERVER_URL=https://mail.example.com \
+  bulwark
 ```
 
 Building the image needs about 6 GB of free memory; an 8 GB machine is enough. The build gives `next build` a 4 GB heap. Change it with `--build-arg BUILD_HEAP_MB=<MB>`, for example `docker build --build-arg BUILD_HEAP_MB=5120 .`. Below about 3 GB the build runs out of heap.
@@ -142,6 +146,15 @@ Building the image needs about 6 GB of free memory; an 8 GB machine is enough. T
 ## Persistent volumes
 
 Bulwark writes everything under `/app/data`, in the directories below. Mount `/app/data` as one volume to keep all of them when you recreate the container. Docker fills a new named volume from the image, owned by the app's user (uid 1001). A bind mount to a host directory has to be writable by uid 1001.
+
+### Adding missing volumes
+
+Check the mounts with `docker inspect --format '{{json .Mounts}}' bulwark`, using your container's name. If some or all of `/app/data` lives only inside the container, **copy it before you recreate the container**. A new volume starts with the image's empty directories.
+
+1. Stop the container without removing it. Keep the existing volumes and back them up.
+2. Copy `/app/data` to an empty directory on the host. For example, `sudo docker cp -a bulwark:/app/data/. ./bulwark-backup/` copies hidden files too. Check the copy before going on.
+3. If you had no mounts, put the contents of the copy in a volume for `/app/data`. If you already mount individual directories, add only the missing volumes. Fill each one from its matching directory in the copy. Keep the file owners and permissions.
+4. Recreate the container with the new mounts and the same environment. Check that the admin configuration, plugins and user settings are still there before you update.
 
 ### Settings sync (`SETTINGS_DATA_DIR`)
 
@@ -211,10 +224,11 @@ When `config.json`, `policy.json` or `admin.json` in the admin config directory 
 
 ## Updating
 
-```bash
-docker pull ghcr.io/bulwarkmail/webmail:1
-docker rm -f bulwark
-# then the docker run command from step 2 again
-```
+First check that [all the data is on volumes](#adding-missing-volumes).
 
-The volume keeps everything. [Updating](/docs/deployment/updating) covers the release channels and what survives. For updates that install by themselves, with a backup and a rollback, [move the install to the installer](/docs/deployment/installer/from-compose); it takes over the container's volumes and environment.
+- For the image in step 2, run `docker pull ghcr.io/bulwarkmail/webmail:1`. If you chose another tag, use that tag.
+- If you built the image yourself, update your checkout and rebuild with `docker build -t bulwark .` and the same build arguments.
+
+Once the image is ready, run `docker stop bulwark && docker rm bulwark`. Repeat your original `docker run` command with the same image name, volumes, ports and environment.
+
+[Updating](/docs/deployment/updating) covers release channels and what survives. For automatic updates of the published image, [move the install to the installer](/docs/deployment/installer/from-compose).

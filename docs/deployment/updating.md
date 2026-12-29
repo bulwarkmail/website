@@ -25,6 +25,8 @@ Each GitHub release also carries the standalone Node.js tarballs (`bulwark-stand
 
 ## Upgrading
 
+Before a Docker or Compose update, [check the volumes](#what-survives-an-upgrade). Recreating the container discards any data stored only inside it.
+
 **Docker Compose:**
 
 ```bash
@@ -32,13 +34,9 @@ docker compose pull
 docker compose up -d
 ```
 
-**Plain Docker:**
+**Plain Docker**
 
-```bash
-docker pull ghcr.io/bulwarkmail/webmail:latest
-docker rm -f bulwark
-# then re-run your original `docker run` command
-```
+[Pull your chosen tag or rebuild your own image](/docs/deployment/docker#updating), then recreate the container with its original volumes and environment.
 
 **Manual install**
 
@@ -66,7 +64,7 @@ Only what you mounted. Everything Bulwark writes lives under `/app/data`, split 
 | `/app/data/version-check` | `VERSION_CHECK_DATA_DIR` | Last update check (safe to lose)            |
 | `/app/data/license`     | `LICENSE_DATA_DIR`   | An installed licence and its sync state            |
 
-An install that mounts only some of these directories loses the others when the container is recreated. Older examples in these docs, and the repository's `docker-compose.yml`, mount four volumes and leave out the plugin credentials; add a volume for `/app/data/plugin-secrets`, or move to the one `/app/data` volume.
+The repository's `docker-compose.yml` mounts all seven directories. Older four-volume examples leave out `plugin-secrets`, `version-check` and `license`. Keep the existing volumes and [copy the missing directories into new volumes](/docs/deployment/docker#adding-missing-volumes) before recreating the container. If you switch to one volume, copy all seven directories into it first.
 
 Lose the config volume and Bulwark starts as a fresh install: the setup wizard runs again (the token is in the log), or, with `JMAP_SERVER_URL` set, the admin console stays off until `ADMIN_PASSWORD` is set. Lose the settings volume and users get defaults back. Neither loses mail, because Bulwark stores no mail.
 
