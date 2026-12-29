@@ -10,8 +10,10 @@ editionNote: "The installer sets up Bulwark (not Lite)."
 Run the [installer](/docs/deployment/installer) on the machine where Bulwark already runs with Docker Compose or `docker run`, and it takes that install over with its data: no export, no copy, no new setup. From then on the updater keeps it up to date.
 
 ```bash
-curl -fsSL https://bulwarkmail.org/install.sh | sh
+curl -fsSL https://bulwarkmail.org/install.sh | sudo sh
 ```
+
+If you're already root, leave out `sudo`.
 
 The installer finds the webmail container, shows what it found and asks before it changes anything:
 
