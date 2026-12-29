@@ -16,7 +16,9 @@ There are two ways to use Bulwark on a phone, and both show notifications for ne
 2. Open **Bulwark Mobile** and sign in: [with the QR code](#link-the-app-from-the-webmail) from the webmail, or with your mail server's address, your email address and your password.
 3. Allow notifications when the app asks.
 
-It needs a phone with 64-bit ARM (arm64-v8a), so it doesn't run on 32-bit phones or x86 emulators. The app updates itself from the releases page, and a `.sha256` file next to each download has its checksum. There is no public Google Play listing yet, only a closed test.
+The APK from GitHub needs 64-bit ARM (`arm64-v8a`). It updates itself from the releases page. The `.sha256` file next to each download has its checksum.
+
+The closed Google Play test also supports 32-bit ARM (`armeabi-v7a`) and `x86_64`. There is no public Play listing yet.
 
 The Android app also trusts certificate authorities you installed on the phone yourself, so it can connect to a self-hosted server whose certificate comes from your own authority. Whoever holds the key of such an authority can read and change the app's traffic if they control the network the phone is on, so install only authorities you trust.
 
