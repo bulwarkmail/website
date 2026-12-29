@@ -44,7 +44,9 @@ Set `SESSION_SECRET` the same on every replica as well. If you leave it out ever
 
 ## Docker Compose
 
-Three replicas, a Valkey and nginx in front:
+This example runs three replicas behind nginx. An [HTTPS proxy on the host](/docs/deployment/docker/reverse-proxy) sends requests to `127.0.0.1:3000` with the original host, client address and protocol.
+
+Set `SESSION_SECRET`, `ADMIN_PASSWORD` and `JMAP_SERVER_URL` in `.env.local` as for one instance. Put `VALKEY_PASSWORD` in the Compose project's `.env`. Use `openssl rand -hex 32` so the password works in the URL without escaping.
 
 ```yaml
 x-bulwark: &bulwark
@@ -52,6 +54,7 @@ x-bulwark: &bulwark
   env_file: [.env.local]
   environment:
     REDIS_URL: redis://:${VALKEY_PASSWORD}@valkey:6379/0
+    TRUSTED_PROXY_DEPTH: "2" # the HTTPS proxy and nginx
   restart: unless-stopped
   depends_on: [valkey]
 
@@ -69,28 +72,43 @@ services:
   lb:
     image: nginx:1.29-alpine
     volumes: ["./nginx.conf:/etc/nginx/nginx.conf:ro"]
-    ports: ["3000:80"]
+    ports: ["127.0.0.1:3000:80"]
     restart: unless-stopped
 
 volumes:
   valkey-data:
 ```
 
-The replicas need no volumes. In `nginx.conf`, list the replicas in one `upstream` and let nginx skip one that is down or still starting:
+Save this as `nginx.conf` next to the Compose file. nginx uses Docker's DNS to find each replica again after a restart. If a replica is down or still starting, nginx can try another one.
 
 ```nginx
-upstream bulwark {
-  zone bulwark 64k;
-  server bulwark-1:3000 resolve max_fails=1 fail_timeout=5s;
-  server bulwark-2:3000 resolve max_fails=1 fail_timeout=5s;
-  server bulwark-3:3000 resolve max_fails=1 fail_timeout=5s;
-}
-# in the server's location /:
-#   proxy_pass http://bulwark;
-#   proxy_next_upstream error timeout http_502 http_503;
-```
+events {}
 
-Put `.env.local`'s `SESSION_SECRET`, `ADMIN_PASSWORD` and `JMAP_SERVER_URL` there as for one instance. `VALKEY_PASSWORD` goes into the compose project's `.env`.
+http {
+  resolver 127.0.0.11 valid=10s ipv6=off;
+
+  upstream bulwark {
+    zone bulwark 64k;
+    server bulwark-1:3000 resolve max_fails=1 fail_timeout=5s;
+    server bulwark-2:3000 resolve max_fails=1 fail_timeout=5s;
+    server bulwark-3:3000 resolve max_fails=1 fail_timeout=5s;
+  }
+
+  server {
+    listen 80;
+    client_max_body_size 100m;
+
+    location / {
+      proxy_pass http://bulwark;
+      proxy_http_version 1.1;
+      proxy_set_header Host $http_host;
+      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+      proxy_set_header X-Forwarded-Proto $http_x_forwarded_proto;
+      proxy_next_upstream error timeout http_502 http_503 http_504;
+    }
+  }
+}
+```
 
 ## Kubernetes
 
