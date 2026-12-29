@@ -30,10 +30,10 @@ The file is read by the browser at runtime, so edits take effect on the next pag
 
 | Key | Default | Meaning |
 | --- | --- | --- |
-| `appName` | `Bulwark Webmail` in the shipped file (`Webmail` if the key is missing) | Name in the tab, the login page and the manifest |
+| `appName` | `Bulwark Webmail` in the shipped file (`Webmail` if the key is missing) | Name in the browser tab and on the login page |
 | `jmapServerUrl` | empty | Your mail server, e.g. `https://mail.example.com` |
 | `allowCustomJmapEndpoint` | `true` when no server is configured, else `false` | Show a server field on the login page |
-| `jmapServers` | `[]` | A fixed list of servers to offer instead; entries need `id`, `label`, `url` and may carry `domains` |
+| `jmapServers` | `[]` | A fixed list of servers. Each needs `id` and `url` as strings. `label` defaults to `id`. `domains` is optional. |
 | `jmapServerAutoPickByDomain` | `false` | Pick from `jmapServers` by the domain of the typed address |
 | `rememberMeEnabled` | `true` | Remember sign-ins; `false` ends every session with the tab. Servers without Stalwart's token login are never remembered |
 | `loginShowRememberMe` | `false` | Show the "remember me" box so users choose |
@@ -47,14 +47,18 @@ The file is read by the browser at runtime, so edits take effect on the next pag
 | `loginShowTokenLogin` | `false` | Show the access token sign-in |
 | `embeddedMode`, `parentOrigin` | `false`, empty | Framing a password login inside another page |
 | `noThirdPartyTraffic` | `false` | `true` keeps the browser off every built-in outside host |
+| `trustedAuthservIds` | `[]` | Other servers whose [sender checks](/docs/getting-started/configuration/environment-reference#trusted_authserv_ids) to trust. Use an array of hostnames or a string separated by commas or spaces. |
+| `stalwartSpamHeaders` | `false` | Show Stalwart's spam score and AI verdict in message details. Use a boolean. |
 | `oauthRevokeOnSignOut` | `true` | `false` keeps the refresh token valid at the server on sign-out, so Stalwart 1.0 doesn't ask for consent again |
 | `sourceCodeUrl` | empty | Source code link on the About screen; empty links the upstream repository |
 | `helpUrl`, `accessibilityStatementUrl`, `accessibilityFeedbackUrl`, `easyReadUrl`, `signLanguageUrl` | empty | Help and accessibility links on the login page, in the account menu and in settings |
 | `accountManagementUrl`, `accountManagementLabel` | empty | Link under Authentication in Settings > Account to the mail server's account page (2FA, app passwords), and its text. An http(s) URL or a path on this host, such as `/account/`, so one bundle serves every host |
 
-These are the full edition's branding variables, camel-cased. Whatever the file says, the flags that only work with a server behind them are pinned off: OAuth, auto-SSO, settings sync, the Stalwart account features, the JMAP passthrough, dev mode.
+To change the name in the install prompt and on the home screen, also edit `name` and `short_name` in `manifest.webmanifest`, or rebuild with `LITE_APP_NAME`.
 
-An optional `policy.json` next to it carries the same settings policy the admin console would write in the full edition (default settings, restrictions, theme policy). Plugins and sidebar apps stay off regardless of what it says. Without the file (a 404), the default settings apply. From 1.26, a request that fails on a first visit is not taken for a missing file: downloads, export and printing are off until the file loads.
+The branding keys are the full edition's variables in camel case. Whatever the file says, the flags that only work with a server behind them are pinned off: OAuth, auto-SSO, settings sync, the Stalwart account features, the JMAP passthrough, dev mode.
+
+An optional `policy.json` next to it carries the same settings policy the admin console would write in the full edition (default settings, restrictions, theme policy). Use `defaultSidebarApps` to pin apps for everyone or for a domain or group. Inline apps on another origin open in a browser tab. Plugins and users' own sidebar apps stay off. Without the file (a 404), the default settings apply. From 1.26, a request that fails on a first visit is not taken for a missing file: downloads, export and printing are off until the file loads.
 
 ### Your own themes
 
@@ -90,17 +94,18 @@ From 1.20, `policy.json` can also name an error tracker (Bugsink, GlitchTip, Sen
 
 ## Build inputs
 
-The release zip is built for the site root with no server URL. To bake in different defaults, dispatch the **Lite: Static bundle** workflow in the repository with its inputs, or build locally. Either way the knobs are environment variables read at build time:
+The release zip is built for the site root with no server URL. The **Lite: Static bundle** workflow lets you choose the server URL, app name, static base path, locales and demo mode. For the full set of options, set these variables when you run `npm run build:lite`.
 
 | Variable | Effect |
 | --- | --- |
+| `LITE_TARGET` | `static` by default. Choose `stalwart` for a [Stalwart Application zip](/docs/deployment/stalwart-app) and leave `NEXT_PUBLIC_BASE_PATH` empty. An explicit `--target` wins. |
 | `LITE_JMAP_SERVER_URL` | Default `jmapServerUrl` written into `config.json` (still editable afterwards) |
-| `LITE_APP_NAME` | Default `appName` |
+| `LITE_APP_NAME` | Sets `appName` and the names in the web app manifest |
 | `LITE_ALLOW_CUSTOM_ENDPOINT` | Default `allowCustomJmapEndpoint`; on by default when no server URL is given |
 | `LITE_REMEMBER_ME` | Default `rememberMeEnabled` |
 | `LITE_DEMO_MODE` | `true` builds the static demo, which needs no server |
-| `LITE_NO_THIRD_PARTY_TRAFFIC` | Default `noThirdPartyTraffic` |
-| `LITE_LOCALES` | Comma-separated subset of locales to export, e.g. `en,de`. Default: all 29 |
+| `LITE_NO_THIRD_PARTY_TRAFFIC` | Sets `noThirdPartyTraffic` for a direct Lite build. With Docker, set it in the mounted `config.json`. |
+| `LITE_LOCALES` | Comma-separated list such as `en,de`. The default includes all 34 [supported locales](/docs/getting-started/configuration/environment-reference#next_public_default_locale-build-time). |
 | `NEXT_PUBLIC_BASE_PATH` | Mount the app under a sub-path, e.g. `/webmail`. Baked into every asset URL, so it can't be changed after the build |
 | `NEXT_PUBLIC_DEFAULT_LOCALE` | Locale the root page falls back to when the browser's languages match nothing exported |
 | `GIT_COMMIT` | Commit shown in `lite-build.json` and the About screen |
@@ -278,7 +283,9 @@ The nginx config is generated from the same routing rules as `nginx.conf.example
 - The image serves from `/`, so give it a host of its own rather than a sub-path.
 - The browser still talks to the mail server directly, so the [CORS setting](#three-steps) applies as for any static host.
 
-To bake in different defaults or a locale subset, build the image yourself. The build args are the `LITE_*` [build inputs](#build-inputs):
+The Docker image always builds the `static` target for `/`. To turn off third-party traffic, set `"noThirdPartyTraffic": true` in the mounted `config.json`. The Dockerfile ignores `LITE_NO_THIRD_PARTY_TRAFFIC`.
+
+To build your own image, use `--build-arg` with `LITE_JMAP_SERVER_URL`, `LITE_APP_NAME`, `LITE_ALLOW_CUSTOM_ENDPOINT`, `LITE_REMEMBER_ME`, `LITE_DEMO_MODE`, `LITE_LOCALES`, `NEXT_PUBLIC_DEFAULT_LOCALE` or `GIT_COMMIT`. For example, to include English and German only, run the following command.
 
 ```bash
 docker build -f Dockerfile.lite --build-arg LITE_LOCALES=en,de -t bulwark-lite .
@@ -290,7 +297,7 @@ docker build -f Dockerfile.lite --build-arg LITE_LOCALES=en,de -t bulwark-lite .
 
 ## Updating
 
-There is no update channel in Lite and no in-app notice. Download the new zip, keep your `config.json` (and `policy.json`, `themes.json` and `themes/` if you added them), and upload over the old folder. `lite-build.json` tells you which version is deployed.
+There is no update channel in Lite and no in-app notice. Download the new zip, keep your `config.json` (and `policy.json`, `themes.json` and `themes/` if you added them), and upload over the old folder. If you edited the app name in `manifest.webmanifest`, apply those edits to the new manifest too. `lite-build.json` tells you which version is deployed.
 
 With the [container image](#container-image), pull the new tag and recreate the container; the mounted `config.json` carries over.
 

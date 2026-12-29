@@ -41,7 +41,7 @@ ALLOWED_FRAME_ANCESTORS=https://portal.example.com
 # Cross-origin cookies (required when embedded cross-origin)
 COOKIE_SAME_SITE=none
 
-# Parent origin for postMessage validation
+# Parent origin for sending and receiving messages
 NEXT_PUBLIC_PARENT_ORIGIN=https://portal.example.com
 ```
 
@@ -50,7 +50,7 @@ NEXT_PUBLIC_PARENT_ORIGIN=https://portal.example.com
 | `AUTO_SSO_ENABLED`          | Automatically start the OAuth flow on the login page  | `false`  |
 | `ALLOWED_FRAME_ANCESTORS`   | Origins added to CSP `frame-ancestors`                | (empty: `'self'` only) |
 | `COOKIE_SAME_SITE`          | Cookie `SameSite` attribute (`lax`, `none`, `strict`) | `lax`    |
-| `NEXT_PUBLIC_PARENT_ORIGIN` | Origin of the parent frame for postMessage validation | (empty)  |
+| `NEXT_PUBLIC_PARENT_ORIGIN` | Portal origin for sending and receiving messages | (empty)  |
 
 ## Example Docker Compose file
 
@@ -58,6 +58,8 @@ NEXT_PUBLIC_PARENT_ORIGIN=https://portal.example.com
 services:
   webmail:
     image: ghcr.io/bulwarkmail/webmail:latest
+    volumes:
+      - bulwark-data:/app/data
     environment:
       - JMAP_SERVER_URL=https://mail.example.com
       - OAUTH_ENABLED=true
@@ -69,6 +71,9 @@ services:
       - ALLOWED_FRAME_ANCESTORS=https://portal.example.com
       - COOKIE_SAME_SITE=none
       - NEXT_PUBLIC_PARENT_ORIGIN=https://portal.example.com
+
+volumes:
+  bulwark-data:
 ```
 
 ## How it works
@@ -103,7 +108,9 @@ Set `COOKIE_SAME_SITE=none` for cross-origin iframe cookies (requires HTTPS).
 
 Bulwark communicates with the parent frame via `postMessage`. All outgoing messages include `source: 'bulwark'`.
 
-Set `NEXT_PUBLIC_PARENT_ORIGIN` to the portal's origin as an environment variable. Without it Bulwark sends no messages, and with no parent origin at all it doesn't listen either. Bulwark posts only to that origin. It accepts messages only while embedding is on (`ALLOWED_FRAME_ANCESTORS` set), only from the parent window at that origin, and only with `source: 'portal'`. The **Parent origin** field on the admin Authentication page sets the origin Bulwark accepts messages from, but not the one it sends to, so set the environment variable either way.
+Set **Parent origin** on the admin console's **Authentication** page or set `NEXT_PUBLIC_PARENT_ORIGIN` at runtime. The saved value wins for both directions. Reload the embedded page after a change.
+
+Without a parent origin the bridge stays off. Bulwark sends messages only to that origin and listens only while embedding is on (`ALLOWED_FRAME_ANCESTORS` set).
 
 ### Outgoing messages, webmail to parent
 
@@ -118,7 +125,7 @@ Set `NEXT_PUBLIC_PARENT_ORIGIN` to the portal's origin as an environment variabl
 
 ### Incoming messages, parent to webmail
 
-Messages must include `source: 'portal'` and come from the parent window at the origin in `NEXT_PUBLIC_PARENT_ORIGIN`.
+Messages must include `source: 'portal'` and come from the parent window at the configured origin.
 
 | Type                 | Effect                                                   |
 | -------------------- | -------------------------------------------------------- |

@@ -11,7 +11,7 @@ editionNote: "Booking pages and meeting polls need the Bulwark server, so Lite h
 
 Guests can use a meeting poll to vote on times or a booking page to request an appointment. Both work in a browser without a Bulwark account.
 
-**Both are off after installing or updating.** An admin turns each one on with `MEETING_POLLS_ENABLED=true` or `BOOKING_PAGES_ENABLED=true` in the environment. In versions after 1.23.0 the same two switches are in the admin dashboard under **Settings > Scheduling**, and an admin sees **Turn on meeting polls** and **Turn on booking pages** under **More** in the calendar while they are off. Neither is part of Lite or the desktop app.
+**Both are off after installing or updating.** An admin turns each one on with `MEETING_POLLS_ENABLED=true` or `BOOKING_PAGES_ENABLED=true` in the environment. In the admin console, open **Server > Scheduling**. A saved choice there overrides the environment. While the switches are off, admins also see **Turn on meeting polls** and **Turn on booking pages** under **More** in the calendar. Neither is part of Lite or the desktop app.
 
 <img class="theme-light-only" src="/screenshots/light-guest-scheduling.webp" alt="A guest selects preferred meeting times in a poll and chooses an appointment on a separate booking page" width="977" height="775" />
 <img class="theme-dark-only" src="/screenshots/dark-guest-scheduling.webp" alt="A saved vote in a meeting poll and an appointment request awaiting submission on a separate booking page" width="1039" height="900" />

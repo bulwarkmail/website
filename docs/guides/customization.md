@@ -109,7 +109,9 @@ When not set, the default Bulwark favicon is used.
 
 ## PWA branding
 
-When users install Bulwark as a Progressive Web App, the manifest is generated dynamically from the runtime config. You can customize the install experience and the splash screen:
+On a static host, [Bulwark Lite](/docs/deployment/static#configjson) uses `manifest.webmanifest`. To change the install name, edit `name` and `short_name` in that file too, or rebuild with `LITE_APP_NAME`.
+
+Full webmail generates the manifest from its runtime settings. You can customize the install experience and the splash screen.
 
 ```env
 APP_NAME=Acme Mail
@@ -205,7 +207,7 @@ Settings has its pages in three groups: Account, Password & sign-in, Privacy & s
 - **Inbox type:** in the **Full width** layout, **Unread first** shows your 25 newest unread messages in an Unread section above Everything else. If you have more unread mail than fits, use the arrows next to the section's counter to see older unread messages
 - **Mail layout:** choose between split (three-pane), focused list, and reading pane at bottom
 - **Quick hover actions** (Message list) - choose which buttons a row shows when you point at it and where they sit (with avatar in Focused list for compact density and above). Under **Order**, drag a button or use its arrows to move it, the buttons of plugins and team mailboxes included (from 1.25). A row shows the first two plugin buttons; the others are in its menu
-- **Sidebar apps** (Add-ons) - Add your own apps and links to the navigation rail, reorder them and choose which show on phones
+- **Sidebar apps** (Add-ons) - In full webmail, add your own apps and links to the navigation rail, reorder them and choose which show on phones. Lite shows only the apps the operator supplies
 - **Account switcher visibility:** hide or show the account switcher in the sidebar
 - **Account avatars:** show account avatars on the navigation rail
 - **Show total message count:** add the total to the unread count next to folders and tags (off by default)
@@ -262,7 +264,7 @@ Settings has its pages in three groups: Account, Password & sign-in, Privacy & s
 
 ## Structured logging
 
-Configure log output format and verbosity:
+Change the log level and format under **Server > Logging** in the admin console. Saved values take priority over the environment. To use the variables below, remove the corresponding overrides first.
 
 ```env
 LOG_FORMAT=text   # "text" or "json"
@@ -270,5 +272,3 @@ LOG_LEVEL=info    # "debug", "info", "warn", "error"
 ```
 
 `LOG_LEVEL` applies to the whole server. Use `LOG_FORMAT=json` for log collectors such as Loki, Elastic or Splunk.
-
-Set both as environment variables. In 1.19.1 the log format and level that the setup wizard and the admin console's Server page save have no effect.

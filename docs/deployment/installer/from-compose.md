@@ -10,8 +10,10 @@ editionNote: "The installer sets up Bulwark (not Lite)."
 Run the [installer](/docs/deployment/installer) on the machine where Bulwark already runs with Docker Compose or `docker run`, and it takes that install over with its data: no export, no copy, no new setup. From then on the updater keeps it up to date.
 
 ```bash
-curl -fsSL https://bulwarkmail.org/install.sh | sh
+curl -fsSL https://bulwarkmail.org/install.sh | sudo sh
 ```
+
+If you're already root, leave out `sudo`.
 
 The installer finds the webmail container, shows what it found and asks before it changes anything:
 
@@ -59,22 +61,41 @@ The installer stops before changing anything when the install can't be carried o
 
 | Message | What to do |
 | --- | --- |
-| found several webmail containers | Keep the one to take over running and remove the others with `docker rm` (their volumes stay). |
-| keeps its data inside the container | The container has no volume on `/app/data`, so its data would be lost. Add the volumes from the current `docker-compose.yml`, run `docker compose up -d`, then the installer. |
-| has no volume on … | The seven-volume layout is missing one. Add it the same way. |
-| mounts /app/data and directories inside it | Use either one volume on `/app/data` or the seven, not both. |
+| found several webmail containers | Leave only the one to take over running. Stop the others without removing them. |
+| keeps its data inside the container | Stop the container and [copy its data to a volume](/docs/deployment/docker#adding-missing-volumes) before recreating it. |
+| has no volume on … | Keep the existing mounts and [fill the missing volumes](/docs/deployment/docker#adding-missing-volumes) from a verified copy of the stopped container's data. |
+| mounts /app/data and directories inside it | Back up all the mounts. Copy the data into one volume on `/app/data` or the seven separate volumes and keep the old container and volumes intact until the new layout is verified. |
 | has mounts outside /app/data | The updater carries over the data volumes only. Remove the other mounts; a custom CA certificate can go into the environment instead. |
 | runs webmail …, newer than … | Run the newest installer, or pass `--version` with the running version. |
+
+After changing mounts, start the container and check the configuration, plugins and user settings before running the installer again.
 
 Only containers of the `ghcr.io/bulwarkmail/webmail` and `webmail-beta` images are taken over. Bulwark Lite and standalone Node.js installs are not.
 
 ## Going back
 
-Uninstall keeps the data and the old container:
+Uninstall keeps the data volumes, backups and the old stopped container. If you are already root, leave out `sudo`.
 
-```bash
-sudo bulwark uninstall
-docker update --restart unless-stopped bulwark && docker start bulwark
-```
+1. If a newer Bulwark release ran after the takeover and changed data the old version cannot read, restore the takeover backup before uninstalling (uninstall removes the `bulwark` command):
 
-with your container's name in place of `bulwark`; the uninstall prints the exact command. The old container starts on the same volumes, now with the data the newer version wrote. When an update in between changed the data in a way the old version doesn't read, restore the backup taken at the takeover first: `bulwark backup restore <id>` before you uninstall.
+   ```bash
+   sudo bulwark backup list
+   ```
+
+   Find the backup taken at the takeover and run `sudo bulwark backup restore` with its ID (see [Restoring](/docs/deployment/installer/backups#restoring)). Skip this step if the old version can still read the current data.
+
+2. Uninstall the updater without `--purge-data` (`--purge-data` deletes the volumes, backups and old container):
+
+   ```bash
+   sudo bulwark uninstall
+   ```
+
+   You should see the exact `docker` command with your old container's name printed at the end.
+
+3. Re-enable and start the old container using the exact name printed by `uninstall` and the same Docker account (or `sudo`) that manages that container:
+
+   ```bash
+   docker update --restart unless-stopped bulwark && docker start bulwark
+   ```
+
+   Check `docker ps` and sign in to confirm the old container is serving. If `docker update` prints `No such container`, check the exact name with `docker ps -a` and run the command again.

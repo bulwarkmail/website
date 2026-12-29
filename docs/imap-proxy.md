@@ -53,7 +53,7 @@ To try it in your home network, write `BIND=0.0.0.0` into `.env` in place of `DO
    docker compose logs webmail
    ```
 
-2. Open `https://webmail.example.com/setup` and paste the **Token**. Without HTTPS, click **Continue over HTTP** first. The token works for an hour; `docker compose restart webmail` makes a new one.
+2. Open `https://webmail.example.com/setup` and paste the **Token**. Without HTTPS, click **Continue over HTTP** first. The token lasts an hour. `docker compose restart webmail` prints the link in the log again. It replaces a missing or expired token and keeps the original expiry otherwise.
 3. **Another mail server** is already chosen. Enter an email address of your mail server and click **Next**. Bulwark looks for the servers, ports and encryption. **Change** corrects what isn't right, and you can untick the services your mail server doesn't have.
 4. Under **Domains**, enter every domain with mailboxes on this server. Only addresses at these domains can sign in, and the domains decide who keeps their signatures and folder order if you move to another mail server later. **Everyone with a mailbox on this server** lets every address in.
 

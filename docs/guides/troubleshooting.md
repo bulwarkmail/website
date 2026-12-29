@@ -114,7 +114,7 @@ Upgrade Bulwark, or Lite, to 1.26.3 or newer. For a guest who should be optional
 
 ## The setup wizard comes back after every restart
 
-`ADMIN_CONFIG_DIR` isn't on a persistent volume, so the saved configuration and the admin password are lost with the container. Bulwark never generates an admin password: without a saved one and without `ADMIN_PASSWORD`, only a Stalwart administrator can open the admin console, and only while `STALWART_ADMIN_ACCESS` is `auto` (the default). If `JMAP_SERVER_URL` isn't set either, the setup wizard comes back and Bulwark prints a new setup token in the log. Mount the directory, then run the wizard once more or set `ADMIN_PASSWORD`.
+`ADMIN_CONFIG_DIR` isn't on a persistent volume, so the saved configuration and the admin password are lost with the container. Without a saved password or `ADMIN_PASSWORD`, admin password sign-in is unavailable. With `STALWART_ADMIN_ACCESS=auto` (the default), [eligible mail accounts](/docs/guides/admin/signing-in) can still open the console. If `JMAP_SERVER_URL` is unset and demo mode is off, the wizard comes back and Bulwark prints the setup link in the log. Mount the directory, then run the wizard again or configure the server and admin password in the environment.
 
 ## A Lite deep link lands on the wrong page
 
@@ -140,13 +140,13 @@ Bulwark recolors HTML mail by luminance in dark mode, and some senders produce s
 
 ## Getting help
 
-Set `LOG_LEVEL=debug` (and `LOG_FORMAT=json` for a log collector) as environment variables while you reproduce the problem, then set it back:
+Under **Server > Logging** in the admin console, set the log level to `debug`. For a log collector, choose `json`. To use environment variables instead, remove any saved overrides for these settings first.
 
 ```env
 LOG_LEVEL=debug
 LOG_FORMAT=json
 ```
 
-The level applies to the whole server. In 1.19.1 the log settings in the admin console have no effect, so use the environment variables.
+The level applies to the whole server. Restore the previous settings once you've reproduced the problem.
 
 Then open an issue on the [tracker](https://github.com/bulwarkmail/webmail/issues) with your Bulwark version, your Stalwart version, the browser, and what you expected instead. The version numbers matter more than anything else in the report.

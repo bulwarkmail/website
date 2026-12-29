@@ -150,7 +150,7 @@ Replace `http://<host>:3000` in it with the webmail's HTTPS address. This way ha
 
 Give the person the setup link and tell them:
 
-- It works once, for one hour. After that, `sudo bulwark restart` (installer) or `docker restart bulwark` makes a new one.
+- The token lasts an hour. If it expires or goes missing, run `sudo bulwark restart` (installer) or `docker restart bulwark`. An earlier restart keeps the same token and expiry.
 - The wizard asks for the mail server, the kind of sign-in and an admin password. They choose the password themselves and don't tell you.
 - Afterwards everyone signs in with their mail address and mail password.
 
@@ -243,7 +243,7 @@ If not:
 
 Tell the person to do this, in this order. Don't open the page yourself, and don't copy the token into the chat. The person reads it on the server with `docker compose logs webmail`; the installer prints a link with the token in it. If only you can reach the server, give the token once, only to that person. It stops working when the setup is done.
 
-1. Open `https://webmail.example.com/setup` and enter the **Token**. It works for an hour; `docker compose restart webmail` makes a new one.
+1. Open `https://webmail.example.com/setup` and enter the **Token**. It lasts an hour. `docker compose restart webmail` prints the link in the log again. It replaces a missing or expired token and keeps the original expiry otherwise.
 2. Enter their email address, click **Next**, check that **Domains** has every domain of the mail server, and click **Next** again.
 3. Enter the mailbox's password and click **Test**. When every line says **Works**, click **Save**.
 4. Choose a password for Bulwark's admin page and click **Apply and finish**.
