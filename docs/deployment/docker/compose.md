@@ -178,7 +178,7 @@ One volume at `/app/data` keeps everything Bulwark writes: the admin config, its
 - `SESSION_SECRET` must be at least 32 characters; generate one with `openssl rand -hex 32`. Leave it out and Bulwark generates one in the state directory.
 - Docker fills a new named volume from the image, owned by the app's user (uid 1001). If you bind-mount a host directory instead, make it writable by uid 1001.
 - `SETTINGS_DATA_DIR` defaults to `./data/settings` → `/app/data/settings` in the container.
-- `ADMIN_CONFIG_DIR` defaults to `./data/admin` → `/app/data/admin`. To make it read-only after setup, mount `bulwark-config:/app/data/admin` before running the wizard. Afterwards, add `:ro` and set `ADMIN_CONFIG_READONLY=true`. On an existing install, [copy the config into the new volume first](/docs/deployment/docker#adding-missing-volumes).
+- `ADMIN_CONFIG_DIR` defaults to `./data/admin` → `/app/data/admin`. To make it read-only after setup, mount `bulwark-config:/app/data/admin` before running the wizard and declare `bulwark-config` under the top-level `volumes` key too. Afterwards, add `:ro` and set `ADMIN_CONFIG_READONLY=true`. On an existing install, [copy the config into the new volume first](/docs/deployment/docker#adding-missing-volumes).
 - `ADMIN_STATE_DIR` defaults to `/app/data/admin-state` in this example. If you set `ADMIN_CONFIG_DIR`, state moves to its `state` subdirectory unless you set `ADMIN_STATE_DIR` too. Keep state on a writable mount.
 - `PLUGIN_SECRETS_DIR` defaults to `/app/data/plugin-secrets` and `VERSION_CHECK_DATA_DIR` to `/app/data/version-check`, both inside the one volume.
 - `ADMIN_DATA_DIR` from older installs supplies the config path if `ADMIN_CONFIG_DIR` is unset. Its `state` subdirectory still holds state unless you set one of the split paths.
@@ -192,14 +192,26 @@ docker compose logs -f stalwart
 
 ## Updating
 
-If you started with an older Compose file, [check the data volumes](/docs/deployment/updating#what-survives-an-upgrade) before recreating the container.
+Use the same Docker account and context that created the Compose project.
 
-```bash
-docker compose pull
-docker compose up -d
-```
+1. If you started with an older Compose file, [check the data volumes](/docs/deployment/updating#what-survives-an-upgrade) and back up the volumes and `docker-compose.yml` before recreating containers.
+2. Pull the images and recreate the containers only after the pull succeeds:
 
-This moves Bulwark to the newest 1.x and Stalwart to the newest 1.3.x. See [Updating](/docs/deployment/updating) for release channels and what survives an update.
+   ```bash
+   docker compose pull && docker compose up -d
+   ```
+
+   This moves Bulwark to the newest 1.x and Stalwart to the newest 1.3.x. If `docker compose pull` fails (for example a typo in a pinned tag, a network error or a full disk), the chain stops before `up -d` and the running containers stay up.
+
+3. Check that every service came back up:
+
+   ```bash
+   docker compose ps
+   ```
+
+   All three services should show **Up** (and `bulwark` healthy). Open the webmail and check sign-in. If startup fails, read `docker compose logs bulwark`, pin the previous image tag in `docker-compose.yml`, restore your pre-update backup if needed and run `docker compose up -d`.
+
+See [Updating](/docs/deployment/updating) for release channels and what survives an update.
 
 ## Building from source
 
