@@ -162,13 +162,13 @@ sudo bulwark rollback
 
 The data stays as it is. The version you left is skipped from then on, so it doesn't come back in the next window.
 
-To also put the data back as it was before the last update:
+To also put the data back as it was before the last update, keep a separate off-host copy of the current data first, then run:
 
 ```bash
 sudo bulwark rollback --restore-data
 ```
 
-The webmail is down for the moment the restore takes. Changes users made since the update, such as settings, are lost. Mail is never affected: it stays on the mail server.
+The webmail is down for the moment the restore takes. Changes users made since the update, such as settings, are lost. Mail is never affected: it stays on the mail server. Check `sudo bulwark status` afterwards; if a check or extraction fails, see [Restoring](/docs/deployment/installer/backups#restoring).
 
 The mail proxy goes back on its own, with [`rollback --mail-proxy`](/docs/deployment/installer/command#commands).
 
