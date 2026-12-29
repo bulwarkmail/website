@@ -1175,10 +1175,10 @@ See [Running several instances](/docs/deployment/multi-instance) for the setup.
 
 ### `NEXT_PUBLIC_PARENT_ORIGIN`
 
-- **Purpose:** origin of the parent frame for validating incoming `postMessage` events.
+- **Purpose:** the portal origin for both incoming and outgoing `postMessage` events.
 - **Required:** no.
 - **Default:** empty (the postMessage bridge stays off). It neither sends to the parent nor listens for it.
-- **When to set it:** set to the origin of the parent portal when using the postMessage bridge. It is read at runtime. Set it in the environment: the Parent origin field in the admin console is saved, but in this release it doesn't reach the bridge.
+- **When to set it:** for the [postMessage bridge](/docs/guides/embedded-sso#postmessage-bridge). Bulwark reads this at runtime. **Parent origin** on the admin console's **Authentication** page overrides the environment for both directions. Reload the embedded page after a change.
 
 ## Legacy build-time fallbacks
 
