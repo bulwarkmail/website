@@ -135,18 +135,32 @@ livenessProbe:
 
 ## Moving an existing install
 
-1. Back up the data volume, environment and secret files. Keep the same session secret on every replica.
-2. Scale down to one instance, add `REDIS_URL` to it and start it with its existing `/app/data` volume, against an empty store. On first start it imports the config, policy, admin password, plugins, themes, branding, user settings, plugin credentials, account archives, audit log, telemetry state and generated session secret. With `ADMIN_CONFIG_READONLY=true`, the admin config, plugins, themes and branding stay on the mounted files. The log says what it imported. Files on disk are never changed or deleted.
-3. Start the other replicas. If you use read-only config, mount the same admin files on each one.
+1. Back up the data volume, environment and secret files before changing anything. Make sure the shared store is empty, and keep the same `SESSION_SECRET` on every replica.
+2. Scale down to one instance, add `REDIS_URL` to it and start it with its existing `/app/data` volume against the empty store. On first start it imports the config, policy, admin password, plugins, themes, branding, user settings, plugin credentials, account archives, audit log, telemetry state and generated session secret. With `ADMIN_CONFIG_READONLY=true`, the admin config, plugins, themes and branding stay on the mounted files. Check the log for what it imported and check `/api/ready` returns `200 OK`. Files on disk are never changed or deleted; if import fails (for example a wrong `REDIS_URL` or a non-empty store), fix the error or remove `REDIS_URL` to return to the local volume.
+3. Start the other replicas with the same `REDIS_URL` and `SESSION_SECRET`. If you use read-only config, mount the same admin files on each one.
 
 Restarting the first instance doesn't import again: the store remembers it was set up. If a replica that ran on its own before joins a store that was set up without its data, it refuses to serve and says so in its log, rather than mixing two installs.
 
 ## Going back to one instance
 
-1. Keep the environment and secret files. The export writes the generated session secret, which can differ from the `SESSION_SECRET` or `SESSION_SECRET_FILE` you use. You need the original secret to read encrypted settings and plugin credentials.
-2. With `ADMIN_CONFIG_READONLY=true`, save the mounted admin directory separately. The export skips its config, plugins, themes and branding.
-3. Stop writes to the store. Start one instance with the same store URL and key prefix, `SHARED_STORE_EXPORT=1` and an empty, writable data volume. The export leaves unrelated files in place, so don't reuse an old volume. Check the log for completion. The instance exits after the export.
-4. Remove `REDIS_URL`, `REDIS_URL_FILE` and `SHARED_STORE_EXPORT`. Mount the read-only files again if you use them. Start one instance on the exported volume with the original session secret.
+1. **Keep the environment, secret files and read-only config.** Keep `.env.local` and any secret files, including the original `SESSION_SECRET` or `SESSION_SECRET_FILE`. The export writes the generated session secret, which can differ from an explicit `SESSION_SECRET`; you need the original secret to read encrypted settings and plugin credentials. With `ADMIN_CONFIG_READONLY=true`, save the mounted admin directory separately because the export skips its config, plugins, themes and branding.
+2. **Stop writes to the store.** Stop all Bulwark replicas (or take the load balancer out of service) while keeping Valkey or Redis running. Keep the shared store and its backup intact.
+3. **Run the export as a one-off job into an empty, writable volume.** Don't reuse an old volume: the export leaves unrelated files in place. Disable automatic restarts (`--restart=no` in Docker, `docker compose run --rm`, or a Kubernetes Job with `restartPolicy: Never`) so the container doesn't loop after exiting cleanly. Using the same Docker account, network, store URL, `REDIS_KEY_PREFIX` (if set) and `ADMIN_CONFIG_READONLY` setting as your replicas:
+
+   ```bash
+   docker volume create bulwark-export &&
+     docker run --rm --restart=no \
+       --env-file .env.local \
+       -e REDIS_URL="redis://:${VALKEY_PASSWORD}@valkey:6379/0" \
+       -e SHARED_STORE_EXPORT=1 \
+       -v bulwark-export:/app/data \
+       ghcr.io/bulwarkmail/webmail:1.26.2
+   ```
+
+   Add `--network` matching your store's Docker network if Valkey runs in Compose, and substitute your image tag. You should see `Export from the shared store done` in the log and exit status `0`. If the export fails (for example a wrong `REDIS_URL`, unreachable store or full disk), remove and recreate the empty export volume (`docker volume rm bulwark-export`) and retry; the shared store is never changed by an export.
+
+4. **Start one instance on the exported volume.** Remove `REDIS_URL`, `REDIS_URL_FILE` and `SHARED_STORE_EXPORT`, mount `bulwark-export:/app/data` (and your read-only admin files if used), keep the original session secret and start one Bulwark instance.
+5. **Verify before retiring the shared store.** Check `/api/ready`, sign in, and confirm you can read saved admin settings, synced user settings and plugin credentials. Keep the shared store intact until these checks pass. If settings or plugin credentials cannot be read, stop the single instance, verify `SESSION_SECRET` and any read-only mounts, or restart your replicas against the untouched shared store.
 
 ## What each replica keeps to itself
 
