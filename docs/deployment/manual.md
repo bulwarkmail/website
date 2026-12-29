@@ -38,8 +38,8 @@ npm run build
 The build produces a standalone output in `.next/standalone` with the server and its dependencies. Next leaves the static files and `public` out of it, so copy them in before you run `server.js` directly (the systemd unit below does); without them pages load without styles or scripts:
 
 ```bash
-cp -r .next/static .next/standalone/.next/static
-cp -r public .next/standalone/public
+cp -r .next/static .next/standalone/.next/
+cp -r public .next/standalone/
 ```
 
 `npm start` (the PM2 route) runs `next start` from the checkout and doesn't need the copy. It listens on port 3000; `PORT=8080 npm start` changes that.
@@ -114,15 +114,23 @@ sudo systemctl start bulwark
 
 ## Updating
 
+If you built from source, update the checkout and rebuild.
+
 ```bash
 cd /opt/bulwark
 git pull origin main
 npm install
 npm run build
-pm2 restart bulwark
-# or, for systemd, copy the static files in again and restart:
-# cp -r .next/static .next/standalone/.next/static && cp -r public .next/standalone/public
-# sudo systemctl restart bulwark
+```
+
+With PM2, run `pm2 restart bulwark`.
+
+With systemd, copy the scripts, styles and public files into the new standalone build before restarting.
+
+```bash
+cp -r .next/static .next/standalone/.next/ &&
+  cp -r public .next/standalone/ &&
+  sudo systemctl restart bulwark
 ```
 
 With the tarball, unpack the new release to a fresh `/opt/bulwark`, copy your `.env.local` across if you have one, and restart the service. The data stays in `/var/lib/bulwark`.
