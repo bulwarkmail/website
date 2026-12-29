@@ -21,7 +21,7 @@ Prerequisites: Kubernetes 1.30 or later, `kubectl`, and a default StorageClass f
 1. Clone the release tag into a new directory and create `base/secrets.env` (for a new installation only; stop if `webmail` or `base/secrets.env` already exists):
 
    ```sh
-   git clone --branch 1.26.2 --depth 1 https://github.com/bulwarkmail/webmail.git &&
+   git clone --branch 1.26.3 --depth 1 https://github.com/bulwarkmail/webmail.git &&
      cd webmail/deploy/kubernetes &&
      test ! -e base/secrets.env &&
      cp base/secrets.env.example base/secrets.env
@@ -40,7 +40,7 @@ Prerequisites: Kubernetes 1.30 or later, `kubectl`, and a default StorageClass f
    - **New installation only**: run `openssl rand -hex 32` once for each value. The manifest puts `VALKEY_PASSWORD` directly into `REDIS_URL`, so hex avoids characters that need URL escaping.
    - **Moving or updating**: reuse your original `SESSION_SECRET` and existing store credentials. Changing `SESSION_SECRET` signs everyone out and makes stored settings and plugin credentials unreadable.
 
-3. Set at least `JMAP_SERVER_URL` in `base/bulwark.env` and pin `newTag` in `base/kustomization.yaml` to a release such as `1.26.2`, then apply and wait for the rollout:
+3. Set at least `JMAP_SERVER_URL` in `base/bulwark.env` and pin `newTag` in `base/kustomization.yaml` to a release such as `1.26.3`, then apply and wait for the rollout:
 
    ```sh
    kubectl apply -k . &&
@@ -107,10 +107,10 @@ helm repo update helmforge
 helm upgrade --install bulwark-mail helmforge/bulwark-mail \
   --namespace mail \
   --create-namespace \
-  --set image.tag=1.26.2-always
+  --set image.tag=1.26.3-always
 ```
 
-Set `image.tag` yourself. The chart's default tag lags behind Bulwark's releases: chart 1.2.0 installs `1.15.0-always`. Use the current release with the `-always` suffix the chart's default carries, for example `1.26.2-always`. The `-always` images are the same release built so that every URL carries its language prefix (`/en/...`); the plain tags leave it out for the default language. Current releases need Stalwart 1.0.3 or newer. On an older Stalwart, use a Bulwark 1.22 tag until the server is updated; see [Upgrading to Stalwart 1.0](/docs/deployment/updating/stalwart-1-0).
+Set `image.tag` yourself. The chart's default tag lags behind Bulwark's releases: chart 1.2.0 installs `1.15.0-always`. Use the current release with the `-always` suffix the chart's default carries, for example `1.26.3-always`. The `-always` images are the same release built so that every URL carries its language prefix (`/en/...`); the plain tags leave it out for the default language. Current releases need Stalwart 1.0.3 or newer. On an older Stalwart, use a Bulwark 1.22 tag until the server is updated; see [Upgrading to Stalwart 1.0](/docs/deployment/updating/stalwart-1-0).
 
 The chart runs one replica; it refuses more. For several, use Bulwark's manifests above.
 
@@ -138,7 +138,7 @@ For repeatable deployments, create a `values.yaml` file and switch to declarativ
 
 ```yaml
 image:
-  tag: "1.26.2-always"
+  tag: "1.26.3-always"
 config:
   mode: declarative
   jmap:
@@ -168,7 +168,7 @@ See the [HelmForge Bulwark chart documentation](https://helmforge.dev/docs/chart
        --values values.yaml
    ```
 
-   If `helm repo update` fails, the chain stops before changing the release. If you use wizard mode without a values file, replace `--values values.yaml` with `--set image.tag=1.26.2-always` (substituting your target release); without it the upgrade falls back to the chart's default tag.
+   If `helm repo update` fails, the chain stops before changing the release. If you use wizard mode without a values file, replace `--values values.yaml` with `--set image.tag=1.26.3-always` (substituting your target release); without it the upgrade falls back to the chart's default tag.
 
 3. Check that the pod became ready:
 

@@ -12,10 +12,10 @@ Deploy Bulwark directly on a Linux server without Docker.
 There are two ways to get the build: clone and build it yourself as below, or download the prebuilt standalone tarball attached to every [release](https://github.com/bulwarkmail/webmail/releases) (`bulwark-standalone-<version>-linux-amd64.tar.gz` or `-arm64`). The tarball unpacks with `server.js` at its top and the static files already copied in. For a new installation only (stop if `/opt/bulwark` already exists; substitute your downloaded filename and leave out `sudo` if you are already root):
 
 ```bash
-test -f bulwark-standalone-1.26.2-linux-amd64.tar.gz &&
+test -f bulwark-standalone-1.26.3-linux-amd64.tar.gz &&
   test ! -e /opt/bulwark &&
   sudo mkdir /opt/bulwark &&
-  sudo tar -xzf bulwark-standalone-1.26.2-linux-amd64.tar.gz --strip-components=1 -C /opt/bulwark
+  sudo tar -xzf bulwark-standalone-1.26.3-linux-amd64.tar.gz --strip-components=1 -C /opt/bulwark
 ```
 
 You should see `/opt/bulwark/server.js` once it finishes. If `tar` fails partway (for example because the disk filled up), remove the incomplete `/opt/bulwark` before retrying. With the tarball, skip step 1 and use `ExecStart=/usr/bin/node /opt/bulwark/server.js` in the service file.
@@ -35,7 +35,7 @@ For a new installation only, run the following as your build user (leave out `su
 ```bash
 sudo mkdir /opt/bulwark &&
   sudo chown "$(id -u):$(id -g)" /opt/bulwark &&
-  git clone --branch 1.26.2 https://github.com/bulwarkmail/webmail.git /opt/bulwark &&
+  git clone --branch 1.26.3 https://github.com/bulwarkmail/webmail.git /opt/bulwark &&
   cd /opt/bulwark &&
   npm install &&
   npm run build
@@ -123,38 +123,40 @@ sudo systemctl start bulwark
 
 ## Updating
 
-Never rebuild inside the running `/opt/bulwark`: `npm run build` clears `.next`, including default standalone data and files still in use. This example updates to `1.26.2`; substitute the tag you want, and use `main` only for development. Leave out `sudo` if you are already root.
+Never rebuild inside the running `/opt/bulwark`: `npm run build` clears `.next`, including default standalone data and files still in use. This example updates to `1.26.3`; substitute the tag you want, and use `main` only for development. Leave out `sudo` if you are already root.
 
 1. **Back up `.env.local` and all data directories.** Copy `/opt/bulwark/.env.local` (if present) and `/var/lib/bulwark` (or your configured data directories) to a separate location first.
-   - Check whether `/opt/bulwark/.next/standalone/data` (systemd) or `/opt/bulwark/data` (PM2) exists. If your install still writes there, stop the service, move those directories to the service-owned paths under `/var/lib/bulwark` shown in step 4, configure all seven `*_DATA_DIR` variables and confirm the current version starts before upgrading.
+   - Check whether `/opt/bulwark/.next/standalone/data` (systemd) or `/opt/bulwark/data` (PM2 or the release tarball) exists. If your install still writes there, stop the service, move those directories to the service-owned paths under `/var/lib/bulwark` shown in step 4, configure all seven `*_DATA_DIR` variables and confirm the current version starts before upgrading.
 
 2. **Build the new release in a fresh checkout beside `/opt/bulwark`.** Run as your build user:
 
    ```bash
-   sudo mkdir /opt/bulwark-1.26.2 &&
-     sudo chown "$(id -u):$(id -g)" /opt/bulwark-1.26.2 &&
-     git clone --branch 1.26.2 https://github.com/bulwarkmail/webmail.git /opt/bulwark-1.26.2 &&
-     cd /opt/bulwark-1.26.2 &&
+   sudo mkdir /opt/bulwark-1.26.3 &&
+     sudo chown "$(id -u):$(id -g)" /opt/bulwark-1.26.3 &&
+     git clone --branch 1.26.3 https://github.com/bulwarkmail/webmail.git /opt/bulwark-1.26.3 &&
+     cd /opt/bulwark-1.26.3 &&
      npm install &&
      npm run build
    ```
 
-   `mkdir` without `-p` stops if `/opt/bulwark-1.26.2` already exists. You should see the build finish with no error. If any step fails (for example a typo in the tag, wrong Node.js version or full disk), `/opt/bulwark` stays running and untouched; remove `/opt/bulwark-1.26.2` after fixing the cause.
+   `mkdir` without `-p` stops if `/opt/bulwark-1.26.3` already exists. You should see the build finish with no error. If any step fails (for example a typo in the tag, wrong Node.js version or full disk), `/opt/bulwark` stays running and untouched; remove `/opt/bulwark-1.26.3` after fixing the cause.
 
    With a release tarball, unpack into the fresh directory instead of cloning and building:
 
    ```bash
-   test -f bulwark-standalone-1.26.2-linux-amd64.tar.gz &&
-     test ! -e /opt/bulwark-1.26.2 &&
-     sudo mkdir /opt/bulwark-1.26.2 &&
-     sudo tar -xzf bulwark-standalone-1.26.2-linux-amd64.tar.gz --strip-components=1 -C /opt/bulwark-1.26.2
+   test -f bulwark-standalone-1.26.3-linux-amd64.tar.gz &&
+     test ! -e /opt/bulwark-1.26.3 &&
+     sudo mkdir /opt/bulwark-1.26.3 &&
+     sudo tar -xzf bulwark-standalone-1.26.3-linux-amd64.tar.gz --strip-components=1 -C /opt/bulwark-1.26.3
    ```
+
+   Don't copy the new files over the old folder with `cp -r bulwark-standalone/* /opt/bulwark/`: `*` leaves out the hidden `.next` folder, so the old version keeps running. **Updates** in the admin dashboard shows the version that runs.
 
 3. **Copy `.env.local` into the new directory (if you use one).**
 
    ```bash
-   test ! -e /opt/bulwark-1.26.2/.env.local &&
-     cp -p /opt/bulwark/.env.local /opt/bulwark-1.26.2/.env.local
+   test ! -e /opt/bulwark-1.26.3/.env.local &&
+     cp -p /opt/bulwark/.env.local /opt/bulwark-1.26.3/.env.local
    ```
 
    Skip this step if you have no `.env.local`.
@@ -162,7 +164,7 @@ Never rebuild inside the running `/opt/bulwark`: `npm run build` clears `.next`,
 4. **Copy static files for a systemd source build.** Skip this step for PM2 or the release tarball:
 
    ```bash
-   cd /opt/bulwark-1.26.2 &&
+   cd /opt/bulwark-1.26.3 &&
      cp -r .next/static .next/standalone/.next/ &&
      cp -r public .next/standalone/
    ```
@@ -177,7 +179,7 @@ Never rebuild inside the running `/opt/bulwark`: `npm run build` clears `.next`,
    test ! -e /opt/bulwark.previous &&
      sudo systemctl stop bulwark &&
      sudo mv /opt/bulwark /opt/bulwark.previous &&
-     sudo mv /opt/bulwark-1.26.2 /opt/bulwark &&
+     sudo mv /opt/bulwark-1.26.3 /opt/bulwark &&
      sudo systemctl start bulwark
    ```
 
@@ -187,7 +189,7 @@ Never rebuild inside the running `/opt/bulwark`: `npm run build` clears `.next`,
    test ! -e /opt/bulwark.previous &&
      pm2 stop bulwark &&
      sudo mv /opt/bulwark /opt/bulwark.previous &&
-     sudo mv /opt/bulwark-1.26.2 /opt/bulwark &&
+     sudo mv /opt/bulwark-1.26.3 /opt/bulwark &&
      pm2 start bulwark
    ```
 

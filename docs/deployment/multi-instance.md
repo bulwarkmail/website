@@ -154,7 +154,7 @@ Restarting the first instance doesn't import again: the store remembers it was s
        -e REDIS_URL="redis://:${VALKEY_PASSWORD}@valkey:6379/0" \
        -e SHARED_STORE_EXPORT=1 \
        -v bulwark-export:/app/data \
-       ghcr.io/bulwarkmail/webmail:1.26.2
+       ghcr.io/bulwarkmail/webmail:1.26.3
    ```
 
    Add `--network` matching your store's Docker network if Valkey runs in Compose, and substitute your image tag. You should see `Export from the shared store done` in the log and exit status `0`. If the export fails (for example a wrong `REDIS_URL`, unreachable store or full disk), remove and recreate the empty export volume (`docker volume rm bulwark-export`) and retry; the shared store is never changed by an export.

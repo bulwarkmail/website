@@ -96,6 +96,16 @@ Bulwark releases before {{BULWARK_VERSION}} ask Stalwart 1.0 for calendar events
 
 Upgrade Bulwark, or Lite, to {{BULWARK_VERSION}} or newer. Photos an older release has already removed don't come back: restore them from a backup or add them again.
 
+## Meetings or files are refused on Stalwart 1.4
+
+Bulwark releases before 1.26.3 don't know how Stalwart 1.4 writes guests and file names:
+
+- Creating a meeting with guests in a calendar somebody shared with you fails, and so does answering an invitation for its owner.
+- Guests who were optional become required for other calendar programs when you create, edit or import a meeting.
+- Files refuses some names: those with an umlaut from a Mac, and reserved ones such as `con.txt`.
+
+Upgrade Bulwark, or Lite, to 1.26.3 or newer. For a guest who should be optional in a meeting made or edited before that, set them to required and save, then set them to optional again and save.
+
 ## Push and notifications
 
 **Nothing updates without a refresh.** JMAP push rides an EventSource connection, which a proxy will happily break by buffering. The connection has to stay open and unbuffered; on Nginx that means `proxy_http_version 1.1` and not buffering the response.
