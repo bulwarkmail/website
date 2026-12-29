@@ -1006,7 +1006,7 @@ See [Running several instances](/docs/deployment/multi-instance) for the setup.
 ### `REDIS_URL`
 
 - **Purpose:** a Redis-protocol server (Valkey, Redis 5+, KeyDB, Dragonfly) that every replica shares: admin config and policy, plugins, themes, branding, synced settings, plugin credentials, sign-in limits, pairing and hand-off codes, admin sessions and the audit log.
-- **Required:** no. Without it Bulwark runs as one instance with its files under `/app/data`, as always.
+- **Required:** no. Without a URL in `REDIS_URL` or `REDIS_URL_FILE`, Bulwark uses local files under `/app/data`.
 - **Format:** `redis://:password@host:6379/0`, or `rediss://` for TLS.
 - **When to set it:** to run two or more replicas behind a load balancer. The server needs `maxmemory-policy noeviction` and persistence (AOF or RDB).
 
@@ -1020,10 +1020,16 @@ See [Running several instances](/docs/deployment/multi-instance) for the setup.
 - **Default:** `bulwark:`
 - **When to set it:** when several deployments share one store server.
 
+### `SHARED_STORE_ALLOW_NO_PASSWORD`
+
+- **Purpose:** allows a store URL without a password. Use only when this deployment alone can reach the store.
+- **Default:** `false`. Bulwark refuses a URL without a password.
+
 ### `SHARED_STORE_EXPORT`
 
-- **Purpose:** set to `1` together with `REDIS_URL` to write everything in the shared store back into the data directories in the usual file layout, then exit. The way back from several instances to one.
-- **Required:** no.
+- **Purpose:** set to `1` with a store URL to export the stored data to an empty, writable volume and exit. Other files on the volume stay in place.
+- **Default:** off.
+- **When to set it:** [going back to one instance](/docs/deployment/multi-instance#going-back-to-one-instance). Keep the original environment, session secret and secret files. With `ADMIN_CONFIG_READONLY=true`, keep the mounted admin and plugin files separately. Remove `REDIS_URL`, `REDIS_URL_FILE` and `SHARED_STORE_EXPORT` before starting on the exported volume.
 
 ### Readiness check
 

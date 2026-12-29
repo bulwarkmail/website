@@ -66,7 +66,7 @@ Every replica reads both files from a ConfigMap and picks up a change within a f
 
 ### Moving from one instance
 
-A Bulwark that ran with a volume (the HelmForge chart, Docker) moves over without losing anything: start one replica with `REDIS_URL` set and the old volume mounted at `/app/data`, against the empty store. On its first start it copies the admin config, plugins, branding, synced settings, plugin credentials and the audit log into the store, and the log says what it imported. Then scale to three replicas without the volume. [Running several instances](/docs/deployment/multi-instance#moving-an-existing-install) has the details and the way back.
+Keep the original session secret. Start one replica with `REDIS_URL` set and the old volume mounted at `/app/data`, against an empty store. Check the log for what it imported, then scale to three replicas without the old volume. With `ADMIN_CONFIG_READONLY=true`, keep the admin files mounted on every replica. [Running several instances](/docs/deployment/multi-instance#moving-an-existing-install) has the details and the way back.
 
 ### Updates
 

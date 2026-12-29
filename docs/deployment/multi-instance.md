@@ -15,7 +15,7 @@ REDIS_URL=redis://:password@valkey:6379/0
 
 Every replica then sees the same admin configuration, plugins, branding, user settings, sign-in limits and pairing codes. Any load balancer works, including plain round robin: sessions don't need to stick to a replica, and no replica needs a shared writable volume.
 
-Without `REDIS_URL` nothing changes: the same files on disk, the same behaviour.
+If neither `REDIS_URL` nor `REDIS_URL_FILE` supplies a URL, Bulwark uses its local files.
 
 <div class="bw-note"><b>Note.</b> Every node needs the same <code>REDIS_URL</code> and the same <code>SESSION_SECRET</code>. A node without <code>REDIS_URL</code> keeps its own copy of the settings, so a user who signs in on another node gets older or default settings, such as missing signature details. A node with a different <code>SESSION_SECRET</code> can't read the settings and sessions the other nodes stored.</div>
 
@@ -38,6 +38,7 @@ Bulwark needs little memory. A few hundred users take a few megabytes; plugins a
 |---|---|
 | `REDIS_URL` | The store. `redis://` or `rediss://` (TLS), with the password in the URL: `redis://:password@host:6379/0` |
 | `REDIS_URL_FILE` | Path to a file holding the URL, for Docker or Kubernetes secrets |
+| `SHARED_STORE_ALLOW_NO_PASSWORD` | Defaults to `false`. Bulwark refuses a URL without a password. Set this to `true` only if this deployment alone can reach the store. |
 | `REDIS_KEY_PREFIX` | Prefix of every key, default `bulwark:`. Give each deployment its own when several share one server |
 
 Set `SESSION_SECRET` the same on every replica as well. If you leave it out everywhere, the first replica creates one in the store and the others use it, which works, but losing the store then signs everyone out and makes stored settings unreadable. Setting it on some replicas only, or to different values, gives replicas that can't read each other's settings.
@@ -134,13 +135,18 @@ livenessProbe:
 
 ## Moving an existing install
 
-1. Back up the data volume.
-2. Scale down to one instance, add `REDIS_URL` to it and start it with its existing `/app/data` volume, against an empty store. On first start it copies everything into the store: config, policy, admin password, plugins, themes, branding, user settings, plugin credentials, account archives, the audit log, telemetry state and the generated session secret. The log says what it imported. Files on disk are never changed or deleted.
-3. Start the other replicas. They don't need the old volume.
+1. Back up the data volume, environment and secret files. Keep the same session secret on every replica.
+2. Scale down to one instance, add `REDIS_URL` to it and start it with its existing `/app/data` volume, against an empty store. On first start it imports the config, policy, admin password, plugins, themes, branding, user settings, plugin credentials, account archives, audit log, telemetry state and generated session secret. With `ADMIN_CONFIG_READONLY=true`, the admin config, plugins, themes and branding stay on the mounted files. The log says what it imported. Files on disk are never changed or deleted.
+3. Start the other replicas. If you use read-only config, mount the same admin files on each one.
 
 Restarting the first instance doesn't import again: the store remembers it was set up. If a replica that ran on its own before joins a store that was set up without its data, it refuses to serve and says so in its log, rather than mixing two installs.
 
-Going back to one instance: start one instance with `REDIS_URL` and `SHARED_STORE_EXPORT=1`. It writes everything from the store into its data dirs in the usual file layout, logs what it wrote and exits. Then remove `REDIS_URL` and start it normally on that volume.
+## Going back to one instance
+
+1. Keep the environment and secret files. The export writes the generated session secret, which can differ from the `SESSION_SECRET` or `SESSION_SECRET_FILE` you use. You need the original secret to read encrypted settings and plugin credentials.
+2. With `ADMIN_CONFIG_READONLY=true`, save the mounted admin directory separately. The export skips its config, plugins, themes and branding.
+3. Stop writes to the store. Start one instance with the same store URL and key prefix, `SHARED_STORE_EXPORT=1` and an empty, writable data volume. The export leaves unrelated files in place, so don't reuse an old volume. Check the log for completion. The instance exits after the export.
+4. Remove `REDIS_URL`, `REDIS_URL_FILE` and `SHARED_STORE_EXPORT`. Mount the read-only files again if you use them. Start one instance on the exported volume with the original session secret.
 
 ## What each replica keeps to itself
 

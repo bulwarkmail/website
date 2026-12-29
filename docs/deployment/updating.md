@@ -92,11 +92,11 @@ The check is separate from the [anonymous usage heartbeat](/docs/legal/privacy/t
 
 ## Backing up the shared store
 
-With [several instances](/docs/deployment/multi-instance), everything the data volume held lives in the shared store instead, so back that up before an upgrade:
+With [several instances](/docs/deployment/multi-instance), keep the environment and secret files, including the original session secret. If `ADMIN_CONFIG_READONLY=true`, back up the mounted admin directory separately, including plugins, themes and branding. Back up the shared store before an upgrade.
 
 - Valkey or Redis with AOF or RDB: copy the persistence files from its data directory (`BGSAVE` first for an RDB snapshot), or snapshot its volume.
 - A managed service: take a snapshot in its console.
-- Or start one instance with `REDIS_URL` and `SHARED_STORE_EXPORT=1` on an empty volume: it writes everything into the usual file layout and exits. That copy also starts a single instance if you ever need one.
+- To [go back to one instance](/docs/deployment/multi-instance#going-back-to-one-instance), export the stored data to an empty, writable volume with `SHARED_STORE_EXPORT=1`. Before starting from it, remove `REDIS_URL`, `REDIS_URL_FILE` and `SHARED_STORE_EXPORT` and restore your original settings and mounts.
 
 Rolling updates work: replace replicas one at a time. While two versions run side by side a page may need a reload.
 
