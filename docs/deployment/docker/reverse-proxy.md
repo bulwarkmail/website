@@ -44,6 +44,11 @@ server {
 
     client_max_body_size 100m;
 
+    # Sign-ins from an identity provider can be long.
+    large_client_header_buffers 4 16k;
+    proxy_buffer_size 16k;
+    proxy_buffers 8 16k;
+
     location / {
         proxy_pass http://127.0.0.1:3000;
         proxy_http_version 1.1;
@@ -59,6 +64,10 @@ server {
 ```
 
 The certificate paths are certbot's. Plugin uploads to Nextcloud and saves from ONLYOFFICE or Collabora send up to 100 MB per request through Bulwark. nginx refuses bodies over 1 MB by default, hence `client_max_body_size`.
+
+An access token from Keycloak or another identity provider can be several thousand characters long. Bulwark keeps it in cookies, and nginx's default buffers are too small for that: signing in then answers 502, or every page answers `400 Request Header Or Cookie Too Large`. The three buffer lines prevent both. If a browser already shows the 400, delete the cookies of the webmail's address there and sign in again.
+
+`16k` is enough for up to three accounts with long tokens in one browser. For more, set `32k` instead of `16k` in the first line and give the Bulwark container `NODE_OPTIONS=--max-http-header-size=32768`, because Node.js accepts 16 KB of headers by default.
 
 ## Traefik
 
