@@ -60,7 +60,7 @@ This reads live data while webmail keeps running, checks free disk space first, 
 
 ## Restoring
 
-Schedule brief downtime before starting: webmail stops even if a check fails.
+The webmail is down while the backup is unpacked, usually for a few seconds. A restore needs free disk space for the unpacked backup, because the updater unpacks it beside the current data and swaps the two only when the copy is complete.
 
 1. Keep a separate copy of the current backups and `/etc/bulwark` off the host before you start.
 2. List the backups and copy the exact ID you want:
@@ -77,9 +77,9 @@ Schedule brief downtime before starting: webmail stops even if a check fails.
    sudo bulwark backup restore 20261220T020412Z-update
    ```
 
-   The updater reads `manifest.json`, stops webmail, checks the layout, volume names and SHA-256 of every archive, then clears and extracts each volume one by one and starts webmail. You should see `ok` at the end.
-   - If a check fails before extraction (for example `no-backup` for a different layout or volume name, or `restore-failed` for a damaged archive), the updater tries to start webmail again with its existing data. Run `sudo bulwark status` to verify that it is running.
-   - An error during extraction (for example if the disk fills up) can leave some volumes only partly restored. Free space and restore again from a good backup, or from your separate copy.
+   You should see `ok` at the end. The updater works in this order:
+   - It checks the backup and the free disk space while the webmail keeps running. A backup of a different layout stops with `no-backup`, a damaged one with `restore-failed`, and missing space with `disk-full` and how much to free. Nothing has changed then.
+   - It stops the webmail, unpacks the backup beside the current data, compares every file with the backup and swaps the two. If something goes wrong here, or the machine loses power, the current data stays and the webmail starts again with it.
 
 4. Check that webmail is up and working:
 
@@ -87,7 +87,7 @@ Schedule brief downtime before starting: webmail stops even if a check fails.
    sudo bulwark status
    ```
 
-   You should see the running version and `ok` for the last run. Open the webmail and check sign-in and admin settings.
+   You should see the running version and `ok` for the last run. Open the webmail and check sign-in and admin settings. After a failed restore, the line that starts with `Note:` says what happened to the data. If a line starts with `Recovery paused:`, see [Recovery paused](/docs/deployment/updates#recovery-paused).
 
 After a successful restore, the same version starts on the restored data. To go back to the previous version and its data together, use `sudo bulwark rollback --restore-data` (see [Rolling back](/docs/deployment/updates#rolling-back)).
 

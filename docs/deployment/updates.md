@@ -40,7 +40,7 @@ width: 720
 ```
 
 - Nothing changed: the old version keeps running on the data as it is.
-- Something changed: the updater stops the old version, writes the backup back into the data volume and starts the old version again. The webmail is down for that moment.
+- Something changed: the updater stops the old version, puts the backup back into the data volume and starts the old version again. The webmail is down for that moment.
 
 The updater can't tell the new version's changes from changes the old version saved in the meantime, such as a user's settings, so those go back to the backup too. The run says from when to when changes are lost, and its log lists the changed files.
 
@@ -59,6 +59,27 @@ sudo bulwark update --version 1.25.1 --force
 A version that installs once is taken off the list. Newer releases install as usual.
 
 From 1.26, an automatic update that failed is tried again after ten minutes at the earliest.
+
+### Recovery paused
+
+Putting a backup back needs free disk space for a second copy of the data. When the updater has to do that after a failed update and the space is missing, or something else stops it, it leaves the data as it is and the webmail stopped. The old version could otherwise start on data it can't read. `sudo bulwark status` then shows a line that starts with `Recovery paused:`, and `Note:` says what is missing.
+
+1. Fix what the note names. For `disk-full`, free at least the space it asks for, for example with `docker system prune`.
+2. Start the updater again. It finishes putting the backup back and starts the webmail:
+
+   ```bash
+   sudo systemctl restart bulwark-agent
+   ```
+
+3. Check the result:
+
+   ```bash
+   sudo bulwark status
+   ```
+
+   You should see the old version running and no line with `Recovery paused:`.
+
+Don't start the webmail's container by hand while the recovery is paused. The mail proxy pauses the same way after a failed update of its own.
 
 When the machine reboots or the updater stops in the middle of a run, the updater finishes or undoes that run when it starts again.
 
@@ -168,7 +189,7 @@ To also put the data back as it was before the last update, keep a separate off-
 sudo bulwark rollback --restore-data
 ```
 
-The webmail is down for the moment the restore takes. Changes users made since the update, such as settings, are lost. Mail is never affected: it stays on the mail server. Check `sudo bulwark status` afterwards; if a check or extraction fails, see [Restoring](/docs/deployment/installer/backups#restoring).
+The webmail is down for the moment the restore takes. Changes users made since the update, such as settings, are lost. Mail is never affected: it stays on the mail server. Check `sudo bulwark status` afterwards; if it fails, the data stays as it was, see [Restoring](/docs/deployment/installer/backups#restoring).
 
 The mail proxy goes back on its own, with [`rollback --mail-proxy`](/docs/deployment/installer/command#commands).
 
