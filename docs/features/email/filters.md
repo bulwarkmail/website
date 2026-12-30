@@ -27,7 +27,7 @@ Build rules visually (From, To, Cc, Delivered to, Subject, Size, Body, Attachmen
 
 For From, To and Cc, **contains** also looks at the display name. From 1.26, **address contains** looks at the address only: `example` finds `news@example.org`, but not `"Example" <help@test.invalid>`.
 
-To write Sieve directly, turn on **Show advanced settings**: the Filters page then has **Edit rules as code (Sieve)**, an editor for the whole script with syntax validation. When the whole script was written by hand, the page says **Your filters are a script** and opens it in that editor.
+To write Sieve directly, turn on **Show advanced settings**: the Filters page then has **Raw Sieve editor** (**Open raw Sieve editor**), an editor for the whole script with syntax validation. When the whole script was written by hand, the page says **Your filters are a script** and opens it in that editor.
 
 A rule on your own account can also act on that mail. **Apply to** offers **New mail only**, new mail and the Inbox (or the folder of the message you made the rule from), or **New mail and all mail**. On mail that is already there:
 

@@ -23,7 +23,13 @@ Use `:latest` for the newest stable release. `:1` follows the 1.x line and `:1.2
 
 The beta image follows `main`. Every release tag also has an `-always` variant (for example `1.26.3-always`) built with `NEXT_PUBLIC_LOCALE_PREFIX=always`. The old `webmail:dev` tag is no longer built.
 
-Each GitHub release also carries the standalone Node.js tarballs (`bulwark-standalone-<version>-linux-amd64.tar.gz`, `-arm64`) and, from 1.11 on, the [Bulwark Lite](/docs/deployment/static) zips `bulwark-lite-<version>.zip` and `bulwark-lite-stalwart.zip`. Every file has a `.sha256` next to it and a build provenance attestation: `gh attestation verify <file> --repo bulwarkmail/webmail`. Lite has no update channel of its own: download the new zip, keep your `config.json`, and re-upload. A Lite install hosted by Stalwart updates when Stalwart downloads `bulwark-lite-stalwart.zip` again, see [Install on Stalwart](/docs/deployment/stalwart-app#updating).
+Each GitHub release also carries the standalone Node.js tarballs (`bulwark-standalone-<version>-linux-amd64.tar.gz`, `-arm64`) and, from 1.11 on, the [Bulwark Lite](/docs/deployment/static) zips `bulwark-lite-<version>.zip` and `bulwark-lite-stalwart.zip`. Every file has a `.sha256` next to it and a build provenance attestation:
+
+```bash
+gh attestation verify <file> --repo bulwarkmail/webmail
+```
+
+Lite has no update channel of its own: download the new zip, keep your `config.json`, and re-upload. A Lite install hosted by Stalwart updates when Stalwart downloads `bulwark-lite-stalwart.zip` again, see [Install on Stalwart](/docs/deployment/stalwart-app#updating).
 
 ## Upgrading
 

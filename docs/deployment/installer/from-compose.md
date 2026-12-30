@@ -47,7 +47,11 @@ An install taken over this way stays behind your proxy until you move it. When C
 sudo bulwark setup --caddy --hostname webmail.example.com
 ```
 
-The installer checks the DNS record and that ports 80 and 443 are free, then switches Caddy to the hostname, opens 80 and 443 in the firewall and restarts the webmail without dropping requests. Caddy keeps answering on `http://127.0.0.1:3000`, so your old proxy works until you turn it off; stop it before the move when it holds port 80 or 443. When a step fails, the install stays behind your proxy as before. `sudo bulwark setup --no-caddy` goes back.
+The installer checks the DNS record and that ports 80 and 443 are free, then switches Caddy to the hostname, opens 80 and 443 in the firewall and restarts the webmail without dropping requests. Caddy keeps answering on `http://127.0.0.1:3000`, so your old proxy works until you turn it off; stop it before the move when it holds port 80 or 443. When a step fails, the install stays behind your proxy as before. To go back:
+
+```bash
+sudo bulwark setup --no-caddy
+```
 
 ## What it leaves in place
 

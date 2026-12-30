@@ -199,7 +199,7 @@ Where you set it depends on how the proxy was installed:
   "caldav": { "host": "dav.example.com", "port": 443, "secure": true, "invitations": "server" }
   ```
 
-- **In Bulwark's admin console**, under **Server > IMAP mail servers**, from the version after 1.26. Up to 1.26 it doesn't show the setting. When you save the server there, it stays as it was.
+- **In Bulwark's admin console**, under **Server > IMAP mail servers**, from the version after 1.26. Up to 1.26 it doesn't show the setting, and saving the server there leaves the value in the proxy as it was while the host stays the same.
 
 - One account can invite 1,000 people in an hour. Change that with `MAX_INVITATIONS_PER_HOUR`. Changes and cancellations for people who were already invited don't count.
 - Nobody is written to about a meeting that is over, and only people who were invited from here get a cancellation.

@@ -168,9 +168,9 @@ Proofreading is off until you turn it on under **Settings > Composing > Proofrea
 
 Next to "Request read receipt", the composer's Options menu has "Delivery notification", which asks the receiving server for a delivery status notification (DSN), and "Require encrypted delivery", which marks the message REQUIRETLS so it is never relayed over a connection without TLS. Both only show when the server supports them. Both ride on the JMAP submission; whether the far end honours them is up to that server.
 
-**Request delivery notifications by default**, under **Settings > Privacy > Read receipts**, turns on Delivery notification for every message you write, where your mail server offers it. You can still turn it off for one message in the composer's Options menu.
+**Request delivery notifications by default**, under **Settings > Privacy & security > Read receipts**, turns on Delivery notification for every message you write, where your mail server offers it. You can still turn it off for one message in the composer's Options menu.
 
-**Require secure delivery by default**, under **Settings > Composing > Sending** with **Advanced** on, turns on "Only deliver over a secure connection" for every message you write, quick replies included (from 1.25). It shows only when your mail server supports it, and you can turn it off for one message in the Options menu. Admins can set or lock it for everyone (`requireTlsDefault`).
+**Require secure delivery by default**, under **Settings > Composing > Before sending** with **Show advanced settings** on, turns on "Only deliver over a secure connection" for every message you write, quick replies included (from 1.25). It shows only when your mail server supports it, and you can turn it off for one message in the Options menu. Admins can set or lock it for everyone (`requireTlsDefault`).
 
 ## Classification labels
 

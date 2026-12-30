@@ -1296,7 +1296,7 @@ TRUSTED_PROXY_DEPTH=2
 
 ## Using `*_FILE` variables with Docker secrets
 
-Several variables that hold secrets accept a corresponding `*_FILE` variant pointing at a file containing the value: `SESSION_SECRET_FILE`, `OAUTH_CLIENT_SECRET_FILE`, `LIBRETRANSLATE_API_KEY_FILE`, `BULWARK_JWT_AUTH_SECRET_FILE`, `BULWARK_STALWART_MASTER_USER_FILE` and `BULWARK_STALWART_MASTER_PASSWORD_FILE`, `ERROR_REPORTING_DSN_FILE` and `METRICS_TOKEN_FILE` (from 1.20), and `LOGIN_GRANT_SECRET_FILE` (from 1.22). `PLUGIN_SIGNING_KEY_FILE` works the same way for the plugin signing key, and `PLUGIN_SIGNING_PQ_KEY_FILE` (from 1.23) for the hybrid one; neither has a plain variant. This is the recommended pattern when running under Docker Swarm, Kubernetes, or any orchestration platform that mounts secrets as files:
+Several variables that hold secrets accept a corresponding `*_FILE` variant pointing at a file containing the value: `SESSION_SECRET_FILE`, `OAUTH_CLIENT_SECRET_FILE`, `LIBRETRANSLATE_API_KEY_FILE`, `BULWARK_JWT_AUTH_SECRET_FILE`, `BULWARK_STALWART_MASTER_USER_FILE` and `BULWARK_STALWART_MASTER_PASSWORD_FILE`, `REDIS_URL_FILE`, `REMOTE_CONTENT_PROXY_KEY_FILE`, `ERROR_REPORTING_DSN_FILE` and `METRICS_TOKEN_FILE` (from 1.20), and `LOGIN_GRANT_SECRET_FILE` (from 1.22). `PLUGIN_SIGNING_KEY_FILE`, `PLUGIN_SIGNING_PQ_KEY_FILE` (from 1.23) and `LEGACY_PROXY_TOKEN_FILE` (from 1.26) work the same way without a plain variant. This is the recommended pattern when running under Docker Swarm, Kubernetes, or any orchestration platform that mounts secrets as files:
 
 ```yaml
 services:

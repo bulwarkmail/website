@@ -124,7 +124,7 @@ Related pages: [Account security](/docs/guides/account-security), [S/MIME](/docs
 
 Related pages: [Customization](/docs/guides/customization), [Keyboard shortcuts](/docs/guides/keyboard-shortcuts).
 
-- **Layouts**: split three-pane, focused list, or reading pane at the bottom, with resizable columns; for desktop, tablet and phone
+- **Layouts**: split three-pane, focused list, reading pane at the bottom, or reading pane at the bottom, full width, with resizable columns; for desktop, tablet and phone
 - **Interface layout**: **Default**, **Full width** with the list over the whole window and search at the top, or **Tabs** ([tabs](/docs/features/tabs))
 - **Dark mode**: email colours are remapped by luminance, so dark-on-white mail stays readable
 - **Themes**: Flat fields, Qui, Aurora Glass and Onyx, each previewed as a small mailbox in its own colours, and [more in the extension directory](https://extensions.bulwarkmail.org/themes)
@@ -232,7 +232,7 @@ Related pages: [Installation](/docs/getting-started/installation), [Docker](/doc
 
 - **Progressive Web App**: installs from the browser, with a dynamic manifest and install screenshots per domain; the install prompt and the notification prompt never compete, and neither shows on login, setup or settings screens
 - **Web push**: new-mail notifications through a push relay, the hosted one or your own (not in Lite)
-- **Update check**: logs new releases on the server, puts a dot on the admin button and a tag in the settings About card, and the sign-in page says "New version available", or "Security update available" in red; `BULWARK_UPDATE_CHECK=off` stops it (not in Lite)
+- **Update check**: logs new releases on the server, puts a dot on the admin button and a tag in Settings > About (nothing is shown on the sign-in page); `BULWARK_UPDATE_CHECK=off` stops it (not in Lite)
 - **Logs**: `text` or `json` with one level (`LOG_LEVEL`), and a debug mode in the browser with categories to switch
 - **Anonymous telemetry**: off until you turn it on in the admin console, the installer or with `BULWARK_TELEMETRY=on`; no addresses, hostnames or IPs ([what it sends](/docs/legal/privacy/telemetry))
 - **Docker images**: on GHCR, `webmail` for releases and `webmail-beta` built from `main`, plus `webmail-lite` and `webmail-lite-beta`

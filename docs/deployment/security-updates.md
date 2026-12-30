@@ -35,7 +35,7 @@ The advisories are published on the repository, not in GitHub's global advisory 
 Bulwark's server asks the project's version server whether a newer release exists, about 30 seconds after it starts and then every hour. The request carries the running version and nothing else about your install. When a newer release exists, Bulwark shows it to people who are signed in, in two places:
 
 - **The admin console's Updates page:** it shows the running version, the latest release, the severity, when the last check ran and when the next one is due, with a **Check now** button. The Admin entry in the navigation gets an amber dot for Stalwart administrators.
-- **Settings:** the About card at the bottom of the settings sidebar, shown with **Show advanced settings** on, adds a tag next to the version.
+- **Settings > About:** adds a tag next to the version (in the desktop app, **Settings > About & updates**; the same card also sits at the foot of the admin sidebar).
 
 The login page shows neither the version nor the notice, and the server tells a visitor who isn't signed in nothing about either: a pending security update names the hole that is still open.
 
