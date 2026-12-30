@@ -21,7 +21,7 @@ The updater makes a backup:
 
 It checks the free space first and stops the update with `disk-full`, changing nothing, when the backup wouldn't fit. It also stops with `disk-full` when the data holds files that say they are far larger than the space they take.
 
-The mail proxy of an install with an [IMAP server](/docs/imap-proxy) has backups of its own in `/var/lib/bulwark/backups/legacy-proxy/`, one before each of its updates. `bulwark backup` doesn't list them; `bulwark rollback --mail-proxy --restore-data` uses the last one.
+The mail proxy of an install with an [IMAP server](/docs/imap-proxy) has backups of its own in `/var/lib/bulwark/backups/legacy-proxy/`, one before each of its updates. `bulwark backup create` leaves the data of the mail proxy out, and `bulwark backup list` doesn't show its backups. `bulwark rollback --mail-proxy --restore-data` uses the last one.
 
 ## How many are kept
 
@@ -62,16 +62,31 @@ This reads live data while webmail keeps running, checks free disk space first, 
 
 Schedule brief downtime before starting: webmail stops even if a check fails.
 
-1. Keep a separate copy of the current backups and `/etc/bulwark` off the host before you start.
-2. List the backups and copy the exact ID you want:
+1. Copy the current backups and `/etc/bulwark` off the host. The next step deletes older backups, maybe also the one you want to restore.
+2. Make a backup of the data as it is now. If the restore goes wrong, you can go back to it:
+
+   ```bash
+   sudo bulwark backup create
+   ```
+
+   You should see `ok` and the new ID.
+
+3. Check the free space where Docker keeps its volumes. Leave at least as much free as the data takes, and a few GB more:
+
+   ```bash
+   df -h /var/lib/docker
+   sudo du -sh /var/lib/docker/volumes/bulwark-data
+   ```
+
+4. List the backups and copy the exact ID you want:
 
    ```bash
    sudo bulwark backup list
    ```
 
-   You should see the ID, version and size. A misspelled ID stops with `no-backup` before stopping webmail.
+   You should see the ID, version and size. If yours is gone, copy its folder back to `/var/lib/bulwark/backups/`. A misspelled ID stops with `no-backup` before stopping webmail.
 
-3. Run the restore with that ID (replace the example ID with yours):
+5. Run the restore with that ID (replace the example ID with yours):
 
    ```bash
    sudo bulwark backup restore 20261220T020412Z-update
@@ -79,9 +94,9 @@ Schedule brief downtime before starting: webmail stops even if a check fails.
 
    The updater reads `manifest.json`, stops webmail, checks the layout, volume names and SHA-256 of every archive, then clears and extracts each volume one by one and starts webmail. You should see `ok` at the end.
    - If a check fails before extraction (for example `no-backup` for a different layout or volume name, or `restore-failed` for a damaged archive), the updater tries to start webmail again with its existing data. Run `sudo bulwark status` to verify that it is running.
-   - An error during extraction (for example if the disk fills up) can leave some volumes only partly restored. Free space and restore again from a good backup, or from your separate copy.
+   - An error while it unpacks, for example because the disk is full, leaves the volumes empty or only partly restored. The webmail starts all the same. Free some space and run the same command again, or restore the backup from step 2.
 
-4. Check that webmail is up and working:
+6. Check that webmail is up and working:
 
    ```bash
    sudo bulwark status
