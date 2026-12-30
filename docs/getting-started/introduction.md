@@ -25,7 +25,7 @@ Bulwark is a webmail you run yourself: mail, calendar, contacts and files in the
 
 ## What it does
 
-- **Mail**: threads, full-text search, tags, filters, templates, scheduled send and three layouts. See [Email](/docs/features/email).
+- **Mail**: threads, full-text search, tags, filters, templates, scheduled send and four layouts. See [Email](/docs/features/email).
 - **Calendar**: month, week, day, agenda and task views, recurring events and invitations. See [Calendar](/docs/features/calendar).
 - **Contacts**: several address books, groups and vCard import and export. See [Contacts](/docs/features/contacts).
 - **Files**: Stalwart's file storage as a folder tree, with previews, sharing, and office editing once you connect Collabora or ONLYOFFICE. See [Files](/docs/features/files).

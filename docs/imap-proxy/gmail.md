@@ -417,8 +417,8 @@ inherit Gmail token matching and date granularity; other conditions are rejected
 Header/body projections and on-demand MIME part downloads are supported; downloads
 are capped at 50 MB. Email/get calls that ask only for header-derived properties use
 Gmail's lighter metadata format, and Thread/get fetches up to four threads at once.
-The gateway limits each account to four concurrent Google requests and budgets
-4,800 quota units/minute using the [current method costs](https://developers.google.com/workspace/gmail/api/reference/quota).
+The gateway limits each account to twelve concurrent Google requests and budgets
+5,400 quota units/minute by default (nine tenths of `GMAIL_QUOTA_PER_MINUTE`) using the [current method costs](https://developers.google.com/workspace/gmail/api/reference/quota).
 
 With a reverse proxy on the same host, `LISTEN_HOST=127.0.0.1` restricts the HTTP
 listener to loopback (the default is `0.0.0.0`).

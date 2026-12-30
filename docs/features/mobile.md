@@ -117,13 +117,24 @@ What it needs:
 
 The app signs in to any JMAP server, such as Stalwart, and handles several accounts with a unified inbox. It has mail with threads, composing and a docked reply pane, calendar (with a phone week strip, agenda list, and event status, show-as and visibility fields), contacts (including address-only group members and reverse group listings), files (with live updates and an Actions menu), and server-side filters, out of office, templates and identities. Its light and dark themes match the webmail's standard ones, and settings sync between the webmail and the app. On Android it also syncs contacts and calendars both ways with the phone's own apps (Settings → Contacts or Calendar → Sync to this device) and has home-screen widgets, including a 1x1 Calendar shortcut and transparency options.
 
+It also supports:
+
+- Screen unlock with device credentials (fingerprint, face unlock or PIN).
+- Independent mobile font scaling and message content zoom.
+- Choosing which tab opens at launch (Mail, Calendar, Contacts or Tasks), and hiding Calendar, Contacts or Files.
+- Sidebar apps with **Show on mobile** turned on, listed under **Apps** in the app's menu and opened in the phone's browser.
+- Printing a message: **Print** in the message's menu opens the phone's print dialog. It prints the subject, sender, recipients, date and the message on white, and pictures you didn't load stay out. The app follows your organisation's **No printing** switch.
+- Holding a link in a message: a menu shows its whole address with **Open link**, **Share link**, **Copy link** and **Copy text**. For a mail address or a phone number it offers a new message or a call, and copying it.
+- Marking replied or forwarded messages as read automatically (configurable under Reading settings).
+- A **Copy code** action on new-mail notifications that carry a sign-in code, on Android (FCM and UnifiedPush) and iOS. On Android the clipboard preview hides the code.
+
 In All inboxes and the other unified views, a new message is sent from the active account.
 
 What it doesn't do yet:
 
 - Plugins are not implemented, and custom theme packages are managed in the webmail.
 - Team mailboxes, remote image proxying, room booking, booking pages and meeting polls, delegated organizers and event attachments are webmail-only for now.
-- Offline mode caches recent mail and queues actions until the connection is back.
+- Offline mode covers recent mail and queued actions only, not calendar, contacts or files.
 - On iPhone and iPad, client certificates and syncing with the phone's contacts and calendars are missing; they are Android only so far.
 
 The source is at [github.com/bulwarkmail/native](https://github.com/bulwarkmail/native).
@@ -132,7 +143,7 @@ The source is at [github.com/bulwarkmail/native](https://github.com/bulwarkmail/
 
 The app signs, encrypts, decrypts and checks mail with S/MIME and PGP. Import your keys and other people's under **Settings > Encryption**. **Sign** and **Encrypt** are in the composer's options once there is a key for your From address. Private keys stay on the phone, and you enter a key's passphrase once each time the app starts.
 
-From the release after 0.1.101:
+From 0.1.102:
 
 - **S/MIME signers start as not verified.** The app has no built-in list of issuers, so the first message from somebody reads "Signature matches, signer not verified". Compare the fingerprint with the sender and tap **Trust**: from then on, mail signed with that certificate shows as verified.
 - **Drafts are saved encrypted to your own key while Encrypt is on.** The subject and the recipients stay readable on the server. An S/MIME draft also opens in the webmail with the [S/MIME plugin](/docs/guides/smime) and the same key. A PGP draft opens only in the app.
@@ -140,28 +151,13 @@ From the release after 0.1.101:
 
 ### Calendar reminders
 
-These are on `main` for the next release:
-
+- **Exact times on Android:** the APK from GitHub schedules reminders at their exact time by itself. The Google Play build may need **Alarms & reminders** allowed for the app: while it isn't, **Reminders on time** in the app's notification settings has an **Allow** button.
 - **Several accounts:** reminders of the accounts you aren't using keep coming. The app reads an account's calendar only while that account is open, so they are as current as the last time you opened it. An event added or moved since then counts once you open the account again.
 - **Notifications without content:** when your administrator hides sender and subject in notifications ([device policies](/docs/guides/organisation/device-policies)), a reminder says only "Reminder" and when the event starts, without its title, place or notes. Home-screen widgets still show your mail and events.
 
-### In the next release
-
-These are on `main` and not in a release yet:
-
-- Screen unlock with device credentials (fingerprint, face unlock or PIN).
-- Independent mobile font scaling and message content zoom.
-- Choosing which tab opens at launch (Mail, Calendar, Contacts or Tasks), and hiding Calendar, Contacts or Files.
-- Sidebar apps with **Show on mobile** turned on are listed under **Apps** in the app's menu and open in the phone's browser.
-- Printing a message: **Print** in the message's menu opens the phone's print dialog. It prints the subject, sender, recipients, date and the message on white, and pictures you didn't load stay out. The app follows your organisation's **No printing** switch.
-- Holding a link in a message: a menu shows its whole address with **Open link**, **Share link**, **Copy link** and **Copy text**. For a mail address or a phone number it offers a new message or a call, and copying it.
-- Calendar reminders at their exact time on Android. The APK from GitHub does this by itself. The Google Play build may need **Alarms & reminders** allowed for the app: while it isn't, **Reminders on time** in the app's notification settings has an **Allow** button.
-- Marking replied or forwarded messages as read automatically (configurable under Reading settings).
-- A **Copy code** action on new-mail notifications that carry a sign-in code, on Android (FCM and UnifiedPush) and iOS. On Android the clipboard preview hides the code.
-
 ## Sign in through your identity provider
 
-When Stalwart leaves sign-in to an outside provider (an OpenID Connect directory such as authentik or Keycloak), the app can sign in there directly. Type your email address: the app asks Stalwart which provider signs that address in, and opens the provider's page. This is on `main` for the next release.
+When Stalwart leaves sign-in to an outside provider (an OpenID Connect directory such as authentik or Keycloak), the app can sign in there directly. Type your email address: the app asks Stalwart which provider signs that address in, and opens the provider's page.
 
 - **For the admin:** add `bulwarkmobile://auth/callback` as a redirect URI to the client at the provider. The client has to be public, because the app sends no client secret.
 - **Client ID:** the app takes the one [Bulwark Lite](/docs/getting-started/lite) on that server names, and `bulwark-webmail` where there is none. To use another, tap **Use a specific OAuth client ID** before you continue and type it under **OAuth client ID**. The app doesn't remember it for the next sign-in.
@@ -214,7 +210,7 @@ FCM_SERVICE_ACCOUNT_JSON=/data/fcm-service-account.json
 
 <div class="bw-note"><b>Note.</b> The published app is tied to the project's Firebase project and to the hosted relay's Apple push connection. A relay you run can't push to the published app through Google or Apple. From your own relay, Android phones get push through UnifiedPush only, and iPhones not at all. Web push in the browser works with your own VAPID keys.</div>
 
-To offer your relay in the webmail, add it in the admin console under **Features and settings > Push relays**, and make it the default or lock users to it. Users pick a relay under **Settings > Notifications > Notification service**, which shows with advanced settings on. In the app, set the relay in its notification settings. `NEXT_PUBLIC_PUSH_RELAY_URL` changes the built-in entry, but only at build time.
+To offer your relay in the webmail, add it in the admin console under **Features and settings > Push relays**, and make it the default or lock users to it. Users pick a relay under **Settings > Notifications > Push relay**, which shows with advanced settings on. In the app, set the relay in its notification settings. `NEXT_PUBLIC_PUSH_RELAY_URL` changes the built-in entry, but only at build time.
 
 ### UnifiedPush on Android
 

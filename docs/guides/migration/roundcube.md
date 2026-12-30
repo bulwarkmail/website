@@ -61,7 +61,7 @@ The script is already where Bulwark looks for it, and nothing needs to move. The
 
 Then the script is there already, and it runs. Nothing needs to move.
 
-Bulwark opens the active script. Settings > Filters lists Roundcube's rules with "Roundcube" at the end of each row. You can't edit them in the visual builder: click one to see its script, and change or delete them with **Edit rules as code (Sieve)** there.
+Bulwark opens the active script. Settings > Filters lists Roundcube's rules with "Roundcube" at the end of each row. You can't edit them in the visual builder: click one to see its script, and change or delete them with **Open raw Sieve editor** there.
 
 ### If the mail server moved with Vandelay
 
@@ -71,16 +71,16 @@ Vandelay copies the account's Sieve scripts over ManageSieve and makes the scrip
 
 First keep a copy of the filters you have in Bulwark, if there are any. **Saving makes the pasted script the active one, and it replaces the rules you made in Bulwark.**
 
-1. In Bulwark, open Settings > Filters, turn on **Show advanced settings** at the foot of the settings menu, and click **Edit rules as code (Sieve)**. If the box isn't empty, copy its text into a file on your computer.
+1. In Bulwark, open Settings > Filters, turn on **Show advanced settings** at the foot of the settings menu, and click **Open raw Sieve editor**. If the box isn't empty, copy its text into a file on your computer.
 2. In Roundcube, open Settings > Filters, click **Actions** and choose **Download**. Roundcube saves the script as `roundcube.txt`. **Edit filter set** in the same menu shows the script as text.
 3. Paste the script into Bulwark's text box and go through these points:
 
    - Out of office: Roundcube's Out of Office is the `vacation` rule inside the script. Bulwark's own Out of office (Settings > Out of office) is a separate script. If you keep both on, both can answer the same message (Not tested). Delete the rule from the script, or leave Bulwark's Out of office off.
    - The script becomes active: a filter set you had switched off in Roundcube runs from now on.
    - Folder names: each `fileinto "..."` has to name a folder that exists on Stalwart. If a folder had another name on the old server, change it in the script.
-   - Dovecot-only commands: Stalwart rejects commands that only Dovecot knows, such as `pipe` from `vnd.dovecot.pipe`. **Check** shows the line and column. Remove those rules.
+   - Dovecot-only commands: Stalwart rejects commands that only Dovecot knows, such as `pipe` from `vnd.dovecot.pipe`. **Validate** shows the line and column. Remove those rules.
 
-4. Click **Check**. It has to say that the code has no mistakes.
+4. Click **Validate**. It has to say **Script is valid**.
 5. Click **Save**. If the script replaces rules you made in Bulwark's visual builder, Bulwark asks **Replace your visual rules?** first.
 6. Check it with a real mail: send yourself one that a rule matches, for example with the sender or subject of a newsletter rule, and look whether it lands in the right folder. If it doesn't, paste the copy from step 1 back and save.
 

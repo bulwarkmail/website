@@ -205,7 +205,7 @@ Settings has its pages in three groups: Account, Password & sign-in, Privacy & s
 - **Toolbar position:** top or below subject
 - **Interface layout** (Appearance): **Default** has apps and folders on the left and search above the list. In **Full width** (called Search bar on top before) the list fills the window, a message opens in its place and search is at the top. [**Tabs**](/docs/features/tabs) keep messages, folders and apps open side by side
 - **Inbox type:** in the **Full width** layout, **Unread first** shows your 25 newest unread messages in an Unread section above Everything else. If you have more unread mail than fits, use the arrows next to the section's counter to see older unread messages
-- **Mail layout:** choose between split (three-pane), focused list, and reading pane at bottom
+- **Mail layout:** choose between **Split pane** (three-pane), **Focused list**, **Reading pane at bottom**, and **Reading pane at bottom, full width**
 - **Quick hover actions** (Message list) - choose which buttons a row shows when you point at it and where they sit (with avatar in Focused list for compact density and above). Under **Order**, drag a button or use its arrows to move it, the buttons of plugins and team mailboxes included (from 1.25). A row shows the first two plugin buttons; the others are in its menu
 - **Sidebar apps** (Add-ons) - In full webmail, add your own apps and links to the navigation rail, reorder them and choose which show on phones. Lite shows only the apps the operator supplies
 - **Account switcher visibility:** hide or show the account switcher in the sidebar
@@ -220,7 +220,7 @@ Settings has its pages in three groups: Account, Password & sign-in, Privacy & s
 - **Date format region:** automatic, ISO 8601, Day/Month/Year or Month/Day/Year. Date fields you type into follow it too, and their calendar starts on your first day of the week (from 1.25)
 - **Time format:** 12-hour or 24-hour, applied consistently across calendar and email
 - **Time zone:** follow the browser, or pick a zone explicitly
-- **First day of week:** Sunday or Monday
+- **First day of week:** Monday, Saturday or Sunday
 - **Show time in month view:** display event start time in the month view
 - **Show week numbers:** in the mini-calendar
 - **Birthday calendar:** toggle the auto-generated birthday calendar

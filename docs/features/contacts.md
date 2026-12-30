@@ -99,7 +99,7 @@ When composing an email, Bulwark auto-completes recipient addresses (To, Cc, Bcc
 
 The people you just sent a message to are suggested at once, Bcc included, for the rest of the session.
 
-Turn on **Collect addresses you write to** in Settings > Composing to keep them for longer. It is off by default. When it is on, each recipient who is in none of your address books, not in the directory and not one of your own addresses gets a card in a **Collected Addresses** address book on the server, created the first time it is needed. The automatic Bcc of an address isn't collected. Compose suggests these cards after your contacts and the directory. The book shows in Contacts, where you can delete an address or move it to another address book with **Move to address book**, and other clients see it too. Turning the setting off collects nothing new and keeps what the book holds. Admins can set a default or lock it on the User policy page.
+Turn on **Collect addresses you write to** in Settings > Composing to keep them for longer. It is off by default. When it is on, each recipient who is in none of your address books, not in the directory and not one of your own addresses gets a card in a **Collected Addresses** address book on the server, created the first time it is needed. The automatic Bcc of an address isn't collected. Compose suggests these cards after your contacts and the directory. The book shows in Contacts, where you can delete an address or move it to another address book with **Move to address book**, and other clients see it too. Turning the setting off collects nothing new and keeps what the book holds. Admins can set a default or lock it under **Features and settings**.
 
 ## Import and export
 
