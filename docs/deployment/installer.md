@@ -114,6 +114,7 @@ curl -fsSL https://bulwarkmail.org/install.sh | sudo sh -s -- \
 | `--jmap-url URL` | Your mail server's JMAP URL. A pasted `/.well-known/jmap` at the end is dropped. |
 | `--mail-server stalwart\|other` | `other` is for a mail server with IMAP. It installs the mail proxy and needs no `--jmap-url`; you enter the mail server in the setup wizard. `stalwart` is the default. |
 | `--no-caddy` | This machine is behind your own proxy, see below. |
+| `--trusted-proxy ADDRESS` | Your own proxy runs on another machine, see [A proxy on another machine](#a-proxy-on-another-machine). Only for an install behind your own proxy. |
 | `--caddy` | Let Caddy serve the hostname with a certificate. Moves an install behind your own proxy over to Caddy, see [Running it again](#running-it-again). |
 | `--email ADDRESS` | Contact address for Let's Encrypt. Optional. |
 | `--channel stable\|beta\|off` | The [update channel](/docs/deployment/updates#channels). Stable is the default. |
@@ -167,6 +168,28 @@ curl -fsSL https://bulwarkmail.org/install.sh | sudo sh -s -- --no-caddy --jmap-
 ```
 
 Caddy then answers on `http://127.0.0.1:3000` only, gets no certificates and opens no public ports, and the firewall lets in SSH only. Point your proxy at `http://127.0.0.1:3000`. Caddy still runs, because the updater switches between the old and the new container through it. The hostname is optional in this mode. The [reverse proxy](/docs/deployment/docker/reverse-proxy) page has examples for nginx, Traefik and others.
+
+### A proxy on another machine
+
+When the proxy or load balancer runs on another machine, name its IP address with `--trusted-proxy`. This needs a version after 1.26:
+
+```bash
+curl -fsSL https://bulwarkmail.org/install.sh | sudo sh -s -- --no-caddy \
+  --trusted-proxy 10.0.0.5 --jmap-url https://mail.example.com
+```
+
+Point the proxy at port 3000 of this machine, such as `http://10.0.0.8:3000`, and let it set `X-Forwarded-For` and `X-Forwarded-Proto`. Caddy believes these headers only from this machine and the addresses you named, and answers everyone else with 403. The installer also lets those addresses in to port 3000 in ufw. When it leaves the firewall alone, it reminds you to do that yourself.
+
+The connection between the proxy and this machine is plain HTTP, and passwords go through it. Keep it on a private network or a VPN.
+
+On an existing install, change the addresses with `bulwark setup`:
+
+```bash
+sudo bulwark setup --trusted-proxy 10.0.0.5 --trusted-proxy 10.0.0.6
+sudo bulwark setup --trusted-proxy none
+```
+
+Each run with the flag replaces the whole list; a run without it keeps the list. A network such as `10.0.0.0/24` works too, but every machine in it can then claim any client address. `none` closes port 3000 to other machines again.
 
 ## What is where
 
