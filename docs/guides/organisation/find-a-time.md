@@ -29,7 +29,7 @@ With it off, Stalwart still answers free/busy for people the user already shares
 
 Stalwart shows busy times only for calendars shared with the organiser, directly or through a group, with free/busy or read access. Up to Stalwart 1.3.1, it answers with no busy time at all for everyone else too, which looks exactly like a free day. So Bulwark doesn't count an attendee without any busy time as free unless the organiser can see their calendar or the server tells them apart (below). Otherwise it marks them as "busy times unknown", says so under the timeline, and still finds free times for the others.
 
-From Stalwart 1.3.2, Stalwart refuses free/busy lookups for people you share no calendars with instead of answering empty. On a single-server deployment where `Calendar.shareFreeBusy` is turned on in Stalwart, set both environment variables (using a release number for `STALWART_VERSION`) and restart Bulwark (from 1.27):
+From Stalwart 1.3.2, Stalwart refuses free/busy lookups for people you share no calendars with instead of answering empty. On a single-server deployment where `Calendar.shareFreeBusy` is turned on in Stalwart, set both environment variables (using a release number for `STALWART_VERSION`) and restart Bulwark (from 1.26.4):
 
 ```env
 STALWART_VERSION=1.3.2

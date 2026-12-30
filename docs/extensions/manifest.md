@@ -91,7 +91,7 @@ From 1.26 a theme can arrange the window as well as colour it. `layout` holds va
 }
 ```
 
-What counts, first to last: a setting the admin locked, what the user changed while the theme is on, the theme, the user's own setting. On phones and in simple mode only the colours count, and large touch targets keep the user's own spacing. A name or a value Bulwark doesn't know is left out with a warning, and older versions ignore the whole block, so the same package works there as a colour theme. `railSettingsWithApps`, `iconStyle`, `listHeaderActions`, `composeFullArea`, `composerSendFooter` and `replyUnderMessage` need Bulwark 1.27 or newer.
+What counts, first to last: a setting the admin locked, what the user changed while the theme is on, the theme, the user's own setting. On phones and in simple mode only the colours count, and large touch targets keep the user's own spacing. A name or a value Bulwark doesn't know is left out with a warning, and older versions ignore the whole block, so the same package works there as a colour theme. `railSettingsWithApps`, `iconStyle`, `listHeaderActions`, `composeFullArea`, `composerSendFooter` and `replyUnderMessage` need Bulwark 1.26.4 or newer.
 
 | Name | Values | What it sets |
 | --- | --- | --- |

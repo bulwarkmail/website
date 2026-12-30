@@ -95,7 +95,7 @@ Until a plugin is signed under the new key, browsers keep running it as they che
 
 ## Pinning the keys into a build
 
-From 1.27, a build can pin the public signing keys with [`NEXT_PUBLIC_PLUGIN_SIGNING_KEYS`](/docs/getting-started/configuration/environment-reference#next_public_plugin_signing_keys-build-time) (`--build-arg` for Docker). Browsers then stop taking signing keys from the server alone: managed plugins only start while the server signs with a pinned key, and a pinned hybrid key rules out Ed25519 alone. If the server signs with another key, the plugin stays off and Settings says the server signs plugins with a key this webmail doesn't trust.
+From 1.26.4, a build can pin the public signing keys with [`NEXT_PUBLIC_PLUGIN_SIGNING_KEYS`](/docs/getting-started/configuration/environment-reference#next_public_plugin_signing_keys-build-time) (`--build-arg` for Docker). Browsers then stop taking signing keys from the server alone: managed plugins only start while the server signs with a pinned key, and a pinned hybrid key rules out Ed25519 alone. If the server signs with another key, the plugin stays off and Settings says the server signs plugins with a key this webmail doesn't trust.
 
 Read the base64 keys from `/api/plugin-signing-pubkey` (`publicKey` and the `publicKey` of each entry in `keys`) and pass them separated by commas. The build stops if the variable is set and holds no valid key.
 

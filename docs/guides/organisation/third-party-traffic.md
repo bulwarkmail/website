@@ -77,7 +77,7 @@ Everything you configured yourself stays reachable. **Admin > Users > Security**
 - default sidebar apps
 - the WOPI document editor (`WOPI_CLIENT_URL`)
 - LibreTranslate (`LIBRETRANSLATE_URL`)
-- a sender icon service you configured (`FAVICON_UPSTREAM_URL`, from 1.27), listed as "Sender icons" (your server fetches from it)
+- a sender icon service you configured (`FAVICON_UPSTREAM_URL`, from 1.26.4), listed as "Sender icons" (your server fetches from it)
 - branding images on other hosts
 - [company calendars](/docs/guides/organisation/company-calendars) of Everyone and of every domain and group, listed as "Company calendar" (your server fetches them)
 - servers you entered on a plugin's admin page for a plugin that runs in the mode, listed as "Plugin" and the plugin's name (your server's plugin proxy reaches them)

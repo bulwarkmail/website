@@ -24,13 +24,13 @@ Leave out `sudo` in the commands below if you are already root. Both ways in ste
 
 For a new installation only. Stop if `/opt/bulwark` already exists.
 
-From a release tarball (shortest): download `bulwark-standalone-1.26.3-linux-amd64.tar.gz` (or `-arm64`) from the [releases page](https://github.com/bulwarkmail/webmail/releases), substitute your filename and unpack it:
+From a release tarball (shortest): download `bulwark-standalone-1.26.4-linux-amd64.tar.gz` (or `-arm64`) from the [releases page](https://github.com/bulwarkmail/webmail/releases), substitute your filename and unpack it:
 
 ```bash
-test -f bulwark-standalone-1.26.3-linux-amd64.tar.gz &&
+test -f bulwark-standalone-1.26.4-linux-amd64.tar.gz &&
   test ! -e /opt/bulwark &&
   sudo mkdir /opt/bulwark &&
-  sudo tar -xzf bulwark-standalone-1.26.3-linux-amd64.tar.gz --no-same-owner --strip-components=1 -C /opt/bulwark
+  sudo tar -xzf bulwark-standalone-1.26.4-linux-amd64.tar.gz --no-same-owner --strip-components=1 -C /opt/bulwark
 ```
 
 Or build from source (use a release tag for a stable install):
@@ -39,7 +39,7 @@ Or build from source (use a release tag for a stable install):
 test ! -e /opt/bulwark &&
   sudo mkdir /opt/bulwark-build &&
   sudo chown "$(id -u):$(id -g)" /opt/bulwark-build &&
-  git clone --branch 1.26.3 https://github.com/bulwarkmail/webmail.git /opt/bulwark-build &&
+  git clone --branch 1.26.4 https://github.com/bulwarkmail/webmail.git /opt/bulwark-build &&
   cd /opt/bulwark-build &&
   npm ci &&
   NODE_OPTIONS="--max-old-space-size=4096" npm run build &&
@@ -188,7 +188,7 @@ You should see `active (running)` and `HTTP/1.1 200 OK`.
 
 ## Updating
 
-Never unpack or build inside the running `/opt/bulwark`. This example updates to `1.26.3`; substitute the tag you want, and use `main` only for development. Leave out `sudo` if you are already root.
+Never unpack or build inside the running `/opt/bulwark`. This example updates to `1.26.4`; substitute the tag you want, and use `main` only for development. Leave out `sudo` if you are already root.
 
 ### 1. Back up your data
 
@@ -219,39 +219,39 @@ If that prints nothing, continue to step 2. If it prints a directory, move its c
 Unpack the release tarball into a fresh directory beside `/opt/bulwark`:
 
 ```bash
-test -f bulwark-standalone-1.26.3-linux-amd64.tar.gz &&
-  test ! -e /opt/bulwark-1.26.3 &&
-  sudo mkdir /opt/bulwark-1.26.3 &&
-  sudo tar -xzf bulwark-standalone-1.26.3-linux-amd64.tar.gz --no-same-owner --strip-components=1 -C /opt/bulwark-1.26.3
+test -f bulwark-standalone-1.26.4-linux-amd64.tar.gz &&
+  test ! -e /opt/bulwark-1.26.4 &&
+  sudo mkdir /opt/bulwark-1.26.4 &&
+  sudo tar -xzf bulwark-standalone-1.26.4-linux-amd64.tar.gz --no-same-owner --strip-components=1 -C /opt/bulwark-1.26.4
 ```
 
 Or build from source into the fresh directory:
 
 ```bash
-test ! -e /opt/bulwark-1.26.3 &&
+test ! -e /opt/bulwark-1.26.4 &&
   sudo mkdir /opt/bulwark-build &&
   sudo chown "$(id -u):$(id -g)" /opt/bulwark-build &&
-  git clone --branch 1.26.3 https://github.com/bulwarkmail/webmail.git /opt/bulwark-build &&
+  git clone --branch 1.26.4 https://github.com/bulwarkmail/webmail.git /opt/bulwark-build &&
   cd /opt/bulwark-build &&
   npm ci &&
   NODE_OPTIONS="--max-old-space-size=4096" npm run build &&
-  sudo mkdir /opt/bulwark-1.26.3 &&
-  sudo cp -R .next/standalone/. /opt/bulwark-1.26.3/ &&
-  sudo cp -R .next/static /opt/bulwark-1.26.3/.next/static &&
-  sudo cp -R public /opt/bulwark-1.26.3/public &&
+  sudo mkdir /opt/bulwark-1.26.4 &&
+  sudo cp -R .next/standalone/. /opt/bulwark-1.26.4/ &&
+  sudo cp -R .next/static /opt/bulwark-1.26.4/.next/static &&
+  sudo cp -R public /opt/bulwark-1.26.4/public &&
   cd &&
   sudo rm -rf /opt/bulwark-build
 ```
 
-You should see `/opt/bulwark-1.26.3/server.js` once it finishes. If any step fails (for example a typo in the tag, wrong Node.js version or full disk), `/opt/bulwark` stays running and untouched; remove `/opt/bulwark-1.26.3` and `/opt/bulwark-build` after fixing the cause.
+You should see `/opt/bulwark-1.26.4/server.js` once it finishes. If any step fails (for example a typo in the tag, wrong Node.js version or full disk), `/opt/bulwark` stays running and untouched; remove `/opt/bulwark-1.26.4` and `/opt/bulwark-build` after fixing the cause.
 
 Don't copy new files over `/opt/bulwark` with `cp -r bulwark-standalone/* /opt/bulwark/`: `*` leaves out the hidden `.next` folder, so the old version keeps running. **Updates** in the admin dashboard shows the version that runs.
 
 ### 3. Copy `.env.local` (if you use one)
 
 ```bash
-test ! -e /opt/bulwark-1.26.3/.env.local &&
-  sudo cp -p /opt/bulwark/.env.local /opt/bulwark-1.26.3/.env.local
+test ! -e /opt/bulwark-1.26.4/.env.local &&
+  sudo cp -p /opt/bulwark/.env.local /opt/bulwark-1.26.4/.env.local
 ```
 
 Skip this step if you have no `/opt/bulwark/.env.local`.
@@ -266,7 +266,7 @@ With systemd:
 test ! -e /opt/bulwark.previous &&
   sudo systemctl stop bulwark &&
   sudo mv /opt/bulwark /opt/bulwark.previous &&
-  sudo mv /opt/bulwark-1.26.3 /opt/bulwark &&
+  sudo mv /opt/bulwark-1.26.4 /opt/bulwark &&
   sudo systemctl start bulwark
 ```
 
@@ -276,7 +276,7 @@ With PM2:
 test ! -e /opt/bulwark.previous &&
   pm2 stop bulwark &&
   sudo mv /opt/bulwark /opt/bulwark.previous &&
-  sudo mv /opt/bulwark-1.26.3 /opt/bulwark &&
+  sudo mv /opt/bulwark-1.26.4 /opt/bulwark &&
   pm2 start bulwark
 ```
 

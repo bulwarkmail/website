@@ -91,6 +91,53 @@ The webmail is down while the backup is unpacked, usually for a few seconds. A r
 
 After a successful restore, the same version starts on the restored data. To go back to the previous version and its data together, use `sudo bulwark rollback --restore-data` (see [Rolling back](/docs/deployment/updates#rolling-back)).
 
+### If a restore failed with 1.26.3 or older
+
+Up to 1.26.3 the updater emptied the data volume before it unpacked the backup. When the disk filled up or the restore was interrupted, for example while a failed update went back, settings, saved accounts or the admin sign-in can be missing. The backup itself is still there. What was saved after it is lost.
+
+1. Take the site offline, so that nobody uses the incomplete data. If you run your own reverse proxy instead of Caddy, stop that one, here and in step 5 its start:
+
+   ```bash
+   sudo systemctl stop caddy
+   ```
+
+2. Free disk space, at least twice the size of the unpacked backup. `df -h /var/lib/docker` shows what is free. Then keep a copy of the backups:
+
+   ```bash
+   sudo cp -a /var/lib/bulwark/backups /root/bulwark-backups
+   ```
+
+3. Pause the automatic updates, so that none starts in between, and let the updater update itself. The first command shows your channel, usually `stable`. Note it for step 5:
+
+   ```bash
+   sudo bulwark channel
+   sudo bulwark channel off
+   sudo bulwark check
+   ```
+
+   After a few seconds `sudo bulwark version` should say 1.26.4 or later. If the updater isn't running, start it first with `sudo systemctl start bulwark-agent`.
+
+4. List the backups and restore the newest one from before the failure:
+
+   ```bash
+   sudo bulwark backup list
+   sudo bulwark backup restore <id>
+   ```
+
+   You should see `ok` at the end. If the backup isn't in the list any more, copy it back from step 2 with `sudo cp -a /root/bulwark-backups/<id> /var/lib/bulwark/backups/` and try again.
+
+5. Turn the updates back on, with the channel from step 3, and bring the site back:
+
+   ```bash
+   sudo bulwark channel stable
+   sudo systemctl start caddy
+   sudo bulwark status
+   ```
+
+   Sign in to the admin dashboard and look at the settings, plugins and branding. When everything is there, delete the copy with `sudo rm -r /root/bulwark-backups`.
+
+On an install with an [IMAP server](/docs/imap-proxy), the mail proxy's data can be empty after the same fault. Then everyone is asked to sign in again. If you want the old data back, keep the copy from step 2 and ask in the [discussions](https://github.com/bulwarkmail/webmail/discussions).
+
 ## Copying backups off the machine
 
 The backups live on the same disk as the data, so they protect against a bad update, not against losing the machine. Run the copy from your backup host as a user that can write to a new, empty destination directory:
