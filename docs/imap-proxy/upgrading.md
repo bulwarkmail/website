@@ -5,10 +5,15 @@ description: What changes for existing installs of the Legacy Proxy, release by 
 
 # Upgrading
 
+## 1.3.4
+
+- There is nothing to set. It fixes mail that was sent twice or lost when a connection dropped, and keeps more of what other apps store in calendars and contacts.
+- Going back to 1.3.3 works with the data as it is.
+- Coming from 1.3.0 or older, read the part on 1.3.1 first.
+
 ## 1.3.3
 
 - There is nothing to set. If your proxy can be reached from the internet, update soon: 1.3.3 brings a [security fix](https://github.com/bulwarkmail/legacy-proxy/releases/tag/v1.3.3) of the web server inside it.
-- Coming from 1.3.0 or older, read the part on 1.3.1 first.
 
 ## 1.3.1
 
