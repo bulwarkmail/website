@@ -264,7 +264,7 @@ bulwark:
     - bulwark-data:/app/data
     # Only if you want to mount the admin config read-only after setup:
     # - bulwark-config:/app/data/admin       # rw during setup
-    # - bulwark-config:/app/data/admin:ro    # ro after setup
+    # - bulwark-config:/app/data/admin:ro    # ro after setup, with ADMIN_CONFIG_READONLY: "true"
 ```
 
 Declare `bulwark-config` under the top-level `volumes` key too when you add that optional mount. `SESSION_SECRET` must be at least 32 characters; generate one with `openssl rand -hex 32`. Leave it out and Bulwark generates one in the state directory.

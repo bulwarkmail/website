@@ -53,7 +53,7 @@ Use the same Docker account and context that created the Compose project. If you
    docker compose ps
    ```
 
-   All services should show **Up** (and `bulwark` healthy). Check sign-in and admin settings. If startup fails, inspect `docker compose logs bulwark`, pin the previous tag in `docker-compose.yml`, restore your pre-update backup if needed and run `docker compose up -d`.
+   All services should show **Up**, and Bulwark's service (`webmail` in the repository's Compose file) also `healthy`. Check sign-in and admin settings. If startup fails, inspect `docker compose logs`, pin the previous tag in `docker-compose.yml`, restore your pre-update backup if needed and run `docker compose up -d`.
 
 **Plain Docker**
 

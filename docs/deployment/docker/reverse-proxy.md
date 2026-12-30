@@ -143,17 +143,17 @@ To mount Bulwark under a URL prefix (e.g. `https://example.com/webmail`):
    docker build --build-arg NEXT_PUBLIC_BASE_PATH=/webmail --build-arg NEXT_PUBLIC_LOCALE_PREFIX=always -t bulwark-webmail .
    ```
    The published `-always` images (for example `ghcr.io/bulwarkmail/webmail:1.26.3-always`) are built with the locale prefix mode but without a base path, so they don't replace this build for a subpath.
-2. Point your reverse proxy at the container **without stripping the prefix**. The app expects to receive requests under `/webmail/...` and serves all routes there (`/webmail/api/...`, `/webmail/_next/static/...`, `/webmail/sw.js`, etc.).
+2. Point your reverse proxy at the container **without stripping the prefix**. The app expects to receive requests under `/webmail/...` and serves all routes there (`/webmail/api/...`, `/webmail/_next/static/...`, `/webmail/sw.js`, etc.). Forward `/webmail` without the slash at the end too: Bulwark sends `/webmail/` there.
 
 ```caddy
 example.com {
-    reverse_proxy /webmail/* bulwark:3000
+    reverse_proxy /webmail* bulwark:3000
 }
 ```
 
 ```nginx
-location /webmail/ {
-    proxy_pass http://localhost:3000/webmail/;
+location ~ ^/webmail(/|$) {
+    proxy_pass http://localhost:3000;
     proxy_http_version 1.1;
     proxy_set_header Host $host;
     proxy_set_header X-Real-IP $remote_addr;

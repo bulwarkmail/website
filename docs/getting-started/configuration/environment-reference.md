@@ -347,7 +347,7 @@ Stalwart's own scopes (`urn:stalwart:oauth:scope:security`, `urn:stalwart:oauth:
 - **Purpose:** operator-authored admin state. Holds `config.json`, `policy.json`, `admin.json` (passwordHash only), `plugin-config/`, `plugins/`, `themes/`, and uploaded branding assets. If you set this path and mount it read-only after setup, also set `ADMIN_STATE_DIR` to a separate writable directory.
 - **Required:** no.
 - **Default:** `ADMIN_DATA_DIR` if set, otherwise `./data/admin` (`/app/data/admin` in Docker).
-- **Docker note:** mount a persistent volume, read/write during initial setup and optionally read-only afterwards:
+- **Docker note:** mount a persistent volume, read/write during initial setup and optionally read-only afterwards, together with [`ADMIN_CONFIG_READONLY=true`](#admin_config_readonly):
   ```yaml
   volumes:
     - bulwark-config:/app/data/admin       # rw during setup
