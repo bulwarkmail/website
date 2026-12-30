@@ -64,7 +64,7 @@ From 1.26, an automatic update that failed is tried again after ten minutes at t
 
 Putting a backup back needs free disk space for a second copy of the data. When the updater has to do that after a failed update and the space is missing, or something else stops it, it leaves the data as it is and the webmail stopped. The old version could otherwise start on data it can't read. `sudo bulwark status` then shows a line that starts with `Recovery paused:`, and `Note:` says what is missing.
 
-1. Fix what the note names. For `disk-full`, free at least the space it asks for, for example with `docker system prune`.
+1. Fix what the note names. For `disk-full`, free at least the space it asks for. `sudo docker builder prune` and `sudo bulwark backup prune` are safe for that; don't use `docker system prune`, which also removes the stopped webmail.
 2. Start the updater again. It finishes putting the backup back and starts the webmail:
 
    ```bash

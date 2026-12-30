@@ -82,7 +82,7 @@ A failed command prints the reason and, where it helps, what to do:
 
 ```text
 bulwark: disk-full: 812 MiB free in /var/lib/bulwark/backups, the backup needs 1301 MiB
-Free some space (`docker system prune`, `bulwark backup prune`) and try again.
+Free some space (`docker builder prune`, `bulwark backup prune`) and try again.
 ```
 
 The first word is the reason code. The console shows the same codes as sentences. The common ones:
