@@ -31,7 +31,7 @@ For From, To and Cc, **contains** also looks at the display name. From 1.26, **a
 
 To write Sieve directly, turn on **Show advanced settings**: the Filters page then has **Raw Sieve editor** (**Open raw Sieve editor**), an editor for the whole script with syntax validation. When the whole script was written by hand, the page says **Your filters are a script** and opens it in that editor.
 
-Clear the editor and save to remove the script. Bulwark asks for confirmation before removing it or before a save or reset would turn off your automatic reply.
+Clear the editor and save to remove the script. Bulwark asks for confirmation before removing it or before a save or reset would turn off your automatic reply. Comments written by hand in the filter script are kept when you save visual rules. When no script is active on the server, **Choose a filter script** lets you pick one and **Switch on**.
 
 A rule on your own account can also act on existing mail. **Apply to** offers **New mail only**, new mail and the Inbox (or the folder of the message you made the rule from), or **New mail and all mail**. On mail that is already there:
 

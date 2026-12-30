@@ -8,7 +8,7 @@ edition: both
 
 With tabs, messages, folders, drafts, documents and apps stay open next to each other, in one window. Tabs come with Bulwark 1.26; before that they were the experimental Pro interface.
 
-Choose **Tabs** in Settings → Appearance → Layout → **Interface layout**. The choice is for this device alone, so your phone and your other computers keep their layout. Tabs need the width of a desktop window: in a narrower one you get the standard mail page, and your tabs are back when the window is wide again. Administrators can make Tabs the default or lock them on or off with the **Tabs** row in **Default settings** and **Locked user settings**; to keep everybody on one layout, lock **Interface layout** too.
+Choose **Tabs** in Settings → Appearance → Layout → **Interface layout**. The choice is for this device alone, so your phone and your other computers keep their layout. Tabs need the width of a desktop window: in a narrower one you get the standard mail page, and your tabs are back when the window is wide again.
 
 <img class="theme-light-only" src="/screenshots/light-tabs.webp" alt="The mail app with several tabs open and a message in a second pane at the right" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-tabs.webp" alt="The mail app with several tabs open and a message in a second pane at the right" width="5120" height="2880" />
@@ -67,4 +67,4 @@ The theme **Bolt** arranges the window like Thunderbird: a bar above the tabs wi
 
 ## For admins
 
-`proInterface` in `policy.json` sets a default for everybody or locks tabs on or off, like any other setting ([admin guide](/docs/guides/admin)). Where tabs are locked off, the choice isn't shown.
+Administrators can make Tabs the default or lock it on or off under **Admin > Users > Features and settings** (**Defaults** and **Locked settings**, row **Tabs**), or with `proInterface` in `policy.json` ([admin guide](/docs/guides/admin)). To keep everybody on one layout, lock **Interface layout** too. Where tabs are locked off, the choice isn't shown.

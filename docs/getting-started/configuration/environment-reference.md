@@ -138,18 +138,18 @@ From 1.26.1, on/off settings accept `true`, `1`, `yes`, `on` and `false`, `0`, `
 
 ### `STALWART_VERSION`
 
-- **Purpose:** the Stalwart version the anonymous telemetry heartbeat reports as `stalwart_version`. Bulwark also checks this version for `STALWART_FREE_BUSY_SHARING`, even with telemetry off.
+- **Purpose:** the Stalwart version the anonymous telemetry heartbeat reports as `stalwart_version`. Bulwark also checks this version for [`STALWART_FREE_BUSY_SHARING`](#stalwart_free_busy_sharing), even with telemetry off.
 - **Required:** no.
 - **Default:** empty, and the heartbeat reports `null`: Stalwart doesn't publish its version, so Bulwark doesn't look it up. Before {{BULWARK_VERSION}}, Bulwark read the JMAP server's `Server` response header when this was unset. Stalwart sends no such header, so those releases reported `null` or the version of a reverse proxy in front of it.
-- **When to set it:** when you set `STALWART_FREE_BUSY_SHARING=true` or want the heartbeat to include your Stalwart version. Change it when you upgrade Stalwart.
-- **See also:** [Telemetry privacy](/docs/legal/privacy/telemetry).
+- **When to set it:** when you set `STALWART_FREE_BUSY_SHARING=true` or want the heartbeat to include your Stalwart version, using a release number such as `1.3.2` (not a pre-release). Change it when you upgrade Stalwart.
+- **See also:** [Telemetry privacy](/docs/legal/privacy/telemetry), [Find a time](/docs/guides/organisation/find-a-time).
 
 ### `STALWART_FREE_BUSY_SHARING`
 
-- **Purpose:** **Find a time** shows an attendee as available when Stalwart returns an empty list of busy times.
+- **Purpose:** tells Bulwark that `Calendar.shareFreeBusy` is enabled on Stalwart, so **Find a time** shows attendees with no busy times as available instead of unknown.
 - **Required:** no.
-- **Default:** `false`. Accepts `true`, `1` or `yes`.
-- **When to set it:** only if you have enabled free/busy sharing on Stalwart and set `STALWART_VERSION` to the installed version, 1.3.2 or later. This setting does not turn sharing on. It works only with one fixed JMAP server, without a server list, a server assigned by domain or a custom server at sign-in.
+- **Default:** `false`.
+- **When to set it:** only on a single-server deployment running Stalwart 1.3.2 or later with free/busy sharing enabled (`Calendar.shareFreeBusy`), together with `STALWART_VERSION` set to a release number `1.3.2` or later. This setting does not turn sharing on; leave it off when sharing is off, or a shared group calendar can make a busy colleague appear available. Has no effect when `JMAP_SERVERS`, `ALLOW_CUSTOM_JMAP_ENDPOINT` or a domain-bound server is used.
 - **See also:** [Find a time](/docs/guides/organisation/find-a-time).
 
 ### `STALWART_API_URL` _(deprecated in 1.5.0)_
@@ -527,11 +527,12 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 
 ### `FAVICON_UPSTREAM_URL`
 
-- **Purpose:** the address Bulwark asks for sender icons. The server replaces `{domain}` with the sender's main domain.
+- **Purpose:** URL template for the website icons shown next to messages, fetched by `/api/favicon`. The server replaces `{domain}` with the sender's main domain.
 - **Required:** no.
 - **Default:** `https://icons.duckduckgo.com/ip3/{domain}.ico`.
-- **When to set it:** if your network can't reach DuckDuckGo or you run your own icon service. Use an HTTP or HTTPS address such as `https://icons.example.com/{domain}.ico`. Put `{domain}` in the path or query, never in the host name.
-- **Privacy:** with [No third-party traffic](/docs/guides/organisation/third-party-traffic) on, Bulwark still sends domains to a custom host. Choose a service you trust.
+- **Format:** an `http://` or `https://` URL with no credentials or wildcards in the host, where `{domain}` appears in the path or query rather than the host name, such as `https://icons.example.com/{domain}.ico`. Redirects from the icon service are refused, and an invalid value makes `/api/favicon` fail instead of falling back to DuckDuckGo.
+- **When to set it:** if your network can't reach DuckDuckGo or you run your own icon service.
+- **Privacy:** with [No third-party traffic](/docs/guides/organisation/third-party-traffic) on, Bulwark still sends domains to a custom host configured here. Choose a service you trust.
 
 ### `CONNECTOR_ENABLED`
 
@@ -650,6 +651,16 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 - **Purpose:** path to the hybrid (ML-DSA-65 + Ed25519) plugin signing key, a JSON file `{"alg":"mldsa65-ed25519","secretKey":"<base64 of 64 random bytes>"}`. `node scripts/plugin-signing-pq-key.mjs <file>` makes one. See [Plugin signing](/docs/guides/plugin-signing).
 - **Default:** unset. Bulwark makes the key in the admin config dir (or the shared store) when it is first needed: at the first plugin install, or at the first start with plugins installed.
 - **When to set it:** with `ADMIN_CONFIG_READONLY`, or plugins are signed with Ed25519 alone. With this or `PLUGIN_SIGNING_KEY_FILE` set, Bulwark signs no installed plugin on its own; use **Sign as installed** on the Plugins page. Give every instance the same file and keep a backup.
+
+### `NEXT_PUBLIC_PLUGIN_SIGNING_KEYS` _(build-time)_
+
+- **Purpose:** pins the public keys that plugins from the server have to be signed with. The browser then stops taking signing keys from the server alone: plugins start only while the server signs with a pinned key, and a pinned hybrid key rules out Ed25519 alone. See [Pinning the keys into a build](/docs/guides/plugin-signing#pinning-the-keys-into-a-build).
+- **Required:** no.
+- **Default:** empty, nothing is pinned.
+- **Value:** comma-separated base64 keys from `/api/plugin-signing-pubkey` of your running server (`publicKey` and the `publicKey` of each entry in `keys`). List the old and the new keys while rotating them. The build stops if the variable is set and holds no valid key.
+- **What it helps against:** somebody who can change the plugins, the list of plugins or the keys on the server, but can't use the signing keys or an admin account. It doesn't stop an admin account, because the server signs what an admin installs, nor anybody who can read the signing keys. Keep both keys outside the admin config directory with [`PLUGIN_SIGNING_KEY_FILE`](#plugin_signing_key_file) and [`PLUGIN_SIGNING_PQ_KEY_FILE`](#plugin_signing_pq_key_file-from-123).
+- **Good to know:** with a pin, plugins from the server need a connection to start, because the copy in the browser isn't used.
+- **Docker note:** build your own image with `--build-arg NEXT_PUBLIC_PLUGIN_SIGNING_KEYS=...`.
 
 ### `PLUGIN_FRAME_SUBDOMAIN`
 
@@ -1121,16 +1132,6 @@ See [Running several instances](/docs/deployment/multi-instance) for the setup.
   ```
 
 ## Web push
-
-### `NEXT_PUBLIC_PLUGIN_SIGNING_KEYS` _(build-time)_
-
-- **Purpose:** pins the public keys that plugins from the server have to be signed with. The browser then no longer takes these keys from the server: plugins start only while the server signs with a pinned one. See [Plugin signing](/docs/guides/plugin-signing).
-- **Required:** no.
-- **Default:** empty, nothing is pinned.
-- **Value:** the base64 keys that `/api/plugin-signing-pubkey` of your running server gives, its `publicKey` and the `publicKey` of each entry in `keys`, separated by commas. List the old and the new keys while you change them. The build stops when none of them is valid.
-- **What it helps against:** somebody who can change the plugins, the list of plugins or the keys on the server, but can't use the signing keys or an admin account. It doesn't stop an admin account, because the server signs what an admin installs, nor anybody who can read the signing keys. Keep both keys outside the admin config directory with [`PLUGIN_SIGNING_KEY_FILE`](#plugin_signing_key_file) and `PLUGIN_SIGNING_PQ_KEY_FILE`.
-- **Good to know:** with a pin, plugins from the server need a connection to start, because the copy in the browser isn't used.
-- **Docker note:** build your own image with `--build-arg NEXT_PUBLIC_PLUGIN_SIGNING_KEYS=...`.
 
 ### `NEXT_PUBLIC_PUSH_RELAY_URL` _(build-time)_
 

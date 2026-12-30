@@ -41,7 +41,7 @@ When the connection is gone, a line at the top says you're offline and that you 
 - **Calendar, contacts and files:** kept calendar events and contacts can be read and edited offline (changes sync when online again). In Files, your folder list stays browsable, and files you pinned with **Keep offline** and recently opened files open offline. Give Bulwark a moment after you turn offline mode on, so it can save the pages.
 - **Not possible offline:** deleting for good, emptying a folder, phishing reports, invitation answers and actions that need the server. Some changes to events that repeat need a connection, too. Bulwark tells you when you try.
 
-You can also open Bulwark without a connection: it starts with the data it kept. Plugins don't run then. Once the mail server answers again, Bulwark signs you in and sends what waited; if you're writing a message at that moment, it asks you to reload first.
+You can also open Bulwark without a connection (including Calendar, Tasks, Contacts and Files directly, from 1.27): it starts with the data it kept. Plugins don't run then. Once the mail server answers again, Bulwark signs you in and sends what waited; if you're writing a message at that moment, it asks you to reload first.
 
 ## The outbox
 
@@ -52,7 +52,7 @@ The line at the top says how many messages wait; click it to open the outbox. It
 - **The connection broke while sending:** it may have gone out. Check Sent before you click **Send again**.
 - **Your organisation's rules changed while this waited:** for example a label became required. Delete it and write it again.
 
-When you're online again, Bulwark first sends your changes (read, flags, moves, calendar and contact edits), then the messages, oldest first, and tells you about each one it sent. If an offline edit couldn't be applied (for example because the item changed on another device or was deleted on the server), the outbox lists it under **Changes that didn't go through**.
+When you're online again, Bulwark first sends your changes (read, flags, moves, calendar and contact edits), then the messages, oldest first, and tells you about each one it sent. If an offline edit couldn't be applied (for example because the item changed on another device or was deleted on the server), the outbox lists it under **Changes that didn't go through**. From 1.27, an offline calendar change that waits because others couldn't be told yet is listed under **Changes that still wait** with the reason, and offers **Save without telling** or **Delete without telling** when the change can go ahead without telling.
 
 ## Signing out
 

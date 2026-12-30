@@ -67,6 +67,7 @@ In the **Full width** layout, `g` then `i`, `s`, `t`, `d` or `a` jumps to Inbox,
 | `u`          | Mark as unread           |
 | `Shift+I`    | Mark as read             |
 | `!`          | Report spam / not spam   |
+| `F2`         | Rename the focused folder (in every key set) |
 
 ## Threads
 

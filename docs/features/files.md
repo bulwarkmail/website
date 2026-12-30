@@ -60,14 +60,12 @@ Images, PDFs (not on phones), text, Markdown, HTML files and attached messages c
 
 ## Office documents
 
-Choose **Edit in new browser tab** in a document's menu to keep Files open alongside the editor.
-
 Word-processor, spreadsheet and presentation files open for editing in place when a WOPI-capable office server is configured. Collabora Online, OnlyOffice and EuroOffice are the ones the integration was written against. Set `WOPI_CLIENT_URL` to the editor's base URL (Bulwark fetches its discovery document from `<url>/hosting/discovery`) and, if the editor reaches the webmail on a different hostname than the browser does, `WOPI_HOST_URL` to the address it should use. Leave `WOPI_CLIENT_URL` empty and the feature is off. You can set the same values in the admin console under **Server > Document editing**; a value saved there overrides the environment variable. The editor has to allow this webmail as a WOPI host. **New file formats** and **Template directory** (`WOPI_NEW_FILE_FORMATS`, `WOPI_TEMPLATE_DIR`) control what **New file** offers. The demo fixtures include office documents so you can see the integration without uploading anything.
 
 <img class="theme-light-only" src="/screenshots/light-files-office.webp" alt="A spreadsheet from Files open for editing in the office editor inside Bulwark" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-files-office.webp" alt="A spreadsheet from Files open for editing in the office editor inside Bulwark" width="5120" height="2880" />
 
-**Open documents in** (Settings → Files, from 1.26) picks where a document, PDF or image opens: over the page, in a tab of Bulwark (with [tabs](/docs/features/tabs) on), in a new browser tab or in a new window. Its menu offers the other places. The same document opens once: opening it again brings up the window that has it. Before a tab, a window or your session closes, Bulwark waits until the editor has saved. Ten minutes before the editor's access ends it says so and offers **Save and reopen**.
+**Open documents in** (Settings → Files, from 1.26) picks where a document, PDF or image opens: over the page, in a tab of Bulwark (with [tabs](/docs/features/tabs) on), in a new browser tab or in a new window. Its menu offers the other places; in a browser, editable office files also offer **Edit in new browser tab** (including with [tabs](/docs/features/tabs) on) so you can keep Files open alongside the editor. The same document opens once: opening it again brings up the window that has it. Before a tab, a window or your session closes, Bulwark waits until the editor has saved. Ten minutes before the editor's access ends it says so and offers **Save and reopen**.
 
 <div class="bw-note bw-note-brand"><b>Not in Lite.</b> Office editing relies on the Node.js server to broker the WOPI session, so the edit action is hidden and documents download instead.</div>
 

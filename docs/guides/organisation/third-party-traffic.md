@@ -49,7 +49,7 @@ Every outside host Bulwark knows about, and what happens to it:
 | `notifications.relay.bulwarkmail.org` | Built-in Web Push relay that wakes the browser for new mail (browser) | Your own relays under **Features and settings > Push relays**, choice locked | Not offered; push needs a relay you run |
 | `extensions.bulwarkmail.org` | Marketplace, installs and update checks in the admin console (server) | `EXTENSION_DIRECTORY_URL` pointing at your own directory | Off, unless `EXTENSION_DIRECTORY_URL` points at another host |
 | `connector.bulwarkmail.org` | Links in the docs and the directory that open your instance; the connector asks your server what it can open | `CONNECTOR_ENABLED=false` | The capabilities endpoint answers 404 |
-| `icons.duckduckgo.com` | Sender logos next to messages, fetched by your server | Users can turn sender pictures off in **Settings > Privacy & security** | Avatars show initials; `/api/favicon` answers 403. A host you set with [`FAVICON_UPSTREAM_URL`](/docs/getting-started/configuration/environment-reference#favicon_upstream_url) is still asked |
+| `icons.duckduckgo.com` | Sender logos next to messages, fetched by your server | Users can turn sender pictures off in **Settings > Privacy & security** | Avatars show initials and `/api/favicon` answers 403, unless [`FAVICON_UPSTREAM_URL`](/docs/getting-started/configuration/environment-reference#favicon_upstream_url) points at another host |
 | `<sender domain>` (BIMI) | Brand logos for messages that pass DMARC: DNS records at the sender's main domain (at a subdomain only when the message's remote pictures may load, from 1.26), then the logo and certificate they name (server) | Users can turn sender pictures off in **Settings > Privacy & security** | Avatars show no brand logos; `/api/bimi` answers 403 |
 | `www.google.com` | Tapping the address of a calendar event opens Google Maps, the default map service (browser) | Nothing; it's a link the user taps. **Maps for event addresses** under **Features and settings > Locked settings** picks another service, or locks one | The address is plain text with a copy button |
 | `www.openstreetmap.org` | Tapping the address of a calendar event opens OpenStreetMap, when the user or the admin chose it (browser) | Nothing; it's a link the user taps. **Maps for event addresses** under **Features and settings > Locked settings** can lock another service | The address is plain text with a copy button |
@@ -77,6 +77,7 @@ Everything you configured yourself stays reachable. **Admin > Users > Security**
 - default sidebar apps
 - the WOPI document editor (`WOPI_CLIENT_URL`)
 - LibreTranslate (`LIBRETRANSLATE_URL`)
+- a sender icon service you configured (`FAVICON_UPSTREAM_URL`, from 1.27), listed as "Sender icons" (your server fetches from it)
 - branding images on other hosts
 - [company calendars](/docs/guides/organisation/company-calendars) of Everyone and of every domain and group, listed as "Company calendar" (your server fetches them)
 - servers you entered on a plugin's admin page for a plugin that runs in the mode, listed as "Plugin" and the plugin's name (your server's plugin proxy reaches them)
