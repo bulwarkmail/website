@@ -76,7 +76,7 @@ It has to print `access-control-allow-origin: *`. If it prints nothing, reload S
 docker logs bulwark
 ```
 
-Look for **SETUP REQUIRED**. Open `https://webmail.example.com/setup` and paste the token from there, or use the printed link with `https://webmail.example.com` in place of `http://<host>:3000`. The token is valid for an hour; `docker restart bulwark` makes a new one.
+Look for **SETUP REQUIRED**. Open `https://webmail.example.com/setup` and paste the token from there, or use the printed link with `https://webmail.example.com` in place of `http://<host>:3000`. The token lasts an hour. `docker restart bulwark` prints the link in the log again. It replaces a missing or expired token and keeps the original expiry otherwise.
 
 1. **Mail server:** choose **Stalwart**, enter `https://mail.example.com` and click **Test**. It has to say **Connected.**
 2. **Sign-in:** click **Next**. You can add single sign-on later.
@@ -94,25 +94,25 @@ The images are on GitHub Container Registry only, for `linux/amd64` and `linux/a
 
 | Image                                           | Channel | Built from                                          |
 | ----------------------------------------------- | ------- | --------------------------------------------------- |
-| `ghcr.io/bulwarkmail/webmail:latest`            | Stable  | each published release                              |
-| `ghcr.io/bulwarkmail/webmail:1.26.1`, `:1.26`, `:1` | Pinned  | one release, or the newest release of a minor or major line |
-| `ghcr.io/bulwarkmail/webmail:1.22.5`, `:1.22` | For older Stalwart | the last release for Stalwart 0.16.6 or later and 1.0.0 to 1.0.2, see [Upgrading to Stalwart 1.0](/docs/deployment/updating/stalwart-1-0) |
+| `ghcr.io/bulwarkmail/webmail:latest`            | Stable  | newest stable release                              |
+| `ghcr.io/bulwarkmail/webmail:1.26.3`, `:1.26`, `:1` | Version | one release, or a moving minor or major tag |
+| `ghcr.io/bulwarkmail/webmail:1.22.8`, `:1.22` | For older Stalwart | the last release for Stalwart 0.16.6 or later and 1.0.0 to 1.0.2, see [Upgrading to Stalwart 1.0](/docs/deployment/updating/stalwart-1-0) |
 | `ghcr.io/bulwarkmail/webmail-beta:latest`       | Beta    | every push to `main`, for testing                   |
 
-Every release tag also has an `-always` variant (for example `1.26.1-always` or `latest-always`), built with `NEXT_PUBLIC_LOCALE_PREFIX=always` so every URL carries the locale. The old `webmail:dev` tag is no longer built; don't use it.
+Every release tag also has an `-always` variant (for example `1.26.3-always` or `latest-always`), built with `NEXT_PUBLIC_LOCALE_PREFIX=always` so every URL carries the locale. The old `webmail:dev` tag is no longer built; don't use it.
 
 ### Which tag to run
 
 - `:1` takes every 1.x release, fixes and features, and never a 2.0 with breaking changes. The examples use it.
-- `:latest` moves to every release, a 2.0 included.
+- `:latest` follows the newest stable release, a 2.0 included.
 - `:1.26` stays on 1.26 until you change the tag.
-- `:1.26.1` never changes, for deploys that have to be reproducible. You then upgrade by hand, so watch the [releases](/changelog) for security fixes.
+- `:1.26.3` selects one release. Pin the image by digest if you need identical contents even after a rebuild. Watch the [releases](/changelog) for security fixes.
 
 Bulwark (not Lite) shows a notice in the admin console when a newer release is out, whatever tag you run.
 
 ## Configure it from the environment
 
-To set Bulwark up without the wizard, give it the mail server's address in the environment. The admin console is then off until you set `ADMIN_PASSWORD` as well:
+To set Bulwark up without the wizard, give it the mail server's address in the environment. Set `ADMIN_PASSWORD` if you want to sign in to the admin console with a password. With the default `STALWART_ADMIN_ACCESS=auto`, [eligible mail accounts](/docs/guides/admin/signing-in) can open it without that password.
 
 ```bash
 docker run -d --name bulwark --restart unless-stopped \
@@ -126,22 +126,94 @@ docker run -d --name bulwark --restart unless-stopped \
 - Bulwark reads the environment when it starts, so a change needs a new container and no rebuild. The [environment reference](/docs/getting-started/configuration/environment-reference) lists every variable.
 - `-e HOSTNAME=::` makes Bulwark listen on IPv6 as well.
 
-After the wizard you can mount the config read-only; give `/app/data/admin` a volume of its own for that (see [Persistent volumes](#persistent-volumes)). Set `ADMIN_CONFIG_READONLY=true` as well, so the app refuses config writes with a clear message. A read-only config can't hold new plugin signing keys: if you install plugins, set `PLUGIN_SIGNING_PQ_KEY_FILE` (see [Plugin signing](/docs/guides/plugin-signing)). The wizard's "Lock the configuration after setup" box only leaves a `.config-locked` reminder file; it doesn't lock anything by itself.
+To mount the config read-only after the wizard, give `/app/data/admin` a volume of its own before setup. On an existing install, [copy the config into the new volume first](#adding-missing-volumes). Set `ADMIN_CONFIG_READONLY=true` as well, so the app refuses config writes with a clear message. A read-only config can't hold new plugin signing keys: if you install plugins, set `PLUGIN_SIGNING_PQ_KEY_FILE` (see [Plugin signing](/docs/guides/plugin-signing)). The wizard's "Lock the configuration after setup" box only leaves a `.config-locked` reminder file; it doesn't lock anything by itself.
 
 ## Build the image yourself
 
-```bash
-git clone https://github.com/bulwarkmail/webmail.git
-cd webmail
-docker build -t bulwark .
-docker run -d --name bulwark -p 127.0.0.1:3000:3000 -e JMAP_SERVER_URL=https://mail.example.com bulwark
-```
+Use the same Docker account and context for every command on this page (use a root shell or prefix every `docker` command with `sudo` if system Docker requires it).
+
+1. Clone the release tag and build the image:
+
+   ```bash
+   git clone --branch 1.26.3 https://github.com/bulwarkmail/webmail.git &&
+     cd webmail &&
+     docker build -t bulwark .
+   ```
+
+   You should see the build finish with no error. If `webmail` already exists or the build runs out of disk or memory, the chain stops before starting a container.
+
+2. Start the built image with a persistent data volume:
+
+   ```bash
+   docker run -d --name bulwark --restart unless-stopped \
+     -p 127.0.0.1:3000:3000 \
+     -v bulwark-data:/app/data \
+     -e JMAP_SERVER_URL=https://mail.example.com \
+     bulwark
+   ```
+
+   Check `curl http://127.0.0.1:3000/api/health`; you should see `{"status":"healthy"}`.
 
 Building the image needs about 6 GB of free memory; an 8 GB machine is enough. The build gives `next build` a 4 GB heap. Change it with `--build-arg BUILD_HEAP_MB=<MB>`, for example `docker build --build-arg BUILD_HEAP_MB=5120 .`. Below about 3 GB the build runs out of heap.
 
 ## Persistent volumes
 
 Bulwark writes everything under `/app/data`, in the directories below. Mount `/app/data` as one volume to keep all of them when you recreate the container. Docker fills a new named volume from the image, owned by the app's user (uid 1001). A bind mount to a host directory has to be writable by uid 1001.
+
+### Adding missing volumes
+
+Use the same Docker context and account for every step. For system Docker, use a root shell if required; don't mix `sudo docker` and unprivileged `docker`. If some or all of `/app/data` lives only inside the container, **copy it before you recreate the container**. A new volume starts with the image's empty directories.
+
+1. Check the container's current image ID and mounts, substituting your container's name for `bulwark`:
+
+   ```bash
+   docker inspect --format '{{.Config.Image}} {{.Image}} {{json .Mounts}}' bulwark
+   ```
+
+   You should see the image name, image ID and mount list. If Docker prints `No such object`, fix the container name before going on.
+
+2. Save the container's full settings (image ID, start command, environment, ports and mount names) in a new, empty backup directory, and back up any existing volumes and custom data paths outside `/app/data` separately:
+
+   ```bash
+   mkdir bulwark-backup &&
+     mkdir bulwark-backup/data &&
+     docker inspect bulwark > bulwark-backup/inspect.json
+   ```
+
+   `mkdir` without `-p` stops if `bulwark-backup` already exists, so an earlier backup is never overwritten. Keep `bulwark-backup/inspect.json` private: it contains your environment variables and secrets.
+
+3. Stop the container without removing it, copy `/app/data` (including hidden files) out of it and check the copy:
+
+   ```bash
+   docker stop bulwark &&
+     docker cp -a bulwark:/app/data/. ./bulwark-backup/data/ &&
+     ls -la ./bulwark-backup/data/
+   ```
+
+   You should see the data directories (`admin`, `admin-state`, `settings`, `plugin-secrets`, `telemetry`, `version-check`, `license`) with your files inside. If copying fails (for example because the disk filled up), free space and restart the untouched container with `docker start bulwark`.
+
+4. Populate the missing volumes from `./bulwark-backup/data/`, keeping ownership (uid 1001, gid 0) and permissions:
+   - If you had no mounts, create `bulwark-data` and copy everything into it. The last command lists what arrived:
+
+     ```bash
+     docker volume create bulwark-data &&
+       docker run --rm -v bulwark-data:/to -v "$PWD/bulwark-backup/data":/from:ro alpine:3.22 \
+         sh -c 'cp -a /from/. /to/ && chown -R 1001:0 /to && ls -la /to'
+     ```
+
+   - If you already mount individual directories, keep those volumes untouched, create only the missing ones and copy each matching directory from `./bulwark-backup/data/` into its volume.
+
+   Verify the copied files exist inside the new volume before moving on.
+
+5. Rename the stopped container so it stays as a fallback:
+
+   ```bash
+   docker rename bulwark bulwark-before-volumes
+   ```
+
+   Start the new container with the verified volumes and the original image, ports and environment from `bulwark-backup/inspect.json`, then check `curl -i http://127.0.0.1:3000/api/ready` (expect `200 OK`), sign-in, admin settings, plugins and user settings.
+   - If the replacement fails or looks empty, stop it and rename it out of the way, then restore the old container with `docker rename bulwark-before-volumes bulwark && docker start bulwark`. Never run both containers on the same volumes.
+   - Remove `bulwark-before-volumes` only after verifying the new container.
 
 ### Settings sync (`SETTINGS_DATA_DIR`)
 
@@ -175,7 +247,7 @@ Random `instance_id`, admin consent choice, HMAC'd login fingerprints. Default: 
 
 ### Legacy single-volume installs (`ADMIN_DATA_DIR`)
 
-Installs from before 1.6.4 used one `ADMIN_DATA_DIR` volume for both config and state. Bulwark still uses that variable when neither split variable is set, so existing installs keep working.
+Installs from before 1.6.4 used one `ADMIN_DATA_DIR` volume for both config and state. It still supplies the config path if `ADMIN_CONFIG_DIR` is unset. State goes in `ADMIN_STATE_DIR` if set, otherwise under `state` in the explicitly configured admin directory. If you set `ADMIN_CONFIG_DIR` and mount it read-only, set a separate writable `ADMIN_STATE_DIR` too.
 
 ### Example
 
@@ -195,7 +267,7 @@ bulwark:
     # - bulwark-config:/app/data/admin:ro    # ro after setup
 ```
 
-`SESSION_SECRET` must be at least 32 characters; generate one with `openssl rand -hex 32`. Leave it out and Bulwark generates one in the state directory.
+Declare `bulwark-config` under the top-level `volumes` key too when you add that optional mount. `SESSION_SECRET` must be at least 32 characters; generate one with `openssl rand -hex 32`. Leave it out and Bulwark generates one in the state directory.
 
 ## Reverse proxy
 
@@ -211,10 +283,53 @@ When `config.json`, `policy.json` or `admin.json` in the admin config directory 
 
 ## Updating
 
-```bash
-docker pull ghcr.io/bulwarkmail/webmail:1
-docker rm -f bulwark
-# then the docker run command from step 2 again
-```
+Use the same Docker context and account for every step. Back up your data volumes before upgrading.
 
-The volume keeps everything. [Updating](/docs/deployment/updating) covers the release channels and what survives. For updates that install by themselves, with a backup and a rollback, [move the install to the installer](/docs/deployment/installer/from-compose); it takes over the container's volumes and environment.
+1. Check that [all the data is on volumes](#adding-missing-volumes) and record the running container's image ID, volume names, ports and environment:
+
+   ```bash
+   docker inspect --format '{{.Config.Image}} {{.Image}} {{json .Mounts}}' bulwark
+   ```
+
+   You should see your image and `/app/data` mount (or all seven mounts). If `/app/data` has no mount, copy its data to a volume first.
+
+2. Pull or build the new image before stopping the running container:
+   - **Published image**: pull the exact tag you plan to run (change the tag or digest first if you pinned one):
+
+     ```bash
+     docker pull ghcr.io/bulwarkmail/webmail:1
+     ```
+
+     You should see `Downloaded newer image` or `Image is up to date`. If the pull fails (for example a typo in the tag or a full disk), the running container stays up.
+
+   - **Local Docker build**: in your Docker build checkout, switch to the release tag you want and rebuild with the same build arguments:
+
+     ```bash
+     git fetch origin --tags &&
+       git switch --detach 1.26.3 &&
+       docker build -t bulwark .
+     ```
+
+     Substitute the desired tag. Wait until the build succeeds before stopping the running container.
+
+3. Stop and rename the old container instead of removing it:
+
+   ```bash
+   docker stop bulwark && docker rename bulwark bulwark-before-update
+   ```
+
+   If `bulwark-before-update` already exists from an earlier update, verify you no longer need it before removing it, or pick another suffix.
+
+4. Start the new container with your original `docker run` command, using the verified volume names, image name, ports and environment.
+
+5. Verify readiness, sign-in and saved settings:
+
+   ```bash
+   curl -i http://127.0.0.1:3000/api/ready
+   ```
+
+   You should see `HTTP/1.1 200 OK`. Open the webmail and check sign-in, admin settings and plugins.
+   - If startup or sign-in fails, stop the replacement and move it out of the way (`docker stop bulwark && docker rename bulwark bulwark-failed`), restore your pre-update data backup if needed, then bring the old container back (`docker rename bulwark-before-update bulwark && docker start bulwark`). Never run both containers on the same volumes.
+   - Remove `bulwark-before-update` only after verifying the new container (`docker rm bulwark-before-update`).
+
+[Updating](/docs/deployment/updating) covers release channels and what survives. For automatic updates of the published image, [move the install to the installer](/docs/deployment/installer/from-compose).

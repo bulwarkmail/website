@@ -66,7 +66,7 @@ The page shows a warning above the catalogue when the directory isn't checked wi
 - **Root keys that can't be read:** the entry and the form Bulwark expects. Nothing installs from the directory until it is fixed.
 - **A setting value that is none of auto, on or off:** the value and where it was set. Bulwark treats it as on until it is fixed.
 
-An installed extension is available to users right away; an update keeps its previous settings. Turn it off, or force it on for everyone, on its page under Plugins or Themes. Users only get plugins once plugins are switched on for the instance under Plugins > Plugin policy, which is off by default.
+An installed extension is available to users right away; an update keeps its previous settings. Turn it off, or set it to **On for everyone, always** (or **Always on for everyone** for a theme), on its page under Plugins or Themes. Users only get plugins once plugins are switched on for the instance under Plugins > Plugins for users, which is off by default.
 
 ## Hosting your own directory
 

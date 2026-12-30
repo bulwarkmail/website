@@ -17,9 +17,9 @@ API keys and app passwords are not here. Each user manages their own under **Set
 
 ## First-time setup
 
-The web setup wizard runs on first launch. It asks for the mail server, the kind of sign-in and the admin password; branding, the session secret and the rest are under **More settings**. Point a browser at the running container and follow the steps; nothing needs to be in `.env.local` beforehand.
+On first launch the web setup wizard runs unless you supply `JMAP_SERVER_URL` or enable demo mode. It asks for the mail server, the kind of sign-in and the admin password; branding, the session secret and the rest are under **More settings**. Point a browser at the running container and follow the steps; nothing needs to be in `.env.local` beforehand.
 
-`ADMIN_PASSWORD` in the environment is a bootstrap value for env-driven deployments: it is read only while `admin.json` does not exist yet, then hashed and written there. Once a password exists, change it from the admin console.
+Bulwark reads `ADMIN_PASSWORD` when there is no `admin.json` and saves the password hash there. Change a saved password in the admin console. With `ADMIN_CONFIG_READONLY=true` and no `admin.json`, the hash stays in memory, so supply `ADMIN_PASSWORD` on every start.
 
 ### File-based secrets
 
@@ -48,7 +48,7 @@ volumes:
   - bulwark-state:/app/data/admin-state       # always rw
 ```
 
-Without a persistent volume a restart loses `admin.json` and `config.json`. Bulwark then takes the password from `ADMIN_PASSWORD` again. Without that variable there is no admin password, and only a Stalwart administrator can get in, through `STALWART_ADMIN_ACCESS=auto` (see below). If `JMAP_SERVER_URL` isn't set either, the setup wizard runs again with a new token in the logs. Losing the state dir also loses a session secret Bulwark generated, which signs everyone out.
+Recreating a container without a config volume loses `admin.json` and `config.json`. Bulwark then takes the password from `ADMIN_PASSWORD` again. Without it, password sign-in is unavailable. With `STALWART_ADMIN_ACCESS=auto`, [eligible mail accounts](/docs/guides/admin/signing-in) can still open the console. If `JMAP_SERVER_URL` is unset and demo mode is off, the setup wizard runs again. Losing the state dir also loses a session secret Bulwark generated, which signs everyone out.
 
 ## Sections
 
@@ -84,7 +84,7 @@ Override runtime config without redeploying. These pages write to `ADMIN_CONFIG_
 - `stalwartSpamHeaders`, **Show Stalwart's spam score** under **Sender check**, [off by default](/docs/getting-started/configuration/environment-reference#stalwart_spam_headers)
 - `searchEngineIndexing` - allow search engines to index the webmail. Off by default (emits `noindex`/`nofollow` in the page head); recommended off for private deployments. Env override: `SEARCH_ENGINE_INDEXING`.
 
-Order of precedence: **admin config > env var > legacy build-time fallback > built-in default**. A value saved here wins over the same key in `.env.local`; the admin console shows where each value currently comes from (admin, environment, or default). Changes from the admin console take effect on the next user session without a restart.
+The console shows where each value comes from. The usual order is **admin config > env var > legacy build-time fallback > built-in default**. The environment can override a saved session secret, restore admin password sign-in (`ADMIN_PASSWORD_LOGIN=true`), block third-party traffic, turn off licence sync or set telemetry. See the [environment reference](/docs/getting-started/configuration/environment-reference). Changes from the admin console take effect on the next user session without a restart.
 
 #### IMAP mail servers
 

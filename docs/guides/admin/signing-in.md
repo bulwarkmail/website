@@ -63,7 +63,7 @@ The console only lets you do this when mail accounts can open it:
 
 While the password is off, those two settings can't be changed back either.
 
-If you lock yourself out, for example because the last admin account left, set `ADMIN_PASSWORD_LOGIN=true` in the environment and restart. For this one setting the environment wins over the console, so the password works again.
+If you lock yourself out, for example because the last admin account left, set `ADMIN_PASSWORD_LOGIN=true` in the environment and restart. This overrides the saved switch. You still need a saved or supplied admin password.
 
 Admin sessions are protected with:
 

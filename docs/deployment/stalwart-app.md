@@ -20,7 +20,7 @@ What works and what is off is the same as for any [Bulwark Lite](/docs/getting-s
 
 ## Requirements
 
-- Stalwart **1.0.3** or later. Lite 1.22.5 is the last release for Stalwart 0.16 and 1.0.0 to 1.0.2 (see [Upgrading to Stalwart 1.0](/docs/deployment/updating/stalwart-1-0)).
+- Stalwart **1.0.3** or later. Lite 1.22.8 is the last release for Stalwart 0.16 and 1.0.0 to 1.0.2 (see [Upgrading to Stalwart 1.0](/docs/deployment/updating/stalwart-1-0)).
 - Stalwart only installs a bundle that contains a `stalwart-app.json` manifest. `bulwark-lite-stalwart.zip` carries it from {{BULWARK_VERSION}} on; with an older zip, Stalwart logs "Application bundle does not contain a manifest" and serves nothing.
 - An administrator account with `sysApplicationCreate` and `actionUpdateApps`. Managing the Application later also needs `sysApplicationGet`, `sysApplicationQuery`, `sysApplicationUpdate` and `sysApplicationDestroy`.
 - Stalwart must be able to fetch the zip from `resourceUrl` (GitHub, or wherever you host your own build).
@@ -31,7 +31,7 @@ What works and what is off is the same as for any [Bulwark Lite](/docs/getting-s
 2. Run **Update applications**. **Creating the Application alone mounts nothing:** Stalwart only downloads bundles when this action runs, or when it restarts.
 3. Open `https://mail.example.com/webmail/` and sign in with a mail account. If the page answers 404, the download failed or step 2 is missing; Stalwart's log names the reason.
 
-The examples point `resourceUrl` at release 1.26.1. Put in the newest tag from the [releases page](https://github.com/bulwarkmail/webmail/releases) instead. Release tags have no `v` prefix, so a URL with `/download/v1.26.1/` answers 404. [Tagged release or latest](#tagged-release-or-latest) explains why the URL names a release.
+The examples point `resourceUrl` at release 1.26.3. Put in the newest tag from the [releases page](https://github.com/bulwarkmail/webmail/releases) instead. Release tags have no `v` prefix, so a URL with `/download/v1.26.3/` answers 404. [Tagged release or latest](#tagged-release-or-latest) explains why the URL names a release.
 
 ### In the web admin
 
@@ -42,7 +42,7 @@ Under **Settings > Web Applications**, create an entry with the description, the
 ```bash
 stalwart-cli create Application \
   --field description='Bulwark Webmail' \
-  --field resourceUrl='https://github.com/bulwarkmail/webmail/releases/download/1.26.1/bulwark-lite-stalwart.zip' \
+  --field resourceUrl='https://github.com/bulwarkmail/webmail/releases/download/1.26.3/bulwark-lite-stalwart.zip' \
   --field 'urlPrefix={"/webmail":true}'
 
 stalwart-cli create Action/UpdateApps
@@ -60,7 +60,7 @@ As an administrator, in one request:
   "methodCalls": [
     ["x:Application/set", { "create": { "webmail": {
       "description": "Bulwark Webmail",
-      "resourceUrl": "https://github.com/bulwarkmail/webmail/releases/download/1.26.1/bulwark-lite-stalwart.zip",
+      "resourceUrl": "https://github.com/bulwarkmail/webmail/releases/download/1.26.3/bulwark-lite-stalwart.zip",
       "urlPrefix": { "/webmail": true }
     } } }, "0"],
     ["x:Action/set", { "create": { "u": { "@type": "UpdateApps" } } }, "1"]
@@ -155,7 +155,7 @@ Until then, to change the app name, logos or any other [`config.json` key](/docs
   LITE_APP_NAME="Example Mail" npm run build:lite -- --in-place --target=stalwart
   ```
 
-  `NEXT_PUBLIC_BASE_PATH` must stay unset for this target; the prefix comes from `urlPrefix` at runtime.
+  You can also set `LITE_TARGET=stalwart`. An explicit `--target` wins. Leave `NEXT_PUBLIC_BASE_PATH` empty because the prefix comes from `urlPrefix` at runtime.
 
 Then set `resourceUrl` to your zip's URL and run "update applications". A private `http://` address works too, and so does a `file://` path the Stalwart process can read. With the Docker image that path is inside the container: put the zip on a mounted volume, because files copied into the container are lost when it is recreated. Stalwart refuses bundle downloads over 100 MB; the release zip with all 34 locales is about 35 MB, and `LITE_LOCALES` makes it smaller.
 

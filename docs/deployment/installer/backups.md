@@ -25,16 +25,23 @@ The mail proxy of an install with an [IMAP server](/docs/imap-proxy) has backups
 
 ## How many are kept
 
-After each successful update the updater keeps the newest three backups and the one taken before the running version, which a rollback with `--restore-data` needs. It deletes the rest. `sudo bulwark backup prune` does the same at any time.
+After each successful update or manual backup, the updater keeps the newest three backups and the one taken before the running version, which a rollback with `--restore-data` needs. It deletes the rest. To run the same cleanup on its own:
+
+```bash
+sudo bulwark backup prune
+```
+
+If you are already root, leave out `sudo` in every command on this page.
 
 ## Commands
 
+List the backups on this machine:
+
 ```bash
 sudo bulwark backup list
-sudo bulwark backup create
-sudo bulwark backup restore 20261220T020412Z-update
-sudo bulwark backup prune
 ```
+
+You should see the backup IDs, versions and sizes, newest first:
 
 ```text
 20261220T020412Z-update  1.25.1     46.0 MiB
@@ -43,20 +50,128 @@ sudo bulwark backup prune
 
 The version is the one that ran when the backup was taken.
 
+Take a backup now:
+
+```bash
+sudo bulwark backup create
+```
+
+This reads live data while webmail keeps running, checks free disk space first, and prunes older backups once the new one succeeds. Copy any older backup you want to keep off the host before running it. You should see `ok` and the new backup ID at the end. If it fails (for example with `disk-full`), the partial backup is removed and existing backups stay intact.
+
 ## Restoring
 
-`bulwark backup restore <id>` checks every file of the backup against its manifest first, then stops the webmail, writes the backup into the data volume and starts the webmail again. The webmail is down while it runs, usually a few seconds. The running version stays; to go back to the version before the last update together with its data, use `sudo bulwark rollback --restore-data` instead (see [Rolling back](/docs/deployment/updates#rolling-back)).
+Schedule brief downtime before starting: webmail stops even if a check fails.
 
-A backup restores only into the install it was made for: a backup of another layout or other volumes stops with `no-backup`.
+1. Keep a separate copy of the current backups and `/etc/bulwark` off the host before you start.
+2. List the backups and copy the exact ID you want:
+
+   ```bash
+   sudo bulwark backup list
+   ```
+
+   You should see the ID, version and size. A misspelled ID stops with `no-backup` before stopping webmail.
+
+3. Run the restore with that ID (replace the example ID with yours):
+
+   ```bash
+   sudo bulwark backup restore 20261220T020412Z-update
+   ```
+
+   The updater reads `manifest.json`, stops webmail, checks the layout, volume names and SHA-256 of every archive, then clears and extracts each volume one by one and starts webmail. You should see `ok` at the end.
+   - If a check fails before extraction (for example `no-backup` for a different layout or volume name, or `restore-failed` for a damaged archive), the updater tries to start webmail again with its existing data. Run `sudo bulwark status` to verify that it is running.
+   - An error during extraction (for example if the disk fills up) can leave some volumes only partly restored. Free space and restore again from a good backup, or from your separate copy.
+
+4. Check that webmail is up and working:
+
+   ```bash
+   sudo bulwark status
+   ```
+
+   You should see the running version and `ok` for the last run. Open the webmail and check sign-in and admin settings.
+
+After a successful restore, the same version starts on the restored data. To go back to the previous version and its data together, use `sudo bulwark rollback --restore-data` (see [Rolling back](/docs/deployment/updates#rolling-back)).
 
 ## Copying backups off the machine
 
-The backups live on the same disk as the data, so they protect against a bad update, not against losing the machine. Copy them somewhere else with the tool you already use, for example:
+The backups live on the same disk as the data, so they protect against a bad update, not against losing the machine. Run the copy from your backup host as a user that can write to a new, empty destination directory:
 
 ```bash
-rsync -a --delete root@webmail.example.com:/var/lib/bulwark/backups/ /srv/backup/bulwark/
+mkdir /srv/backup/bulwark-2026-12-20 &&
+  rsync -a root@webmail.example.com:/var/lib/bulwark/backups/ /srv/backup/bulwark-2026-12-20/
 ```
 
-Restic, Borg or your hoster's snapshots work as well. Copy `/etc/bulwark` too: `webmail.env` holds the session secret and every setting from the environment, and without it the restored data needs a new configuration. `legacy-proxy.env` holds the keys to the mail logins the proxy keeps; without it everyone signs in again. They are readable by root only; keep the copies as private.
+Pick a new directory name for each run. `mkdir` without `-p` stops if the folder already exists, so it can't overwrite an earlier copy. Don't reuse one mirror directory with `--delete`: once the updater prunes an older backup on the webmail host, `--delete` deletes that copy from your backup host too. If the transfer fails or the backup disk fills up, `rsync` exits with an error and your earlier backup directories stay intact.
 
-To move an install to a new machine, put `webmail.env` into `/etc/bulwark/` and the latest backup folder into `/var/lib/bulwark/backups/` on the new machine, both owned by root, then run the installer and restore the backup with `bulwark backup restore`. The installer keeps an existing `webmail.env` with its secrets. This works for backups of the one `bulwark-data` volume a fresh install has; a backup of an install taken over from Compose with seven volumes only restores into that layout.
+Restic, Borg or your hoster's snapshots work as well. Copy `/etc/bulwark` into a separate root-only directory too: `webmail.env` holds the session secret and every setting from the environment, and without it the restored data needs a new configuration. `legacy-proxy.env` holds the keys to the mail logins the proxy keeps; without it everyone signs in again. Keep these copies owned by root and readable by root only.
+
+## Moving to another machine
+
+Keep the old machine intact and keep user traffic off the new machine until restore and sign-in succeed.
+
+1. **Take the old site out of service and save older backups.** Stop Caddy (or your own reverse proxy) on the old machine and wait a few seconds for pending writes to finish. Copy any older backups you want to keep off the host first, because the next step prunes old backups.
+
+   ```bash
+   sudo systemctl stop caddy
+   ```
+
+   You should see the command finish with no error and the webmail stop answering requests.
+
+2. **Create the final backup on the old machine.**
+
+   ```bash
+   sudo bulwark backup create
+   ```
+
+   Confirm that it finishes with `ok` and note the new backup ID. If it fails (for example `disk-full`), fix the error and run `sudo systemctl start caddy` if you need to restore service while you free space.
+
+3. **Stop the old updater, webmail and mail proxy.** List the running Bulwark containers after stopping the updater so nothing writes after the backup:
+
+   ```bash
+   sudo systemctl stop bulwark-agent &&
+     sudo docker ps --format '{{.Names}}' --filter 'name=^bulwark-'
+   ```
+
+   Stop every container listed (for example `sudo docker stop bulwark-webmail-a`, and `sudo docker stop bulwark-legacy-proxy` on an IMAP install). Do not remove the containers or volumes.
+
+4. **Check the backup's volume layout.** Replace the example ID with the backup ID from step 2:
+
+   ```bash
+   sudo cat /var/lib/bulwark/backups/20261220T020412Z-update/manifest.json
+   ```
+
+   Look at `layout` and every `mount` and `volume` entry. The new machine must use those exact volume names or bind paths. If the file is not found, check the ID with `sudo bulwark backup list`.
+
+5. **Copy the environment files and the backup to the new machine.** Make sure the new machine has enough free disk space, and keep DNS and traffic pointed away from it.
+   - Copy `/etc/bulwark/webmail.env` and `/var/lib/bulwark/backups/20261220T020412Z-update/` (using your backup ID) to the same paths on the new machine. Keep them owned by root (`chmod 600` on `webmail.env` and `chmod 700` on the backup directory).
+   - **For IMAP**, copy `/etc/bulwark/legacy-proxy.env` (`root:root`, `0600`) first. Then, with the old proxy still stopped, copy the contents of `bulwark-legacy-proxy-data` into a new, empty volume named `bulwark-legacy-proxy-data` on the new machine, preserving ownership (uid 100, gid 101) and permissions. The webmail backup leaves this database out, and setup stops if the volume exists without `legacy-proxy.env`.
+
+6. **Prepare the volume layout on the new machine.** Use empty volumes on the new machine.
+   - If `manifest.json` from step 4 lists one volume named `bulwark-data`, skip to step 7: a fresh installer run creates that layout.
+   - If `manifest.json` lists anything else (a single volume with another name, seven volumes, or host bind paths), prepare a running Compose container on the new machine with those exact empty volume names or bind paths, including any Compose project prefix, before running the installer. See [Moving from a Compose install](/docs/deployment/installer/from-compose).
+
+7. **Run the installer once on the new machine.** Follow [Install with the installer](/docs/deployment/installer). Pass `--mail-server other` for an IMAP install, and `--skip-dns-check` while DNS still points at the old machine. The installer keeps the settings in `/etc/bulwark/webmail.env`. You should see `Running …` at the end. If setup stops, fix the reported error without deleting the copied env files and run `sudo bulwark setup` again.
+
+8. **Check that the copied backup is visible on the new machine.**
+
+   ```bash
+   sudo bulwark backup list
+   ```
+
+   You should see your copied backup ID in the list. If it is missing, check that the folder is under `/var/lib/bulwark/backups/` and contains `manifest.json` owned by root.
+
+9. **Restore the backup on the new machine.** Replace the example ID with yours:
+
+   ```bash
+   sudo bulwark backup restore 20261220T020412Z-update
+   ```
+
+   You should see `ok` at the end. If it fails with `no-backup`, check that the volume names match `manifest.json` from step 4.
+
+10. **Verify the new machine before switching traffic.**
+
+    ```bash
+    sudo bulwark status
+    ```
+
+    You should see the running version and `ok` on the last run. Check sign-in, admin settings and (for IMAP) the mail servers before switching DNS or your reverse proxy to the new machine.
+    - If anything fails, stop the new machine (`sudo systemctl stop caddy bulwark-agent` and stop its Bulwark containers) before starting the stopped containers, `bulwark-agent` and `caddy` on the old machine again. Never run both copies at once.

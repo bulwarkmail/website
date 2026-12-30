@@ -15,7 +15,7 @@ Bulwark Lite has the same version numbers and gets the same fixes in the same re
 
 ### The 1.22 releases for older Stalwart servers
 
-There is one exception. Current releases need Stalwart 1.0.3, so a server that still runs Stalwart 0.16 (0.16.6 or later) or 1.0.0 to 1.0.2 has to stay on Bulwark 1.22. For these servers the project publishes 1.22.2 with security fixes, and nothing else: 1.22.3 and 1.22.4 on 25 December 2026, **1.22.5** on 27 December 2026. In 1.22.2, anyone can stop the webmail for all its users without an account, so update to 1.22.5 soon. The Docker tags are `1.22.5` and `1.22`. Coming from 1.22.2, an install without Docker needs a newer Node.js as well, see the [release notes of 1.22.3](https://github.com/bulwarkmail/webmail/releases/tag/1.22.3).
+There is one exception. Current releases need Stalwart 1.0.3, so a server that still runs Stalwart 0.16 (0.16.6 or later) or 1.0.0 to 1.0.2 has to stay on Bulwark 1.22. For these servers the project publishes 1.22.2 with security fixes, and nothing else: 1.22.3 and 1.22.4 on 25 December 2026, 1.22.5 on 27 December, 1.22.6 and 1.22.7 on 28 December and **1.22.8** on 29 December. In 1.22.2, anyone can stop the webmail for all its users without an account, so update to 1.22.8 soon. The Docker tags are `1.22.8` and `1.22`. Coming from 1.22.2, an install without Docker needs a newer Node.js as well, see the [release notes of 1.22.3](https://github.com/bulwarkmail/webmail/releases/tag/1.22.3).
 
 These releases don't get every fix of the current one. Nothing is promised about further 1.22 releases, so plan the move to Stalwart 1.0.3: [Upgrading to Stalwart 1.0](/docs/deployment/updating/stalwart-1-0).
 
@@ -35,7 +35,7 @@ The advisories are published on the repository, not in GitHub's global advisory 
 Bulwark's server asks the project's version server whether a newer release exists, about 30 seconds after it starts and then every hour. The request carries the running version and nothing else about your install. When a newer release exists, Bulwark shows it to people who are signed in, in two places:
 
 - **The admin console's Updates page:** it shows the running version, the latest release, the severity, when the last check ran and when the next one is due, with a **Check now** button. The Admin entry in the navigation gets an amber dot for Stalwart administrators.
-- **Settings:** the About card at the bottom of the settings sidebar, shown with **Show advanced settings** on, adds a tag next to the version.
+- **Settings > About:** adds a tag next to the version (in the desktop app, **Settings > About & updates**; the same card also sits at the foot of the admin sidebar).
 
 The login page shows neither the version nor the notice, and the server tells a visitor who isn't signed in nothing about either: a pending security update names the hole that is still open.
 

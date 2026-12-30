@@ -124,7 +124,7 @@ Related pages: [Account security](/docs/guides/account-security), [S/MIME](/docs
 
 Related pages: [Customization](/docs/guides/customization), [Keyboard shortcuts](/docs/guides/keyboard-shortcuts).
 
-- **Layouts**: split three-pane, focused list, or reading pane at the bottom, with resizable columns; for desktop, tablet and phone
+- **Layouts**: split three-pane, focused list, reading pane at the bottom, or reading pane at the bottom, full width, with resizable columns; for desktop, tablet and phone
 - **Interface layout**: **Default**, **Full width** with the list over the whole window and search at the top, or **Tabs** ([tabs](/docs/features/tabs))
 - **Dark mode**: email colours are remapped by luminance, so dark-on-white mail stays readable
 - **Themes**: Flat fields, Qui, Aurora Glass and Onyx, each previewed as a small mailbox in its own colours, and [more in the extension directory](https://extensions.bulwarkmail.org/themes)
@@ -134,7 +134,7 @@ Related pages: [Customization](/docs/guides/customization), [Keyboard shortcuts]
 - **Menus and undo**: a right-click in Mail, Calendar, Tasks, Contacts and Files opens Bulwark's own menu (hold Shift for the browser's), and toasts offer an undo
 - **Links to every screen**: messages, threads, folders, calendar days, events, contacts, file folders and settings pages each have a URL, and "Copy link" is in the message, conversation and event menus
 - **Branding**: toolbar position, favicon and login page
-- **Sidebar apps**: add your own and reorder them in Settings → Add-ons; admins can pin apps for everyone (not in Lite)
+- **Sidebar apps**: admins can pin apps in both editions. In full webmail, users can add and reorder their own in Settings → Add-ons
 - **More in the navigation rail**: entries that do not fit the window's height go into **More** at the end of the rail, with a dot while one of them has a count
 - **Settings sync**: settings follow you to other devices, stored encrypted on the webmail server, once the admin turns it on (not in Lite). On Stalwart 1.0 and later, the settings the mobile app has too also sync with the app, through the account; Lite syncs those too, for the first account signed in on the browser. Plugins come along: whether a plugin the admin installed is on, each plugin's settings, and what plugins keep in sync
 - **Storage quota**: shown in the app
@@ -203,7 +203,7 @@ Related pages: [Organisation settings](/docs/guides/organisation), [Roll Bulwark
 
 Related pages: [Admin console](/docs/guides/admin), [Configuration](/docs/getting-started/configuration). None of this is in Lite.
 
-- **Setup wizard**: on a fresh install without `JMAP_SERVER_URL`, asks for the setup token from the server log, then for the mail server, the sign-in method and the admin password; the session secret, settings sync, usage stats, logging and branding wait under More settings on the last step. It writes to the admin config directory, not `.env.local`
+- **Setup wizard**: on a fresh install without `JMAP_SERVER_URL` or demo mode, asks for the setup token from the server log, then for the mail server, the sign-in method and the admin password; the session secret, settings sync, usage stats, logging and branding wait under More settings on the last step. It writes to the admin config directory, not `.env.local`
 - **Admin console**: at `/admin`, one page per area: server, authentication, branding, features and settings, organisation, plugins, themes, marketplace, updates, usage stats and the audit log. Each entry in the sidebar shows its state, and `/admin` opens the page that needs attention
 - **Admin sign-in**: Stalwart administrators sign in without a separate admin password
 - **Unified mailbox switches**: All mail, Unread and Starred each on or off for everyone, and the cross-account mode on its own switch (off by default, turned on at upgrade for installs that already used it); a view that is allowed still follows the user's own toggle
@@ -232,7 +232,7 @@ Related pages: [Installation](/docs/getting-started/installation), [Docker](/doc
 
 - **Progressive Web App**: installs from the browser, with a dynamic manifest and install screenshots per domain; the install prompt and the notification prompt never compete, and neither shows on login, setup or settings screens
 - **Web push**: new-mail notifications through a push relay, the hosted one or your own (not in Lite)
-- **Update check**: logs new releases on the server, puts a dot on the admin button and a tag in the settings About card, and the sign-in page says "New version available", or "Security update available" in red; `BULWARK_UPDATE_CHECK=off` stops it (not in Lite)
+- **Update check**: logs new releases on the server, puts a dot on the admin button and a tag in Settings > About (nothing is shown on the sign-in page); `BULWARK_UPDATE_CHECK=off` stops it (not in Lite)
 - **Logs**: `text` or `json` with one level (`LOG_LEVEL`), and a debug mode in the browser with categories to switch
 - **Anonymous telemetry**: off until you turn it on in the admin console, the installer or with `BULWARK_TELEMETRY=on`; no addresses, hostnames or IPs ([what it sends](/docs/legal/privacy/telemetry))
 - **Docker images**: on GHCR, `webmail` for releases and `webmail-beta` built from `main`, plus `webmail-lite` and `webmail-lite-beta`

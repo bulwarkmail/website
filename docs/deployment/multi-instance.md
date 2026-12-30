@@ -15,7 +15,7 @@ REDIS_URL=redis://:password@valkey:6379/0
 
 Every replica then sees the same admin configuration, plugins, branding, user settings, sign-in limits and pairing codes. Any load balancer works, including plain round robin: sessions don't need to stick to a replica, and no replica needs a shared writable volume.
 
-Without `REDIS_URL` nothing changes: the same files on disk, the same behaviour.
+If neither `REDIS_URL` nor `REDIS_URL_FILE` supplies a URL, Bulwark uses its local files.
 
 <div class="bw-note"><b>Note.</b> Every node needs the same <code>REDIS_URL</code> and the same <code>SESSION_SECRET</code>. A node without <code>REDIS_URL</code> keeps its own copy of the settings, so a user who signs in on another node gets older or default settings, such as missing signature details. A node with a different <code>SESSION_SECRET</code> can't read the settings and sessions the other nodes stored.</div>
 
@@ -38,13 +38,16 @@ Bulwark needs little memory. A few hundred users take a few megabytes; plugins a
 |---|---|
 | `REDIS_URL` | The store. `redis://` or `rediss://` (TLS), with the password in the URL: `redis://:password@host:6379/0` |
 | `REDIS_URL_FILE` | Path to a file holding the URL, for Docker or Kubernetes secrets |
+| `SHARED_STORE_ALLOW_NO_PASSWORD` | Defaults to `false`. Bulwark refuses a URL without a password. Set this to `true` only if this deployment alone can reach the store. |
 | `REDIS_KEY_PREFIX` | Prefix of every key, default `bulwark:`. Give each deployment its own when several share one server |
 
 Set `SESSION_SECRET` the same on every replica as well. If you leave it out everywhere, the first replica creates one in the store and the others use it, which works, but losing the store then signs everyone out and makes stored settings unreadable. Setting it on some replicas only, or to different values, gives replicas that can't read each other's settings.
 
 ## Docker Compose
 
-Three replicas, a Valkey and nginx in front:
+This example runs three replicas behind nginx. An [HTTPS proxy on the host](/docs/deployment/docker/reverse-proxy) sends requests to `127.0.0.1:3000` with the original host, client address and protocol.
+
+Set `SESSION_SECRET`, `ADMIN_PASSWORD` and `JMAP_SERVER_URL` in `.env.local` as for one instance. Put `VALKEY_PASSWORD` in the Compose project's `.env`. Use `openssl rand -hex 32` so the password works in the URL without escaping.
 
 ```yaml
 x-bulwark: &bulwark
@@ -52,6 +55,7 @@ x-bulwark: &bulwark
   env_file: [.env.local]
   environment:
     REDIS_URL: redis://:${VALKEY_PASSWORD}@valkey:6379/0
+    TRUSTED_PROXY_DEPTH: "2" # the HTTPS proxy and nginx
   restart: unless-stopped
   depends_on: [valkey]
 
@@ -69,28 +73,43 @@ services:
   lb:
     image: nginx:1.29-alpine
     volumes: ["./nginx.conf:/etc/nginx/nginx.conf:ro"]
-    ports: ["3000:80"]
+    ports: ["127.0.0.1:3000:80"]
     restart: unless-stopped
 
 volumes:
   valkey-data:
 ```
 
-The replicas need no volumes. In `nginx.conf`, list the replicas in one `upstream` and let nginx skip one that is down or still starting:
+Save this as `nginx.conf` next to the Compose file. nginx uses Docker's DNS to find each replica again after a restart. If a replica is down or still starting, nginx can try another one.
 
 ```nginx
-upstream bulwark {
-  zone bulwark 64k;
-  server bulwark-1:3000 resolve max_fails=1 fail_timeout=5s;
-  server bulwark-2:3000 resolve max_fails=1 fail_timeout=5s;
-  server bulwark-3:3000 resolve max_fails=1 fail_timeout=5s;
-}
-# in the server's location /:
-#   proxy_pass http://bulwark;
-#   proxy_next_upstream error timeout http_502 http_503;
-```
+events {}
 
-Put `.env.local`'s `SESSION_SECRET`, `ADMIN_PASSWORD` and `JMAP_SERVER_URL` there as for one instance. `VALKEY_PASSWORD` goes into the compose project's `.env`.
+http {
+  resolver 127.0.0.11 valid=10s ipv6=off;
+
+  upstream bulwark {
+    zone bulwark 64k;
+    server bulwark-1:3000 resolve max_fails=1 fail_timeout=5s;
+    server bulwark-2:3000 resolve max_fails=1 fail_timeout=5s;
+    server bulwark-3:3000 resolve max_fails=1 fail_timeout=5s;
+  }
+
+  server {
+    listen 80;
+    client_max_body_size 100m;
+
+    location / {
+      proxy_pass http://bulwark;
+      proxy_http_version 1.1;
+      proxy_set_header Host $http_host;
+      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+      proxy_set_header X-Forwarded-Proto $http_x_forwarded_proto;
+      proxy_next_upstream error timeout http_502 http_503 http_504;
+    }
+  }
+}
+```
 
 ## Kubernetes
 
@@ -116,13 +135,32 @@ livenessProbe:
 
 ## Moving an existing install
 
-1. Back up the data volume.
-2. Scale down to one instance, add `REDIS_URL` to it and start it with its existing `/app/data` volume, against an empty store. On first start it copies everything into the store: config, policy, admin password, plugins, themes, branding, user settings, plugin credentials, account archives, the audit log, telemetry state and the generated session secret. The log says what it imported. Files on disk are never changed or deleted.
-3. Start the other replicas. They don't need the old volume.
+1. Back up the data volume, environment and secret files before changing anything. Make sure the shared store is empty, and keep the same `SESSION_SECRET` on every replica.
+2. Scale down to one instance, add `REDIS_URL` to it and start it with its existing `/app/data` volume against the empty store. On first start it imports the config, policy, admin password, plugins, themes, branding, user settings, plugin credentials, account archives, audit log, telemetry state and generated session secret. With `ADMIN_CONFIG_READONLY=true`, the admin config, plugins, themes and branding stay on the mounted files. Check the log for what it imported and check `/api/ready` returns `200 OK`. Files on disk are never changed or deleted; if import fails (for example a wrong `REDIS_URL` or a non-empty store), fix the error or remove `REDIS_URL` to return to the local volume.
+3. Start the other replicas with the same `REDIS_URL` and `SESSION_SECRET`. If you use read-only config, mount the same admin files on each one.
 
 Restarting the first instance doesn't import again: the store remembers it was set up. If a replica that ran on its own before joins a store that was set up without its data, it refuses to serve and says so in its log, rather than mixing two installs.
 
-Going back to one instance: start one instance with `REDIS_URL` and `SHARED_STORE_EXPORT=1`. It writes everything from the store into its data dirs in the usual file layout, logs what it wrote and exits. Then remove `REDIS_URL` and start it normally on that volume.
+## Going back to one instance
+
+1. **Keep the environment, secret files and read-only config.** Keep `.env.local` and any secret files, including the original `SESSION_SECRET` or `SESSION_SECRET_FILE`. The export writes the generated session secret, which can differ from an explicit `SESSION_SECRET`; you need the original secret to read encrypted settings and plugin credentials. With `ADMIN_CONFIG_READONLY=true`, save the mounted admin directory separately because the export skips its config, plugins, themes and branding.
+2. **Stop writes to the store.** Stop all Bulwark replicas (or take the load balancer out of service) while keeping Valkey or Redis running. Keep the shared store and its backup intact.
+3. **Run the export as a one-off job into an empty, writable volume.** Don't reuse an old volume: the export leaves unrelated files in place. Disable automatic restarts (`--restart=no` in Docker, `docker compose run --rm`, or a Kubernetes Job with `restartPolicy: Never`) so the container doesn't loop after exiting cleanly. Using the same Docker account, network, store URL, `REDIS_KEY_PREFIX` (if set) and `ADMIN_CONFIG_READONLY` setting as your replicas:
+
+   ```bash
+   docker volume create bulwark-export &&
+     docker run --rm --restart=no \
+       --env-file .env.local \
+       -e REDIS_URL="redis://:${VALKEY_PASSWORD}@valkey:6379/0" \
+       -e SHARED_STORE_EXPORT=1 \
+       -v bulwark-export:/app/data \
+       ghcr.io/bulwarkmail/webmail:1.26.3
+   ```
+
+   Add `--network` matching your store's Docker network if Valkey runs in Compose, and substitute your image tag. You should see `Export from the shared store done` in the log and exit status `0`. If the export fails (for example a wrong `REDIS_URL`, unreachable store or full disk), remove and recreate the empty export volume (`docker volume rm bulwark-export`) and retry; the shared store is never changed by an export.
+
+4. **Start one instance on the exported volume.** Remove `REDIS_URL`, `REDIS_URL_FILE` and `SHARED_STORE_EXPORT`, mount `bulwark-export:/app/data` (and your read-only admin files if used), keep the original session secret and start one Bulwark instance.
+5. **Verify before retiring the shared store.** Check `/api/ready`, sign in, and confirm you can read saved admin settings, synced user settings and plugin credentials. Keep the shared store intact until these checks pass. If settings or plugin credentials cannot be read, stop the single instance, verify `SESSION_SECRET` and any read-only mounts, or restart your replicas against the untouched shared store.
 
 ## What each replica keeps to itself
 
@@ -152,6 +190,8 @@ Sign-in limits, pairing codes, hand-off codes, admin sessions and their sign-out
 Everything recovers by itself when the store is back. If the store comes back empty (no persistence, a flush), the replicas refuse to serve rather than start over silently; restore the store from a backup, or restart every replica to set it up fresh.
 
 ## Rolling updates
+
+When building your own images, pass the same nonempty `--build-arg BULWARK_BUILD_SEED=...` for every platform of one build. Pick a new value for the next build. Otherwise a tab that reaches a different replica can keep reporting an update.
 
 Replacing replicas one at a time works: sessions, settings and admin state live in the store. While replicas of two different versions run side by side, a page loaded from the new version may fetch a script from an old replica and need a reload; keep the overlap short (Kubernetes' default rolling update does).
 

@@ -9,16 +9,26 @@ editionNote: "These variables configure Bulwark (not Lite). Lite reads config.js
 
 Every environment variable the Bulwark server reads in this release: the ones in `.env.example`, and the ones the code reads without advertising them there. Order and grouping follow the code's config map (`lib/admin/types.ts`) rather than the example file. Variables that only the test and build tooling read are listed at the end.
 
-Nearly all variables are evaluated at runtime, so Docker deployments can be reconfigured without rebuilding. The exceptions are `NEXT_PUBLIC_BASE_PATH`, `NEXT_PUBLIC_LOCALE_PREFIX`, `NEXT_PUBLIC_DEFAULT_LOCALE` and `NEXT_PUBLIC_PUSH_RELAY_URL`, which Next.js bakes in at build time. The Dockerfile takes the first three as `--build-arg`. For the push relay it has no build argument; add an `ARG`/`ENV` line for it before `next build`, or offer your relay under Features and settings > Push relays in the admin console instead.
+Most settings take effect at runtime. Next.js builds `NEXT_PUBLIC_BASE_PATH`, `NEXT_PUBLIC_LOCALE_PREFIX`, `NEXT_PUBLIC_DEFAULT_LOCALE` and `NEXT_PUBLIC_PUSH_RELAY_URL` into the app. Docker accepts the first three as build arguments. To offer another push relay, add it under **Features and settings > Push relays** in the admin console.
 
-A value saved by the setup wizard or the admin console (in `ADMIN_CONFIG_DIR/config.json`) wins over the environment, and the environment wins over the built-in default. Two exceptions: `SESSION_SECRET` and `SESSION_SECRET_FILE` win over a session secret saved in the admin config, and `NO_THIRD_PARTY_TRAFFIC=true` in the environment can't be switched off from the admin console.
+If you build images for several platforms, use the same `BULWARK_BUILD_SEED` for all of them. See [Build and platform variables](#build-and-platform-variables).
 
-From 1.26.1, on/off settings accept `true`, `1`, `yes`, `on` and `false`, `0`, `no`, `off`, also in quotes or followed by a comment. Before, most of them were on only with exactly `true`, so check yours before you update: `OAUTH_ONLY=1` now refuses password sign-in, and `ADMIN_CONFIG_READONLY=yes` refuses saving in the admin console. `COOKIE_SECURE` is on only with exactly `true`, `SHARED_STORE_EXPORT` only with exactly `1`. The log at start says how a value that isn't plainly `true` or `false` is read. The `NEXT_PUBLIC_*` build variables aren't part of this.
+Bulwark normally checks the saved settings in `ADMIN_CONFIG_DIR/config.json` first, then the environment, then the defaults. Some environment settings take priority over a saved choice.
+
+- `SESSION_SECRET` or `SESSION_SECRET_FILE` supplies the session secret even if the wizard saved one.
+- `ADMIN_PASSWORD_LOGIN=true` turns admin password sign-in back on.
+- `NO_THIRD_PARTY_TRAFFIC=true` keeps third-party traffic off.
+- `BULWARK_LICENSE_SYNC=off` keeps licence sync off.
+- Setting `BULWARK_TELEMETRY` locks the telemetry switch to that choice.
+
+From 1.26.1, on/off settings accept `true`, `1`, `yes`, `on` and `false`, `0`, `no`, `off`, also in quotes or followed by a comment. Earlier versions required exactly `true` for most switches. Check your settings before updating. With OAuth enabled, `OAUTH_ONLY=1` now hides the password form. Turn on **Password fallback** to offer **Sign in with a password**. `ADMIN_CONFIG_READONLY=yes` prevents saving changes in the admin console.
+
+`COOKIE_SECURE` still requires exactly `true` and `SHARED_STORE_EXPORT` requires exactly `1`. The startup log shows how Bulwark reads values other than `true` and `false`. These rules don't apply to `NEXT_PUBLIC_*` build variables.
 
 <div class="bw-note"><b>Note.</b> None of this applies to Bulwark Lite, which has no server to read an environment. Lite is configured by the <code>LITE_*</code> build inputs and the shipped <code>config.json</code>; both are on the <a href="/docs/deployment/static">static hosting</a> page.</div>
 
 > **First-launch tip**
-> Most new installs don't need to set environment variables by hand. Launch the container without `JMAP_SERVER_URL` and the [web setup wizard](/docs/getting-started/installation#the-setup-wizard) writes the equivalent values to `ADMIN_CONFIG_DIR`. Use env vars when you want env-driven, immutable, or read-only configuration.
+> Most new installs don't need to set environment variables by hand. On a fresh install with demo mode off, leave `JMAP_SERVER_URL` unset and the [web setup wizard](/docs/getting-started/installation#the-setup-wizard) writes the settings to `ADMIN_CONFIG_DIR`. Use env vars when you want env-driven, immutable, or read-only configuration.
 
 ## Server listen address
 
@@ -59,7 +69,7 @@ From 1.26.1, on/off settings accept `true`, `1`, `yes`, `on` and `false`, `0`, `
 ### `JMAP_SERVER_URL`
 
 - **Purpose:** points Bulwark to your JMAP-compatible mail server. Setting this also disables the first-launch setup wizard.
-- **Required:** no. The setup wizard can write this value to admin config instead. Required only when you want env-driven configuration, when `ALLOW_CUSTOM_JMAP_ENDPOINT=true` is not set, or when you rely on the legacy `NEXT_PUBLIC_JMAP_SERVER_URL` fallback.
+- **Required:** to skip the wizard on a fresh install, supply a nonblank `JMAP_SERVER_URL`. `JMAP_SERVERS`, `ALLOW_CUSTOM_JMAP_ENDPOINT` and the legacy `NEXT_PUBLIC_JMAP_SERVER_URL` alone won't skip it. The wizard also stays off in demo mode and after setup is complete.
 - **Example:** `https://mail.example.com`
 - **When to set it:** for env-driven deployments. A server URL already saved by the wizard or the admin console takes priority over this variable. For several servers, see `JMAP_SERVERS` below.
 
@@ -98,9 +108,10 @@ From 1.26.1, on/off settings accept `true`, `1`, `yes`, `on` and `false`, `0`, `
 - **Purpose:** offers a fixed list of JMAP servers on the login form instead of a free-text field.
 - **Required:** no.
 - **Default:** empty.
-- **Format:** a JSON array. Each entry needs `id`, `label` and `url`, and may carry `domains` (a list of email domains it serves), its own `oauth` block, an `internalUrl` (see `JMAP_INTERNAL_SERVER_URL`) and `extraAccountOnly: true` for a server users can only add as an extra account (see `LOGIN_GRANT_SECRET`).
+- **Format:** a JSON array. Each entry needs a unique `id` and an HTTP or HTTPS `url`. Use 1 to 64 ASCII letters, digits, underscores or hyphens for the ID. Start with a letter or digit. Bulwark skips invalid entries and repeated IDs. The optional `label` defaults to `id`.
+- **Other fields:** `domains` lists the email domains served. Each entry can have its own `oauth` block, `internalUrl` (see `JMAP_INTERNAL_SERVER_URL`) and `extraAccountOnly: true` for a server users can only add as an extra account (see `LOGIN_GRANT_SECRET`).
 - **Example:** `[{"id":"eu","label":"Europe","url":"https://eu.example.com","domains":["example.com"]},{"id":"us","label":"US","url":"https://us.example.com"}]`
-- **When to set it:** deployments sharded across servers, and stateless installs that can't use the admin console, which manages the same list.
+- **When to set it:** when accounts are on several servers. For a fresh install without the wizard, set `JMAP_SERVER_URL` too.
 
 ### `JMAP_SERVER_AUTO_PICK_BY_DOMAIN`
 
@@ -123,7 +134,7 @@ From 1.26.1, on/off settings accept `true`, `1`, `yes`, `on` and `false`, `0`, `
 - **Purpose:** server-side switch for the credential-bearing passthrough route that Stalwart-specific features use to reach the mail server through Bulwark.
 - **Required:** no.
 - **Default:** `true`
-- **When to set it:** set to `false` to keep the client-side Stalwart features but block the passthrough entirely. Independent of `STALWART_FEATURES`; also editable in the admin console.
+- **When to set it:** set to `false` to keep the Stalwart interface and turn off the passthrough. The route requires both this setting and `STALWART_FEATURES`. If either is off, it returns 404.
 
 ### `STALWART_VERSION`
 
@@ -157,10 +168,15 @@ From 1.26.1, on/off settings accept `true`, `1`, `yes`, `on` and `false`, `0`, `
 
 ### `OAUTH_ONLY`
 
-- **Purpose:** makes OAuth the only login method and hides the username/password form.
-- **Required:** no.
+- **Purpose:** shows the SSO button and hides the password form. Password sign-in is off unless you enable **Password fallback**.
+- **Default:** `false`
 - **Dependency:** requires `OAUTH_ENABLED=true`.
-- **When to set it:** use this when all users should authenticate through your identity provider only.
+
+### `OAUTH_PASSWORD_FALLBACK_ENABLED`
+
+- **Purpose:** adds **Sign in with a password** below the SSO button and allows password sign-in through the API.
+- **Default:** `false`
+- **Dependency:** requires both `OAUTH_ENABLED=true` and `OAUTH_ONLY=true`.
 
 ### `OAUTH_CLIENT_ID`
 
@@ -289,10 +305,9 @@ Stalwart's own scopes (`urn:stalwart:oauth:scope:security`, `urn:stalwart:oauth:
 
 ### `COOKIE_SECURE`
 
-- **Purpose:** force cookies to be marked as `Secure`.
-- **Required:** no.
-- **Default:** `true` when `COOKIE_SAME_SITE=none` or `NODE_ENV=production`, otherwise `false`.
-- **When to set it:** override when reverse-proxying terminates TLS in front of an `http://` Bulwark and you need explicit control.
+- **Purpose:** sets the `Secure` flag on cookies. An explicit value overrides the defaults below. Only `true` turns it on.
+- **Mailbox:** on when `COOKIE_SAME_SITE=none` or `NODE_ENV=production`, otherwise off.
+- **Admin console and setup wizard:** on for HTTPS requests. Bulwark checks `X-Forwarded-Proto` first, then the request URL. Without a request, it uses `NODE_ENV=production`.
 
 ## Settings sync
 
@@ -324,14 +339,14 @@ Stalwart's own scopes (`urn:stalwart:oauth:scope:security`, `urn:stalwart:oauth:
 
 - **Purpose:** sets the initial admin password for the admin console. The admin console manages plugins, themes, runtime config overrides, and policy.
 - **Required:** no. The setup wizard prompts for an initial password instead.
-- **Default:** none. Without it, and without the setup wizard, the admin console stays disabled.
-- **When to set it:** env-driven deployments that skip the wizard. It is a bootstrap value: read only while `admin.json` does not exist, then hashed into it.
+- **Default:** none. Without a saved or supplied password, admin password sign-in is unavailable. With `STALWART_ADMIN_ACCESS=auto` (the default), [eligible mail accounts](/docs/guides/admin/signing-in) on a configured server can still open the console when custom endpoints are off.
+- **When to set it:** when you skip the wizard and want an admin password. Bulwark saves the hash in `admin.json` and uses that file on later starts. With `ADMIN_CONFIG_READONLY=true` and no `admin.json`, the hash stays in memory. Supply `ADMIN_PASSWORD` on every start.
 
 ### `ADMIN_CONFIG_DIR`
 
-- **Purpose:** operator-authored admin state. Holds `config.json`, `policy.json`, `admin.json` (passwordHash only), `plugin-config/`, `plugins/`, `themes/`, and uploaded branding assets. Safe to mount **read-only** after the setup wizard finishes.
+- **Purpose:** operator-authored admin state. Holds `config.json`, `policy.json`, `admin.json` (passwordHash only), `plugin-config/`, `plugins/`, `themes/`, and uploaded branding assets. If you set this path and mount it read-only after setup, also set `ADMIN_STATE_DIR` to a separate writable directory.
 - **Required:** no.
-- **Default:** `./data/admin` (resolves to `/app/data/admin` in Docker). Falls back to `ADMIN_DATA_DIR` for back-compat.
+- **Default:** `ADMIN_DATA_DIR` if set, otherwise `./data/admin` (`/app/data/admin` in Docker).
 - **Docker note:** mount a persistent volume, read/write during initial setup and optionally read-only afterwards:
   ```yaml
   volumes:
@@ -343,7 +358,7 @@ Stalwart's own scopes (`urn:stalwart:oauth:scope:security`, `urn:stalwart:oauth:
 
 - **Purpose:** runtime admin state that must stay writable forever: `admin-state.json` (login timestamps), `audit.log`, and the bootstrap setup token.
 - **Required:** no.
-- **Default:** `./data/admin-state` (resolves to `/app/data/admin-state` in Docker). When `ADMIN_DATA_DIR` is set without the split vars, Bulwark uses `<ADMIN_DATA_DIR>/state` for back-compat.
+- **Default:** If you leave `ADMIN_STATE_DIR` unset, Bulwark uses `ADMIN_CONFIG_DIR/state` when you set `ADMIN_CONFIG_DIR`, then `ADMIN_DATA_DIR/state` when you set `ADMIN_DATA_DIR`. With none of these set, it uses `./data/admin-state` (`/app/data/admin-state` in Docker).
 - **Docker note:** always read-write:
   ```yaml
   volumes:
@@ -362,7 +377,7 @@ Stalwart's own scopes (`urn:stalwart:oauth:scope:security`, `urn:stalwart:oauth:
 - **Purpose:** single directory containing both config and state for pre-1.6.4 installs.
 - **Required:** no.
 - **Default:** not set.
-- **Behavior:** honoured only when neither `ADMIN_CONFIG_DIR` nor `ADMIN_STATE_DIR` is set. New installs should use the split variables.
+- **Behavior:** supplies the config directory when `ADMIN_CONFIG_DIR` is unset. Its `state` subdirectory holds runtime data only when both `ADMIN_CONFIG_DIR` and `ADMIN_STATE_DIR` are unset.
 
 ### `ADMIN_SESSION_TTL`
 
@@ -372,11 +387,11 @@ Stalwart's own scopes (`urn:stalwart:oauth:scope:security`, `urn:stalwart:oauth:
 
 ### `BOOKING_PAGES_ENABLED`
 
-Set to `true` on all full-server replicas to let calendar users [publish appointment request pages](/docs/features/calendar/booking-pages#booking-pages). Off by default. In versions after 1.23.0 the switch under **Admin > Settings > Scheduling** does the same for every replica and wins over this variable. Requires a configured mail server. Disabling the flag stops access for organizers and guests without clearing stored records. The public page accepts unverified addresses. Review the privacy and abuse risks before enabling it.
+Set to `true` on all full-server replicas to let calendar users [publish appointment request pages](/docs/features/calendar/booking-pages#booking-pages). Off by default. The switch under **Admin console > Server > Scheduling** applies to all replicas and overrides this variable. Requires a configured mail server. Disabling the flag stops access for organizers and guests without clearing stored records. The public page accepts unverified addresses. Review the privacy and abuse risks before enabling it.
 
 ### `MEETING_POLLS_ENABLED`
 
-Set to `true` on all full-server replicas to enable [meeting polls](/docs/features/calendar/booking-pages#meeting-polls) and guest voting links. Off by default. In versions after 1.23.0 the switch under **Admin > Settings > Scheduling** does the same for every replica and wins over this variable. Requires a configured mail server and a signed-in calendar account. Disabling the flag stops access to all polls, including existing guest links. Stored polls remain available if you enable it again.
+Set to `true` on all full-server replicas to enable [meeting polls](/docs/features/calendar/booking-pages#meeting-polls) and guest voting links. Off by default. The switch under **Admin console > Server > Scheduling** applies to all replicas and overrides this variable. Requires a configured mail server and a signed-in calendar account. Disabling the flag stops access to all polls, including existing guest links. Stored polls remain available if you enable it again.
 
 ### `ADMIN_DISCOVERY_CASES`
 
@@ -551,6 +566,11 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 - **Purpose:** where the check stores its state.
 - **Default:** `./data/version-check`
 
+### `BULWARK_UPDATER_DIR`
+
+- **Purpose:** absolute path to the directory shared with the [update agent](/docs/deployment/updates). It contains `in/` for requests and `out/` for the agent's replies.
+- **Default:** unset. Bulwark looks for the agent only with an absolute path. The installer mounts the directory and sets this to `/run/bulwark-updater` in the container.
+
 ## Licence
 
 ### `BULWARK_LICENSE_SYNC` _(from 1.23)_
@@ -560,6 +580,11 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 - **Default:** on, and nothing is sent without a licence. It is also off whenever no third-party traffic is on.
 - **When to set it:** `off` (or `false`, `0`, `no`) on a server that must not contact the licence server. The switch on the Licence page is then locked, activation codes and support requests from the page are refused, and the licence is renewed by uploading the new file.
 - **See also:** [Licences and support](/docs/guides/licensing#daily-sync).
+
+### `BULWARK_LICENSE_SERVER_URL`
+
+- **Purpose:** base URL of the licence server. Bulwark strips trailing slashes.
+- **Default:** `https://license.bulwarkmail.org`. A blank value uses the default.
 
 ### `LICENSE_DATA_DIR` _(from 1.23)_
 
@@ -726,6 +751,13 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 - **Default:** `false` (a logo shows when only the DNS record backs it, as Yahoo does).
 - **When to set it:** set to `true` to show only logos backed by a Verified Mark or Common Mark Certificate, as Gmail and Apple Mail do.
 
+## Composing mail
+
+### `SUB_ADDRESSING_ENABLED`
+
+- **Purpose:** lets users add a tag such as `+shop` to the address in the composer's **From** menu.
+- **Default:** `true`. A saved `features.subAddressingEnabled` in `policy.json` takes priority.
+
 ## Sender check
 
 ### `TRUSTED_AUTHSERV_IDS`
@@ -739,7 +771,7 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
   - A provider that writes its Authentication-Results above its own Received line, such as GMX: list both its name and the host after `by` in its Received line, for GMX `TRUSTED_AUTHSERV_IDS="gmx.net mx-ha.gmx.net"`.
   - A filtering gateway in front of Stalwart: list the gateway's name. Stalwart must not add its own results to what the gateway relays, or those come first. In Stalwart, under SMTP DATA Stage, Add Headers, make Authentication-Results false for the gateway's addresses (`remote_ip`). Keep it on for everyone else, or let only the gateway reach port 25, or a sender can write the gateway's header themselves.
 - **How it's checked:** a listed server's results count only when they are the newest Authentication-Results in the message and every server that handled the message after them is your Stalwart or in the list. A server that took the message in from another one counts by the name after `by` in its Received line, so a hop such as `by localhost` has to be listed too. When no Received line sits above the results, they count only when the Received line right below them is a listed server taking the message in. Mail from an imported file never gets a verdict.
-- **Lite:** reads the same list from `trustedAuthservIds` in `config.json`, as a list or a comma-separated string.
+- **Lite:** reads `trustedAuthservIds` in `config.json` as an array of hostnames or a string separated by commas or spaces.
 
 ### `STALWART_SPAM_HEADERS`
 
@@ -760,6 +792,8 @@ Set to `true` on all replicas to list and end Bulwark administrator sessions und
 - **When to set it:** when you run such a proxy. Use https unless it is on your own network. The proxy connects to addresses that mail senders chose, so it has to refuse private addresses itself, after its DNS lookup and on every redirect.
 
 ## Logging
+
+Values saved under **Server > Logging** in the admin console take priority over these variables. Remove the saved overrides to use the environment again.
 
 ### `LOG_FORMAT`
 
@@ -995,6 +1029,11 @@ Available from 1.20. All of them are off until set; the [monitoring guide](/docs
 - **Default:** `false`
 - **When to set it:** for JMAP servers that authenticate API tokens instead of passwords, such as Fastmail (`JMAP_SERVER_URL=https://api.fastmail.com`).
 
+### `DESKTOP_BROWSER_SIGN_IN`
+
+- **Purpose:** lets users sign in to the desktop app through the webmail in their browser. This is **Desktop app: sign in with the browser** under **Server > Login page**.
+- **Default:** `true` in full webmail. Set to `false` to turn off this handoff. `BROWSER_SESSION_SIGN_IN` controls how long a browser sign-in lasts.
+
 ### `LOGIN_SHOW_REMEMBER_ME`
 
 - **Purpose:** show the "Remember me" checkbox on the login form.
@@ -1022,7 +1061,7 @@ See [Running several instances](/docs/deployment/multi-instance) for the setup.
 ### `REDIS_URL`
 
 - **Purpose:** a Redis-protocol server (Valkey, Redis 5+, KeyDB, Dragonfly) that every replica shares: admin config and policy, plugins, themes, branding, synced settings, plugin credentials, sign-in limits, pairing and hand-off codes, admin sessions and the audit log.
-- **Required:** no. Without it Bulwark runs as one instance with its files under `/app/data`, as always.
+- **Required:** no. Without a URL in `REDIS_URL` or `REDIS_URL_FILE`, Bulwark uses local files under `/app/data`.
 - **Format:** `redis://:password@host:6379/0`, or `rediss://` for TLS.
 - **When to set it:** to run two or more replicas behind a load balancer. The server needs `maxmemory-policy noeviction` and persistence (AOF or RDB).
 
@@ -1036,10 +1075,16 @@ See [Running several instances](/docs/deployment/multi-instance) for the setup.
 - **Default:** `bulwark:`
 - **When to set it:** when several deployments share one store server.
 
+### `SHARED_STORE_ALLOW_NO_PASSWORD`
+
+- **Purpose:** allows a store URL without a password. Use only when this deployment alone can reach the store.
+- **Default:** `false`. Bulwark refuses a URL without a password.
+
 ### `SHARED_STORE_EXPORT`
 
-- **Purpose:** set to `1` together with `REDIS_URL` to write everything in the shared store back into the data directories in the usual file layout, then exit. The way back from several instances to one.
-- **Required:** no.
+- **Purpose:** set to `1` with a store URL to export the stored data to an empty, writable volume and exit. Other files on the volume stay in place.
+- **Default:** off.
+- **When to set it:** [going back to one instance](/docs/deployment/multi-instance#going-back-to-one-instance). Run it as a one-off job with automatic restarts disabled and check for `Export from the shared store done` and exit status `0`. Keep the original environment, session secret and secret files, and keep the shared store intact until you can read saved settings and plugin credentials on the single instance. With `ADMIN_CONFIG_READONLY=true`, keep the mounted admin and plugin files separately. Remove `REDIS_URL`, `REDIS_URL_FILE` and `SHARED_STORE_EXPORT` before starting on the exported volume.
 
 ### Readiness check
 
@@ -1051,7 +1096,7 @@ See [Running several instances](/docs/deployment/multi-instance) for the setup.
 
 - **Purpose:** fallback UI locale when the visitor's `Accept-Language` header matches no supported locale and no preference cookie is set.
 - **Default:** `en`. An unsupported value falls back to `en`.
-- **Supported:** `ar`, `ca`, `cs`, `da`, `de`, `en`, `es`, `et`, `fa`, `fr`, `he`, `hu`, `it`, `ja`, `ko`, `lv`, `mn`, `nb`, `nl`, `pl`, `pt`, `ro`, `ru`, `sk`, `th`, `tr`, `uk`, `zh`, `zh-TW`.
+- **Supported:** `ar`, `ca`, `cs`, `da`, `de`, `el`, `en`, `es`, `et`, `fa`, `fr`, `he`, `hu`, `it`, `ja`, `ko`, `lv`, `mn`, `nb`, `nl`, `nn`, `pl`, `pt`, `ro`, `ru`, `sk`, `sl`, `sv`, `th`, `tr`, `uk`, `vi`, `zh`, `zh-TW`.
 - **Docker note:** build your own image with `--build-arg NEXT_PUBLIC_DEFAULT_LOCALE=de`.
 
 ### `NEXT_PUBLIC_LOCALE_PREFIX` _(build-time)_
@@ -1100,7 +1145,7 @@ See [Running several instances](/docs/deployment/multi-instance) for the setup.
 
 - **Purpose:** serve fixture data instead of talking to a mail server. Any credentials log in.
 - **Default:** `false`
-- **Note:** without `JMAP_SERVER_URL` or a finished setup wizard, the wizard still comes first. Set `JMAP_SERVER_URL` to any address; demo mode doesn't use it.
+- **Note:** `DEMO_MODE=true` skips the setup wizard. No `JMAP_SERVER_URL` is needed.
 - **When to set it:** demos and UI work. See [Demo mode](/docs/getting-started/demo-mode).
 
 ### `DEV_MOCK_JMAP` / `DEV_MOCK_JMAP_BULK` _(development only)_
@@ -1108,6 +1153,11 @@ See [Running several instances](/docs/deployment/multi-instance) for the setup.
 - **Purpose:** `DEV_MOCK_JMAP=true` starts a mock JMAP server at `/api/dev-jmap` that accepts any username and password, with its own test data. `.env.dev.example` turns it on and points `JMAP_SERVER_URL` at it. `DEV_MOCK_JMAP_BULK=<n>` replaces the mock's messages with `n` generated ones, for performance work.
 - **Default:** off.
 - **Build-time:** the mock also needs `DEV_MOCK_JMAP` at build time, so it works under `npm run dev` or a build of your own. Release images and tarballs can't switch it on.
+
+### `DEV_MOCK_JMAP_TODAY` _(development only)_
+
+- **Purpose:** fixes the date the mock calendar counts from. Use `YYYY-MM-DD`.
+- **Default:** today.
 
 ## Translation proxy
 
@@ -1153,10 +1203,10 @@ See [Running several instances](/docs/deployment/multi-instance) for the setup.
 
 ### `NEXT_PUBLIC_PARENT_ORIGIN`
 
-- **Purpose:** origin of the parent frame for validating incoming `postMessage` events.
+- **Purpose:** the portal origin for both incoming and outgoing `postMessage` events.
 - **Required:** no.
 - **Default:** empty (the postMessage bridge stays off). It neither sends to the parent nor listens for it.
-- **When to set it:** set to the origin of the parent portal when using the postMessage bridge. It is read at runtime. Set it in the environment: the Parent origin field in the admin console is saved, but in this release it doesn't reach the bridge.
+- **When to set it:** for the [postMessage bridge](/docs/guides/embedded-sso#postmessage-bridge). Bulwark reads this at runtime. **Parent origin** on the admin console's **Authentication** page overrides the environment for both directions. Reload the embedded page after a change.
 
 ## Legacy build-time fallbacks
 
@@ -1170,7 +1220,7 @@ These variables still work, but they exist for compatibility with older deployme
 
 ### `NEXT_PUBLIC_JMAP_SERVER_URL`
 
-- **Purpose:** legacy fallback for `JMAP_SERVER_URL`.
+- **Purpose:** legacy fallback for `JMAP_SERVER_URL` on the login page. It doesn't skip the setup wizard.
 - **Required:** no.
 - **When to use it:** only if you still depend on build-time configuration.
 
@@ -1272,12 +1322,14 @@ TRUSTED_PROXY_DEPTH=2
 
 ## Using `*_FILE` variables with Docker secrets
 
-Several variables that hold secrets accept a corresponding `*_FILE` variant pointing at a file containing the value: `SESSION_SECRET_FILE`, `OAUTH_CLIENT_SECRET_FILE`, `LIBRETRANSLATE_API_KEY_FILE`, `BULWARK_JWT_AUTH_SECRET_FILE`, `BULWARK_STALWART_MASTER_USER_FILE` and `BULWARK_STALWART_MASTER_PASSWORD_FILE`, `ERROR_REPORTING_DSN_FILE` and `METRICS_TOKEN_FILE` (from 1.20), and `LOGIN_GRANT_SECRET_FILE` (from 1.22). `PLUGIN_SIGNING_KEY_FILE` works the same way for the plugin signing key, and `PLUGIN_SIGNING_PQ_KEY_FILE` (from 1.23) for the hybrid one; neither has a plain variant. This is the recommended pattern when running under Docker Swarm, Kubernetes, or any orchestration platform that mounts secrets as files:
+Several variables that hold secrets accept a corresponding `*_FILE` variant pointing at a file containing the value: `SESSION_SECRET_FILE`, `OAUTH_CLIENT_SECRET_FILE`, `LIBRETRANSLATE_API_KEY_FILE`, `BULWARK_JWT_AUTH_SECRET_FILE`, `BULWARK_STALWART_MASTER_USER_FILE` and `BULWARK_STALWART_MASTER_PASSWORD_FILE`, `REDIS_URL_FILE`, `REMOTE_CONTENT_PROXY_KEY_FILE`, `ERROR_REPORTING_DSN_FILE` and `METRICS_TOKEN_FILE` (from 1.20), and `LOGIN_GRANT_SECRET_FILE` (from 1.22). `PLUGIN_SIGNING_KEY_FILE`, `PLUGIN_SIGNING_PQ_KEY_FILE` (from 1.23) and `LEGACY_PROXY_TOKEN_FILE` (from 1.26) work the same way without a plain variant. This is the recommended pattern when running under Docker Swarm, Kubernetes, or any orchestration platform that mounts secrets as files:
 
 ```yaml
 services:
   bulwark:
     image: ghcr.io/bulwarkmail/webmail:latest
+    volumes:
+      - bulwark-data:/app/data
     environment:
       JMAP_SERVER_URL: https://mail.example.com
       SESSION_SECRET_FILE: /run/secrets/session_secret
@@ -1285,6 +1337,9 @@ services:
     secrets:
       - session_secret
       - oauth_secret
+
+volumes:
+  bulwark-data:
 
 secrets:
   session_secret:
@@ -1297,14 +1352,15 @@ If both the env var (e.g., `SESSION_SECRET`) and the `_FILE` variant (e.g., `SES
 
 ## Build and platform variables
 
-These aren't configuration, but the code reads them:
-
-- `GIT_COMMIT` - Read at build time (a Docker build argument). The commit shown in the login footer and Settings > About; without it, the build asks `git`.
+- `GIT_COMMIT` - The commit shown after sign-in under **Settings > About**. Docker accepts it as a build argument. Local builds ask `git` if you leave it unset.
+- `BULWARK_BUILD_SEED` - Give every platform of one build the same nonempty value. Change it for the next build. Docker accepts it as a build argument. Without it, each build gets a fresh ID and switching between replicas can trigger repeated update notices.
+- `BULWARK_BUILD_ID` - Used internally during the build. The browser bundle gets the same ID as `NEXT_PUBLIC_BUILD_ID`.
+- `NEXT_PUBLIC_BULWARK_DESKTOP` - The desktop build sets this to `1`. A regular webmail build compiles it to an empty string.
 - `BULWARK_BUILD` - Build label in the telemetry heartbeat. Default `release`.
 - `BULWARK_SOURCE_MAPS` _(from 1.20)_ - Read at build time (a Docker build argument). `1` builds browser source maps with debug IDs for an error tracker; the build moves them out of what ships (the Docker `sourcemaps` stage, or `SOURCEMAPS_OUT` for the Lite build) and fails if one would ship. Default off. See [Readable stack traces](/docs/deployment/monitoring#readable-stack-traces).
 - `BULWARK_BASE_PATH` _(from 1.20)_ - Set in the image from the `NEXT_PUBLIC_BASE_PATH` build argument, for the Docker health check. Don't set it.
 - `KUBERNETES_SERVICE_HOST` - Set by Kubernetes. The telemetry heartbeat reports the platform as `k8s` when it's present.
-- `NODE_ENV` - `production` in the image. Decides the `COOKIE_SECURE` default.
+- `NODE_ENV` - `production` in the image. See [cookie defaults](#cookie_secure).
 - `NEXT_TURBOPACK_ROOT` - Overrides the Turbopack root folder for `next build` and `next dev`. Default: the project folder.
 - `NEXT_PUBLIC_APP_VERSION`, `NEXT_PUBLIC_GIT_COMMIT`, `NEXT_PUBLIC_DEV_MOCK_JMAP`, `NEXT_PUBLIC_BULWARK_LITE`, `NEXT_PUBLIC_LITE_BUILD_ID` and `NEXT_PUBLIC_LITE_TARGET` - Filled in by the build itself (the version from the `VERSION` file, the others from the variables above and the Lite build). Don't set them.
 - `NEXT_RUNTIME` and `NEXT_TELEMETRY_DISABLED` - Belong to Next.js. The image turns Next.js telemetry off.

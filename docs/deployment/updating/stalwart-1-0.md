@@ -14,14 +14,14 @@ Bulwark 1.23 and newer stops at sign-in on Stalwart 0.16 and says: "Bulwark need
 
 Stalwart 1.0.0 to 1.0.2 look like 1.0.3 at sign-in. Bulwark names them where Stalwart's own answers show the version: a sign-in with a two-factor code, and **Set up with Stalwart** on the admin **Authentication** page. Other features may fail on them without that message.
 
-Bulwark 1.22 is the last line that works with Stalwart 0.16 (0.16.6 or newer) and with Stalwart 1.0.0 to 1.0.2. Until the server runs Stalwart 1.0.3 or newer, run **1.22.5**: it is 1.22.2 with security fixes, published on 25 December 2026 for exactly these servers. With Docker, use the tag `1.22.5` or `1.22`; `latest` and `1` are the current release, which refuses the sign-in there.
+Bulwark 1.22 is the last line that works with Stalwart 0.16 (0.16.6 or newer) and with Stalwart 1.0.0 to 1.0.2. Until the server runs Stalwart 1.0.3 or newer, run **1.22.8**: it is 1.22.2 with security fixes, published for exactly these servers. With Docker, use the tag `1.22.8` or `1.22`; `latest` and `1` are the current release, which refuses the sign-in there.
 
 - The 1.22 releases don't get every security fix of the current one, and nothing is promised about further ones, so don't put the move off.
 - The admin console still offers the current release as an update. Leave it until the server runs Stalwart 1.0.3.
 
 ## Order of the move
 
-1. If Bulwark is older than {{BULWARK_VERSION}}, update it to 1.22.5 first. Releases before {{BULWARK_VERSION}} don't work with Stalwart 1.0: sign-in with a two-factor code fails, Lite can't be installed as a Stalwart Application, the calendar stays empty, creating an event reports a failure after the server saved it, contacts lose their photos when they are saved, and sending stops after about 500 messages per account. Bulwark 1.22.5 works with 0.16 and 1.0 alike, so it can go first.
+1. If Bulwark is older than {{BULWARK_VERSION}}, update it to 1.22.8 first. Releases before {{BULWARK_VERSION}} don't work with Stalwart 1.0: sign-in with a two-factor code fails, Lite can't be installed as a Stalwart Application, the calendar stays empty, creating an event reports a failure after the server saved it, contacts lose their photos when they are saved, and sending stops after about 500 messages per account. Bulwark 1.22.8 works with 0.16 and 1.0 alike, so it can go first.
 2. Move Stalwart to 1.0.3 or newer, as in the next section.
 3. Register Bulwark with Stalwart.
 4. Update Bulwark to the current release. [Updating](/docs/deployment/updating) has the steps for each install type.

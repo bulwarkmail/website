@@ -240,12 +240,17 @@ A quick setup with Jaeger:
 services:
   bulwark:
     image: ghcr.io/bulwarkmail/webmail:latest
+    volumes:
+      - bulwark-data:/app/data
     environment:
       OTEL_EXPORTER_OTLP_ENDPOINT: http://jaeger:4318
   jaeger:
     image: jaegertracing/jaeger:latest
     ports:
       - "16686:16686"   # the Jaeger UI
+
+volumes:
+  bulwark-data:
 ```
 
 With no third-party traffic on, the OTLP endpoint is a host you set, so it is listed under **Still reachable** like the error tracker.

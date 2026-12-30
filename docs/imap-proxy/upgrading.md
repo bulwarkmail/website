@@ -5,9 +5,9 @@ description: What changes for existing installs of the Legacy Proxy, release by 
 
 # Upgrading
 
-## 1.3.2
+## 1.3.3
 
-- There is nothing to set. If your proxy can be reached from the internet, update soon: 1.3.2 brings a [security fix](https://github.com/bulwarkmail/legacy-proxy/releases/tag/v1.3.2) of the web server inside it.
+- There is nothing to set. If your proxy can be reached from the internet, update soon: 1.3.3 brings a [security fix](https://github.com/bulwarkmail/legacy-proxy/releases/tag/v1.3.3) of the web server inside it.
 - Coming from 1.3.0 or older, read the part on 1.3.1 first.
 
 ## 1.3.1

@@ -92,7 +92,7 @@ In the test both events arrived, a weekly event with its time zone and its remin
 
 ### Subscribing instead
 
-The same Nextcloud dialog has **Share link** and **Internal link**. Bulwark can subscribe to a calendar feed by URL: **Subscribe to calendar…** in the More actions menu, or **iCal subscription** in Settings > Calendar. Bulwark's server fetches the feed, so subscriptions need Bulwark, not Bulwark Lite. Subscribing to a Nextcloud link was not tried. Not tested.
+The same Nextcloud dialog has **Share link** and **Internal link**. Bulwark can subscribe to a calendar feed by URL: **Subscribe to calendar…** in the More actions menu, or **Subscribe to a calendar** in Settings > Calendar. Bulwark's server fetches the feed, so subscriptions need Bulwark, not Bulwark Lite. Subscribing to a Nextcloud link was not tried. Not tested.
 
 ## Filters and autoresponder
 
@@ -104,13 +104,13 @@ Vandelay copies the account's Sieve scripts over ManageSieve and makes the scrip
 
 If Nextcloud Mail already talked to Stalwart, the script is already there and nothing needs to move.
 
-Bulwark opens the active script. Settings > Filters lists the filter part and the autoresponder part as two rules with "Nextcloud" at the end of each row. You can't edit them in the visual builder: click one to see its script, and change or delete them with **Edit rules as code (Sieve)** there.
+Bulwark opens the active script. Settings > Filters lists the filter part and the autoresponder part as two rules with "Nextcloud" at the end of each row. You can't edit them in the visual builder: click one to see its script, and change or delete them with **Open raw Sieve editor** there.
 
 ### By copying the script
 
 1. In Nextcloud Mail, open the account menu, **Account settings**, **Sieve script editor**. Copy the whole script from the text box.
-2. In Bulwark, open Settings > Filters, turn on **Show advanced settings** at the foot of the settings menu, and click **Edit rules as code (Sieve)**.
-3. Paste the script into the text box and click **Check**.
+2. In Bulwark, open Settings > Filters, turn on **Show advanced settings** at the foot of the settings menu, and click **Open raw Sieve editor**.
+3. Paste the script into the text box and click **Validate**.
 4. Click **Save**. If the script replaces rules you made in Bulwark's visual builder, Bulwark asks **Replace your visual rules?** first.
 
 ```picture
@@ -129,7 +129,7 @@ Check these before you save:
 - Autoresponder: Nextcloud's autoresponder is a `vacation` rule inside the script. Bulwark's own Out of office (Settings > Out of office) is a separate script. If you keep both on, both can answer the same message (Not tested). Delete the autoresponder part from the script, or leave Bulwark's Out of office off.
 - The script becomes active: saving makes the script you edit the active one. A script that wasn't active on the old server runs from now on.
 - Folder names: each `fileinto "..."` has to name a folder that exists on Stalwart. If a folder had another name on the old server, change it in the script.
-- Dovecot-only commands: Stalwart rejects commands that only Dovecot knows, such as `pipe` from `vnd.dovecot.pipe`. **Check** shows the line and column. Remove those rules.
+- Dovecot-only commands: Stalwart rejects commands that only Dovecot knows, such as `pipe` from `vnd.dovecot.pipe`. **Validate** shows the line and column. Remove those rules.
 
 ## Signatures and aliases
 

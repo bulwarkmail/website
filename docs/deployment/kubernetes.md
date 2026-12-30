@@ -18,27 +18,42 @@ Both need a running Stalwart (or other JMAP) server that the pods and users' bro
 
 Prerequisites: Kubernetes 1.30 or later, `kubectl`, and a default StorageClass for Valkey's volume.
 
-```sh
-git clone --depth 1 https://github.com/bulwarkmail/webmail.git
-cd webmail/deploy/kubernetes
-cp base/secrets.env.example base/secrets.env
-```
+1. Clone the release tag into a new directory and create `base/secrets.env` (for a new installation only; stop if `webmail` or `base/secrets.env` already exists):
 
-Fill in `base/secrets.env` (generate each value with `openssl rand -base64 32`):
+   ```sh
+   git clone --branch 1.26.3 --depth 1 https://github.com/bulwarkmail/webmail.git &&
+     cd webmail/deploy/kubernetes &&
+     test ! -e base/secrets.env &&
+     cp base/secrets.env.example base/secrets.env
+   ```
 
-```env
-SESSION_SECRET=...
-ADMIN_PASSWORD=...
-VALKEY_PASSWORD=...
-```
+   You should be in `webmail/deploy/kubernetes` with a new `base/secrets.env`. If `webmail` or `base/secrets.env` already exists, the chain stops without overwriting your secrets.
 
-Set at least the JMAP server in `base/bulwark.env`, and pin the image to a release in `base/kustomization.yaml` (`newTag`), then apply:
+2. Fill in `base/secrets.env`:
 
-```sh
-kubectl apply -k .
-kubectl -n bulwark rollout status deployment/bulwark
-kubectl -n bulwark port-forward service/bulwark 3000:80
-```
+   ```env
+   SESSION_SECRET=...
+   ADMIN_PASSWORD=...
+   VALKEY_PASSWORD=...
+   ```
+
+   - **New installation only**: run `openssl rand -hex 32` once for each value. The manifest puts `VALKEY_PASSWORD` directly into `REDIS_URL`, so hex avoids characters that need URL escaping.
+   - **Moving or updating**: reuse your original `SESSION_SECRET` and existing store credentials. Changing `SESSION_SECRET` signs everyone out and makes stored settings and plugin credentials unreadable.
+
+3. Set at least `JMAP_SERVER_URL` in `base/bulwark.env` and pin `newTag` in `base/kustomization.yaml` to a release such as `1.26.3`, then apply and wait for the rollout:
+
+   ```sh
+   kubectl apply -k . &&
+     kubectl -n bulwark rollout status deployment/bulwark
+   ```
+
+   You should see `deployment "bulwark" successfully rolled out`. If rollout fails (for example a typo in `newTag` or a missing Secret), check `kubectl -n bulwark describe pods` and `kubectl -n bulwark logs deployment/bulwark`.
+
+4. Forward the Service locally to test before adding an Ingress:
+
+   ```sh
+   kubectl -n bulwark port-forward service/bulwark 3000:80
+   ```
 
 Open `http://localhost:3000`, or put the `bulwark` Service behind your ingress controller; `ingress.example.yaml` has an nginx example. Any load balancing works: the replicas share sessions, admin config and everything else through the store, so no sticky sessions are needed.
 
@@ -66,11 +81,19 @@ Every replica reads both files from a ConfigMap and picks up a change within a f
 
 ### Moving from one instance
 
-A Bulwark that ran with a volume (the HelmForge chart, Docker) moves over without losing anything: start one replica with `REDIS_URL` set and the old volume mounted at `/app/data`, against the empty store. On its first start it copies the admin config, plugins, branding, synced settings, plugin credentials and the audit log into the store, and the log says what it imported. Then scale to three replicas without the volume. [Running several instances](/docs/deployment/multi-instance#moving-an-existing-install) has the details and the way back.
+Keep the original session secret. Start one replica with `REDIS_URL` set and the old volume mounted at `/app/data`, against an empty store. Check the log for what it imported, then scale to three replicas without the old volume. With `ADMIN_CONFIG_READONLY=true`, keep the admin files mounted on every replica. [Running several instances](/docs/deployment/multi-instance#moving-an-existing-install) has the details and the way back.
 
 ### Updates
 
-Change `newTag` to the new release and apply again. The Deployment replaces one pod at a time and waits for each new one to be ready, so users stay signed in. While two versions run side by side a page may need a reload.
+1. Back up the Valkey persistence volume (see [Backing up the shared store](/docs/deployment/updating#backing-up-the-shared-store)) and keep `base/secrets.env` unchanged.
+2. Change `newTag` to the new release in your overlay or `base/kustomization.yaml`, then apply and watch the rollout:
+
+   ```sh
+   kubectl apply -k . &&
+     kubectl -n bulwark rollout status deployment/bulwark
+   ```
+
+   You should see `deployment "bulwark" successfully rolled out`. The Deployment replaces one pod at a time and waits for each new pod to pass `/api/ready`, so users stay signed in. While two versions run side by side a page may need a reload. If the new pod fails to become ready (for example a typo in the image tag), existing pods keep serving; undo the rollout with `kubectl -n bulwark rollout undo deployment/bulwark`.
 
 ### A mail server with IMAP
 
@@ -84,10 +107,10 @@ helm repo update helmforge
 helm upgrade --install bulwark-mail helmforge/bulwark-mail \
   --namespace mail \
   --create-namespace \
-  --set image.tag=1.26.1-always
+  --set image.tag=1.26.3-always
 ```
 
-Set `image.tag` yourself. The chart's default tag lags behind Bulwark's releases: chart 1.2.0 installs `1.15.0-always`. Use the current release with the `-always` suffix the chart's default carries, for example `1.26.1-always`. The `-always` images are the same release built so that every URL carries its language prefix (`/en/...`); the plain tags leave it out for the default language. Current releases need Stalwart 1.0.3 or newer. On an older Stalwart, use a Bulwark 1.22 tag until the server is updated; see [Upgrading to Stalwart 1.0](/docs/deployment/updating/stalwart-1-0).
+Set `image.tag` yourself. The chart's default tag lags behind Bulwark's releases: chart 1.2.0 installs `1.15.0-always`. Use the current release with the `-always` suffix the chart's default carries, for example `1.26.3-always`. The `-always` images are the same release built so that every URL carries its language prefix (`/en/...`); the plain tags leave it out for the default language. Current releases need Stalwart 1.0.3 or newer. On an older Stalwart, use a Bulwark 1.22 tag until the server is updated; see [Upgrading to Stalwart 1.0](/docs/deployment/updating/stalwart-1-0).
 
 The chart runs one replica; it refuses more. For several, use Bulwark's manifests above.
 
@@ -115,7 +138,7 @@ For repeatable deployments, create a `values.yaml` file and switch to declarativ
 
 ```yaml
 image:
-  tag: "1.26.1-always"
+  tag: "1.26.3-always"
 config:
   mode: declarative
   jmap:
@@ -135,16 +158,25 @@ See the [HelmForge Bulwark chart documentation](https://helmforge.dev/docs/chart
 
 ### Chart updates
 
-Set `image.tag` in `values.yaml` to the new release, then refresh the repository index and upgrade:
+1. Back up the PersistentVolume and keep your `values.yaml` copy before upgrading.
+2. Set `image.tag` in `values.yaml` to the new release, then refresh the repository index and upgrade:
 
-```sh
-helm repo update helmforge
-helm upgrade bulwark-mail helmforge/bulwark-mail \
-  --namespace mail \
-  --values values.yaml
-```
+   ```sh
+   helm repo update helmforge &&
+     helm upgrade bulwark-mail helmforge/bulwark-mail \
+       --namespace mail \
+       --values values.yaml
+   ```
 
-If you use wizard mode without a values file, replace `--values values.yaml` with `--set image.tag=<version>-always`; without it the upgrade falls back to the chart's default tag. Review the chart release notes and your saved values before each upgrade.
+   If `helm repo update` fails, the chain stops before changing the release. If you use wizard mode without a values file, replace `--values values.yaml` with `--set image.tag=1.26.3-always` (substituting your target release); without it the upgrade falls back to the chart's default tag.
+
+3. Check that the pod became ready:
+
+   ```sh
+   kubectl -n mail rollout status deployment/bulwark-mail
+   ```
+
+   You should see `successfully rolled out`. If startup fails, inspect `kubectl -n mail logs deploy/bulwark-mail` and roll back with `helm rollback bulwark-mail -n mail`, restoring the volume backup if the new release modified files the old version cannot read. Review the chart release notes and your saved values before each upgrade.
 
 ## Probes and monitoring
 

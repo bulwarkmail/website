@@ -24,7 +24,7 @@ If two rows fit, take the upper one. [A few questions](/choose) help you decide,
 
 ## What every way needs
 
-- **A mail server.** Every way except the one for IMAP servers needs **Stalwart 1.0.3 or newer**. The devices people read mail on have to reach it over HTTPS, because the browser loads the mail straight from there. On an older Stalwart, [use Bulwark 1.22.5](/docs/deployment/updating/stalwart-1-0) until you update it.
+- **A mail server.** Every way except the one for IMAP servers needs **Stalwart 1.0.3 or newer**. The devices people read mail on have to reach it over HTTPS, because the browser loads the mail straight from there. On an older Stalwart, [use Bulwark 1.22.8](/docs/deployment/updating/stalwart-1-0) until you update it.
 - **Two host names**, one for the mail server and one for the webmail. These docs use `mail.example.com` for Stalwart and `webmail.example.com` for Bulwark.
 - **One setting in Stalwart**, if that is your mail server, so that it accepts the webmail's address: see [Stalwart setup](/docs/getting-started/stalwart-setup).
 
@@ -32,7 +32,9 @@ To look at Bulwark without a server, open the [demo](https://demo.bulwarkmail.or
 
 ## The setup wizard
 
-Bulwark (not Lite) is set up in the browser on its first start. It prints a link with a one-time token: the installer shows it at the end, and with Docker it is in `docker logs bulwark`. The token is valid for an hour; restart the container for a new one.
+On first start, full webmail opens the wizard unless you set `JMAP_SERVER_URL` or enable demo mode. The installer prints a link with a one-time token. With Docker, look in `docker logs bulwark`.
+
+The token lasts an hour from when Bulwark first issues it. Restarting prints the link again without extending that hour. Bulwark issues a new token if the old one has expired or is missing.
 
 ### The token
 
@@ -70,7 +72,7 @@ width: 668
 | Your browser reaches …, but Bulwark's own server doesn't | Set [`JMAP_INTERNAL_SERVER_URL`](/docs/getting-started/configuration/environment-reference#jmap_internal_server_url-from-122) to an address that works from there, and restart Bulwark |
 | Bulwark finds no mail server at …, the address in `JMAP_INTERNAL_SERVER_URL` | That variable is wrong. Correct or remove it and restart Bulwark |
 | A web server asks for a password before … answers | Turn that prompt off for `/.well-known/jmap` and `/jmap` |
-| This Stalwart is older than 1.0.3 | Update Stalwart, or [use Bulwark 1.22.5](/docs/deployment/updating/stalwart-1-0) until then |
+| This Stalwart is older than 1.0.3 | Update Stalwart, or [use Bulwark 1.22.8](/docs/deployment/updating/stalwart-1-0) until then |
 
 ### Sign-in
 

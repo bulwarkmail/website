@@ -182,7 +182,7 @@ function buildServer(): McpServer {
               : `The current release could not be looked up just now. It is on ${GITHUB_REPO}/releases/latest.`,
             `Mail server: Stalwart ${STALWART_MIN} or newer. For an older Stalwart, Bulwark ${BULWARK_FOR_OLDER_STALWART} until the server is updated: ${siteUrl(STALWART_UPGRADE_PATH)}.md`,
             `Other mail servers with IMAP and SMTP (Dovecot, mailcow, a hosting provider): through the Legacy Proxy, which one Compose file starts together with Bulwark. Needs Docker with Compose 2.24. Steps: ${markdownUrl("imap-proxy")}`,
-            `Installer (${INSTALL_COMMAND}): Debian 12 or 13, Ubuntu 22.04 or 24.04, amd64 or arm64, 1 GB of memory, 4 GB of free disk. Details: ${markdownUrl("deployment/installer")}`,
+            `Installer (run as root, ${INSTALL_COMMAND}): Debian 12 or 13, Ubuntu 22.04 or 24.04, amd64 or arm64, 1 GB of memory, 4 GB of free disk. Details: ${markdownUrl("deployment/installer")}`,
             `Docker image: ghcr.io/bulwarkmail/webmail, amd64 and arm64. Details: ${markdownUrl("deployment/requirements")}`,
           ].join("\n"),
         );

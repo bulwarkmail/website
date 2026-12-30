@@ -128,7 +128,7 @@ You can use both: multiple accounts, each with multiple identities.
 
 ## Sub-addressing
 
-Identities support sub-addressing (`user+tag@domain.com`). When composing a reply, Bulwark suggests contextual tags based on the recipient. Sub-addressing also works with auto-select reply identity. Change the delimiter in Settings > Account > Email addresses > **Sub-address delimiter** (defaults to `+`, supports other commonly used separators like `-` for compatibility with mail servers that don't use `+`).
+By default you can add a tag to the **From** address, as in `user+tag@domain.com`. Admins can turn off [sub-addressing](/docs/getting-started/configuration/environment-reference#sub_addressing_enabled) under **Features and settings**. When composing a reply, Bulwark suggests contextual tags based on the recipient. Sub-addressing also works with auto-select reply identity. Change the delimiter in Settings > Account > Addresses and signatures > **Sub-address delimiter** with **Show advanced settings** on (defaults to `+`, supports other commonly used separators like `-` for compatibility with mail servers that don't use `+`).
 
 ## Limits and performance
 

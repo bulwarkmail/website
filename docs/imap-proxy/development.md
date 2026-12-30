@@ -45,12 +45,14 @@ src/
   backends/        legacy transport bindings for authenticated JMAP requests
   jmap/            session, router, capabilities, errors, refs, eventsource hub
     methods/       per-type handlers (mailbox, email, threads, identity,
-                   submission, vacation, sieve, contacts, push)
+                   submission, vacation, sieve, contacts, calendars, scheduling, push)
   imap/            imapflow client/pool, fetcher, search compiler, header parsing
   smtp/            nodemailer submission
   sieve/           ManageSieve client, master script and active-script switch,
                    capability probe, vacation script generator
   carddav/         CardDAV client + vCard / JSContact translation
+  caldav/          CalDAV client + iCalendar / JSCalendar translation
+  gmail/           Gmail API backend, OAuth bridge, quota pacer, thread index, push
   push/            PushDispatcher (SSE + relay fan-out), PushIdleManager
   auth/            session tokens, AES-256-GCM credential vault, providers
   mapping/         IMAP <-> JMAP id/blobId codecs, flag map, body structure,

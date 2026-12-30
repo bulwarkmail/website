@@ -32,11 +32,13 @@ Then turn on notifications: **Settings > Notifications > Turn on for this device
 - **Install prompt:** an in-app prompt offers to install. Users can put it off for a week ("Not now") or turn it off for good ("Don't remind me again").
 - **Web push notifications:** when the user grants permission, Bulwark subscribes to web push through a push relay and shows new-mail notifications even when the tab is closed. Clicking the notification opens the message (or the mail list when several are new). New-mail notifications fire on new deliveries only (not flag changes), grouped per account with a "+N more" line instead of one notification per message, and spam is excluded on servers that support the JMAP `emailPush` delivery filter (Stalwart has it).
 - **Unread badge:** where the Badging API exists, the installed app's icon shows the unread count.
-- **Update notice:** the server checks for new Bulwark releases shortly after start and then hourly. When one is out, admins see a dot on the admin button, and the version in the settings About card and on the sign-in page is marked, so admins know to upgrade.
+- **Update notice:** the server checks for new Bulwark releases shortly after start and then hourly. When one is out, admins see a dot on the admin button, and the version in Settings > About is marked, so admins know to upgrade.
 
 ## Branding the installed app
 
-Bulwark builds the whole manifest at request time from configuration, so you can rebrand the installed app without rebuilding the image. Set the values below as environment variables or in the admin console under Branding → Progressive web app; the admin console wins over environment variables, and per-domain branding wins over both.
+On a static host, [Lite](/docs/deployment/static#configjson) uses a separate `manifest.webmanifest`. To change the install name, edit `name` and `short_name` there or rebuild with `LITE_APP_NAME`.
+
+Full webmail builds the manifest at request time, so you can rebrand the installed app without rebuilding the image. Set the values below as environment variables or in the admin console under Branding → Progressive web app; the admin console wins over environment variables, and per-domain branding wins over both.
 
 ```env
 APP_NAME=Acme Mail                 # Used in the manifest, browser tab, and SoftwareApplication metadata
@@ -90,7 +92,7 @@ The prompt also shows the app's name and logo so users see your branding (not "B
 
 The service worker is served from `/sw.js` and registered on every load in production, as `/sw.js?v=<build id>`. Every build has its own id, so a deploy installs a new worker.
 
-Without offline mode it caches nothing: every page and all mail come fresh from the server. When a user turns on **Keep mail on this device** ([offline mode](/docs/features/email/offline)), the worker keeps the files of the running build in a cache named after that build (`bulwark-shell-<build id>`): pages network first (the kept copy only when the network fails), the content-hashed files under `/_next/static/` from the cache. A tab of an older build still finds that build's files after a deploy, and a build's cache is deleted once no open tab uses it. The mail itself is kept by the page in IndexedDB, encrypted, not by the worker. Signing out deletes both. Admins can forbid offline mode: see [Offline mode](/docs/guides/organisation/offline-mode).
+Without offline mode it caches nothing: every page and all mail come fresh from the server. When a user turns on **Keep mail on this device** ([offline mode](/docs/features/email/offline)), the worker keeps the files of the running build in a cache named after that build (`bulwark-shell-<build id>`): pages network first (the kept copy only when the network fails), the content-hashed files under `/_next/static/` from the cache. A tab of an older build still finds that build's files after a deploy, and a build's cache is deleted once no open tab uses it. The kept mail, calendar, contacts and files live in an encrypted SQLite database in the Origin Private File System (OPFS), not in the worker. Signing out yourself deletes both. Admins can forbid offline mode: see [Offline mode](/docs/guides/organisation/offline-mode).
 
 ## Web push notifications
 
@@ -120,7 +122,7 @@ Bulwark also has a [desktop app](https://github.com/bulwarkmail/desktop/releases
 4. After the first sign-in, **Light or dark**: **Light**, **Dark** or **System**.
 5. Then **Choose a layout**: **Default**, **Full width** or [**Tabs**](/docs/features/tabs).
 
-A page is left out when there is nothing to ask, for instance when your organisation has set the server. An account that has used Bulwark before isn't asked for light or dark. The last two can be changed later in Settings → Appearance. **Change connection…** in the **File** menu changes the server. With Bulwark 1.26, **Settings > Desktop app** has it too, and the zoom.
+A page is left out when there is nothing to ask, for instance when your organisation has set the server. An account that has used Bulwark before isn't asked for light or dark. The last two can be changed later in Settings → Appearance. **Change connection…** in the **File** menu changes the server. With Bulwark 1.26 and desktop app 0.1.0-beta.93 or newer, **Settings > Desktop app** has it too, and the zoom.
 
 From 0.1.0-beta.92, an address that sends you to a sign-in page on another host, such as a company sign-in in front of Bulwark, brings up a question: the app can't check yet that Bulwark is behind it, so it names the host and asks **Continue anyway?** Choose **Continue anyway** if you know that sign-in page.
 
@@ -135,7 +137,7 @@ Under **Settings > Files on this computer**, the desktop app can keep folders on
 
 If Bulwark sits behind a reverse proxy, make sure these paths are forwarded as-is:
 
-- `/manifest.webmanifest` - dynamic manifest
+- `/manifest.webmanifest` - dynamic in full webmail, a static file in Lite
 - `/sw.js` - service worker (must NOT be cached aggressively at the proxy; the query string carries the build id)
 - `/api/version` - the build the server runs, for the reload prompt after a deploy
 - `/api/offline/shell` - the files of the running build, for offline mode

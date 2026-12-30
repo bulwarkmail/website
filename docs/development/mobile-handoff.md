@@ -47,7 +47,7 @@ Content-Type: application/json
 { "code": "<code from the link>", "code_verifier": "<verifier>" }
 ```
 
-The code is valid for 60 seconds from the moment the user confirmed the hand-off in the browser, and works once. Don't send an `Origin` or `Sec-Fetch-Site` header (native HTTP clients don't), or the same-origin check answers 403.
+The code is valid for 60 seconds from the moment the user confirmed the hand-off in the browser, and works once. Native clients can omit `Origin` and `Sec-Fetch-Site`. Same-origin browser requests also work.
 
 ### Success: 200
 
@@ -82,7 +82,7 @@ The response has the same fields the fragment used to carry, as JSON, plus `stat
 
 ### Errors
 
-Every failure spends the code. Start a new sign-in after any of them.
+Once the server tries to redeem a valid code, it uses it up even if the verifier is missing, malformed or wrong. Start a new sign-in in that case. If the server rejects the origin, rate-limits the request or returns `invalid_request`, the code stays unused. It still expires after 60 seconds.
 
 | Status | `error`             | Meaning                                                      |
 | ------ | ------------------- | ------------------------------------------------------------ |
@@ -90,8 +90,10 @@ Every failure spends the code. Start a new sign-in after any of them.
 | 400    | `invalid_code`      | Never issued, already redeemed or already tried              |
 | 400    | `expired_code`      | Confirmed more than 60 seconds ago                           |
 | 400    | `invalid_verifier`  | Verifier malformed or doesn't match                          |
-| 429    | `too_many_requests` | More than 10 failed redeems from this address in 15 minutes  |
-| 403    |                     | Cross-origin browser request                                 |
+| 403    | `Cross-origin request rejected` | The request failed the origin check |
+| 403    | `primary_sign_in_required` | This mail server is only available as an extra account |
+| 429    | `too_many_requests` | This address has reached 10 failed attempts in 15 minutes |
+| 503    | `temporarily_unavailable` | The shared store is unavailable. Check `Retry-After`. |
 
 All responses carry `Cache-Control: no-store`.
 
@@ -110,9 +112,10 @@ Authorization: Bearer <JMAP access token>
 
 - The webmail checks the token by fetching the JMAP session from its configured server, never from a URL in the request. With several configured servers and no global server URL, send `X-JMAP-Server-Url: <server url>`; it must match a configured entry.
 - A valid token gets what a signed-in user of that account gets: the policy with the scopes for their domains, and the organisation settings. The `x-bulwark-policy-domains` header names those domains.
-- An invalid token gets the public subset with status 200 and `x-bulwark-policy-scope: public`, the same answer as without a token. Basic credentials are ignored.
+- A token the mail server checked and refused gets the public subset with status 200 and `x-bulwark-policy-scope: public`, the same answer as without a token. Basic credentials are ignored.
 - From 1.26, the public subset has `organisation.devices.pushWithoutContent`, always `true` or `false`: whether notifications leave out sender and subject, as set for Everyone. The app needs it for a password sign-in, which has no token. Scopes for domains and groups aren't in it, and a missing value comes from an older webmail and means "not known". Tell a full policy by the `x-bulwark-policy-scope` header, not by this field.
-- Each refused token counts as a failed login on the mail server, so the webmail stops checking tokens from a client after 10 refusals in 15 minutes.
+- In 15 minutes, the webmail allows 10 refusals per client and 20 across all clients. Once either limit is reached, it can still use a previous valid result for the token. Without one it returns 503. A shared store outage can also give 503.
+- On 503, keep the cached policy and retry after the interval in `Retry-After`.
 
 ## Related pages
 

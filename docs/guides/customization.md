@@ -79,9 +79,9 @@ Three modes: light, dark, and system, which follows the OS preference. The choic
 <img class="theme-light-only" src="/screenshots/light-themes.webp" alt="Theme picker, each card a mini mailbox drawn in that theme's colors" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-themes.webp" alt="Theme picker, each card a mini mailbox drawn in that theme's colors" width="5120" height="2880" />
 
-Four color themes ship with Bulwark alongside the default: Flat fields, Qui, Aurora Glass and Onyx, a neutral black and graphite theme without a brand color. In Appearance settings each one has a small picture of the mailbox, drawn with the theme's own colors, lines and corners, in the mode you use. Clicking the theme that's already active does nothing. Admins can add more themes as ZIP bundles in the admin console or from the marketplace, set the default and force one theme on for everybody. The last card of the list leads to the themes in the [extension directory](https://extensions.bulwarkmail.org/themes), and takes admins to the marketplace.
+Color themes ship with Bulwark alongside the default: Flat fields, Qui, Aurora Glass and Onyx, a neutral black and graphite theme without a brand color. Up to 1.26, Nord, Catppuccin, Solarized and Roundcube Elastic come with it too. In Appearance settings each one has a small picture of the mailbox, drawn with the theme's own colors, lines and corners, in the mode you use. Clicking the theme that's already active does nothing. Admins can add more themes as ZIP bundles in the admin console or from the marketplace, set the default and force one theme on for everybody. In versions after 1.26 the last card of the list leads to the themes in the [extension directory](https://extensions.bulwarkmail.org/themes), and takes admins to the marketplace.
 
-Nord, Catppuccin, Solarized and Roundcube Elastic came with Bulwark up to 1.26 and are in the [extension directory](https://extensions.bulwarkmail.org/themes) now. Whoever had picked one sees the default theme until an admin installs it, and then gets it back, with their own color changes. A default or forced theme an admin had set comes back the same way, and one that was hidden stays hidden. Bulwark Lite has no marketplace: add the files of the theme to its [own themes](/docs/deployment/static#your-own-themes) there.
+In versions after 1.26, Nord, Catppuccin, Solarized and Roundcube Elastic are no longer built in but in the [extension directory](https://extensions.bulwarkmail.org/themes). Whoever had picked one sees the default theme until an admin installs it, and then gets it back, with their own color changes. A default or forced theme an admin had set comes back the same way, and one that was hidden stays hidden. Bulwark Lite has no marketplace: add the files of the theme to its [own themes](/docs/deployment/static#your-own-themes) there.
 
 From 1.26 a theme can also arrange the window, such as **Bolt**, which works and looks much like Thunderbird. Its card says what it changes besides the colours. Such a theme lies over your settings without changing them: what you change while it is on stays with the theme, and your own settings are back when you pick another one. A setting your admin locked stays locked.
 
@@ -109,7 +109,9 @@ When not set, the default Bulwark favicon is used.
 
 ## PWA branding
 
-When users install Bulwark as a Progressive Web App, the manifest is generated dynamically from the runtime config. You can customize the install experience and the splash screen:
+On a static host, [Bulwark Lite](/docs/deployment/static#configjson) uses `manifest.webmanifest`. To change the install name, edit `name` and `short_name` in that file too, or rebuild with `LITE_APP_NAME`.
+
+Full webmail generates the manifest from its runtime settings. You can customize the install experience and the splash screen.
 
 ```env
 APP_NAME=Acme Mail
@@ -203,9 +205,9 @@ Settings has its pages in three groups: Account, Password & sign-in, Privacy & s
 - **Toolbar position:** top or below subject
 - **Interface layout** (Appearance): **Default** has apps and folders on the left and search above the list. In **Full width** (called Search bar on top before) the list fills the window, a message opens in its place and search is at the top. [**Tabs**](/docs/features/tabs) keep messages, folders and apps open side by side
 - **Inbox type:** in the **Full width** layout, **Unread first** shows your 25 newest unread messages in an Unread section above Everything else. If you have more unread mail than fits, use the arrows next to the section's counter to see older unread messages
-- **Mail layout:** choose between split (three-pane), focused list, and reading pane at bottom
+- **Mail layout:** choose between **Split pane** (three-pane), **Focused list**, **Reading pane at bottom**, and **Reading pane at bottom, full width**
 - **Quick hover actions** (Message list) - choose which buttons a row shows when you point at it and where they sit (with avatar in Focused list for compact density and above). Under **Order**, drag a button or use its arrows to move it, the buttons of plugins and team mailboxes included (from 1.25). A row shows the first two plugin buttons; the others are in its menu
-- **Sidebar apps** (Add-ons) - Add your own apps and links to the navigation rail, reorder them and choose which show on phones
+- **Sidebar apps** (Add-ons) - In full webmail, add your own apps and links to the navigation rail, reorder them and choose which show on phones. Lite shows only the apps the operator supplies
 - **Account switcher visibility:** hide or show the account switcher in the sidebar
 - **Account avatars:** show account avatars on the navigation rail
 - **Show total message count:** add the total to the unread count next to folders and tags (off by default)
@@ -218,7 +220,7 @@ Settings has its pages in three groups: Account, Password & sign-in, Privacy & s
 - **Date format region:** automatic, ISO 8601, Day/Month/Year or Month/Day/Year. Date fields you type into follow it too, and their calendar starts on your first day of the week (from 1.25)
 - **Time format:** 12-hour or 24-hour, applied consistently across calendar and email
 - **Time zone:** follow the browser, or pick a zone explicitly
-- **First day of week:** Sunday or Monday
+- **First day of week:** Monday, Saturday or Sunday
 - **Show time in month view:** display event start time in the month view
 - **Show week numbers:** in the mini-calendar
 - **Birthday calendar:** toggle the auto-generated birthday calendar
@@ -262,7 +264,7 @@ Settings has its pages in three groups: Account, Password & sign-in, Privacy & s
 
 ## Structured logging
 
-Configure log output format and verbosity:
+Change the log level and format under **Server > Logging** in the admin console. Saved values take priority over the environment. To use the variables below, remove the corresponding overrides first.
 
 ```env
 LOG_FORMAT=text   # "text" or "json"
@@ -270,5 +272,3 @@ LOG_LEVEL=info    # "debug", "info", "warn", "error"
 ```
 
 `LOG_LEVEL` applies to the whole server. Use `LOG_FORMAT=json` for log collectors such as Loki, Elastic or Splunk.
-
-Set both as environment variables. In 1.19.1 the log format and level that the setup wizard and the admin console's Server page save have no effect.

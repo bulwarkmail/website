@@ -206,7 +206,9 @@ width: 514
 
 ### Only single sign-on
 
-When the test in step 4 works, turn **OAuth only** on in the admin console, or set `OAUTH_ONLY=true`. That hides the password form. Do this last: with a mistake in the steps above and no password form, nobody gets in. The way back is `/admin` with the admin password.
+Once the test in step 4 works, turn on **OAuth only** in the admin console or set `OAUTH_ONLY=true`. This hides the password form and turns off password sign-in by default.
+
+If some accounts still use passwords, turn on **Password fallback** (`OAUTH_PASSWORD_FALLBACK_ENABLED=true`). Users can then choose **Sign in with a password** below the SSO button. The API accepts password sign-in too.
 
 ### External identity providers
 

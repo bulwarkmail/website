@@ -9,10 +9,10 @@ editionNote: "This page configures Bulwark (not Lite) through environment variab
 
 Bulwark has two configuration surfaces:
 
-1. The **web setup wizard** and **admin console**, which is what new installs should use. The wizard runs on first launch when no `JMAP_SERVER_URL` is set in the environment and writes JSON config to `ADMIN_CONFIG_DIR`. The admin console manages the same file afterwards.
+1. The **web setup wizard** and **admin console**, which is what new installs should use. On a fresh install, the wizard runs unless `JMAP_SERVER_URL` has a nonblank value or [demo mode](/docs/getting-started/demo-mode) is on. It writes JSON config to `ADMIN_CONFIG_DIR`. The admin console manages the same file afterwards.
 2. **Environment variables** in `.env.local` (or your container's env). Still fully supported, and the right choice for immutable / read-only / env-as-code deployments.
 
-A value the wizard or the admin console has saved wins; the environment fills in every key the admin config leaves unset. The session secret is the exception: `SESSION_SECRET` or `SESSION_SECRET_FILE` in the environment wins over one the wizard saved. Setting `JMAP_SERVER_URL` in the environment before the first launch skips the wizard, which is how an env-only deployment stays env-only.
+To configure a fresh install from the environment, set `JMAP_SERVER_URL` before the first launch. This skips the wizard.
 
 ## Configuration model
 
@@ -30,9 +30,9 @@ width: 728
 - **Runtime environment variables:** read by the server at request time. Used for every key the admin config does not set. Work well for Docker and reverse-proxy deployments.
 - **Legacy build-time variables:** `NEXT_PUBLIC_*` fallbacks still supported for older deployments, but new setups should prefer the wizard or runtime variables.
 
-The order of precedence is **admin config > env var > build-time fallback > built-in default**. If an environment variable seems to be ignored, look for the same key in `ADMIN_CONFIG_DIR/config.json`: a value saved there, even `false`, takes priority until you remove it.
+The usual order is **admin config > env var > build-time fallback > built-in default**. If an environment variable seems to be ignored, check `ADMIN_CONFIG_DIR/config.json` for a saved value, even `false`.
 
-Besides the session secret (see above), `NO_THIRD_PARTY_TRAFFIC` is the other exception: set to `true` in the environment, it can't be switched off from the admin console.
+`SESSION_SECRET` and `SESSION_SECRET_FILE` override the saved session secret. `ADMIN_PASSWORD_LOGIN=true`, `NO_THIRD_PARTY_TRAFFIC=true`, `BULWARK_LICENSE_SYNC=off` and an explicit `BULWARK_TELEMETRY` also override saved choices. See the [environment reference](/docs/getting-started/configuration/environment-reference).
 
 ## Minimal setup
 
@@ -59,20 +59,22 @@ JMAP_SERVER_URL=https://mail.example.com
 | `APP_SHORT_NAME`              | No              | falls back to `APP_NAME`                  | Short name for the PWA install prompt and home screen                                      |
 | `APP_DESCRIPTION`             | No              | generic Bulwark description               | Description shown in the PWA manifest                                                      |
 | `JMAP_SERVER_URL`             | Yes¹            | -                                         | URL of your JMAP-compatible mail server                                                    |
-| `JMAP_SERVERS`                | No              | empty                                     | JSON array of servers to offer on the login form (`id`, `label`, `url`, optional `domains` and `oauth`) |
+| `JMAP_SERVERS`                | No              | empty                                     | [JSON list of servers](/docs/getting-started/configuration/environment-reference#jmap_servers). Each needs a unique `id` and HTTP(S) `url`. `label` defaults to `id`. |
 | `JMAP_SERVER_AUTO_PICK_BY_DOMAIN` | No          | `false`                                   | Pick a server from `JMAP_SERVERS` by the domain the user types                             |
 | `LEGACY_PROXY_URL`            | No              | -                                         | Where Bulwark's server reaches the [Legacy Proxy](/docs/imap-proxy) for a mail server with IMAP |
 | `LEGACY_PROXY_TOKEN_FILE`     | With `LEGACY_PROXY_URL` | -                                 | File with the token of the proxy's admin API                                               |
 | `ALLOW_CUSTOM_JMAP_ENDPOINT`  | No              | `false`                                   | Show a "JMAP Server" field on the login form so users can specify their own server         |
 | `STALWART_FEATURES`           | No              | `true`                                    | Enables the Stalwart-only parts: the account page Password & sign-in (password, two-factor, app passwords, API keys) and deleted-mail recovery |
-| `STALWART_JMAP_PASSTHROUGH_ENABLED` | No        | `true`                                    | Server-side switch for the credential-bearing Stalwart JMAP passthrough, independent of the UI flag above |
+| `STALWART_JMAP_PASSTHROUGH_ENABLED` | No        | `true`                                    | The JMAP passthrough needs both switches on. Turn this one off to keep the Stalwart interface without the passthrough. |
+| `SUB_ADDRESSING_ENABLED` | No | `true` | Allow `+tag` in the composer's **From** menu unless the saved policy says otherwise |
 | `STALWART_SPAM_HEADERS`       | No              | `false`                                   | Show Stalwart's spam score and AI verdict in the message details; users of the same server can forge them |
 | `STALWART_ADMIN_ACCESS`       | No              | `auto`                                    | What a Stalwart admin account grants in the admin console: `auto`, `password`, or `off`  |
 | `ADMIN_GROUPS`                | No              | empty                                     | Identity provider groups whose members get the same access, as a JSON list of names      |
 | `ADMIN_GROUPS_CLAIM`          | No              | `groups`                                  | The userinfo claim that lists a user's groups                                              |
 | `ADMIN_PASSWORD_LOGIN`        | No              | `true`                                    | Whether the shared admin password still opens the admin console                            |
 | `OAUTH_ENABLED`               | No              | `false`                                   | Enables OAuth2 / OpenID Connect login                                                      |
-| `OAUTH_ONLY`                  | No              | `false`                                   | Hides the username/password login form and requires OAuth                                  |
+| `OAUTH_ONLY`                  | No              | `false`                                   | Shows SSO and hides the password form when OAuth is on |
+| `OAUTH_PASSWORD_FALLBACK_ENABLED` | No | `false` | With OAuth only, offer **Sign in with a password** and accept passwords through the API |
 | `OAUTH_CLIENT_ID`             | OAuth only      | -                                         | OAuth client ID                                                                            |
 | `OAUTH_CLIENT_SECRET`         | No              | empty                                     | OAuth client secret for confidential clients                                               |
 | `OAUTH_CLIENT_SECRET_FILE`    | No              | empty                                     | Path to a file containing the OAuth client secret (Docker / Kubernetes secrets)            |
@@ -84,15 +86,15 @@ JMAP_SERVER_URL=https://mail.example.com
 | `SESSION_SECRET`              | No              | generated on first start                  | Encrypts Remember-me, settings sync, multi-account, and embedded SSO                       |
 | `SESSION_SECRET_FILE`         | No              | empty                                     | Path to a file containing the session secret                                               |
 | `COOKIE_SAME_SITE`            | No              | `lax`                                     | Cookie `SameSite` attribute (`lax`, `none`, `strict`)                                      |
-| `COOKIE_SECURE`               | No              | derived from env                          | Force `Secure` flag on cookies                                                             |
+| `COOKIE_SECURE`               | No              | [depends on the cookie](/docs/getting-started/configuration/environment-reference#cookie_secure) | Override the `Secure` flag on mailbox, admin and setup cookies                                                             |
 | `SETTINGS_SYNC_ENABLED`       | No              | `false`                                   | Enables encrypted server-side settings sync across devices and accounts                    |
 | `SETTINGS_DATA_DIR`           | No              | `./data/settings`                         | Directory for encrypted settings storage (resolves to `/app/data/settings` in Docker)      |
 | `PLUGIN_SECRETS_DIR`          | No              | `plugin-secrets` next to the settings dir | Credentials users save for plugins, encrypted (`/app/data/plugin-secrets` in Docker)       |
-| `ADMIN_PASSWORD`              | No              | set via wizard; admin console disabled without one | Bootstrap admin password, read only while `admin.json` does not exist yet             |
-| `ADMIN_CONFIG_DIR`            | No              | `./data/admin`                            | Operator-authored: `config.json`, `policy.json`, `admin.json` (passwordHash), plugins, themes, branding uploads. Safe to mount read-only after setup |
-| `ADMIN_STATE_DIR`             | No              | `./data/admin-state`                      | Runtime: `admin-state.json` (login timestamps), `audit.log`, setup token. Always read-write |
+| `ADMIN_PASSWORD`              | No              | none | Initial admin password. With `STALWART_ADMIN_ACCESS=auto`, [eligible mail accounts](/docs/guides/admin/signing-in) can open the console without it. |
+| `ADMIN_CONFIG_DIR`            | No              | `ADMIN_DATA_DIR` or `./data/admin` | Config, policy, admin password hash, plugins, themes and branding. Set a separate writable `ADMIN_STATE_DIR` before mounting a custom path read-only. |
+| `ADMIN_STATE_DIR`             | No              | `ADMIN_CONFIG_DIR/state`, then `ADMIN_DATA_DIR/state`, then `./data/admin-state` | Writable directory for login times, the audit log, setup token and generated session secret |
 | `ADMIN_CONFIG_READONLY`       | No              | `false`                                   | Enforce read-only mode at the app layer (pair with `:ro` mount of the config volume)        |
-| `ADMIN_DATA_DIR`              | No              | -                                         | Legacy single dir used by pre-1.6.4 installs. Honoured when neither split var is set        |
+| `ADMIN_DATA_DIR`              | No              | -                                         | Legacy config directory. Used for config unless `ADMIN_CONFIG_DIR` is set        |
 | `ADMIN_SESSION_TTL`           | No              | `3600`                                    | Admin session lifetime in seconds                                                          |
 | `ADMIN_SESSION_INVENTORY`     | No              | `false`                                   | List and end dashboard sessions under Users > Devices                               |
 | `BULWARK_TELEMETRY`           | No              | `off`                                     | Set to `on` to enable the anonymous daily heartbeat. Setting it either way locks the admin toggle |
@@ -101,8 +103,10 @@ JMAP_SERVER_URL=https://mail.example.com
 | `TELEMETRY_DATA_DIR`          | No              | `./data/telemetry`                        | Where the instance id and consent live; mount a volume to survive upgrades                   |
 | `BULWARK_UPDATE_CHECK`        | No              | `on`                                      | Set to `off` to stop the startup release check and the in-app update notice                 |
 | `BULWARK_UPDATE_CHECK_URL`    | No              | project release feed                      | Point the check at your own feed; an empty value disables it                                |
+| `BULWARK_UPDATER_DIR` | No | unset | Absolute path shared with the update agent. The installer sets `/run/bulwark-updater`. |
 | `VERSION_CHECK_DATA_DIR`      | No              | `./data/version-check`                    | Where the update check stores its state                                                     |
 | `BULWARK_LICENSE_SYNC`        | No              | `on`                                      | Set to `off` to stop the daily sync of an installed licence with the licence server         |
+| `BULWARK_LICENSE_SERVER_URL` | No | `https://license.bulwarkmail.org` | Base URL of the licence server |
 | `LICENSE_DATA_DIR`            | No              | `./data/license`                          | Where an installed licence and its sync state are stored                                    |
 | `TRUSTED_PROXY_DEPTH`         | No              | `1`                                       | Number of `X-Forwarded-For` hops to trust                                                  |
 | `REQUEST_BODY_BUDGET_MB`      | No              | `128`                                     | Megabytes of request bodies held in memory at once; over it, large requests get 503. `0` turns it off |
@@ -140,6 +144,7 @@ JMAP_SERVER_URL=https://mail.example.com
 | `LOGIN_BACKGROUND_LIGHT_URL` / `_DARK_URL` | No | none                                     | Picture behind the login form; dark mode falls back to the light one                       |
 | `LOGIN_BACKGROUND_DIM` / `_BLUR` | No           | `0`                                       | Darken (0-80 %) and blur (0-24 px) the login background                                    |
 | `LOGIN_SHOW_HEADING` / `_SUBTITLE` / `_TOTP` | No | `true`                        | Hide individual login page elements                                                        |
+| `DESKTOP_BROWSER_SIGN_IN` | No | `true` | Let users sign in to the desktop app through the webmail in their browser |
 | `LOGIN_SHOW_REMEMBER_ME`      | No              | `false`                                   | Show the "Remember me" box instead of remembering every sign-in                          |
 | `DOMAIN_BRANDING`             | No              | empty                                     | JSON array of per-hostname branding and sign-in server, matched on `Host`; `*.` wildcards allowed |
 | `NEXT_PUBLIC_DEFAULT_LOCALE`  | Build-time      | `en`                                      | Fallback UI locale when `Accept-Language` matches nothing supported                        |
@@ -159,7 +164,7 @@ JMAP_SERVER_URL=https://mail.example.com
 | `NEXT_PUBLIC_APP_NAME`        | Legacy fallback | -                                         | Legacy build-time fallback for `APP_NAME`                                                  |
 | `NEXT_PUBLIC_JMAP_SERVER_URL` | Legacy fallback | -                                         | Legacy build-time fallback for `JMAP_SERVER_URL`                                           |
 
-¹ Needed for env-only deployments. Otherwise the setup wizard stores the URL in the admin config, and with `ALLOW_CUSTOM_JMAP_ENDPOINT=true` users can supply it on the login form.
+¹ For a fresh install outside demo mode, set `JMAP_SERVER_URL` to skip the wizard. `JMAP_SERVERS`, `ALLOW_CUSTOM_JMAP_ENDPOINT` and `NEXT_PUBLIC_JMAP_SERVER_URL` change the login page but don't skip setup.
 
 ## Full reference
 
