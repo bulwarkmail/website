@@ -9,77 +9,135 @@ editionNote: "This page installs Bulwark (not Lite) on Node.js without Docker. L
 
 Deploy Bulwark directly on a Linux server without Docker.
 
-There are two ways to get the build: clone and build it yourself as below, or download the prebuilt standalone tarball attached to every [release](https://github.com/bulwarkmail/webmail/releases) (`bulwark-standalone-<version>-linux-amd64.tar.gz` or `-arm64`). The tarball unpacks with `server.js` at its top and the static files already copied in. For a new installation only (stop if `/opt/bulwark` already exists; substitute your downloaded filename and leave out `sudo` if you are already root):
+## Prerequisites
+
+- Node.js 22.23.4, 24.22.1 or 26.15.1, or a later release in one of those lines, installed system-wide at `/usr/bin/node` (for example from NodeSource). Older releases have security holes that reach Bulwark, and Node.js 20 gets no fix. The default `nodejs` package in Ubuntu 24.04 (18.x) and Debian 13 (20.x) is too old, and a per-user `nvm` install is not reachable by systemd's `www-data` user. Check with `/usr/bin/node -v`.
+- A process manager, PM2 or systemd.
+- A reverse proxy: Nginx, Caddy, or whatever you already run.
+- `git` and at least 8 GB of RAM if you build from source. On smaller servers, use the prebuilt standalone tarball instead.
+
+## Steps
+
+Leave out `sudo` in the commands below if you are already root. Both ways in step 1 leave the same standalone layout in `/opt/bulwark`, with `/opt/bulwark/server.js` at the top and the static files already in place.
+
+### 1. Get the build
+
+For a new installation only. Stop if `/opt/bulwark` already exists.
+
+From a release tarball (shortest): download `bulwark-standalone-1.26.3-linux-amd64.tar.gz` (or `-arm64`) from the [releases page](https://github.com/bulwarkmail/webmail/releases), substitute your filename and unpack it:
 
 ```bash
 test -f bulwark-standalone-1.26.3-linux-amd64.tar.gz &&
   test ! -e /opt/bulwark &&
   sudo mkdir /opt/bulwark &&
-  sudo tar -xzf bulwark-standalone-1.26.3-linux-amd64.tar.gz --strip-components=1 -C /opt/bulwark
+  sudo tar -xzf bulwark-standalone-1.26.3-linux-amd64.tar.gz --no-same-owner --strip-components=1 -C /opt/bulwark
 ```
 
-You should see `/opt/bulwark/server.js` once it finishes. If `tar` fails partway (for example because the disk filled up), remove the incomplete `/opt/bulwark` before retrying. With the tarball, skip step 1 and use `ExecStart=/usr/bin/node /opt/bulwark/server.js` in the service file.
-
-## Prerequisites
-
-- Node.js 22.23.4, 24.22.1 or 26.15.1, or a later release of one of these lines. Older ones have security holes that reach Bulwark, and Node.js 20 gets no fix. The Docker image brings its own Node.js
-- A process manager, PM2 or systemd
-- A reverse proxy: Nginx, Caddy, or whatever you already run
-
-## Steps
-
-### 1. Clone and build
-
-For a new installation only, run the following as your build user (leave out `sudo` if you are already root). Stop if `/opt/bulwark` already exists. Use a release tag for a stable install; the systemd unit below expects the checkout at `/opt/bulwark`.
+Or build from source (use a release tag for a stable install):
 
 ```bash
-sudo mkdir /opt/bulwark &&
-  sudo chown "$(id -u):$(id -g)" /opt/bulwark &&
-  git clone --branch 1.26.3 https://github.com/bulwarkmail/webmail.git /opt/bulwark &&
-  cd /opt/bulwark &&
-  npm install &&
-  npm run build
+test ! -e /opt/bulwark &&
+  sudo mkdir /opt/bulwark-build &&
+  sudo chown "$(id -u):$(id -g)" /opt/bulwark-build &&
+  git clone --branch 1.26.3 https://github.com/bulwarkmail/webmail.git /opt/bulwark-build &&
+  cd /opt/bulwark-build &&
+  npm ci &&
+  NODE_OPTIONS="--max-old-space-size=4096" npm run build &&
+  sudo mkdir /opt/bulwark &&
+  sudo cp -R .next/standalone/. /opt/bulwark/ &&
+  sudo cp -R .next/static /opt/bulwark/.next/static &&
+  sudo cp -R public /opt/bulwark/public &&
+  cd &&
+  sudo rm -rf /opt/bulwark-build
 ```
 
-`mkdir` without `-p` stops before changing ownership if `/opt/bulwark` already exists. You should see the Next.js build finish with no error. If a step fails (for example a typo in the tag or a full disk), the chain stops; fix the error and remove the incomplete `/opt/bulwark` before retrying.
-
-The build produces a standalone output in `.next/standalone` with the server and its dependencies. Next leaves the static files and `public` out of it, so copy them in before you run `server.js` directly (the systemd unit below does); without them pages load without styles or scripts:
+Check that `/opt/bulwark/server.js` exists:
 
 ```bash
-cd /opt/bulwark &&
-  cp -r .next/static .next/standalone/.next/ &&
-  cp -r public .next/standalone/
+ls /opt/bulwark/server.js
 ```
 
-You should see both commands exit with no error. `npm start` (the PM2 route) runs `next start` from the checkout and doesn't need the copy. It listens on port 3000; `PORT=8080 npm start` changes that.
+You should see `/opt/bulwark/server.js` printed with no error. If a command fails partway (for example a typo in the tag or a full disk), the chain stops; remove any incomplete `/opt/bulwark` or `/opt/bulwark-build` directory before retrying.
 
 ### 2. Configure the environment (optional)
 
-The web setup wizard handles JMAP, OAuth, branding, and the admin password on first launch, so `.env.local` is only worth writing when you want env-driven, immutable configuration. To pre-seed it without overwriting an existing file:
+The web setup wizard handles JMAP, OAuth, branding, and the admin password on first launch, so `/opt/bulwark/.env.local` is only worth writing when you want env-driven, immutable configuration.
 
-```bash
-test ! -e /opt/bulwark/.env.local && cp /opt/bulwark/.env.example /opt/bulwark/.env.local
-```
-
-Set your JMAP endpoint and any other configuration:
+Create `/opt/bulwark/.env.local` with the variables you want:
 
 ```env
 JMAP_SERVER_URL=https://mail.example.com
 APP_NAME=Bulwark
 ```
 
-Setting `JMAP_SERVER_URL` in the environment skips the wizard.
+Setting `JMAP_SERVER_URL` in the environment skips the wizard. If `.env.local` contains secrets, limit who can read it: for systemd, run `sudo chown root:www-data /opt/bulwark/.env.local && sudo chmod 640 /opt/bulwark/.env.local`; for PM2, give ownership to the user running PM2 and run `chmod 600 /opt/bulwark/.env.local`.
 
 ### 3. Run with PM2
 
+Install PM2 and create the data directory owned by the user running PM2:
+
 ```bash
-npm install -g pm2
-pm2 start npm --name bulwark -- start
-pm2 save
+sudo npm install -g pm2
+sudo mkdir -p /var/lib/bulwark /etc/bulwark
+sudo chown -R "$(id -u):$(id -g)" /var/lib/bulwark
+```
+
+Create `/etc/bulwark/ecosystem.config.cjs`:
+
+```js
+module.exports = {
+  apps: [
+    {
+      name: 'bulwark',
+      script: '/opt/bulwark/server.js',
+      cwd: '/opt/bulwark',
+      env: {
+        NODE_ENV: 'production',
+        PORT: '3000',
+        HOSTNAME: '0.0.0.0',
+        ADMIN_CONFIG_DIR: '/var/lib/bulwark/admin',
+        ADMIN_STATE_DIR: '/var/lib/bulwark/admin-state',
+        TELEMETRY_DATA_DIR: '/var/lib/bulwark/telemetry',
+        SETTINGS_DATA_DIR: '/var/lib/bulwark/settings',
+        PLUGIN_SECRETS_DIR: '/var/lib/bulwark/plugin-secrets',
+        VERSION_CHECK_DATA_DIR: '/var/lib/bulwark/version-check',
+        LICENSE_DATA_DIR: '/var/lib/bulwark/license',
+      },
+    },
+  ],
+};
+```
+
+Start Bulwark and register it to start at boot:
+
+```bash
+pm2 start /etc/bulwark/ecosystem.config.cjs
 pm2 startup
 ```
 
+If you are not root, `pm2 startup` prints a `sudo env PATH=...` command instead of enabling the service itself. Run the printed command, then save the process list:
+
+```bash
+pm2 save
+```
+
+Check that Bulwark is running and ready:
+
+```bash
+pm2 status
+curl -i http://127.0.0.1:3000/api/ready
+```
+
+You should see `bulwark` listed as `online` and `HTTP/1.1 200 OK`. To listen on a different port, change `PORT` in `/etc/bulwark/ecosystem.config.cjs` and run `pm2 reload /etc/bulwark/ecosystem.config.cjs --update-env`.
+
 ### 4. Run with systemd
+
+Create the data directory owned by `www-data`:
+
+```bash
+sudo mkdir -p /var/lib/bulwark
+sudo chown -R www-data:www-data /var/lib/bulwark
+```
 
 Create `/etc/systemd/system/bulwark.service`:
 
@@ -92,13 +150,11 @@ After=network.target
 Type=simple
 User=www-data
 WorkingDirectory=/opt/bulwark
-ExecStart=/usr/bin/node .next/standalone/server.js
-# From the release tarball: ExecStart=/usr/bin/node /opt/bulwark/server.js
+ExecStart=/usr/bin/node /opt/bulwark/server.js
 Restart=on-failure
 Environment=NODE_ENV=production
 Environment=PORT=3000
 Environment=HOSTNAME=0.0.0.0
-# Data dirs - point at a writable, service-owned location
 Environment=ADMIN_CONFIG_DIR=/var/lib/bulwark/admin
 Environment=ADMIN_STATE_DIR=/var/lib/bulwark/admin-state
 Environment=TELEMETRY_DATA_DIR=/var/lib/bulwark/telemetry
@@ -112,103 +168,135 @@ EnvironmentFile=-/opt/bulwark/.env.local
 WantedBy=multi-user.target
 ```
 
-`server.js` changes into its own folder when it starts, so any data directory you don't set lands under `.next/standalone/data/`, which the next `npm run build` deletes. Make sure the `www-data` user (or whichever user runs the service) owns `/var/lib/bulwark` and everything below it, so the setup wizard and the app can write there. The `-` in front of the `EnvironmentFile` path lets the unit start when there is no `.env.local`.
+`server.js` changes into its own folder when it starts, so the seven `*_DATA_DIR` variables keep every piece of state under `/var/lib/bulwark` instead of inside `/opt/bulwark`. The `-` in front of the `EnvironmentFile` path lets the unit start when there is no `.env.local`.
 
-Enable and start:
+Reload systemd, enable the service and start it:
 
 ```bash
-sudo systemctl enable bulwark
-sudo systemctl start bulwark
+sudo systemctl daemon-reload
+sudo systemctl enable --now bulwark
 ```
+
+Check that Bulwark is running and ready:
+
+```bash
+sudo systemctl status bulwark --no-pager
+curl -i http://127.0.0.1:3000/api/ready
+```
+
+You should see `active (running)` and `HTTP/1.1 200 OK`.
 
 ## Updating
 
-Never rebuild inside the running `/opt/bulwark`: `npm run build` clears `.next`, including default standalone data and files still in use. This example updates to `1.26.3`; substitute the tag you want, and use `main` only for development. Leave out `sudo` if you are already root.
+Never unpack or build inside the running `/opt/bulwark`. This example updates to `1.26.3`; substitute the tag you want, and use `main` only for development. Leave out `sudo` if you are already root.
 
-1. **Back up `.env.local` and all data directories.** Copy `/opt/bulwark/.env.local` (if present) and `/var/lib/bulwark` (or your configured data directories) to a separate location first.
-   - Check whether `/opt/bulwark/.next/standalone/data` (systemd) or `/opt/bulwark/data` (PM2 or the release tarball) exists. If your install still writes there, stop the service, move those directories to the service-owned paths under `/var/lib/bulwark` shown in step 4, configure all seven `*_DATA_DIR` variables and confirm the current version starts before upgrading.
+### 1. Back up your data
 
-2. **Build the new release in a fresh checkout beside `/opt/bulwark`.** Run as your build user:
+Copy `/var/lib/bulwark` and `/opt/bulwark/.env.local` (if present) to a separate location first.
 
-   ```bash
-   sudo mkdir /opt/bulwark-1.26.3 &&
-     sudo chown "$(id -u):$(id -g)" /opt/bulwark-1.26.3 &&
-     git clone --branch 1.26.3 https://github.com/bulwarkmail/webmail.git /opt/bulwark-1.26.3 &&
-     cd /opt/bulwark-1.26.3 &&
-     npm install &&
-     npm run build
-   ```
+Check whether Bulwark still keeps any data inside `/opt/bulwark`:
 
-   `mkdir` without `-p` stops if `/opt/bulwark-1.26.3` already exists. You should see the build finish with no error. If any step fails (for example a typo in the tag, wrong Node.js version or full disk), `/opt/bulwark` stays running and untouched; remove `/opt/bulwark-1.26.3` after fixing the cause.
+```bash
+ls -d /opt/bulwark/data /opt/bulwark/.next/standalone/data 2>/dev/null
+```
 
-   With a release tarball, unpack into the fresh directory instead of cloning and building:
+If that prints nothing, continue to step 2. If it prints a directory, move its contents into `/var/lib/bulwark` before updating so swapping `/opt/bulwark` does not leave your data behind:
+
+1. Stop Bulwark (`pm2 stop bulwark` or `sudo systemctl stop bulwark`).
+2. Copy the data into `/var/lib/bulwark` and set its owner (`mkdir` without `-p` stops if `/var/lib/bulwark` already exists; replace `/opt/bulwark/data` with `/opt/bulwark/.next/standalone/data` if that is what `ls` printed, and replace `"$(id -u):$(id -g)"` with `www-data:www-data` for systemd):
 
    ```bash
-   test -f bulwark-standalone-1.26.3-linux-amd64.tar.gz &&
-     test ! -e /opt/bulwark-1.26.3 &&
-     sudo mkdir /opt/bulwark-1.26.3 &&
-     sudo tar -xzf bulwark-standalone-1.26.3-linux-amd64.tar.gz --strip-components=1 -C /opt/bulwark-1.26.3
+   sudo mkdir /var/lib/bulwark &&
+     sudo cp -a /opt/bulwark/data/. /var/lib/bulwark/ &&
+     sudo chown -R "$(id -u):$(id -g)" /var/lib/bulwark
    ```
 
-   Don't copy the new files over the old folder with `cp -r bulwark-standalone/* /opt/bulwark/`: `*` leaves out the hidden `.next` folder, so the old version keeps running. **Updates** in the admin dashboard shows the version that runs.
+3. Create `/etc/bulwark` if needed (`sudo mkdir -p /etc/bulwark`) and write `/etc/bulwark/ecosystem.config.cjs` from step 3 (for PM2), or update `/etc/systemd/system/bulwark.service` from step 4 (for systemd), so all seven `*_DATA_DIR` variables point under `/var/lib/bulwark` and the start script is `/opt/bulwark/server.js`.
+4. Continue to step 2. At step 4, start Bulwark from the new config (`pm2 delete bulwark && pm2 start /etc/bulwark/ecosystem.config.cjs && pm2 save` for PM2, or `sudo systemctl daemon-reload && sudo systemctl start bulwark` for systemd).
 
-3. **Copy `.env.local` into the new directory (if you use one).**
+### 2. Prepare the new release
 
-   ```bash
-   test ! -e /opt/bulwark-1.26.3/.env.local &&
-     cp -p /opt/bulwark/.env.local /opt/bulwark-1.26.3/.env.local
-   ```
+Unpack the release tarball into a fresh directory beside `/opt/bulwark`:
 
-   Skip this step if you have no `.env.local`.
+```bash
+test -f bulwark-standalone-1.26.3-linux-amd64.tar.gz &&
+  test ! -e /opt/bulwark-1.26.3 &&
+  sudo mkdir /opt/bulwark-1.26.3 &&
+  sudo tar -xzf bulwark-standalone-1.26.3-linux-amd64.tar.gz --no-same-owner --strip-components=1 -C /opt/bulwark-1.26.3
+```
 
-4. **Copy static files for a systemd source build.** Skip this step for PM2 or the release tarball:
+Or build from source into the fresh directory:
 
-   ```bash
-   cd /opt/bulwark-1.26.3 &&
-     cp -r .next/static .next/standalone/.next/ &&
-     cp -r public .next/standalone/
-   ```
+```bash
+test ! -e /opt/bulwark-1.26.3 &&
+  sudo mkdir /opt/bulwark-build &&
+  sudo chown "$(id -u):$(id -g)" /opt/bulwark-build &&
+  git clone --branch 1.26.3 https://github.com/bulwarkmail/webmail.git /opt/bulwark-build &&
+  cd /opt/bulwark-build &&
+  npm ci &&
+  NODE_OPTIONS="--max-old-space-size=4096" npm run build &&
+  sudo mkdir /opt/bulwark-1.26.3 &&
+  sudo cp -R .next/standalone/. /opt/bulwark-1.26.3/ &&
+  sudo cp -R .next/static /opt/bulwark-1.26.3/.next/static &&
+  sudo cp -R public /opt/bulwark-1.26.3/public &&
+  cd &&
+  sudo rm -rf /opt/bulwark-build
+```
 
-   Both commands should finish with no error. If copying fails (for example because the disk filled up), the running service in `/opt/bulwark` is unaffected.
+You should see `/opt/bulwark-1.26.3/server.js` once it finishes. If any step fails (for example a typo in the tag, wrong Node.js version or full disk), `/opt/bulwark` stays running and untouched; remove `/opt/bulwark-1.26.3` and `/opt/bulwark-build` after fixing the cause.
 
-5. **Stop the service, keep the old directory under a separate name and move the new one into place.** Pick another suffix if `/opt/bulwark.previous` already exists.
+Don't copy new files over `/opt/bulwark` with `cp -r bulwark-standalone/* /opt/bulwark/`: `*` leaves out the hidden `.next` folder, so the old version keeps running. **Updates** in the admin dashboard shows the version that runs.
 
-   With **systemd**:
+### 3. Copy `.env.local` (if you use one)
 
-   ```bash
-   test ! -e /opt/bulwark.previous &&
-     sudo systemctl stop bulwark &&
-     sudo mv /opt/bulwark /opt/bulwark.previous &&
-     sudo mv /opt/bulwark-1.26.3 /opt/bulwark &&
-     sudo systemctl start bulwark
-   ```
+```bash
+test ! -e /opt/bulwark-1.26.3/.env.local &&
+  sudo cp -p /opt/bulwark/.env.local /opt/bulwark-1.26.3/.env.local
+```
 
-   With **PM2**:
+Skip this step if you have no `/opt/bulwark/.env.local`.
 
-   ```bash
-   test ! -e /opt/bulwark.previous &&
-     pm2 stop bulwark &&
-     sudo mv /opt/bulwark /opt/bulwark.previous &&
-     sudo mv /opt/bulwark-1.26.3 /opt/bulwark &&
-     pm2 start bulwark
-   ```
+### 4. Swap directories and restart
 
-6. **Verify readiness and sign-in.**
+Pick another suffix if `/opt/bulwark.previous` already exists. Make sure `bulwark.service` or `/etc/bulwark/ecosystem.config.cjs` starts `/opt/bulwark/server.js` (if you edited `bulwark.service`, run `sudo systemctl daemon-reload` before starting it).
 
-   ```bash
-   curl -i http://127.0.0.1:3000/api/ready
-   ```
+With systemd:
 
-   You should see `HTTP/1.1 200 OK`. Open the webmail and check sign-in and admin settings.
-   - If startup fails, put the old directory and matching data back and restart it (with PM2, use `pm2 stop bulwark` and `pm2 start bulwark` instead of `systemctl`):
+```bash
+test ! -e /opt/bulwark.previous &&
+  sudo systemctl stop bulwark &&
+  sudo mv /opt/bulwark /opt/bulwark.previous &&
+  sudo mv /opt/bulwark-1.26.3 /opt/bulwark &&
+  sudo systemctl start bulwark
+```
 
-     ```bash
-     sudo systemctl stop bulwark &&
-       sudo mv /opt/bulwark /opt/bulwark-failed &&
-       sudo mv /opt/bulwark.previous /opt/bulwark &&
-       sudo systemctl start bulwark
-     ```
+With PM2:
 
-   - Remove `/opt/bulwark.previous` only after verifying the new release.
+```bash
+test ! -e /opt/bulwark.previous &&
+  pm2 stop bulwark &&
+  sudo mv /opt/bulwark /opt/bulwark.previous &&
+  sudo mv /opt/bulwark-1.26.3 /opt/bulwark &&
+  pm2 start bulwark
+```
+
+### 5. Verify and clean up
+
+```bash
+curl -i http://127.0.0.1:3000/api/ready
+```
+
+You should see `HTTP/1.1 200 OK`. Open the webmail and check sign-in and admin settings.
+
+If startup fails, put the old directory back and restart it (with PM2, use `pm2 stop bulwark` and `pm2 start bulwark` instead of `systemctl`):
+
+```bash
+sudo systemctl stop bulwark &&
+  sudo mv /opt/bulwark /opt/bulwark-failed &&
+  sudo mv /opt/bulwark.previous /opt/bulwark &&
+  sudo systemctl start bulwark
+```
+
+Remove `/opt/bulwark.previous` only after verifying the new release.
 
 [Updating](/docs/deployment/updating) covers release channels and which directories have to persist.
