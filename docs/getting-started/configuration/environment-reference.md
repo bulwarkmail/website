@@ -196,6 +196,14 @@ From 1.26.1, on/off settings accept `true`, `1`, `yes`, `on` and `false`, `0`, `
 - **Required:** no.
 - **When to set it:** use this with Docker secrets, Kubernetes secrets, or any platform that mounts secrets as files. If both `OAUTH_CLIENT_SECRET` and `OAUTH_CLIENT_SECRET_FILE` are set, the env var takes precedence.
 
+### `OAUTH_TOKEN_ENDPOINT_AUTH_METHOD`
+
+- **Purpose:** how Bulwark sends the client secret to the provider: `client_secret_basic` in the `Authorization` header, `client_secret_post` in the request body.
+- **Required:** no.
+- **Default:** `auto`. Bulwark goes by the `token_endpoint_auth_methods_supported` the provider announces, and uses the body when it announces both or nothing.
+- **When to set it:** when the provider refuses the client. Bulwark's log then shows `invalid_client` or status 401, with the way it used and the ones the provider announces.
+- **Scope:** `JMAP_SERVERS` entries with a `clientSecret` of their own set their own `tokenAuthMethod` in their `oauth` block.
+
 ### `OAUTH_ISSUER_URL`
 
 - **Purpose:** explicit issuer URL used for OIDC discovery.

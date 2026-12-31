@@ -78,6 +78,7 @@ JMAP_SERVER_URL=https://mail.example.com
 | `OAUTH_CLIENT_ID`             | OAuth only      | -                                         | OAuth client ID                                                                            |
 | `OAUTH_CLIENT_SECRET`         | No              | empty                                     | OAuth client secret for confidential clients                                               |
 | `OAUTH_CLIENT_SECRET_FILE`    | No              | empty                                     | Path to a file containing the OAuth client secret (Docker / Kubernetes secrets)            |
+| `OAUTH_TOKEN_ENDPOINT_AUTH_METHOD` | No         | `auto`                                    | Send the client secret in the header (`client_secret_basic`) or the body (`client_secret_post`) |
 | `OAUTH_ISSUER_URL`            | No              | falls back to `JMAP_SERVER_URL` discovery | Explicit issuer URL for external IdPs                                                      |
 | `OAUTH_AUTHORIZE_URL`         | No              | from discovery                            | Override only the user-facing authorize endpoint (per-brand login hosts)                   |
 | `OAUTH_ALLOW_PRIVATE_ENDPOINTS` | No            | `false`                                   | Let OAuth endpoints on other hosts than the issuer resolve to RFC 1918 / loopback addresses |
