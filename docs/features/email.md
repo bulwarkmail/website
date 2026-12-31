@@ -145,7 +145,7 @@ From 1.26, the BIMI logo and the verified check mark come from the sender's main
 
 The advanced panel builds the query from fields (text, from, to, subject, body, has-attachment, message size, date before and after, read status, starred) and each one you fill in becomes a removable chip above the message list. Matching text in the results is highlighted with the server's own snippets.
 
-Queries run across all folders except Spam and Trash by default, not just the folder you're standing in; "Search in" picks all folders or one folder. Every filter you fill in must match. With Stalwart 1.0's built-in search index, a quoted phrase matches exactly, and `word*` finds words that start with `word` as long as that part is at most 16 bytes long. Bulwark {{BULWARK_VERSION}} and newer sends each quoted phrase and each `word*` as a condition of its own. Press `/` to jump to the search bar. Beyond mail, "Search everything" searches contacts, calendar events and files too, across every account: open it with Ctrl/Cmd+K, or with [tabs](/docs/features/tabs) also with the search button on the rail. [Search and filters](/docs/features/email/search) covers both.
+Queries run across all folders except Spam and Trash by default, not just the folder you're standing in; "Search in" picks all folders or one folder. Every filter you fill in must match. Words are also found by their beginning, and a quoted phrase matches exactly. Press `/` to jump to the search bar. Beyond mail, "Search everything" searches contacts, calendar events and files too, across every account: open it with Ctrl/Cmd+K, or with [tabs](/docs/features/tabs) also with the search button on the rail. [Search and filters](/docs/features/email/search) covers both.
 
 ## Labels and tags
 
