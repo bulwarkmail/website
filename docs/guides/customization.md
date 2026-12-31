@@ -244,6 +244,7 @@ Settings has its pages in three groups: Account, Password & sign-in, Privacy & s
 - **Open at start** (General) - the app Bulwark opens with: Mail, Calendar, Contacts or Tasks (from 1.25). A link to a message still opens that message, and an app the admin turned off falls back to Mail. With [tabs](/docs/features/tabs) it has no effect: they open on the ones you had. Admins can set a default or lock it in `policy.json` (`startApp`)
 - **Conversation threading:** enable or disable
 - **Show the whole conversation** (Reading) - a message opens with the other messages of its conversation around it. When off, the reader shows only the message you open, in the **Default** and **Full width** layouts, and a click on a conversation in the list unfolds it into its messages. On a phone the conversation opens as a list with its newest message open. Admins can set a default or lock it
+- **Select messages like a desktop mail program** (Reading) - off by default. Ctrl, ⌘ or Shift click includes the open message, and a plain click opens a message, clears the selection and leaves a conversation folded. Themes such as Bolt turn it on; phones keep selecting by tap. Admins can set a default or lock it (`desktopClicks`)
 - **Mark as read delay:** instant, delayed (configurable), or never
 - **Delete action:** move to trash or permanent delete
 - **Archive mode:** direct, by year, or by year/month
