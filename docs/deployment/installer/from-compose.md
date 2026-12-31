@@ -35,7 +35,26 @@ Without a terminal, `--yes` answers yes.
 - **The data**, where it is. Both layouts work: one volume on `/app/data`, or the seven volumes of the repository's `docker-compose.yml` (`settings`, `admin`, `admin-state`, `telemetry`, `plugin-secrets`, `version-check` and `license` under `/app/data`). Host directories mounted there work too. The new containers mount the same volumes and directories; nothing is copied.
 - **The environment**: every variable you set on the container goes into `/etc/bulwark/webmail.env`. The image's own defaults are left out, and so are the few variables the updater sets itself.
 - **The JMAP server** from `JMAP_SERVER_URL`, so the installer asks only for the hostname.
-- **Your proxy**, when the container published port 3000. The installer then works as with `--no-caddy` and asks for no hostname: Caddy answers on 127.0.0.1:3000 in the old container's place, and your proxy keeps working without a change. A container that published another port, or port 3000 on every address, needs the proxy pointed at `http://127.0.0.1:3000`; the installer says so.
+- **Your proxy**, when the container published port 3000. The installer then works as with `--no-caddy` and asks for no hostname: Caddy answers on 127.0.0.1:3000 in the old container's place, and your proxy keeps working without a change. A container that published another port needs the proxy pointed at `http://127.0.0.1:3000`; the installer says so.
+
+### When your proxy runs on another machine
+
+After the takeover, port 3000 answers this machine only. When the old container published it to other machines too, the installer asks for your proxy's address, in versions after 1.26.4:
+
+```text
+Other machines can reach Bulwark on port 3000. After the takeover only this machine can, and the proxies you name here.
+IP address of your proxy if it runs on another machine (empty if it runs on this one):
+```
+
+The proxy then keeps working without a change. With `--yes` the installer doesn't ask, and a proxy on another machine loses its connection, so pass the address:
+
+```bash
+curl -fsSL https://bulwarkmail.org/install.sh | sudo sh -s -- --yes --trusted-proxy 10.0.0.5
+```
+
+If you missed it, `sudo bulwark setup --trusted-proxy 10.0.0.5` lets the proxy in again. [A proxy on another machine](/docs/deployment/installer#a-proxy-on-another-machine) has the details.
+
+### The backup
 
 Before it stops the old container, the installer backs up its data, which shows up in `bulwark backup list`.
 

@@ -19,6 +19,8 @@ Which address the proxy uses for Bulwark depends on where the proxy runs:
 | is a container on the same Docker network | not at all | `bulwark:3000` |
 | runs on another machine | `10.0.0.5:3000:3000`, with the machine's private address and a firewall that lets only the proxy in | `10.0.0.5:3000` |
 
+With the [installer](/docs/deployment/installer) there is no port to publish: it takes the address of a [proxy on another machine](/docs/deployment/installer#a-proxy-on-another-machine) as a flag.
+
 Don't publish the port as `3000:3000` on a server on the internet. Anyone could then use Bulwark without HTTPS and claim any client address.
 
 ## Caddy
