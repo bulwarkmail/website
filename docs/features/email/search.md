@@ -15,6 +15,8 @@ Search runs on the JMAP server, not in the browser, so it covers the whole mailb
 
 Type in the search bar or press `/` to focus it, then press Enter. While you type, the dropdown under the bar suggests recent searches and matching contacts. Matching text in a result is highlighted using the server's own `SearchSnippet/get` snippets, so the highlight reflects what the server matched rather than a guess. A setting clears the search when you switch folders, for people who expect a folder click to mean a fresh list.
 
+A word is also found by its beginning: `invo` finds "invoice", and `abc` finds mail from `abccompany.com`. That starts at three letters, in searches of up to four words. Stalwart's built-in index doesn't find the middle of a word, and words of more than about 16 letters only when you type them whole. Put a word in quotes, like `"invoice"`, to find only that word.
+
 ## Advanced search panel
 
 ```picture
