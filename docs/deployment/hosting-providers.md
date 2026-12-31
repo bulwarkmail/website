@@ -20,7 +20,8 @@ JMAP_SERVER_AUTO_PICK_BY_DOMAIN=true
 
 - Each entry needs `id`, `label` and `url`. `domains` lists the mail domains that server hosts.
 - With `JMAP_SERVER_AUTO_PICK_BY_DOMAIN=true` (default `false`), the login page selects the server whose `domains` contain the domain of the typed address and locks the server menu to it. The domain has to match exactly; subdomains and wildcards don't. For an address whose domain is on no list, the user picks from the menu.
-- An entry can carry its own `oauth` block (`clientId`, `issuerUrl`, `clientSecret`, `tokenAuthMethod`, `buttonLabel`, `endSessionUrl`) for a server with its own identity provider. `JMAP_SERVERS` and `JMAP_SERVER_AUTO_PICK_BY_DOMAIN` are listed in the [environment reference](/docs/getting-started/configuration/environment-reference#jmap_servers).
+- An entry can carry its own `oauth` block (`clientId`, `issuerUrl`, `clientSecret` or `clientSecretFile`, `tokenAuthMethod`, `buttonLabel`, `endSessionUrl`) for a server with its own identity provider. `JMAP_SERVERS` and `JMAP_SERVER_AUTO_PICK_BY_DOMAIN` are listed in the [environment reference](/docs/getting-started/configuration/environment-reference#jmap_servers).
+- `OAUTH_CLIENT_SECRET` is used for an entry only while its client is the global one: its `oauth` block names no other `clientId` than `OAUTH_CLIENT_ID` and no other `issuerUrl` than `OAUTH_ISSUER_URL`. An entry without either uses the global client and its secret at its own mail server. Any other entry needs a `clientSecret` of its own, or `clientSecretFile` with the path of a file that holds it, unless its client is public. The file can only be named in `JMAP_SERVERS` or `config.json`, not in the admin console. Bulwark names the entries without one in its log at the start.
 - `internalUrl` is the address Bulwark's own server uses for that server when the public `url` doesn't work from inside its network.
 - `extraAccountOnly: true` leaves the entry off the login page: users can only add it as an extra account next to a sign-in to another server, such as a [Legacy Proxy](/docs/imap-proxy#if-you-already-run-bulwark) for their external mailboxes. See [Multi-account support](/docs/guides/multi-account#a-server-for-extra-accounts-only).
 - In the admin console the list is under **Server > JMAP servers**.
@@ -59,7 +60,7 @@ The same fields are on the **Branding** page of the admin console:
 When every customer has an identity provider of their own, bind each web address to its server (from 1.25). List the servers with an `oauth` block each, and name the server's `id` as `loginServerId` in the address's `DOMAIN_BRANDING` entry:
 
 ```env
-JMAP_SERVERS=[{"id":"org1","label":"Org 1","url":"https://jmap.org1.com","oauth":{"clientId":"webmail","issuerUrl":"https://login.org1.com"}},{"id":"org2","label":"Org 2","url":"https://jmap.org2.com","oauth":{"clientId":"webmail","issuerUrl":"https://login.org2.com"}}]
+JMAP_SERVERS=[{"id":"org1","label":"Org 1","url":"https://jmap.org1.com","oauth":{"clientId":"webmail","issuerUrl":"https://login.org1.com","clientSecretFile":"/run/secrets/org1_oauth"}},{"id":"org2","label":"Org 2","url":"https://jmap.org2.com","oauth":{"clientId":"webmail","issuerUrl":"https://login.org2.com","clientSecretFile":"/run/secrets/org2_oauth"}}]
 DOMAIN_BRANDING=[{"host":"mail.org1.com","loginServerId":"org1"},{"host":"mail.org2.com","loginServerId":"org2"}]
 OAUTH_ENABLED=true
 OAUTH_ONLY=true
@@ -68,6 +69,7 @@ AUTO_SSO_ENABLED=true
 
 `mail.org1.com` then goes straight to Org 1's provider and comes back to `mail.org1.com`. Without `AUTO_SSO_ENABLED` its login page shows that server only.
 
+- Each client has the secret of its own provider, here from a mounted file. Leave `clientSecretFile` out for a public client. `OAUTH_CLIENT_SECRET` isn't used for these two, because their issuers aren't the global one.
 - Register `https://<host>/<locale>/auth/callback` at each provider, for each language your users have.
 - In the admin console, pick the host under **Scope** on the **Branding** page and set **Sign-in server** under **Login page**. The console refuses to remove a server from the list while a host is bound to it.
 - The other servers don't show on that host, not in `/api/config` and not when a user adds an account.

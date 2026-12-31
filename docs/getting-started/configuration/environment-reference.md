@@ -109,7 +109,7 @@ From 1.26.1, on/off settings accept `true`, `1`, `yes`, `on` and `false`, `0`, `
 - **Required:** no.
 - **Default:** empty.
 - **Format:** a JSON array. Each entry needs a unique `id` and an HTTP or HTTPS `url`. Use 1 to 64 ASCII letters, digits, underscores or hyphens for the ID. Start with a letter or digit. Bulwark skips invalid entries and repeated IDs. The optional `label` defaults to `id`.
-- **Other fields:** `domains` lists the email domains served. Each entry can have its own `oauth` block, `internalUrl` (see `JMAP_INTERNAL_SERVER_URL`) and `extraAccountOnly: true` for a server users can only add as an extra account (see `LOGIN_GRANT_SECRET`).
+- **Other fields:** `domains` lists the email domains served. Each entry can have its own `oauth` block ([its fields](/docs/deployment/hosting-providers)), `internalUrl` (see `JMAP_INTERNAL_SERVER_URL`) and `extraAccountOnly: true` for a server users can only add as an extra account (see `LOGIN_GRANT_SECRET`).
 - **Example:** `[{"id":"eu","label":"Europe","url":"https://eu.example.com","domains":["example.com"]},{"id":"us","label":"US","url":"https://us.example.com"}]`
 - **When to set it:** when accounts are on several servers. For a fresh install without the wizard, set `JMAP_SERVER_URL` too.
 
@@ -189,6 +189,7 @@ From 1.26.1, on/off settings accept `true`, `1`, `yes`, `on` and `false`, `0`, `
 - **Purpose:** OAuth client secret used for confidential clients.
 - **Required:** no.
 - **When to set it:** only needed if your IdP registration expects a confidential client instead of a public PKCE-only client.
+- **Scope:** also used for `JMAP_SERVERS` entries whose `oauth` block names no other `clientId` and no other `issuerUrl` than the global ones. Entries with a client or provider of their own need their own `clientSecret` or `clientSecretFile`.
 
 ### `OAUTH_CLIENT_SECRET_FILE`
 
@@ -202,7 +203,7 @@ From 1.26.1, on/off settings accept `true`, `1`, `yes`, `on` and `false`, `0`, `
 - **Required:** no.
 - **Default:** `auto`. Bulwark goes by the `token_endpoint_auth_methods_supported` the provider announces, and uses the body when it announces both or nothing.
 - **When to set it:** when the provider refuses the client. Bulwark's log then shows `invalid_client` or status 401, with the way it used and the ones the provider announces.
-- **Scope:** `JMAP_SERVERS` entries with a `clientSecret` of their own set their own `tokenAuthMethod` in their `oauth` block.
+- **Scope:** `JMAP_SERVERS` entries with a client secret of their own set their own `tokenAuthMethod` in their `oauth` block.
 
 ### `OAUTH_ISSUER_URL`
 
