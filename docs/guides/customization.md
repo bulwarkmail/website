@@ -245,6 +245,7 @@ Settings has its pages in three groups: Account, Password & sign-in, Privacy & s
 - **Conversation threading:** enable or disable
 - **Show the whole conversation** (Reading) - a message opens with the other messages of its conversation around it. When off, the reader shows only the message you open, in the **Default** and **Full width** layouts, and a click on a conversation in the list unfolds it into its messages. On a phone the conversation opens as a list with its newest message open. Admins can set a default or lock it
 - **Select messages like a desktop mail program** (Reading) - off by default. Ctrl, ⌘ or Shift click includes the open message, and a plain click opens a message, clears the selection and leaves a conversation folded. Themes such as Bolt turn it on; phones keep selecting by tap. Admins can set a default or lock it (`desktopClicks`)
+- **Open previews** (Reading) - where an attachment opens when you click it. **Over the whole window** is the default. **In the mail area** keeps the folders beside the file, and the back arrow, Escape or another folder closes it. Phones always use the whole screen. Admins can set a default or lock it (`attachmentPreviewIn`)
 - **Mark as read delay:** instant, delayed (configurable), or never
 - **Delete action:** move to trash or permanent delete
 - **Archive mode:** direct, by year, or by year/month
