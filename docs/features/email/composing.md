@@ -35,7 +35,7 @@ The **Format painter** copies formatting from one piece of text to another. Sele
 
 ## Identity selection
 
-Choose which sender identity to use from the dropdown in the composer. Each identity can have its own name, email address, and signature.
+Choose which sender identity to use from the dropdown in the composer. Switching accounts changes the sender of an untouched new message. Once you start writing, the sender stays the same. Each identity can have its own name, email address, and signature.
 The identity manager refreshes from the server after create, update, and delete operations so the composer stays in sync with server-side changes.
 
 ### Auto-select reply identity
@@ -112,6 +112,10 @@ width: 728
 
 Each address you send from has its own signature. Edit it together with the address in Settings > Account > Addresses and signatures: pick an address in the list, and its name, signature and reply-to address show beside it. Bulwark adds the signature of the address in From, and changing From changes the signature.
 
+Pictures embedded in an HTML signature go out as inline attachments.
+
+A picture linked by its web address goes out as a link, and many mail apps don't load it until the reader allows it. Turn on **Embed images in sent messages** below the signature to send `https:` pictures inside the message: Bulwark's server fetches them (including `https:` redirects) each time you send, so a changed logo goes out right away. PNG, JPEG, GIF and WebP up to 1 MB each work. A picture that can't be fetched in time or doesn't fit the mail server's limits stays a link, and Bulwark tells you. Messages written offline get their pictures when they are sent; ones that a plugin signed or encrypted offline keep the links. The server fetches these pictures itself, also when [`REMOTE_CONTENT_PROXY_URL`](/docs/getting-started/configuration/environment-reference#remote_content_proxy_url) is set. The setting isn't there in Lite, without a session secret, in plain-text mode, or with **No third-party traffic** on.
+
 With several addresses, set **Signature** to **Same as** another address to give an address that address's signature. Edit it on that address; every change reaches the addresses that use it.
 
 **Signature** in the row under the subject puts the signature into a message that has none: one written with the automatic signature turned off in Settings > Composing, or one where you deleted it. It goes to the end of a new message, and above or below the quoted text of a reply as **Signature position** says. The button shows only while the message has no signature and gets none when it is sent.
@@ -140,7 +144,9 @@ The template keeps the message's text and formatting, without what doesn't belon
 - Inline images are kept in the template. One that can't be loaded is left out, and Bulwark says how many were
 - Recipients are kept only for your own mail, in Sent or Drafts or from one of your addresses, never for mail you received
 
-The signature the message was sent with stays in the text, and the composer adds your signature when you use the template, so delete it from the template if you don't want it twice. A template larger than 8 KB, which happens with images, stays in the browser it was saved in; the dialog says so before you save. The template goes to the account the message is in, and the entry is hidden when your organisation turned off personal templates.
+Saving a template from the composer leaves out the automatic signature. A template made from a sent message can still contain the original signature. Remove it if you want to use the current sender's signature instead.
+
+A template larger than 8 KB, which happens with images, stays in the browser it was saved in; the dialog says so before you save. The template goes to the account the message is in, and the entry is hidden when your organisation turned off personal templates.
 
 ## S/MIME compose controls
 

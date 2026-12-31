@@ -112,6 +112,7 @@ JMAP_SERVER_URL=https://mail.example.com
 | `REQUEST_BODY_BUDGET_MB`      | No              | `128`                                     | Megabytes of request bodies held in memory at once; over it, large requests get 503. `0` turns it off |
 | `SEARCH_ENGINE_INDEXING`      | No              | `false`                                   | Allow search engines to index the app; off emits `noindex`/`nofollow`                      |
 | `NO_THIRD_PARTY_TRAFFIC`      | No              | `false`                                   | Turn off every built-in outside host: telemetry, update check, hosted push relay, official extension directory, connector, sender favicons, map links, WKD |
+| `FAVICON_UPSTREAM_URL` | No | `https://icons.duckduckgo.com/ip3/{domain}.ico` | Another service for sender icons. Put `{domain}` in the path or query. A custom host stays reachable with **No third-party traffic** on |
 | `EXTENSION_DIRECTORY_URL`     | No              | `https://extensions.bulwarkmail.org`      | Marketplace URL for browsing and installing plugins/themes; `NO_THIRD_PARTY_TRAFFIC=true` turns the official one off |
 | `DEMO_MODE`                   | No              | `false`                                   | Serve fixture data instead of talking to a mail server                                      |
 | `PLUGIN_FRAME_SUBDOMAIN`      | No              | empty                                     | One DNS label, such as `plugins`: privileged plugins load from that subdomain of the webmail |
@@ -149,6 +150,7 @@ JMAP_SERVER_URL=https://mail.example.com
 | `NEXT_PUBLIC_DEFAULT_LOCALE`  | Build-time      | `en`                                      | Fallback UI locale when `Accept-Language` matches nothing supported                        |
 | `NEXT_PUBLIC_LOCALE_PREFIX`   | Build-time      | `never`                                   | Locale URL prefix mode: `always`, `as-needed`, or `never`. Empty means `never`; any other value stops the build |
 | `NEXT_PUBLIC_BASE_PATH`       | Build-time      | empty                                     | Mount Bulwark under a subpath (e.g. `/webmail`); read at build time by Next.js              |
+| `NEXT_PUBLIC_PLUGIN_SIGNING_KEYS` | Build-time | empty | Public keys that plugins from the server have to be signed with |
 | `NEXT_PUBLIC_PUSH_RELAY_URL`  | Build-time      | `https://notifications.relay.bulwarkmail.org` | Push relay used for web push; point at your own to avoid the hosted one                |
 | `AUTO_SSO_ENABLED`            | No              | `false`                                   | Automatically start OAuth flow on login page (for embedded SSO)                            |
 | `ALLOWED_FRAME_ANCESTORS`     | No              | `'self'` (no other site)                  | Other origins allowed to frame the app (CSP `frame-ancestors`); `'self'` is always added   |
@@ -157,7 +159,8 @@ JMAP_SERVER_URL=https://mail.example.com
 | `BULWARK_STALWART_MASTER_USER` / `_PASSWORD` | No | empty                                    | Stalwart `Admin`-role account used for impersonation                                       |
 | `LIBRETRANSLATE_URL` / `_API_KEY` | No          | none: no translation                      | Your own LibreTranslate, which plugins translate through                                    |
 | `TRANSLATION_PROVIDER`        | No              | `libretranslate`                          | `off` turns translation off while `LIBRETRANSLATE_URL` is set                               |
-| `STALWART_VERSION`            | No              | empty                                     | Stalwart version to report in the telemetry heartbeat, which sends `null` without it       |
+| `STALWART_VERSION` | No | empty | Stalwart version for telemetry and [Find a time](/docs/guides/organisation/find-a-time) |
+| `STALWART_FREE_BUSY_SHARING` | No | `false` | Set to `true` only with free/busy sharing on and `STALWART_VERSION` set to 1.3.2 or later on a single server |
 | `NEXT_PUBLIC_APP_NAME`        | Legacy fallback | -                                         | Legacy build-time fallback for `APP_NAME`                                                  |
 | `NEXT_PUBLIC_JMAP_SERVER_URL` | Legacy fallback | -                                         | Legacy build-time fallback for `JMAP_SERVER_URL`                                           |
 

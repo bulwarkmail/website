@@ -44,6 +44,11 @@ server {
 
     client_max_body_size 100m;
 
+    # Sign-ins from an identity provider can be long.
+    large_client_header_buffers 4 16k;
+    proxy_buffer_size 16k;
+    proxy_buffers 8 16k;
+
     location / {
         proxy_pass http://127.0.0.1:3000;
         proxy_http_version 1.1;
@@ -59,6 +64,10 @@ server {
 ```
 
 The certificate paths are certbot's. Plugin uploads to Nextcloud and saves from ONLYOFFICE or Collabora send up to 100 MB per request through Bulwark. nginx refuses bodies over 1 MB by default, hence `client_max_body_size`.
+
+An access token from Keycloak or another identity provider can be several thousand characters long. Bulwark keeps it in cookies, and nginx's default buffers are too small for that: signing in then answers 502, or every page answers `400 Request Header Or Cookie Too Large`. The three buffer lines prevent both. If a browser already shows the 400, delete the cookies of the webmail's address there and sign in again.
+
+Two accounts in one browser reach the default limit soonest with access tokens of about 2,200 to 2,700 characters: their cookies come to about 14 KB, and `16k` is enough for them. For three or more such accounts, set `32k` instead of `16k` in the first line and give the Bulwark container `NODE_OPTIONS=--max-http-header-size=32768`, because Node.js accepts 16 KB of headers by default.
 
 ## Traefik
 
@@ -142,18 +151,18 @@ To mount Bulwark under a URL prefix (e.g. `https://example.com/webmail`):
    ```bash
    docker build --build-arg NEXT_PUBLIC_BASE_PATH=/webmail --build-arg NEXT_PUBLIC_LOCALE_PREFIX=always -t bulwark-webmail .
    ```
-   The published `-always` images (for example `ghcr.io/bulwarkmail/webmail:1.26.3-always`) are built with the locale prefix mode but without a base path, so they don't replace this build for a subpath.
-2. Point your reverse proxy at the container **without stripping the prefix**. The app expects to receive requests under `/webmail/...` and serves all routes there (`/webmail/api/...`, `/webmail/_next/static/...`, `/webmail/sw.js`, etc.).
+   The published `-always` images (for example `ghcr.io/bulwarkmail/webmail:1.26.4-always`) are built with the locale prefix mode but without a base path, so they don't replace this build for a subpath.
+2. Point your reverse proxy at the container **without stripping the prefix**. The app expects to receive requests under `/webmail/...` and serves all routes there (`/webmail/api/...`, `/webmail/_next/static/...`, `/webmail/sw.js`, etc.). Forward `/webmail` without the slash at the end too: Bulwark sends `/webmail/` there.
 
 ```caddy
 example.com {
-    reverse_proxy /webmail/* bulwark:3000
+    reverse_proxy /webmail* bulwark:3000
 }
 ```
 
 ```nginx
-location /webmail/ {
-    proxy_pass http://localhost:3000/webmail/;
+location ~ ^/webmail(/|$) {
+    proxy_pass http://localhost:3000;
     proxy_http_version 1.1;
     proxy_set_header Host $host;
     proxy_set_header X-Real-IP $remote_addr;

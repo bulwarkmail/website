@@ -11,11 +11,11 @@ edition: both
 <img class="theme-light-only" src="/screenshots/light-invite.webp" alt="An invitation in the mail reading pane with Accept, Maybe and Decline" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-invite.webp" alt="An invitation in the mail reading pane with Accept, Maybe and Decline" width="5120" height="2880" />
 
-- When you save an event with participants, Stalwart sends the iMIP invitations and updates (RFC 6047); Bulwark asks it to and sets the organizer with `organizerCalendarAddress`. Saving without invitations is offered when the server refuses to send them. With an IMAP server, the calendar server or the [Legacy Proxy](/docs/imap-proxy/configuration#invitations) sends them.
+- When you save an event with participants, Stalwart sends the iMIP invitations and updates (RFC 6047); Bulwark asks it to and sets the organizer with `organizerCalendarAddress`. Saving without invitations is offered when the server refuses to send them. With an IMAP server, the calendar server or the [Legacy Proxy](/docs/imap-proxy/configuration#invitations) sends them. From 1.26.4, if some people couldn't be told, a notice names who and why, and when the server refuses a move, change or delete because attendees can't be told, Bulwark offers **Save without telling** or **Delete without telling** whenever the change can still go ahead.
 - Accept, decline or tentative RSVP that checks whether the invitation can be trusted
 - Organizer and attendee UI with participant management, including each attendee's free/busy status (`Principal/getAvailability`) while you pick a time
-- Invitations and updates that arrive as `CalendarEventNotification` objects surface in the app, and invitations you send go out under your default `ParticipantIdentity`
-- An invitation banner in the email viewer detects `.ics` attachments and offers RSVP and import-to-calendar actions
+- Invitations and updates that arrive as `CalendarEventNotification` objects surface in the app, and invitations you send go out under your default `ParticipantIdentity`. From 1.26.4, changes in calendars shared with you also show notifications naming the calendar's owner (or one summary notice when more than three arrive at once)
+- An invitation banner in the email viewer detects `.ics` attachments and offers RSVP and import-to-calendar actions. On servers that don't update calendar events from incoming mail themselves, such as Legacy Proxy, the banner also shows what changed in an organizer's newer invitation with **Update event**, and offers to put a guest's reply into your calendar event (from 1.26.4)
 - Collapsible details on the invitation banner
 - ICS attachments are hidden from the attachment list when the invitation banner is shown
 - Shared calendars across accounts via JMAP sharing, with per-viewer colors so each user can recolor a shared calendar without affecting others
@@ -44,7 +44,9 @@ width: 400
 
 When you organise an event with attendees, **Find a time** under the attendee list opens More options on **Availability**: a timeline of the event's day with a row for you and for each attendee, their busy times in grey and the event marked over them. Click the timeline to move the event. Under it, Bulwark says who is busy at the chosen time and lists up to three free times nearest the event; click one and the event moves there. The arrow keys move the event on the timeline by 15 minutes, and with Shift they change its length. When no time on that day is free for everyone, **Find the next free time** moves the event to the first free time in the next ten working days. It uses your working days and day hours from Settings > Calendar and your time zone, and treats tentative time as busy.
 
-Bulwark can only see busy times in calendars that are shared with you, or with a group you are in. When it can't tell for some people, a note under the timeline says so, and pointing at a name says why: outside your organisation, not found on the server, or "busy times unknown" when it sees no busy time at all and can't tell whether they are free or haven't shared. Your administrator can set up the sharing for everyone; see [Find a time](/docs/guides/organisation/find-a-time).
+Bulwark can only see busy times in calendars that are shared with you, or with a group you are in. When it can't tell for some people, a note under the timeline says so, and pointing at a name says why: outside your organisation, not found on the server, or "busy times unknown" when it sees no busy time at all and can't tell whether they are free or haven't shared.
+
+If your organisation uses a single Stalwart server (1.3.2 or later) with free/busy sharing enabled, your administrator can set `STALWART_FREE_BUSY_SHARING=true` and `STALWART_VERSION` in Bulwark so an empty list means **Available** instead. Your administrator can also set up free/busy sharing for everyone; see [Find a time](/docs/guides/organisation/find-a-time).
 
 ## Share your free/busy
 

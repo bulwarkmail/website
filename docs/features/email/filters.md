@@ -21,6 +21,8 @@ width: 728
 
 Filtering happens on the server, as Sieve scripts over JMAP (RFC 9661), which means it keeps working while the browser is closed.
 
+**Settings > Filters** shows an **Account** menu when the server lets you manage filters for more than one mailbox. Choose the shared mailbox there. Its rules run only on mail delivered to that mailbox, and the folder picker shows its folders.
+
 Build rules visually (From, To, Cc, Delivered to, Subject, Size, Body, Attachment, and so on, most of them matching against several values) with actions to move, forward, mark read, star, tag, discard, or reject. The list shows each rule as one line: which mail, an arrow, and what happens, with a switch to turn the rule off. Click a rule to edit it, and drag it or use its arrows to change the order. On a computer, two more buttons move it to the top or the bottom of the list in one step (from 1.25). A rule made in another app shows **Made in another app** or the app's name, and a rule that is written as a script says **Written as a script**; click it to see its script. Edits save themselves and roll back if the server rejects the script.
 
 **New rule** first asks what should happen: move mail into a folder, tag mail about a topic, star mail from someone important, mark mail as read, forward it, delete mail from a sender, or something else. Then it shows that action under **What happens** and asks **Which mail**. Under **Move to**, **New folder…** makes a folder: type its name and press Enter. **Add an action** adds more actions, and **More options** holds **Continue to apply other rules**, **Only active during a period** and **Skip this rule**. While you type the conditions, the editor counts the mail the rule already matches. Click the count to see the messages. A rule that moves or copies mail skips what the spam filter flagged, unless **Also move messages marked as spam** is on. The editor says so when flagged mail is among the matches (from 1.25).
@@ -29,7 +31,9 @@ For From, To and Cc, **contains** also looks at the display name. From 1.26, **a
 
 To write Sieve directly, turn on **Show advanced settings**: the Filters page then has **Raw Sieve editor** (**Open raw Sieve editor**), an editor for the whole script with syntax validation. When the whole script was written by hand, the page says **Your filters are a script** and opens it in that editor.
 
-A rule on your own account can also act on that mail. **Apply to** offers **New mail only**, new mail and the Inbox (or the folder of the message you made the rule from), or **New mail and all mail**. On mail that is already there:
+Clear the editor and save to remove the script. Bulwark asks for confirmation before removing it or before a save or reset would turn off your automatic reply. Comments written by hand in the filter script are kept when you save visual rules. When no script is active on the server, **Choose a filter script** lets you pick one and **Switch on**.
+
+A rule on your own account can also act on existing mail. **Apply to** offers **New mail only**, new mail and the Inbox (or the folder of the message you made the rule from), or **New mail and all mail**. On mail that is already there:
 
 - Mail in Sent, Drafts, Trash and Spam is left out.
 - Forward and reject do nothing.

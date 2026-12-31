@@ -38,10 +38,10 @@ When the connection is gone, a line at the top says you're offline and that you 
 - **Read and search:** kept messages (within your chosen window) with their kept attachments and inline images, plus full-text search over kept mail.
 - **Flag, mark read or unread, tag, move, delete to Trash:** works at once and is sent when you're online again.
 - **Write:** new messages, replies and quick replies. Your organisation's checks still apply when you click Send: a required classification label, warnings about recipients outside the organisation, and send checks. After Send the message goes to the outbox. If a plugin you use (for signing, encryption or checks) isn't running, the message isn't kept: send it when you're back online.
-- **Calendar, contacts and files:** kept calendar events and contacts can be read and edited offline (changes sync when online again). In Files, your folder list stays browsable, and files you pinned with **Keep offline** and recently opened files open offline.
-- **Not possible offline:** deleting for good, emptying a folder, phishing reports, invitation answers and actions that need the server. Bulwark tells you when you try.
+- **Calendar, contacts and files:** kept calendar events and contacts can be read and edited offline (changes sync when online again). In Files, your folder list stays browsable, and files you pinned with **Keep offline** and recently opened files open offline. Give Bulwark a moment after you turn offline mode on, so it can save the pages.
+- **Not possible offline:** deleting for good, emptying a folder, phishing reports, invitation answers and actions that need the server. Some changes to events that repeat need a connection, too. Bulwark tells you when you try.
 
-You can also open Bulwark without a connection: it starts with the data it kept. Plugins don't run then. Once the mail server answers again, Bulwark signs you in and sends what waited; if you're writing a message at that moment, it asks you to reload first.
+You can also open Bulwark without a connection (including Calendar, Tasks, Contacts and Files directly, from 1.26.4): it starts with the data it kept. Plugins don't run then. Once the mail server answers again, Bulwark signs you in and sends what waited; if you're writing a message at that moment, it asks you to reload first.
 
 ## The outbox
 
@@ -52,7 +52,7 @@ The line at the top says how many messages wait; click it to open the outbox. It
 - **The connection broke while sending:** it may have gone out. Check Sent before you click **Send again**.
 - **Your organisation's rules changed while this waited:** for example a label became required. Delete it and write it again.
 
-When you're online again, Bulwark first sends your changes (read, flags, moves, calendar and contact edits), then the messages, oldest first, and tells you about each one it sent. If an offline edit couldn't be applied (for example because the item changed on another device or was deleted on the server), the outbox lists it under **Changes that didn't go through**.
+When you're online again, Bulwark first sends your changes (read, flags, moves, calendar and contact edits), then the messages, oldest first, and tells you about each one it sent. If an offline edit couldn't be applied (for example because the item changed on another device or was deleted on the server), the outbox lists it under **Changes that didn't go through**. From 1.26.4, an offline calendar change that waits because others couldn't be told yet is listed under **Changes that still wait** with the reason, and offers **Save without telling** or **Delete without telling** when the change can go ahead without telling.
 
 ## Signing out
 

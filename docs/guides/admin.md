@@ -61,7 +61,7 @@ The sidebar starts with Server, Authentication and Branding. Under **Users** are
 
 Each sidebar entry shows the state of its page: the JMAP server's host or **Not set**, the sign-in method, how many plugins and themes are installed and how many plugins wait for approval, whether an update is available, the licence and whether usage stats are on. Warnings are amber.
 
-`/admin` opens the first page that needs you, which says why under its title: Server when no JMAP server is set, Authentication when the session secret is missing or `ADMIN_PASSWORD` is still in the environment, Licence when the licence runs out or has more users than it covers, then Plugins when users wait for an approval and Updates for a security update. With nothing to do it opens Server. On a phone, `/admin` lists the pages with their states.
+`/admin` opens the first page that needs you, which says why under its title: Server when no JMAP server is set, Authentication when the session secret is missing or `ADMIN_PASSWORD` is still in the environment, Updates when an older `.next` build is still running after a tarball update (from 1.26.4), Licence when the licence runs out or has more users than it covers, then Plugins when users wait for an approval and Updates for a security update. With nothing to do it opens Server. On a phone, `/admin` lists the pages with their states.
 
 **Storage** under **Monitoring > Health checks** says "Local files on this server" for a single instance, or, with [several instances](/docs/deployment/multi-instance), "Shared store" and how many instances checked in during the last minute. **Authentication > Admin access** shows the last admin sign-in, and the latest admin actions are in the [audit log](#audit-log).
 

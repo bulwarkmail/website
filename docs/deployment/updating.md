@@ -15,13 +15,13 @@ Two GHCR packages, built for `linux/amd64` and `linux/arm64` on native runners:
 | Image                                           | Channel | Built from                                          |
 | ----------------------------------------------- | ------- | --------------------------------------------------- |
 | `ghcr.io/bulwarkmail/webmail:latest`            | Stable  | newest stable release                              |
-| `ghcr.io/bulwarkmail/webmail:1.26.3`, `:1.26`, `:1` | Version | one release, or a moving minor or major tag |
-| `ghcr.io/bulwarkmail/webmail:1.22.8`, `:1.22` | For older Stalwart | the security release for Stalwart 0.16.6 or later and 1.0.0 to 1.0.2 |
+| `ghcr.io/bulwarkmail/webmail:1.26.4`, `:1.26`, `:1` | Version | one release, or a moving minor or major tag |
+| `ghcr.io/bulwarkmail/webmail:1.22.9`, `:1.22` | For older Stalwart | the security release for Stalwart 0.16.6 or later and 1.0.0 to 1.0.2 |
 | `ghcr.io/bulwarkmail/webmail-beta:latest`       | Beta    | every push to `main`                                |
 
-Use `:latest` for the newest stable release. `:1` follows the 1.x line and `:1.26` takes new patches in 1.26. To stay on one release, use its exact tag, such as `:1.26.3`. Pin the digest if you need identical image contents even after a rebuild.
+Use `:latest` for the newest stable release. `:1` follows the 1.x line and `:1.26` takes new patches in 1.26. To stay on one release, use its exact tag, such as `:1.26.4`. Pin the digest if you need identical image contents even after a rebuild.
 
-The beta image follows `main`. Every release tag also has an `-always` variant (for example `1.26.3-always`) built with `NEXT_PUBLIC_LOCALE_PREFIX=always`. The old `webmail:dev` tag is no longer built.
+The beta image follows `main`. Every release tag also has an `-always` variant (for example `1.26.4-always`) built with `NEXT_PUBLIC_LOCALE_PREFIX=always`. The old `webmail:dev` tag is no longer built.
 
 Each GitHub release also carries the standalone Node.js tarballs (`bulwark-standalone-<version>-linux-amd64.tar.gz`, `-arm64`) and, from 1.11 on, the [Bulwark Lite](/docs/deployment/static) zips `bulwark-lite-<version>.zip` and `bulwark-lite-stalwart.zip`. Every file has a `.sha256` next to it and a build provenance attestation:
 
@@ -53,7 +53,7 @@ Use the same Docker account and context that created the Compose project. If you
    docker compose ps
    ```
 
-   All services should show **Up** (and `bulwark` healthy). Check sign-in and admin settings. If startup fails, inspect `docker compose logs bulwark`, pin the previous tag in `docker-compose.yml`, restore your pre-update backup if needed and run `docker compose up -d`.
+   All services should show **Up**, and Bulwark's service (`webmail` in the repository's Compose file) also `healthy`. Check sign-in and admin settings. If startup fails, inspect `docker compose logs`, pin the previous tag in `docker-compose.yml`, restore your pre-update backup if needed and run `docker compose up -d`.
 
 **Plain Docker**
 
@@ -67,7 +67,7 @@ Keep `.env.local` across upgrades. Most settings take effect at runtime. If you 
 
 ## Moving to Stalwart 1.0
 
-Bulwark releases after 1.22 need Stalwart 1.0.3 or newer. On an older server they stop at sign-in and say why. While the server runs Stalwart 0.16 (0.16.6 or later) or 1.0.0 to 1.0.2, run Bulwark **1.22.8**, with the Docker tag `1.22.8` or `1.22`. It is 1.22.2 with security fixes, so update to it from any earlier 1.22. The admin console goes on offering the current release; leave that update until the server runs Stalwart 1.0.3.
+Bulwark releases after 1.22 need Stalwart 1.0.3 or newer. On an older server they stop at sign-in and say why. While the server runs Stalwart 0.16 (0.16.6 or later) or 1.0.0 to 1.0.2, run Bulwark **1.22.9**, with the Docker tag `1.22.9` or `1.22`. It is 1.22.2 with security fixes, so update to it from any earlier 1.22. The admin console goes on offering the current release; leave that update until the server runs Stalwart 1.0.3.
 
 For the move, click **Set up with Stalwart** under **OAuth / OpenID Connect** on the admin **Authentication** page once the server runs 1.0.3 or newer, then update Bulwark. [Upgrading to Stalwart 1.0](/docs/deployment/updating/stalwart-1-0) has the order, the settings and the differences.
 

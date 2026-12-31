@@ -199,7 +199,7 @@ Where you set it depends on how the proxy was installed:
   "caldav": { "host": "dav.example.com", "port": 443, "secure": true, "invitations": "server" }
   ```
 
-- **In Bulwark's admin console**, under **Server > IMAP mail servers**, from the version after 1.26. Up to 1.26 it doesn't show the setting, and saving the server there leaves the value in the proxy as it was while the host stays the same.
+- **In Bulwark's admin console**, under **Server > IMAP mail servers**, from Bulwark 1.26.4. Up to 1.26.3 it doesn't show the setting, and saving the server there leaves the value in the proxy as it was while the host stays the same.
 
 - One account can invite 1,000 people in an hour. Change that with `MAX_INVITATIONS_PER_HOUR`. Changes and cancellations for people who were already invited don't count.
 - Nobody is written to about a meeting that is over, and only people who were invited from here get a cancellation.
@@ -233,13 +233,13 @@ It prints each calendar server with the value it has now, such as `dav.example.c
 
 ### Answers from guests
 
-This needs a Bulwark [newer than 1.26](#the-bulwark-version). A guest's answer comes as a mail. When the organizer opens it, Bulwark shows who answered what, and a click puts the answer and the guest's comment into the event. Nothing changes without the click. Only the guest's own answer goes in: another time or another title in the mail is ignored, and an older answer doesn't replace a newer one.
+This needs Bulwark [1.26.4 or newer](#the-bulwark-version). A guest's answer comes as a mail. When the organizer opens it, Bulwark shows who answered what, and a click puts the answer and the guest's comment into the event. Nothing changes without the click. Only the guest's own answer goes in: another time or another title in the mail is ignored, and an older answer doesn't replace a newer one.
 
 Where the calendar server sends the invitations, taking the answers is its job too, so Bulwark offers nothing there.
 
 ### The Bulwark version
 
-The proxy sends invitations, changes, cancellations and answers with Bulwark 1.26 too. Four things need a newer version. Until you have it:
+The proxy sends invitations, changes, cancellations and answers with older Bulwark versions too. Four things need Bulwark 1.26.4 or newer. Until you have it:
 
 - **A guest's answer** shows only in its mail. Bulwark says there that it updates your event, but the event stays as it is.
 - **A newer version of an invitation** has to be entered by hand. The mail shows the new time. Bulwark says "Already in your calendar" next to it, but the event there keeps the old time until you change it.

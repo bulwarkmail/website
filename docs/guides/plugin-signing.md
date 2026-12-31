@@ -19,6 +19,8 @@ A plugin once verified under the hybrid key stays held to it, also if the server
 
 On a server with Ed25519 alone, the signature covers the code only, and the browser takes tier, permissions and reach from the server's plugin list. A server with no signing key signs nothing, and browsers load only plugins that aren't privileged from it.
 
+A build of your own can pin the keys so browsers no longer take them from the server; see [Pinning the keys into a build](#pinning-the-keys-into-a-build).
+
 ## The keys
 
 Bulwark makes each key when it is first needed: at the first plugin install, or at the first start with plugins installed. It keeps them in the admin config dir (`plugin-signing.key` and `plugin-signing-pq.key`), or in the shared store with `REDIS_URL`. To keep both keys outside, set [`PLUGIN_SIGNING_KEY_FILE`](/docs/getting-started/configuration/environment-reference#plugin_signing_key_file) and [`PLUGIN_SIGNING_PQ_KEY_FILE`](/docs/getting-started/configuration/environment-reference#plugin_signing_pq_key_file-from-123). Make the hybrid key file with the script in a checkout, or with openssl:
@@ -90,6 +92,20 @@ valkey-cli DEL bulwark:kv:plugin-signing-key-pq bulwark:kv:plugin-signing-key-fi
 To rotate keys from `*_FILE` variables, replace the files on every instance, delete the two fingerprint entries in the shared store, and start the instances.
 
 Until a plugin is signed under the new key, browsers keep running it as they checked it before, as long as the server lists it unchanged. A plugin whose permissions or reach changed waits, and its card in Settings says the server's signing key changed. Versions kept for rollback from before a rotation can't be restored; install them again.
+
+## Pinning the keys into a build
+
+From 1.26.4, a build can pin the public signing keys with [`NEXT_PUBLIC_PLUGIN_SIGNING_KEYS`](/docs/getting-started/configuration/environment-reference#next_public_plugin_signing_keys-build-time) (`--build-arg` for Docker). Browsers then stop taking signing keys from the server alone: managed plugins only start while the server signs with a pinned key, and a pinned hybrid key rules out Ed25519 alone. If the server signs with another key, the plugin stays off and Settings says the server signs plugins with a key this webmail doesn't trust.
+
+Read the base64 keys from `/api/plugin-signing-pubkey` (`publicKey` and the `publicKey` of each entry in `keys`) and pass them separated by commas. The build stops if the variable is set and holds no valid key.
+
+```bash
+docker build --build-arg NEXT_PUBLIC_PLUGIN_SIGNING_KEYS="<key1>,<key2>" .
+```
+
+While rotating keys, build with both the old and the new keys listed, rotate and sign the plugins, then rebuild with only the new keys.
+
+Pinning doesn't stop an admin account, because the server signs what an admin installs, nor anybody who can read the signing keys. Keep both keys outside the admin config directory with `PLUGIN_SIGNING_KEY_FILE` and `PLUGIN_SIGNING_PQ_KEY_FILE`. With pinned keys, plugins from the server need a connection to start.
 
 ## Related pages
 

@@ -60,7 +60,7 @@ This reads live data while webmail keeps running, checks free disk space first, 
 
 ## Restoring
 
-Schedule brief downtime before starting: webmail stops even if a check fails.
+The webmail is down while the backup is unpacked, usually for a few seconds. A restore needs free disk space for the unpacked backup, because the updater unpacks it beside the current data and swaps the two only when the copy is complete.
 
 1. Copy the current backups and `/etc/bulwark` off the host. The next step deletes older backups, maybe also the one you want to restore.
 2. Make a backup of the data as it is now. If the restore goes wrong, you can go back to it:
@@ -92,9 +92,9 @@ Schedule brief downtime before starting: webmail stops even if a check fails.
    sudo bulwark backup restore 20261220T020412Z-update
    ```
 
-   The updater reads `manifest.json`, stops webmail, checks the layout, volume names and SHA-256 of every archive, then clears and extracts each volume one by one and starts webmail. You should see `ok` at the end.
-   - If a check fails before extraction (for example `no-backup` for a different layout or volume name, or `restore-failed` for a damaged archive), the updater tries to start webmail again with its existing data. Run `sudo bulwark status` to verify that it is running.
-   - An error while it unpacks, for example because the disk is full, leaves the volumes empty or only partly restored. The webmail starts all the same. Free some space and run the same command again, or restore the backup from step 2.
+   You should see `ok` at the end. The updater works in this order:
+   - It checks the backup and the free disk space while the webmail keeps running. A backup of a different layout stops with `no-backup`, a damaged one with `restore-failed`, and missing space with `disk-full` and how much to free. Nothing has changed then.
+   - It stops the webmail, unpacks the backup beside the current data, compares every file with the backup and swaps the two. If something goes wrong here, or the machine loses power, the current data stays and the webmail starts again with it.
 
 6. Check that webmail is up and working:
 
@@ -102,9 +102,56 @@ Schedule brief downtime before starting: webmail stops even if a check fails.
    sudo bulwark status
    ```
 
-   You should see the running version and `ok` for the last run. Open the webmail and check sign-in and admin settings.
+   You should see the running version and `ok` for the last run. Open the webmail and check sign-in and admin settings. After a failed restore, the line that starts with `Note:` says what happened to the data. If a line starts with `Recovery paused:`, see [Recovery paused](/docs/deployment/updates#recovery-paused).
 
 After a successful restore, the same version starts on the restored data. To go back to the previous version and its data together, use `sudo bulwark rollback --restore-data` (see [Rolling back](/docs/deployment/updates#rolling-back)).
+
+### If a restore failed with 1.26.3 or older
+
+Up to 1.26.3 the updater emptied the data volume before it unpacked the backup. When the disk filled up or the restore was interrupted, for example while a failed update went back, settings, saved accounts or the admin sign-in can be missing. The backup itself is still there. What was saved after it is lost.
+
+1. Take the site offline, so that nobody uses the incomplete data. If you run your own reverse proxy instead of Caddy, stop that one, here and in step 5 its start:
+
+   ```bash
+   sudo systemctl stop caddy
+   ```
+
+2. Free disk space, at least twice the size of the unpacked backup. `df -h /var/lib/docker` shows what is free. Then keep a copy of the backups:
+
+   ```bash
+   sudo cp -a /var/lib/bulwark/backups /root/bulwark-backups
+   ```
+
+3. Pause the automatic updates, so that none starts in between, and let the updater update itself. The first command shows your channel, usually `stable`. Note it for step 5:
+
+   ```bash
+   sudo bulwark channel
+   sudo bulwark channel off
+   sudo bulwark check
+   ```
+
+   After a few seconds `sudo bulwark version` should say 1.26.4 or later. If the updater isn't running, start it first with `sudo systemctl start bulwark-agent`.
+
+4. List the backups and restore the newest one from before the failure:
+
+   ```bash
+   sudo bulwark backup list
+   sudo bulwark backup restore <id>
+   ```
+
+   You should see `ok` at the end. If the backup isn't in the list any more, copy it back from step 2 with `sudo cp -a /root/bulwark-backups/<id> /var/lib/bulwark/backups/` and try again.
+
+5. Turn the updates back on, with the channel from step 3, and bring the site back:
+
+   ```bash
+   sudo bulwark channel stable
+   sudo systemctl start caddy
+   sudo bulwark status
+   ```
+
+   Sign in to the admin dashboard and look at the settings, plugins and branding. When everything is there, delete the copy with `sudo rm -r /root/bulwark-backups`.
+
+On an install with an [IMAP server](/docs/imap-proxy), the mail proxy's data can be empty after the same fault. Then everyone is asked to sign in again. If you want the old data back, keep the copy from step 2 and ask in the [discussions](https://github.com/bulwarkmail/webmail/discussions).
 
 ## Copying backups off the machine
 

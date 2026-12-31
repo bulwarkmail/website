@@ -37,6 +37,8 @@ Contacts are stored as JMAP ContactCards (RFC 9553 and 9610), which means they l
 
 **New contact** opens on a short form: a photo with **Upload photo**, first and last name, email and phone with their type beside them, organization and job title. **Address**, **Birthday**, **Notes** and **Nickname** under them each add that field and put the cursor in it. **More fields** shows everything else, such as the name prefix, middle name and suffix, department, categories, more emails and phone numbers, and whether the card is a person or an organization. Editing a contact shows every field it already uses. Closing the form without saving drops your input, and **Undo** in the message at the bottom opens it again as it was.
 
+To set or remove your own picture, open **Settings > Account > Your picture** (shown when Contacts is enabled and you have a writable personal address book). It is stored in the contact with your address in your personal address book; if there is none, Bulwark creates it.
+
 ## Detail view
 
 The detail view shows:
@@ -104,7 +106,7 @@ Turn on **Collect addresses you write to** in Settings > Composing to keep them 
 ## Import and export
 
 - **Import:** vCard (.vcf) files (RFC 6350) with duplicate detection, accessible from Settings. An imported contact keeps at most 500 values of one kind, such as email addresses or phone numbers
-- **Export:** download contacts as vCard, accessible from Settings
+- **Export:** download a vCard file from **Settings > Contacts**. The file includes groups and their members. To save one group, choose **Export as vCard** in its menu. Import the file to restore the group and its membership
 - **Sync:** contacts sync via JMAP with Stalwart, with local fallback when the server doesn't support contacts
 
 <div class="bw-note bw-note-brand"><b>Also in Lite.</b> Everything on this page works in Bulwark Lite. Contacts are plain JMAP, so nothing here needs the Node.js server.</div>

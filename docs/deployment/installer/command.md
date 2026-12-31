@@ -52,7 +52,7 @@ Why: the new version could not read the admin configuration in the data volumes 
 | `set os-reboot on\|off` | Reboot in the maintenance window when needed |
 | `backup` or `backup list` | Lists the [backups](/docs/deployment/installer/backups), newest first |
 | `backup create` | Backs up the data now |
-| `backup restore <id>` | Writes a backup back into the data volume |
+| `backup restore <id>` | Replaces the data with a backup. If that fails, the current data stays |
 | `backup prune` | Deletes old backups, keeping the newest three and the one a rollback needs |
 | `logs` | The log of the last run; `--run <id>` another run, `-f` follows it while it runs |
 | `history` | The last 50 runs, newest first |
@@ -82,7 +82,7 @@ A failed command prints the reason and, where it helps, what to do:
 
 ```text
 bulwark: disk-full: 812 MiB free in /var/lib/bulwark/backups, the backup needs 1301 MiB
-Free some space (`docker system prune`, `bulwark backup prune`) and try again.
+Free some space (`docker builder prune`, `bulwark backup prune`) and try again.
 ```
 
 The first word is the reason code. The console shows the same codes as sentences. The common ones:
@@ -95,7 +95,9 @@ The first word is the reason code. The console shows the same codes as sentences
 | `attestation-failed` | The image's build provenance doesn't verify; it was not installed |
 | `attestation-unavailable` | The provenance or the Sigstore trust root could not be fetched; the next run tries again |
 | `pull-failed` | The image could not be downloaded from ghcr.io |
-| `backup-failed`, `disk-full` | The backup before the update failed; nothing was changed |
+| `backup-failed` | The backup before the update failed; nothing was changed |
+| `disk-full` | Not enough space for a backup or a restore; the message says how much is missing, and nothing was changed |
+| `restore-failed` | The backup is damaged or could not be unpacked; the current data stays |
 | `proxy-failed` | Caddy did not switch to the new container; the previous one runs |
 | `held` | The maintainers hold this version back |
 | `skipped` | The version failed before; retry it with `--force` |

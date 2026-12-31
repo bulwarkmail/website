@@ -171,6 +171,8 @@ Calendar changes are pushed in real time over JMAP push, so you don't have to re
 
 ## Event notifications
 
+Bulwark also notifies you when someone adds, changes or cancels an event on a calendar shared with you.
+
 - Notification reminders are evaluated in the browser and shown as toasts; email reminders are left to the server
 - Configurable notification sound
 - Events for the next 24 hours are fetched ahead of time so alerts fire on schedule

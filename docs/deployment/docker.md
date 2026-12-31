@@ -95,18 +95,18 @@ The images are on GitHub Container Registry only, for `linux/amd64` and `linux/a
 | Image                                           | Channel | Built from                                          |
 | ----------------------------------------------- | ------- | --------------------------------------------------- |
 | `ghcr.io/bulwarkmail/webmail:latest`            | Stable  | newest stable release                              |
-| `ghcr.io/bulwarkmail/webmail:1.26.3`, `:1.26`, `:1` | Version | one release, or a moving minor or major tag |
-| `ghcr.io/bulwarkmail/webmail:1.22.8`, `:1.22` | For older Stalwart | the last release for Stalwart 0.16.6 or later and 1.0.0 to 1.0.2, see [Upgrading to Stalwart 1.0](/docs/deployment/updating/stalwart-1-0) |
+| `ghcr.io/bulwarkmail/webmail:1.26.4`, `:1.26`, `:1` | Version | one release, or a moving minor or major tag |
+| `ghcr.io/bulwarkmail/webmail:1.22.9`, `:1.22` | For older Stalwart | the last release for Stalwart 0.16.6 or later and 1.0.0 to 1.0.2, see [Upgrading to Stalwart 1.0](/docs/deployment/updating/stalwart-1-0) |
 | `ghcr.io/bulwarkmail/webmail-beta:latest`       | Beta    | every push to `main`, for testing                   |
 
-Every release tag also has an `-always` variant (for example `1.26.3-always` or `latest-always`), built with `NEXT_PUBLIC_LOCALE_PREFIX=always` so every URL carries the locale. The old `webmail:dev` tag is no longer built; don't use it.
+Every release tag also has an `-always` variant (for example `1.26.4-always` or `latest-always`), built with `NEXT_PUBLIC_LOCALE_PREFIX=always` so every URL carries the locale. The old `webmail:dev` tag is no longer built; don't use it.
 
 ### Which tag to run
 
 - `:1` takes every 1.x release, fixes and features, and never a 2.0 with breaking changes. The examples use it.
 - `:latest` follows the newest stable release, a 2.0 included.
 - `:1.26` stays on 1.26 until you change the tag.
-- `:1.26.3` selects one release. Pin the image by digest if you need identical contents even after a rebuild. Watch the [releases](/changelog) for security fixes.
+- `:1.26.4` selects one release. Pin the image by digest if you need identical contents even after a rebuild. Watch the [releases](/changelog) for security fixes.
 
 Bulwark (not Lite) shows a notice in the admin console when a newer release is out, whatever tag you run.
 
@@ -135,7 +135,7 @@ Use the same Docker account and context for every command on this page (use a ro
 1. Clone the release tag and build the image:
 
    ```bash
-   git clone --branch 1.26.3 https://github.com/bulwarkmail/webmail.git &&
+   git clone --branch 1.26.4 https://github.com/bulwarkmail/webmail.git &&
      cd webmail &&
      docker build -t bulwark .
    ```
@@ -264,7 +264,7 @@ bulwark:
     - bulwark-data:/app/data
     # Only if you want to mount the admin config read-only after setup:
     # - bulwark-config:/app/data/admin       # rw during setup
-    # - bulwark-config:/app/data/admin:ro    # ro after setup
+    # - bulwark-config:/app/data/admin:ro    # ro after setup, with ADMIN_CONFIG_READONLY: "true"
 ```
 
 Declare `bulwark-config` under the top-level `volumes` key too when you add that optional mount. `SESSION_SECRET` must be at least 32 characters; generate one with `openssl rand -hex 32`. Leave it out and Bulwark generates one in the state directory.
@@ -306,7 +306,7 @@ Use the same Docker context and account for every step. Back up your data volume
 
      ```bash
      git fetch origin --tags &&
-       git switch --detach 1.26.3 &&
+       git switch --detach 1.26.4 &&
        docker build -t bulwark .
      ```
 

@@ -67,4 +67,4 @@ The theme **Bolt** arranges the window like Thunderbird: a bar above the tabs wi
 
 ## For admins
 
-`proInterface` in `policy.json` sets a default for everybody or locks tabs on or off, like any other setting ([admin guide](/docs/guides/admin)). Where tabs are locked off, the choice isn't shown.
+Administrators can make Tabs the default or lock it on or off under **Admin > Users > Features and settings** (**Defaults** and **Locked settings**, row **Tabs**), or with `proInterface` in `policy.json` ([admin guide](/docs/guides/admin)). To keep everybody on one layout, lock **Interface layout** too. Where tabs are locked off, the choice isn't shown.
