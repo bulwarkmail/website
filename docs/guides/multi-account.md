@@ -59,7 +59,7 @@ Each account maintains its own:
 - Contacts and address books
 - Calendars, events, and tasks
 - Files (FileNode tree, recent files, favorites)
-- Sieve filters, vacation responder, identities, and templates
+- Sieve filters, vacation responder, identities, templates, and tags
 - Settings (when settings sync is enabled, settings are scoped per account)
 - Plugin settings, and what a plugin's page shows (from 1.26)
 

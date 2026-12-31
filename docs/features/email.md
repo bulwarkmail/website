@@ -154,6 +154,8 @@ Queries run across all folders except Spam and Trash by default, not just the fo
 
 Colored labels map onto JMAP keywords, so they follow the message into any other client that reads the same account. Right-click a personal tag in the sidebar to rename it or change its colour. Names and colors are set in Settings > Folders & tags, where a tag can also take any color from a color code or the color dialog, tags can nest under a parent once "Nested tags" is on, and each one can be always shown, shown only while it has unread mail, or hidden. The tag view lists tagged mail from your account and from the shared mailboxes and shared folders you can see, leaving out Trash and Spam.
 
+The names, colors, order and sidebar visibility of your tags are kept in your account on the mail server (Stalwart 1.0 or later), so every browser and the desktop app show the same ones, and each signed-in account has its own. Tags you made earlier in one browser move into the account by themselves. An account holds about 100 tags. On servers that can't keep them, and while your admin sets the tags, they stay in the browser. "Scan for tags" finds tags on your messages that aren't in the list and adds them.
+
 ## Time zone
 
 Dates and times follow the browser's zone unless you pick one in settings, which is the setting for people who read mail from a machine that thinks it is somewhere else.
