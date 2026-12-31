@@ -97,6 +97,10 @@ Reminders that the editor can't show as rows, such as ones at a fixed date and t
 
 Closing the editor without saving drops your input. **Undo** in the message at the bottom opens it again as it was. Tasks work the same way.
 
+### Meeting link
+
+An event with guests also gets its meeting link as the last line of the description, such as `Join: https://meet.example.com/abc`, because some calendars, Google Calendar among them, don't show the link itself. Change or remove the link and the line changes or goes with it. The rest of the description stays as you wrote it, and nothing is added if the address is in it already.
+
 ### Attachments
 
 Files attached to an event show in its details, including files added in other apps such as Thunderbird or Outlook. Click a file to download it; a file that is a web address opens in a new tab.
