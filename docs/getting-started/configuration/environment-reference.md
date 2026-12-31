@@ -960,7 +960,7 @@ Available from 1.20. All of them are off until set; the [monitoring guide](/docs
 
 - **Purpose:** your own words to users on the login page: in the sign-in card under the heading, or beside the card with `LOGIN_LAYOUT=split` on screens 1024px and wider. Same as **Welcome title** and **Welcome text** in the admin dashboard under Branding > Login page, which can also set them per domain.
 - **Default:** unset shows nothing. Either one can be set without the other. Not shown while adding another account.
-- **Accepted values:** plain text, one version for all languages. In the text, an empty line starts a new paragraph, and a written `\n` counts as a line break. `**bold**`, `*italic*` and `[links](https://example.com)` with an http(s) or mailto address work. HTML is shown as text. Available in Bulwark releases after 1.26.3.
+- **Accepted values:** plain text, one version for all languages. In the text, an empty line starts a new paragraph, and a written `\n` counts as a line break. `**bold**`, `*italic*` and `[links](https://example.com)` with an http(s) or mailto address work. HTML is shown as text. Available in Bulwark releases after 1.26.4.
 - **When to set it:** to introduce your service, or to show service, privacy or support information before users sign in.
 
 ### `SOURCE_CODE_URL`
