@@ -44,6 +44,7 @@ A surface takes up to 8 actions per plugin. Calling `setActions` again replaces 
 | `hasKeyword`, `notKeyword` | Only for messages with, or without, this keyword; a trailing `*` matches the start |
 | `hasBadge`, `notBadge` | Only for rows with, or without, one of the plugin's row badges with this key |
 | `mimeTypes` | Only for attachments or files of these types |
+| `acceptNoBlobId` | After 1.26.4: also for attachments that have no blob ID, such as those of a decrypted message or a `winmail.dat`. The plugin gets their name, type and size, and can't fetch the content. Without it the action isn't shown on them |
 | `hasMeetingLink`, `notMeetingLink` | Only for events with, or without, such a meeting link (see [Buttons on events](/docs/extensions/plugins/surfaces#buttons-on-events)) |
 | `protects` | `sign` or `encrypt`: a ticked composer entry that makes the message signed or encrypted, which stops proofreading. Only with `crypto:full` or `email:raw-send` |
 
