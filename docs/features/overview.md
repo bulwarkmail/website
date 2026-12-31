@@ -33,7 +33,7 @@ Related pages: [Email](/docs/features/email), [Composing](/docs/features/email/c
 - **Batch actions**: select several messages to archive, delete, move or tag them, with Undo
 - **Archive**: directly, by year or by month
 - **Tags**: colours, drag to reorder, drop a message on a tag to assign it, optional nesting, and each tag shown always, only with unread mail, or never
-- **Tags in other clients**: tags are JMAP keywords on the message, names and colours are kept in the browser, and a scan adds back keywords no local tag explains
+- **Tags in other clients**: tags are JMAP keywords on the message, names, colours and order are kept in the account (Stalwart 1.0) and are the same in every browser, and a scan adds keywords the list doesn't have
 - **Stars and read state**: star or unstar, and a mark-as-read delay you can set
 - **List order**: presets (unread, starred or tagged first) or up to three sort levels, sorted on the server, for the Inbox or every folder
 - **Large mailboxes**: the list scrolls virtually, and the first page of mail loads at sign-in
