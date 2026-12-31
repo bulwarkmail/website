@@ -201,6 +201,7 @@ width: 514
 | --- | --- |
 | The provider says the redirect URI is invalid | the redirect URI for your language, or the wrong host name |
 | You come back to Bulwark's sign-in page with an error | the client secret, or the issuer URL doesn't match the provider's exactly |
+| The same error, and Bulwark's log says `invalid_client` although the secret is right | the provider wants the secret sent the other way: change **How the secret is sent** |
 | The provider signs you in, but Bulwark says the mail server refuses the sign-in | step 2: the audience, `unscopedTokens`, or the directory isn't the default yet |
 | Someone else's or an empty mailbox opens | the email address at the provider isn't the one in Stalwart |
 
@@ -230,6 +231,10 @@ OAUTH_CLIENT_SECRET=your-client-secret
 
 # Or: read the secret from a file (Docker / Kubernetes secrets)
 # OAUTH_CLIENT_SECRET_FILE=/run/secrets/oauth_secret
+
+# Only if the provider refuses the client: send the secret in the header
+# (client_secret_basic) or in the body (client_secret_post)
+# OAUTH_TOKEN_ENDPOINT_AUTH_METHOD=client_secret_basic
 
 # To only allow OAuth login (hides username/password form):
 OAUTH_ONLY=true
