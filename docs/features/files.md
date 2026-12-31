@@ -23,6 +23,12 @@ Stalwart stores files as JMAP FileNodes, and Bulwark browses them. Documents and
 - **Show hidden files**, the eye button in the toolbar, shows or hides files and folders whose name starts with a dot (from 1.25). On a phone it is in the menu. The same switch is in Settings > Files with advanced settings on
 - In the grid view a sort button in the header; the list sorts by its column headings
 
+### Search
+
+Type in the search field, or press `/` first. The list keeps the names that match while you type. Below it come the matches from the folders further down and, under **Found inside the file**, the files with your words in their text. At the top of your files the search also covers what others share with you. Click a result to open the file, or the folder at the end of its row to go to where it is.
+
+Stalwart reads the text of PDF, Word, Excel, OpenDocument, RTF, HTML and plain text files. It doesn't find text in pictures, in saved emails, or near the end of very long files. Words are found by their beginning, as in [mail](/docs/features/email/search). If the administrator turned off **Enable File Searching** in Stalwart, and without a connection, only names are found.
+
 ### The details pane
 
 With several items selected, the details pane shows their icons, how many folders and files they are and their size, with **Download** as the main button and **Move to…**, **Copy** and **Delete** under it. With one item selected, it shows the item's preview, opens it with **Preview**, **Edit document** or **Open**, and lists **Download**, **Share**, **Rename**, **Duplicate**, **Move to…**, **Copy**, **Keep offline** and **Delete** with the item's details. In the Trash, **Restore** is the main button. Actions from plugins show there too. Where there is no room for the pane, on a tablet or a phone, a bar at the foot of the list holds the selection instead.
