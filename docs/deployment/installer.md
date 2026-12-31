@@ -171,7 +171,7 @@ Caddy then answers on `http://127.0.0.1:3000` only, gets no certificates and ope
 
 ### A proxy on another machine
 
-When the proxy or load balancer runs on another machine, name its IP address with `--trusted-proxy`. This needs a version after 1.26:
+When the proxy or load balancer runs on another machine, name its IP address with `--trusted-proxy`. This needs a version after 1.26.4:
 
 ```bash
 curl -fsSL https://bulwarkmail.org/install.sh | sudo sh -s -- --no-caddy \

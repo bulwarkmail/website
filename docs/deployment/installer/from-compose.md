@@ -39,7 +39,7 @@ Without a terminal, `--yes` answers yes.
 
 ### When your proxy runs on another machine
 
-After the takeover, port 3000 answers this machine only. When the old container published it to other machines too, the installer asks for your proxy's address, in versions after 1.26:
+After the takeover, port 3000 answers this machine only. When the old container published it to other machines too, the installer asks for your proxy's address, in versions after 1.26.4:
 
 ```text
 Other machines can reach Bulwark on port 3000. After the takeover only this machine can, and the proxies you name here.

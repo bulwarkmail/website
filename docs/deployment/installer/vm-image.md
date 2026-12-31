@@ -149,7 +149,7 @@ Every key is optional. An unknown key or a wrong value makes the console show wh
 | `mailServer` | `stalwart` | `other` for a mail server with IMAP. The mail proxy is installed too, and `jmapUrl` isn't needed. |
 | `hostname` | cloud-init's `fqdn` | The name the webmail is served on, when it differs from the machine's name. |
 | `proxy` | `caddy` | `local` puts the machine behind your own proxy, like the installer's `--no-caddy`: the webmail answers on `http://127.0.0.1:3000` and no hostname is needed. |
-| `trustedProxies` | | The addresses of your own proxy when it runs on another machine, such as `["10.0.0.5"]`, like the installer's [`--trusted-proxy`](/docs/deployment/installer#a-proxy-on-another-machine). Needs `"proxy": "local"` and an image after 1.26. |
+| `trustedProxies` | | The addresses of your own proxy when it runs on another machine, such as `["10.0.0.5"]`, like the installer's [`--trusted-proxy`](/docs/deployment/installer#a-proxy-on-another-machine). Needs `"proxy": "local"` and an image after 1.26.4. |
 | `email` | | Contact address for Let's Encrypt. |
 | `channel` | `stable` | The [update channel](/docs/deployment/updates#channels): `stable`, `beta` or `off`. |
 | `version` | the newest release | Install this webmail version, such as `1.26.3`, instead of the newest. Any version but the image's own needs internet: without it, the first start shows `FAIL` and tries again every minute. |
