@@ -211,6 +211,12 @@ The sort button in the task list switches between **Due date** and **My order**.
 
 The order is kept with the tasks on the mail server, where Nextcloud Tasks and Tasks.org look for it too, so an order you make there shows in Bulwark and the other way round. Tasks that have no place yet come last, by due date. Moving a task needs a connection, and the order you made shows without one too.
 
+### Tasks in a shared mailbox
+
+Everyone in a shared mailbox can work on the same tasks. Open **New task**, or a task you have, and choose the shared mailbox under **List**: it offers your own lists first, then one for each shared mailbox you may write to, with its address. The list shows in the sidebar as soon as it holds a task.
+
+A new task goes into one of your own lists unless you choose another. In a list you may only read, a task opens without the controls to change it.
+
 ### Subtasks
 
 A task can have subtasks. Right-click a task and choose **Add subtask…**, or open a task and click **Add subtask…** under its description. The subtask goes into the same list and shows indented under its parent. Subtasks made in other apps (tasks.org, Nextcloud Tasks, jtx Board, Thunderbird) show the same way. When a filter hides the parent, its subtasks show on their own.
