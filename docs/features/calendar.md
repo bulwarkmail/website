@@ -97,6 +97,19 @@ Reminders that the editor can't show as rows, such as ones at a fixed date and t
 
 Closing the editor without saving drops your input. **Undo** in the message at the bottom opens it again as it was. Tasks work the same way.
 
+### Move an event to another calendar
+
+Open the event in the editor and pick the calendar. The list also has the calendars of your other accounts that you may write to: ones somebody shared with you, and those of other accounts you are signed in to, also on another server. **Undo** in the message at the bottom takes the move back.
+
+A move between accounts copies the event, checks the copy and then removes the original. Nobody is notified. If the connection breaks in the middle and it isn't clear what happened, Bulwark says so, and the event may then be in both calendars.
+
+These events can't go to another account:
+
+- events with guests, and invitations you received
+- a single occurrence of a repeating event: it moves as a whole
+- private events, when the shared calendar doesn't take them
+- events whose time zone is a custom one without a name
+
 ### Meeting link
 
 An event with guests also gets its meeting link as the last line of the description, such as `Join: https://meet.example.com/abc`, because some calendars, Google Calendar among them, don't show the link itself. Change or remove the link and the line changes or goes with it. The rest of the description stays as you wrote it, and nothing is added if the address is in it already.
@@ -186,7 +199,7 @@ Bulwark also notifies you when someone adds, changes or cancels an event on a ca
 <img class="theme-light-only" src="/screenshots/light-tasks.webp" alt="The task list with due dates and calendars" width="5120" height="2880" />
 <img class="theme-dark-only" src="/screenshots/dark-tasks.webp" alt="The task list with due dates and calendars" width="5120" height="2880" />
 
-The task list view shows tasks with due dates, priority, and completion status. Tasks created in other CalDAV clients (such as Thunderbird) show up alongside the ones made in Bulwark. Moving a task to a calendar of another account copies it there and removes the original, since JMAP has no move between accounts.
+The task list view shows tasks with due dates, priority, and completion status. Tasks created in other CalDAV clients (such as Thunderbird) show up alongside the ones made in Bulwark. A task can be moved to a list of another account in the same way [as an event](#move-an-event-to-another-calendar).
 
 Tasks are on by default and can be turned off with **Tasks** in Settings > Calendar. **Show tasks on calendar** puts them in the month, week and day views too. A repeating task shows on every day it is due, and you can check off a single occurrence. An administrator can hide the switch with the Calendar Tasks policy.
 
