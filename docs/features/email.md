@@ -119,6 +119,8 @@ TNEF (`winmail.dat`) bodies and attachments from Outlook are unpacked, and an em
 
 When your organisation set up [phishing reports](/docs/guides/organisation/phishing-reports), **Report phishing…** in the message menus sends a suspicious message to your security team and moves it to Junk. It asks first and names the address. A reported message shows a banner and its links are turned off. Mail with a classification label of your organisation shows the label next to the sender. If your organisation checks links before they open or messages before they go out, [Link and send checks](/docs/features/email/organisation-checks) explains the dialogs.
 
+In a conversation, each message shows its labels, and its folder where that isn't the folder you have open, such as Sent for your own replies. The **⋮** menu of a message has **Move to** and **Tag** for that message alone; the rest of the conversation stays where it is.
+
 A message you replied to or forwarded says so above its body: "You replied to this message on <date>." The date is that of your own reply, found by its In-Reply-To or References header. A reply sent from another app, or a forward without those headers, as Bulwark's own forwards are, gets the line without a date.
 
 In the desktop app, right-clicking a link shows its address as the first line of the menu, so you see where it goes before you open it.
