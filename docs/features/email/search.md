@@ -37,7 +37,7 @@ Click the filter icon next to the search bar to open the advanced search panel. 
 | **Subject**        | Text in the subject line           |
 | **Has the words**  | Words anywhere in the message. Matches the search bar, and editing it here updates the search bar |
 | **Message body**   | Text in the message body |
-| **Date**           | Any time, past week, month or year, or a custom range |
+| **Date**           | Any time, past week, month or year, older than 1, 3 or 6 months or any number of days, weeks, months or years, or a custom range |
 | **Size**           | Larger than a few MB, or a custom range in KB |
 | **Search in**      | All folders except Spam and Trash, all folders, or one folder |
 
@@ -59,7 +59,7 @@ Filters combine with AND: every condition has to match. Pairing a text query wit
 
 **Save search** in the advanced search panel keeps the search text, the filters and the folder it searches. Saved searches appear in the sidebar under **Saved searches**; click one to run it again. While a saved search is open, **Update saved search** stores the current filters in it. The **…** menu next to a saved search renames or deletes it.
 
-Saved searches belong to the mail account they were made in and sync to your other browsers when settings sync is on. Dates are kept as the fixed dates you picked. A search that uses a plugin's filter can't be saved.
+Saved searches belong to the mail account they were made in and sync to your other browsers when settings sync is on. A custom range keeps the dates you picked. "Older than 3 months" stays three months, counted from the day you run the search. A search that uses a plugin's filter can't be saved.
 
 ## Results from plugins
 
