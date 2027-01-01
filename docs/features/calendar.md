@@ -192,6 +192,12 @@ Tasks are on by default and can be turned off with **Tasks** in Settings > Calen
 
 **Tasks as their own app**, in the same place, gives tasks their own entry below Calendar in the navigation bar. The entry shows how many tasks are overdue, as the **Overdue** filter lists them.
 
+### Your own order
+
+The sort button in the task list switches between **Due date** and **My order**. Drag a task by the handle at the end of its row, press `Alt+↑` or `Alt+↓` on it, or choose **Move up** or **Move down** in its right-click menu. Moving a task turns My order on. Subtasks move with their parent, and each task list has its own order.
+
+The order is kept with the tasks on the mail server, where Nextcloud Tasks and Tasks.org look for it too, so an order you make there shows in Bulwark and the other way round. Tasks that have no place yet come last, by due date. Moving a task needs a connection, and the order you made shows without one too.
+
 ### Subtasks
 
 A task can have subtasks. Right-click a task and choose **Add subtask…**, or open a task and click **Add subtask…** under its description. The subtask goes into the same list and shows indented under its parent. Subtasks made in other apps (tasks.org, Nextcloud Tasks, jtx Board, Thunderbird) show the same way. When a filter hides the parent, its subtasks show on their own.
