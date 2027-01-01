@@ -95,6 +95,12 @@ Groups collect contacts you address together:
 - Add contacts to multiple groups
 - Address a group and it expands to its members
 
+## Possible duplicates
+
+**Possible duplicates** lists contacts that look like the same person, by name, email address or phone number. **Merge…** makes one contact of them and lets you choose what to keep.
+
+If they are different people, choose **Not a duplicate**. The group doesn't come up again, in none of your browsers when settings sync is on. This is kept in your settings, not in the contacts, so nobody else sees it, also in a shared address book. At the end of the list you can show the ones you marked and take a mark back.
+
 ## Autocomplete
 
 When composing an email, Bulwark auto-completes recipient addresses (To, Cc, Bcc) from your contacts stored on the JMAP server, and from the server's directory of users and groups. On Stalwart 1.0 the directory part needs directory queries, as for sharing above.
