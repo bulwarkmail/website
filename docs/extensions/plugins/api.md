@@ -138,6 +138,7 @@ Every condition given has to match. Without any, the newest mail is listed.
 | `recipient` | Name or address in To, Cc or Bcc |
 | `subject`, `body` | Words of the subject, words of the body |
 | `after`, `before` | Received at or after, or before, this time: a date such as `2026-05-01` or an ISO 8601 date-time |
+| `olderThan` | From the release after 1.26.4: received before the start of the day this long ago, in the user's time zone. `{ value: 3, unit: 'months' }`, with `days`, `weeks`, `months` or `years`. Not together with `after` or `before` |
 | `hasAttachment` | `true` for mail with attachments, `false` for mail without |
 | `unread` | `true` for unread mail only, `false` for read mail only |
 | `flagged` | `true` for starred mail only, `false` for mail without a star |
