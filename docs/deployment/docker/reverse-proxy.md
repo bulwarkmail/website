@@ -69,7 +69,7 @@ The certificate paths are certbot's. Plugin uploads to Nextcloud and saves from 
 
 An access token from Keycloak or another identity provider can be several thousand characters long. Bulwark keeps it in cookies, and nginx's default buffers are too small for that: signing in then answers 502, or every page answers `400 Request Header Or Cookie Too Large`. The three buffer lines prevent both. If a browser already shows the 400, delete the cookies of the webmail's address there and sign in again.
 
-Two accounts in one browser reach the default limit soonest with access tokens of about 2,200 to 2,700 characters: their cookies come to about 14 KB, and `16k` is enough for them. For three or more such accounts, set `32k` instead of `16k` in the first line and give the Bulwark container `NODE_OPTIONS=--max-http-header-size=32768`, because Node.js accepts 16 KB of headers by default.
+The `16k` lines are enough for up to four such accounts in one browser. For five accounts with access tokens of more than 2,000 characters, set `32k` instead of `16k` in the first line and give the Bulwark container `NODE_OPTIONS=--max-http-header-size=32768`, because Node.js accepts 16 KB of headers by default. Up to Bulwark 1.26.4 you need both from the third account on.
 
 ## Traefik
 
