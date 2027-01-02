@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "@modelcontextprotocol/server": "^2.6.0",
-    "@tabler/icons-react": "^3.59.0",
+    "@tabler/icons-react": "^3.64.0",
     "clsx": "^2.1.1",
     "gray-matter": "^4.0.3",
     "next": "16.5.3",
