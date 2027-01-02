@@ -47,7 +47,7 @@ The rest is the ordinary furniture:
 
 - Archive into a single folder, into year folders, or into year/month folders
 - Empty Junk and Trash, with a confirmation first. When your organisation set it up, a line in Trash and Junk says how long mail stays there before the server deletes it ([retention notice](/docs/guides/organisation/announcements#how-long-trash-and-junk-keep-mail))
-- Right-click a folder you created and choose Empty folder… to move all its messages to the Trash, or to delete them if you turned on permanent deletion. The folder opens and asks above its list. Trash and Spam have Empty Trash and Empty Spam instead
+- Right-click a folder you created and choose Empty folder… to move all its messages to the Trash, or to delete them for good if you chose that under **When emptying a folder** in Settings > Message list. The folder opens and asks above its list. Trash and Spam have Empty Trash and Empty Spam instead
 - Hover buttons you can [choose and put in order](/docs/guides/customization#appearance-and-layout), and attachments shown next to the sender or below the message header
 - Answered and forwarded status icons in the list
 - Swipe a row left or right on a touch screen for the actions set under **Swipe left action (mobile)** and **Swipe right action (mobile)** in Settings > Message list. This works on any touch screen, tablets in landscape included
