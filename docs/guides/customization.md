@@ -248,6 +248,7 @@ Settings has its pages in three groups: Account, Password & sign-in, Privacy & s
 - **Open previews** (Reading) - where an attachment opens when you click it. **Over the whole window** is the default. **In the mail area** keeps the folders beside the file, and the back arrow, Escape or another folder closes it. Phones always use the whole screen. Admins can set a default or lock it (`attachmentPreviewIn`)
 - **Mark as read delay:** instant, delayed (configurable), or never
 - **Delete action:** move to trash or permanent delete
+- **When emptying a folder:** the same as the delete action, move to Trash, or delete permanently. Trash and Spam are always emptied for good
 - **Archive mode:** direct, by year, or by year/month
 - **Attachment position:** next to sender or Below header
 - **Double-click a message** (Reading) - open the message in the reading pane or in a new window. Only shown in the installed app; the desktop app has its own switch in its window settings. Admins can set a default or lock it
